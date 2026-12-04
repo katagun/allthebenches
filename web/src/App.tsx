@@ -27,7 +27,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './components/ui/sheet';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './components/ui/table';
 import { loadInitialState, saveView, writeUrl, clearUrlState, forgetView, viewUrl, routeHref } from './state/stateRuntime';
-import { DEFAULT_VIEW, type ScoreCondition, type ViewState, type ValidationContext } from './state/viewState';
+import { CURRENT_FRONTIER_PRESET_ID, DEFAULT_VIEW, type ScoreCondition, type ViewState, type ValidationContext } from './state/viewState';
 
 type Panel = { kind: 'filters' | 'columns' | 'picker' } | { kind: 'model' | 'prices'; modelId: string } | { kind: 'score'; configurationId: string; benchmarkId: string } | null;
 type Notice = { kind: 'error' | 'info'; text: string } | null;
@@ -49,10 +49,14 @@ function getValidationContext(data: AppData): ValidationContext {
   return { knownPresetIds: new Set(data.catalog.presets.map(x => x.id)), knownCategoryIds: new Set(categoryLabels(data.catalog.benchmarks)), knownColumnIds: new Set([...data.catalog.benchmarks.map(x => x.id), 'market:price', 'market:usage']), knownConfigurationIds: new Set(data.catalog.configurations.map(x => x.id)), knownBenchmarkIds: new Set(data.catalog.benchmarks.map(x => x.id)) };
 }
 function getStorage(): Storage | null { try { return window.localStorage; } catch { return null; } }
+function currentFrontierPreset(data: AppData) {
+  return data.catalog.presets.find(preset => preset.id === CURRENT_FRONTIER_PRESET_ID)
+    ?? data.catalog.presets.find(preset => preset.id === 'frontier_oct2026');
+}
 export function makeDefault(data: AppData): ViewState {
-  const preset = data.catalog.presets.find(x => x.id === 'frontier_oct2026') ?? data.catalog.presets[0];
+  const preset = currentFrontierPreset(data) ?? data.catalog.presets[0];
   const columns = arr(preset?.benchmark_ids).filter(id => data.catalog.benchmarks.some(b => b.id === id));
-  return { ...structuredClone(DEFAULT_VIEW), presetId: preset?.id ?? 'frontier_oct2026', visibleColumnIds: columns };
+  return { ...structuredClone(DEFAULT_VIEW), presetId: preset?.id ?? DEFAULT_VIEW.presetId, visibleColumnIds: columns };
 }
 function viewForPreset(data: AppData, view: ViewState, presetId: string): ViewState {
   const preset = data.catalog.presets.find(x => x.id === presetId);
@@ -253,7 +257,7 @@ function App() {
 
   if (loadError) return <main className="state-page"><div className="state-card"><h1>All the Benches</h1><p>We couldn’t load the published dataset.</p><p className="state-error">{loadError}</p><Button onClick={() => { setLoadError(null); void loadSnapshots().then(snapshot => { setData(snapshot); const initial = safeInitial(snapshot); setView(initial.view); setSource(initial.source); setRemembered(initial.remembered); setStorageKeyValue(initial.key); if (initial.notice) setNotice({ kind: 'info', text: initial.notice }); }).catch(e => setLoadError(String(e))); }}>Try again</Button></div></main>;
   if (!data || !view) return <main className="state-page"><div className="state-card"><div className="loader-dot"/><h1>All the Benches</h1><p>Loading the reviewed benchmark snapshot…</p></div></main>;
-  const frontierPreset = data.catalog.presets.find(x => x.id === 'frontier_oct2026');
+  const frontierPreset = currentFrontierPreset(data);
   const broadPreset = data.catalog.presets.find(x => x.id !== frontierPreset?.id && presetIncludesAllModels(data, x.id));
   const extraPresets = data.catalog.presets.filter(x => x.id !== frontierPreset?.id && x.id !== broadPreset?.id);
   const transposed = transposedLayout;

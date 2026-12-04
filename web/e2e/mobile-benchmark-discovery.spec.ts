@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { CURRENT_FRONTIER_PRESET_ID } from '../src/state/viewState';
 
 test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
@@ -20,7 +21,7 @@ for (const benchmarkId of ['bullshitbench_v2_avg_grade', 'arena_text_overall_bt_
       benchmarks: { id: string; name: string }[];
       presets: { id: string; benchmark_ids: string[] }[];
     };
-    expect(catalog.presets.find(preset => preset.id === 'frontier_oct2026')!.benchmark_ids).not.toContain(benchmarkId);
+    expect(catalog.presets.find(preset => preset.id === CURRENT_FRONTIER_PRESET_ID)!.benchmark_ids).not.toContain(benchmarkId);
     const benchmark = catalog.benchmarks.find(item => item.id === benchmarkId)!;
     await page.goto('./');
     const picker = page.getByRole('button', { name: 'Choose benchmark', exact: true });

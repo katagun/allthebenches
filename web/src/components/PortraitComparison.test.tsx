@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, expect, it } from 'vitest';
 import type { BenchmarkVariant } from '../generated/dataset';
 import type { DisplayRow } from '../data/selectors';
+import { isBestScore } from '../data/heatmap';
 import { PortraitComparison } from './PortraitComparison';
 
 afterEach(cleanup);
@@ -29,6 +30,7 @@ it('renders at most twenty cards per page and pages through the remaining models
   const rows = Array.from({ length: 25 }, (_, index) => row(`Model ${String(index + 1).padStart(2, '0')}`, index + 1));
   const { container } = renderComparison(rows);
   expect(container.querySelectorAll('.portrait-model-card')).toHaveLength(20);
+  expect(screen.getByText(/25 of 25 scored/)).toBeTruthy();
   fireEvent.click(screen.getByRole('button', { name: 'Next model cards' }));
   expect(container.querySelectorAll('.portrait-model-card')).toHaveLength(5);
   expect(within(container).getByText('Page 2 of 2')).toBeTruthy();
@@ -59,7 +61,8 @@ it('uses the reporting row for the score, bar, ranking, winner range, and eviden
   const { container } = render(<PortraitComparison rows={rows} benchmarks={[benchmark()]} selectedBenchmarkId="bench" onBenchmarkChange={() => {}} hideEmpty={false} busy={false} error={null}
     rowsForBenchmark={() => [reporting, rows[1]]}
     renderModel={item => <button className="model-link">{item.model.name}</button>}
-    renderScore={(item, bench, range) => <button className="score-button" data-best={item.observations.get(bench.id)?.value === range?.max || undefined} onClick={() => opened.push(item.configuration.id)}>{item.observations.get(bench.id)?.value ?? '—'}</button>} />);
+    comparableSeriesId={() => 'comparable'}
+    renderScore={(item, bench, summary) => <button className="score-button" data-best={isBestScore(item.observations.get(bench.id)?.value ?? NaN, summary.ranges.get('comparable'), bench.direction) || undefined} onClick={() => opened.push(item.configuration.id)}>{item.observations.get(bench.id)?.value ?? '—'}</button>} />);
   const cards = [...container.querySelectorAll('.portrait-model-card')];
   expect(cards.map(card => card.querySelector('.model-link')?.textContent)).toEqual(['Primary', 'Other']);
   expect(cards[0].querySelector('.score-button')?.textContent).toBe('70');

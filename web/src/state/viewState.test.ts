@@ -49,6 +49,12 @@ describe('versioned view state', () => {
     expect(parseViewState({ ...DEFAULT_VIEW, version: 2 })).toMatchObject({ ok: false });
     expect(parseViewState(DEFAULT_VIEW, { knownPresetIds: new Set(['other']) })).toMatchObject({ ok: false });
   });
+  it('shares the comparable page scores filter and defaults older views to off', () => {
+    const view = { ...structuredClone(DEFAULT_VIEW), requireComparablePageScores: true };
+    expect(decodeViewState(encodeViewState(view))).toMatchObject({ ok: true, value: { requireComparablePageScores: true } });
+    expect(parseViewState({ ...view, requireComparablePageScores: undefined })).toMatchObject({ ok: true, value: { requireComparablePageScores: false } });
+    expect(parseViewState({ ...view, requireComparablePageScores: 'true' })).toMatchObject({ ok: false });
+  });
   it('retains restrictive IDs that disappeared from the current dataset', () => {
     const result = parseViewState({ ...structuredClone(DEFAULT_VIEW), filters: { ...DEFAULT_VIEW.filters, benchmarkIds: ['removed-benchmark'] } }, { knownBenchmarkIds: new Set() });
     expect(result.ok && result.unresolved).toContain('benchmark: removed-benchmark');

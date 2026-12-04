@@ -1,0 +1,44 @@
+# Matrix coverage and alternate reports
+
+## Root cause
+
+- The matrix chooses one configuration per release by default. Frontier prefers the preset configuration. The broad preset prefers the configuration with the most eligible scores across the selected benchmarks. Compare uses the explicitly selected configurations. A published score for the same release and benchmark can therefore belong to a different configuration from the one in the matrix.
+- `exactScore` supplies the displayed number and the sorting value. The old heatmap reduced all eligible scores for a benchmark to one minimum and maximum across the whole view, before model pagination. A single score was both extrema, so it received a background tint and bold weight. The row displayed no denominator, and the same scale could mix incompatible or undocumented evaluation protocols.
+- For a cell with no record, `ScoreButton` checked sibling configurations using the comparison snapshot. “Other setups (n)” counted configurations with attached evidence, including disputed or multiple reports. The count conveyed neither score coverage nor the kind of evidence available. The drawer searched for siblings independently, then claimed the current configuration had no score even when opened from a numeric cell. The matrix already suppressed alternate labels when a saturation filter was active.
+- The mobile bar view already selects a reporting configuration for each benchmark and opens that configuration’s evidence. Its configuration-selection policy accounts for the legitimate difference between the mobile bars and the matrix.
+
+## Independent checks
+
+- Before editing, Chromium at 2314 × 1267 reproduced the screenshot’s Frontier model page, with 13 of 15 configurations. Of 31 benchmark rows, 17 displayed one score and one displayed zero. The page rendered 88 alternate-setup labels. A separate join from the rendered column identities to the checked-in comparison snapshot found four rows with at least two reviewed scores in the same comparable evaluation series.
+- Vals Index displays Gemini 4 Argon’s 68.9% on this page. Mistral Large 4’s preset configuration `mistral_large4_unknown` has no Vals Index cell. The sibling `vals_mistral_large4_mistral_large4_unverified` has a selected 48.66% report from Vals AI. The existing drawer reached that report and its source.
+- DeepSWE v1.1 displays nine scores, including two by the same comparable series. Terminal-Bench 4.0 displays six scores, of which two share a comparable series. The old Terminal-Bench highlight went to GPT-6 Astra’s 57.9% from an unassessed series. The shared series compares Muse Wonder Full at 57.1% and Muse Wonder at 52%. A matching benchmark name, variant and unit alone cannot establish protocol compatibility.
+- The comparable-series contract is already recorded in the product and data model. The comparison snapshot contains the series IDs, status and observation review state needed to enforce it. The existing saturation filter applies when deciding whether to display a number. Evidence availability is a separate check and must accommodate disputed and multiple reports. [Product contract](PRODUCT.md) · [Data contract](DATA_MODEL.md)
+
+## Options considered
+
+| Option | Benefits | Costs |
+| --- | --- | --- |
+| Shorten the existing label to “1 alternate” | Small change that preserves discoverability and the count | Still puts an unexplained count in the score column and leaves the evidence lookup duplicated |
+| Use a plain dash and keep all reports in the drawer | Quietest matrix and simple styling | Readers must open every empty cell to discover alternate evidence |
+| Use a dash with an icon-only evidence action | Compact and visually distinct from scores | Meaning depends on recognition, a tooltip or a legend, especially on touch devices |
+| Show an alternate score or range in the matrix | Gives readers immediate access to more numbers | Associates a different configuration’s score with the selected column and risks treating it as eligible for comparison |
+| Choose a reporting configuration per benchmark | Works well in the single-benchmark mobile view and increases coverage | A model column in the matrix would represent different configurations from row to row, undermining explicit Compare selections |
+| Use a dash and a quiet “Reports” action, with configuration details in the drawer | Makes missing coverage clear, keeps evidence discoverable, and preserves the exact configuration | Adds a short label to some empty cells and still requires opening the drawer to inspect scores |
+
+For coverage and highlights, using the full filtered view would make highlights stable across pages but would compare visible cells against hidden configurations. Counting all visible scores and highlighting their extrema would be predictable but would recreate unsupported comparisons. Counting visible exact scores and computing extrema inside each comparable series makes the coverage and highlight scopes explicit. Each qualifying series can have its own best score or exact ties. The legend scopes the styling to a series, and highlighted score buttons identify that series in their tooltip.
+
+## Decision
+
+Use the dash and “Reports” action. Put the count and the alternative configuration choices in the evidence drawer under “Reports for other setups.” Both entry points use the same sibling-configuration lookup. Opening an item changes the drawer’s evidence target while preserving the matrix selection. The drawer exposes the published evidence for that benchmark, and the active saturation filter governs contributions to the matrix.
+
+Show scored configurations over displayed configurations beside each benchmark name. The two matrix orientations use the current model page for coverage and highlighting, including columns reachable by horizontal scrolling. Mobile bars use the filtered card list across its pages, the same scope as their shared bar scale. Coverage includes exact eligible scores even when their protocol is unassessed. Relative color and bold styling require two reviewed numeric scores in the same series declared comparable for that benchmark. Disputed, multiple, missing, incompatible-unit and saturation-excluded cells contribute no numeric score.
+
+## Implementation verification
+
+- The 2314 × 1267 regression test checks Vals Index at 1 of 13 scored on the first model page, 0 of 2 on the second, and 1 of 15 when transposed. The same test verifies that the Vals Index singleton stays neutral and Terminal-Bench highlights 57.1% within its comparable series.
+- The alternate-report test opens Mistral Large 4’s 48.66% Vals AI report from its matrix cell and checks that the source is present. A separate browser check opened a scored Terminal-Bench cell with sibling reports and confirmed that the drawer showed its 57.9% score without a missing-state notice.
+- Checked the dark desktop and 320px mobile layouts visually. Lint, 121 unit tests, 96 Chromium tests, the production build under `/allthebenches/`, and the published asset budgets passed.
+
+## Comparable scores filter
+
+The **2+ comparable scores** checkbox keeps benchmark rows with at least one comparable series containing two eligible scores on the current model page. It uses the same per-series counts as the heatmap and winner styling. Changing model pages recomputes the matching rows while the checkbox preserves the current model page. The setting is included in shared and saved views and defaults to off for older links.

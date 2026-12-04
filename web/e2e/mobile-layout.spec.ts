@@ -320,7 +320,7 @@ for (const theme of ['system', 'class', 'light']) {
     await page.emulateMedia({ colorScheme: theme === 'system' ? 'dark' : 'light' });
     await ready(page, false);
     if (theme === 'class') await page.evaluate(() => document.documentElement.classList.add('dark'));
-    const scores = page.locator('.portrait-model-score .score-button[data-heat]');
+    const scores = page.locator('.portrait-model-score .score-button:not(.missing)');
     await expect(scores.first()).toBeVisible();
     for (const interaction of ['rest', 'hover', 'focus']) {
       for (const score of await scores.all()) {
@@ -362,7 +362,8 @@ for (const theme of ['system', 'class', 'light']) {
 for (const theme of ['system', 'class']) {
   for (const orientation of ['benchmarks', 'models']) {
     test(`dark ${theme} ${orientation}: score hover and focus retain readable contrast`, async ({ page }) => {
-      await page.setViewportSize({ width: 1422, height: 900 });
+      // Keep both members of a comparable Frontier series on the same model page.
+      await page.setViewportSize({ width: 2314, height: 900 });
       await page.emulateMedia({ colorScheme: theme === 'system' ? 'dark' : 'light' });
       await ready(page);
       if (theme === 'class') await page.evaluate(() => document.documentElement.classList.add('dark'));
@@ -405,9 +406,9 @@ test('portrait cards switch benchmarks and keep evidence, model details, selecti
   await expect(page.locator('.portrait-comparison')).toBeVisible();
   await expect(page.locator('.portrait-comparison tbody')).toHaveCount(0);
   await expect(cards.first()).toBeVisible();
-  const heatedScore = page.locator('.portrait-model-score .score-button[data-heat]').first();
-  await expect(heatedScore).toBeVisible();
-  expect(await heatedScore.evaluate(button => { const parent = getComputedStyle(button.parentElement!); return parent.position === 'relative' && parent.isolation === 'isolate'; })).toBe(true);
+  const numericScore = page.locator('.portrait-model-score .score-button:not(.missing)').first();
+  await expect(numericScore).toBeVisible();
+  expect(await numericScore.evaluate(button => { const parent = getComputedStyle(button.parentElement!); return parent.position === 'relative' && parent.isolation === 'isolate'; })).toBe(true);
   await page.screenshot({ path: testInfo.outputPath('portrait-cards-390x844.png'), fullPage: false });
 
   const picker = page.locator('.portrait-benchmark-picker');
@@ -506,7 +507,7 @@ test('cold matrix renders without evidence downloads and lazy evidence remains a
   await ready(page);
   expect(requests.filter(url => url.endsWith('/comparison.json'))).toHaveLength(1);
   expect(requests.some(url => /evidence-.*\.json/.test(url))).toBe(false);
-  await page.locator('.score-button[data-heat]:not([data-other-setups])').first().click();
+  await page.locator('.score-button:not(.missing)').first().click();
   await expect(page.getByRole('heading', { name: 'Result evidence', exact: true })).toBeVisible();
   await expect(page.locator('.evidence-record').first()).toBeVisible();
   expect(requests.filter(url => /evidence-.*\.json/.test(url))).toHaveLength(1);
@@ -517,13 +518,68 @@ test('Mistral missing cells link to other setups without substituting their scor
   await ready(page);
   await page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true }).fill('Mistral');
   const alternate = page.getByRole('button', { name: /Mistral Large 4, Vals Index: No score for this setup/ });
-  await expect(alternate).toHaveText('Other setups (1)');
-  await expect(alternate).toHaveAttribute('title', /Results exist in other configurations/);
+  await expect(alternate).toHaveText(/^—\s*Reports$/);
+  await expect(alternate).toHaveAttribute('title', /View reports for other setups/);
   await expect(alternate).not.toHaveAttribute('data-heat');
   await expect(alternate).not.toHaveAttribute('data-best');
   await alternate.click();
-  await expect(page.getByRole('heading', { name: 'Results in other configurations (1)' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Reports for other setups (1)' })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Vals AI/ })).toBeVisible();
   await page.locator('.alternative-setup').click();
   await expect(page.locator('.evidence-record')).toContainText('48.66');
   await expect(page.getByRole('heading', { name: 'Sources', exact: true })).toBeVisible();
+});
+
+test('benchmark coverage and comparable-series winners follow the visible model page', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  const vals = page.locator('tbody tr').filter({ has: page.getByRole('link', { name: 'Vals Index', exact: true }) });
+  await expect(vals.locator('.benchmark-coverage')).toHaveText('1 of 13 scored');
+  await expect(vals.getByRole('button', { name: /Gemini 4 Argon, Vals Index: 68.9/ })).toBeVisible();
+  await expect(vals.locator('[data-best], [data-heat]')).toHaveCount(0);
+
+  const terminal = page.locator('tbody tr').filter({ has: page.getByRole('link', { name: 'Terminal-Bench 4.0', exact: true }) });
+  await expect(terminal.locator('.benchmark-coverage')).toHaveText('6 of 13 scored');
+  await expect(terminal.locator('[data-best]')).toHaveText('57.1%');
+  await expect(terminal.locator('[data-heat]')).toHaveCount(2);
+  await expect(terminal.getByRole('button', { name: /GPT-6 Astra, Terminal-Bench 4.0: 57.9/ })).not.toHaveAttribute('data-best');
+
+  await page.getByRole('button', { name: 'Next models' }).click();
+  await expect(vals.locator('.benchmark-coverage')).toHaveText('0 of 2 scored');
+  await expect(terminal.locator('[data-best], [data-heat]')).toHaveCount(0);
+
+  await page.getByRole('combobox', { name: 'Table orientation' }).click();
+  await page.getByRole('option', { name: 'Model rows', exact: true }).click();
+  await expect(page.getByRole('columnheader').filter({ has: page.getByRole('link', { name: 'Vals Index', exact: true }) })
+    .locator('.benchmark-coverage')).toHaveText('1 of 15 scored');
+});
+
+test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  const filter = page.getByRole('checkbox', { name: '2+ comparable scores', exact: true });
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const benchmarks = table.locator('tbody .benchmark-detail-link');
+  const modelPages = page.getByRole('navigation', { name: 'Model column pages' });
+  await expect(benchmarks).toHaveCount(31);
+  const qualifying = await table.locator('tbody tr:has([data-best]) .benchmark-detail-link').allTextContents();
+  expect(qualifying.length).toBeGreaterThan(0);
+  expect(qualifying.length).toBeLessThan(31);
+
+  await filter.check();
+  await expect(benchmarks).toHaveText(qualifying);
+  await expect(table.getByRole('link', { name: 'Vals Index', exact: true })).toHaveCount(0);
+  await page.reload();
+  await expect(filter).toBeChecked();
+  await expect(benchmarks).toHaveText(qualifying);
+
+  await modelPages.getByRole('button', { name: 'Next models' }).click();
+  await expect(benchmarks).toHaveCount(0);
+  await expect(page.getByText(/No benchmarks on this model page have 2\+ comparable scores/)).toBeVisible();
+  await filter.uncheck();
+  await expect(modelPages).toContainText('Models 14–15 of 15');
+  await expect(benchmarks).toHaveCount(31);
+  await filter.check();
+  await modelPages.getByRole('button', { name: 'Previous models' }).click();
+  await expect(benchmarks).toHaveText(qualifying);
 });

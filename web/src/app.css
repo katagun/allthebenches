@@ -469,9 +469,12 @@
 
 /* Benchmark names carry the detail link; metric explanations live in the tooltip. */
 .benchmark-heading-compact{display:flex;align-items:center;gap:4px;min-width:0}
-.benchmark-heading-compact .benchmark-detail-link{display:block;flex:1;min-width:0;margin:0;color:var(--foreground);font-size:12px;font-weight:600;line-height:1.35;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+.benchmark-heading-copy{flex:1;min-width:0}
+.benchmark-heading-compact .benchmark-detail-link{display:block;margin:0;color:var(--foreground);font-size:12px;font-weight:600;line-height:1.35;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
 .benchmark-heading-compact .benchmark-detail-link:hover{text-decoration:underline;text-underline-offset:3px;color:var(--primary)}
 .benchmark-variant-label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:400;color:var(--muted-foreground);margin-top:2px}
+.benchmark-coverage{display:block;color:var(--muted-foreground);font-size:10px;line-height:1.3;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.comparable-page-filter{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
 .benchmark-sort{display:grid;place-items:center;flex:none;width:24px;height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--foreground);cursor:pointer}
 .benchmark-sort svg{width:12px;height:12px}
 .benchmark-sort:hover{background:var(--accent)}
@@ -482,7 +485,8 @@
 /* Growing source catalogs must not turn category navigation into a tall header. */
 @media(min-width:801px){.secondary-controls .category-nav{min-width:0;flex:1 1 480px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.secondary-controls .category-nav button{flex:none}}
 
-.score-button[data-other-setups]{color:var(--foreground);white-space:nowrap}
+.score-button[data-other-setups]{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;column-gap:6px;white-space:normal}
+.alternate-reports-label{font-size:11px}
 .alternative-setup{width:100%;height:auto;min-height:36px;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start;margin-top:6px}
 
 /* Mobile uses one quiet, model-row comparison in either orientation. */

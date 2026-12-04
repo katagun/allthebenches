@@ -19,16 +19,12 @@ test('multiple reports stay unranked without downloading evidence', async ({ pag
 });
 
 for (const width of [1440, 390]) {
-  test(`every visible numeric score has gradient highlighting at ${width}px`, async ({ page }) => {
+  test(`highlighting is limited to comparable numeric scores at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('./');
-    await expect(page.locator('.score-button[data-heat]').first()).toBeVisible();
-    const numericScores = page.locator('.score-button:visible').filter({ hasText: /^-?\d/ });
-    expect(await numericScores.count()).toBeGreaterThan(0);
-    for (const score of await numericScores.all()) {
-      await expect(score).toHaveAttribute('data-heat', 'true');
-    }
-    const blanks = page.locator('.score-button:visible').filter({ hasText: /^—$/ });
-    for (const blank of await blanks.all()) await expect(blank).not.toHaveAttribute('data-heat');
+    await expect(page.locator('.score-button:not(.missing)').first()).toBeVisible();
+    const neutralScores = page.locator('.score-button:not(.missing):not([data-heat])');
+    await expect(neutralScores.first()).toBeVisible();
+    await expect(page.locator('.score-button.missing:is([data-heat],[data-best])')).toHaveCount(0);
   });
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { BenchmarkVariant } from '../generated/dataset';
 import type { DisplayRow } from '../data/selectors';
 import { hasResultOnBenchmarks, shortReasoning, singleReportedValue } from '../data/selectors';
-import type { ScoreRange } from '../data/heatmap';
+import { summarizeScores, type BenchmarkScoreSummary } from '../data/heatmap';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './ui/sheet';
@@ -24,11 +24,12 @@ type Props = {
   onTogglePrices?: () => void;
   showPrices?: boolean;
   renderModel: (row: DisplayRow) => ReactNode;
-  renderScore: (row: DisplayRow, benchmark: BenchmarkVariant, range: ScoreRange | undefined) => ReactNode;
+  renderScore: (row: DisplayRow, benchmark: BenchmarkVariant, summary: BenchmarkScoreSummary) => ReactNode;
   score?: (row: DisplayRow, benchmark: BenchmarkVariant) => number | null;
+  comparableSeriesId?: (row: DisplayRow, benchmark: BenchmarkVariant) => string | undefined;
 };
 
-export function PortraitComparison({ rows, benchmarks, availableBenchmarks = benchmarks, selectedBenchmarkId, onBenchmarkChange, hideEmpty, busy, error, rowsForBenchmark, renderModel, renderScore, renderPrices, showPrices, onTogglePrices, score = (row, benchmark) => singleReportedValue(row, benchmark.id) }: Props) {
+export function PortraitComparison({ rows, benchmarks, availableBenchmarks = benchmarks, selectedBenchmarkId, onBenchmarkChange, hideEmpty, busy, error, rowsForBenchmark, renderModel, renderScore, renderPrices, showPrices, onTogglePrices, score = (row, benchmark) => singleReportedValue(row, benchmark.id), comparableSeriesId }: Props) {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
@@ -79,8 +80,8 @@ export function PortraitComparison({ rows, benchmarks, availableBenchmarks = ben
     const value = selected ? score(row, selected) : null;
     return value === null ? [] : [value];
   });
+  const summary = summarizeScores(candidates, row => selected ? score(row, selected) : null, row => selected && comparableSeriesId ? comparableSeriesId(row, selected) : undefined);
   const scaleMin = Math.min(0, ...values);
-  const scoreRange = values.length ? { min: Math.min(...values), max: Math.max(...values) } : undefined;
   const scaleMax = selected?.unit === '%' ? Math.max(100, ...values) : Math.max(0, ...values);
   const colors = ['#2563eb', '#0d9488', '#9333ea', '#d97706', '#db2777', '#0891b2'];
   const bar = (row: DisplayRow) => {
@@ -102,7 +103,7 @@ export function PortraitComparison({ rows, benchmarks, availableBenchmarks = ben
       </Button>
     {onTogglePrices && <Button className="mobile-prices-toggle" variant="outline" size="sm" aria-pressed={!!showPrices} onClick={onTogglePrices}>{showPrices ? 'Hide prices' : 'Show prices'}</Button>}
     </div>
-    {selected && <div className="portrait-benchmark-summary"><span>{selected.category}</span><span>{selected.direction === 'higher' ? 'Higher' : 'Lower'} is better</span></div>}
+    {selected && <div className="portrait-benchmark-summary"><span>{selected.category} · {summary.scored} of {candidates.length} scored</span><span>{selected.direction === 'higher' ? 'Higher' : 'Lower'} is better</span></div>}
     <div className="portrait-results-toolbar" aria-live="polite">
       <span>{candidates.length} configurations · showing {candidates.length ? safePage * PAGE_SIZE + 1 : 0}–{Math.min((safePage + 1) * PAGE_SIZE, candidates.length)}</span>
       {pageCount > 1 && <div><Button variant="outline" size="sm" aria-label="Previous model cards" disabled={safePage === 0} onClick={() => setPage(safePage - 1)}>Previous</Button><span>Page {safePage + 1} of {pageCount}</span><Button variant="outline" size="sm" aria-label="Next model cards" disabled={safePage + 1 >= pageCount} onClick={() => setPage(safePage + 1)}>Next</Button></div>}
@@ -113,12 +114,12 @@ export function PortraitComparison({ rows, benchmarks, availableBenchmarks = ben
       {(selected || showPrices) && shownRows.map(row => {
         return <article className="portrait-model-card" key={row.id}>
         <div className="portrait-model-identity">{renderModel(row)}{sharedModelIds.has(row.model.id) && <span className="mobile-model-setup">Reasoning: {shortReasoning(row)}</span>}</div>
-        <div className="portrait-model-score">{selected && <>{bar(row)}{renderScore(row, selected, scoreRange)}</>}</div>
+        <div className="portrait-model-score">{selected && <>{bar(row)}{renderScore(row, selected, summary)}</>}</div>
         {showPrices && renderPrices?.(row)}
       </article>; })}
       {(selected || showPrices) && !busy && !shownRows.length && <p className="portrait-empty">No configurations match these filters.</p>}
     </div>
-    <p className="portrait-evidence-hint">{selected ? 'Tap a score for sources and evaluation setup. Bars share one scale; colors identify models. A dash means no reviewed score.' : 'Tap a price summary for provider routes, observation times and pricing sources.'}</p>
+    <p className="portrait-evidence-hint">{selected ? 'Tap a score for sources and setup. Bold marks the best within a comparable series. Bar colors identify models. A dash means no score for this setup.' : 'Tap a price summary for provider routes, observation times and pricing sources.'}</p>
     <Sheet open={pickerOpen} onOpenChange={setPickerOpen}>
       <SheetContent side="bottom" className="portrait-benchmark-sheet">
         <SheetHeader><SheetTitle>Choose a benchmark</SheetTitle><SheetDescription>Search all benchmarks in the selected category and filters. Benchmarks outside this view open their matching model set.</SheetDescription></SheetHeader>

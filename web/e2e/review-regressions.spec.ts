@@ -57,7 +57,7 @@ for (const width of [1440, 390]) {
     if (width === 390) {
       const reported = page.getByRole('button', { name: /Mistral Large 4, Vals Index: 48.66 %/ });
       await expect(reported).toHaveText('48.66%');
-      await expect(reported).toHaveAttribute('data-heat');
+      await expect(reported).not.toHaveAttribute('data-best');
       await expect(page.locator('.portrait-model-score [data-other-setups]')).toHaveCount(0);
       await expect(page.locator('.mobile-score-bar')).toHaveCount(1);
       expect(await page.locator('.mobile-score-bar').evaluate(el => (el as HTMLElement).style.width)).toBe('48.66%');
@@ -75,7 +75,7 @@ for (const width of [1440, 390]) {
       await expect(reported).toHaveText('48.66%');
     } else {
       const alternate = page.getByRole('button', { name: /Mistral Large 4, Vals Index: No score for this setup/ });
-      await expect(alternate).toHaveText('Other setups (1)');
+      await expect(alternate).toHaveText(/^—\s*Reports$/);
       await expect(alternate).not.toHaveAttribute('data-heat');
       await expect(alternate).not.toHaveAttribute('data-best');
       await alternate.click();
@@ -106,7 +106,7 @@ for (const width of [320, 390, 844]) {
     expect(numeric.length).toBeGreaterThan(5);
     expect(numeric.map(row => row.value)).toEqual(numeric.map(row => row.value).sort((a, b) => b! - a!));
     expect(geometry.every(row => row.value === row.bar && row.height <= 48)).toBe(true);
-    expect(numeric.filter(row => row.best).map(row => row.value)).toEqual(numeric.filter(row => row.value === numeric[0].value).map(row => row.value));
+    expect(numeric.filter(row => row.best)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: testInfo.outputPath('reported-scores.png'), animations: 'disabled' });
   });

@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-test('multiple reports stay unranked without downloading evidence', async ({ page }) => {
+test('reports from distinct series stay unranked without downloading evidence', async ({ page }) => {
   const evidenceRequests: string[] = [];
   page.on('request', request => { if (/evidence-.*\.json/.test(request.url())) evidenceRequests.push(request.url()); });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('./');
-  const score = page.getByRole('button', { name: /Claude Fable 5.1, Terminal-Bench 4.0: Disputed result/ });
-  await expect(score).toHaveText('Disputed');
-  await expect(score).toHaveAttribute('title', /Multiple or disputed reports are unranked/);
+  const score = page.getByRole('button', { name: /Claude Fable 5.1, Terminal-Bench 4.0: Multiple evaluation series/ });
+  await expect(score).toHaveText('Multiple series');
+  await expect(score).toHaveAttribute('title', /grouped by evaluation series/);
   await expect(score).not.toHaveAttribute('data-heat');
   await expect(score).not.toHaveAttribute('data-best');
   expect(evidenceRequests).toHaveLength(0);

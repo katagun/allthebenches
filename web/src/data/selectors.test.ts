@@ -1,7 +1,7 @@
 import { queryRows } from './rowQuery';
 import { benchmarkScoreSummary } from './heatmap';
 import { describe, expect, it } from 'vitest';
-import { benchmarkMatchesOutsideView, benchmarkSearchForView, alternateSetupReports, exactScore, reportedCellScores, hasResultOnBenchmarks, numericScoreCount, orderColumnsByModelCoverage, rowsForView } from './selectors';
+import { benchmarkMatchesOutsideView, benchmarkSearchForView, alternateSetupReports, comparisonCell, evaluationSeriesCells, exactScore, reportedCellScores, hasResultOnBenchmarks, numericScoreCount, orderColumnsByModelCoverage, rowsForView } from './selectors';
 import type { AppData } from './snapshots';
 import { DEFAULT_VIEW } from '../state/viewState';
 
@@ -178,13 +178,61 @@ describe('table row selectors', () => {
     const changed = dataset({ c1: { b1: 42 } });
     expect(rowsForView(changed, structuredClone(DEFAULT_VIEW), new Set())[0].observations.get('b1')?.value).toBe(42);
   });
-  it('preserves disputed display cells when multiple series exist for one configuration and benchmark', () => {
+  it.each([90, 91])('retains distinct series, including when their scores agree at %d', second => {
     const data = dataset({ c1: { b1: 90 } });
-    data.results.cells.push({ configuration_id: 'c1', benchmark_id: 'b1', series_id: 'other-series', state: 'selected', value: 91, unit: '%', observation_ids: ['second-observation'] });
-    const cell = rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0].observations.get('b1');
-    expect(cell?.state).toBe('disputed');
-    expect(cell?.value).toBeNull();
-    expect(cell?.observation_ids).toEqual(['o-c1-b1', 'second-observation']);
+    data.results.cells[0].series_id = 'first-series';
+    data.results.cells.push({ configuration_id: 'c1', benchmark_id: 'b1', series_id: 'other-series', state: 'selected', value: second, unit: '%', observation_ids: ['second-observation'] });
+    data.catalog.saturation = [{ benchmark_id: 'b1', series_id: 'other-series', state: 'not_saturated' } as never];
+    const [row] = rowsForView(data, structuredClone(DEFAULT_VIEW), new Set());
+    const cell = row.observations.get('b1')!;
+    expect(cell.state).toBe('multiple_series');
+    expect(cell.value).toBeNull();
+    expect(evaluationSeriesCells(cell)).toEqual(data.results.cells);
+    expect(hasResultOnBenchmarks(row, ['b1'])).toBe(true);
+    expect(exactScore(data, row, 'b1')).toBeNull();
+    expect(exactScore(data, row, 'b1', ['not_saturated'])).toBe(second);
+  });
+  it('applies report filters to the selected benchmark and resolves its remaining reports', () => {
+    const data = dataset({ c1: { b1: 90, b2: 99 } });
+    const [arc, terminal] = data.results.cells;
+    const selectedReport = arc.observation_ids[0];
+    arc.series_id = 'arc';
+    arc.state = 'disputed';
+    arc.value = null;
+    arc.observation_ids = [selectedReport, 'quoted-arc'];
+    data.details.series = [{ id: 'arc', benchmark_id: 'b1', comparability_status: 'comparable' }];
+    data.details.observations = [
+      { id: selectedReport, configuration_id: 'c1', benchmark_id: 'b1', series_id: 'arc', value: 90, unit: '%',
+        review_state: 'reviewed', reporting_relationship: 'evaluator_measurement', setup: { tools: false, harness: 'test', reasoning: 'high', pass_k: 1 } },
+      { id: 'quoted-arc', configuration_id: 'c1', benchmark_id: 'b1', series_id: 'arc', value: 100, unit: '%',
+        review_state: 'reviewed', reporting_relationship: 'quoted_result' },
+      { id: terminal.observation_ids[0], configuration_id: 'c1', benchmark_id: 'b2', value: 99, unit: '%',
+        review_state: 'reviewed', reporting_relationship: 'self_report' },
+    ];
+    const base = { ...structuredClone(DEFAULT_VIEW), visibleColumnIds: ['b1'] };
+    for (const evidence of [{ independentOnly: true }, { providerReportedAllowed: false }, { incompleteSetupAllowed: false }]) {
+      const filters = { ...base.filters, ...evidence };
+      const view = { ...base, filters };
+      const [row] = queryRows(data, view, new Set());
+      expect(row.id).toBe('c1');
+      expect(row.observations.get('b1')).toEqual(comparisonCell(data, 'c1', 'b1', filters));
+      expect(row.observations.get('b1')?.observation_ids).toEqual([selectedReport]);
+      expect(exactScore(data, row, 'b1')).toBe(90);
+      expect(exactScore(data, row, 'b2')).toBe(99);
+      const [both] = queryRows(data, { ...view, visibleColumnIds: ['b1', 'b2'] }, new Set());
+      expect(both.observations.has('b2')).toBe(false);
+      expect(rowsForView(data, { ...view, visibleColumnIds: ['b2'] }, new Set())).toEqual([]);
+      expect(rowsForView(data, view, new Set(), 0, 'b2')).toEqual([]);
+      expect(queryRows(data, { ...view, filters: { ...filters, scoreConditions: [{ benchmarkId: 'b1', operator: '>=', value: 95 }] } }, new Set())).toEqual([]);
+    }
+    expect(queryRows(data, { ...base, visibleColumnIds: ['b2'], filters: { ...base.filters, comparableOnly: true } }, new Set())).toEqual([]);
+    expect(comparisonCell(data, 'c1', 'b1')?.state).toBe('disputed');
+
+    const comparable = structuredClone(data);
+    Object.assign(comparable.results.cells[0], { state: 'selected', value: 90, observation_ids: [selectedReport] });
+    const view = { ...base, visibleColumnIds: ['b1', 'b2'], filters: { ...base.filters, comparableOnly: true } };
+    const [row] = queryRows(comparable, view, new Set());
+    expect(exactScore(comparable, row, 'b2')).toBe(99);
   });
   it('preserves the existing equality join for usage with missing upstream IDs', () => {
     const data = dataset({ c1: { b1: 90 } }, [{ id: 'route', model_id: 'model', provider: 'Provider' }]);
@@ -263,9 +311,9 @@ describe('exact score eligibility', () => {
   });
   it('treats saturation-excluded cells as missing', () => {
     const data = dataset({ c1: { b1: 90 } });
-    const row = rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0];
-    data.details.observations = [{ id: 'o-c1-b1', configuration_id: 'c1', benchmark_id: 'b1', value: 90, unit: '%', reporting_relationship: 'self_report', series_id: 's1' }];
+    data.results.cells[0].series_id = 's1';
     data.catalog.saturation = [{ benchmark_id: 'b1', series_id: 's1', state: 'stale' } as never];
+    const row = rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0];
     expect(exactScore(data, row, 'b1', [])).toBe(90);
     expect(exactScore(data, row, 'b1', ['stale'])).toBe(90);
     expect(exactScore(data, row, 'b1', ['other'])).toBeNull();
@@ -325,6 +373,7 @@ describe('shared score policy across sorting, filters, and heat scales', () => {
       { id: 'wrong-variant', benchmark_id: 'b2', comparability_status: 'comparable' },
     ];
     const seriesIds = ['shared', 'shared', 'separate', 'heterogeneous', 'wrong-variant', 'shared', 'shared'];
+    data.results.cells.forEach((cell, index) => { cell.series_id = seriesIds[index]; });
     data.details.observations = data.results.cells.map((cell, index) => ({
       id: cell.observation_ids[0], configuration_id: cell.configuration_id, benchmark_id: cell.benchmark_id,
       value: cell.value!, unit: '%', reporting_relationship: 'self_report', series_id: seriesIds[index],
@@ -343,6 +392,7 @@ describe('shared score policy across sorting, filters, and heat scales', () => {
     const data = dataset({ c1: { b1: 99 }, c2: { b1: 0 } });
     data.details.series = ['s0', 's1'].map(id => ({ id, benchmark_id: 'b1', comparability_status: 'comparable' }));
     data.details.observations = [99, 0].map((value, index) => ({ id: `o-c${index + 1}-b1`, configuration_id: `c${index + 1}`, benchmark_id: 'b1', value, unit: '%', reporting_relationship: 'self_report', series_id: `s${index}`, review_state: 'reviewed' }));
+    data.results.cells.forEach((cell, index) => { cell.series_id = `s${index}`; });
     data.catalog.saturation = [{ benchmark_id: 'b1', series_id: 's1', state: 'not_saturated' } as never];
     const view = { ...structuredClone(DEFAULT_VIEW), filters: { ...DEFAULT_VIEW.filters, saturationStates: ['not_saturated'] }, sort: { id: 'b1', direction: 'desc' as const } };
     const rows = queryRows(data, view, new Set(['model']));

@@ -2,7 +2,11 @@ import { eligiblePrices, priceAtMost, priceFiltersActive } from './prices';
 import type { AppData, ObservationIndex } from './snapshots';
 import type { Configuration, DisplayCell, Lab, ModelRelease, Observation, PriceObservation, ServingRoute, UsageObservation } from '../generated/dataset';
 import type { ViewState } from '../state/viewState';
-export type DisplayRow = { id: string; configuration: Configuration; model: ModelRelease; lab: Lab; labs: Lab[]; expanded: boolean; observations: Map<string, DisplayCell>; prices: PriceObservation[]; routes: ServingRoute[]; usage: UsageObservation[]; reviewedCount: number };
+export type ComparisonCell = DisplayCell | (Omit<DisplayCell, 'state'> & {
+  state: 'multiple_series';
+  seriesCells: DisplayCell[];
+});
+export type DisplayRow = { id: string; configuration: Configuration; model: ModelRelease; lab: Lab; labs: Lab[]; expanded: boolean; observations: Map<string, ComparisonCell>; prices: PriceObservation[]; routes: ServingRoute[]; usage: UsageObservation[]; reviewedCount: number };
 const list = <T,>(v: T[] | undefined): T[] => v ?? [];
 const isComparable = (status?: string | null) => status === 'comparable';
 const number = (x: unknown) => { const parsed = typeof x === 'number' ? x : typeof x === 'string' && x.trim() !== '' ? Number(x) : NaN; return Number.isFinite(parsed) ? parsed : null; };
@@ -18,11 +22,10 @@ type SelectorIndexes = {
   seriesById: Map<string, AppData['details']['series'][number]>;
   categoryBenchmarkIds: Map<string, string[]>;
   knownConfigurationIds: Set<string>;
-  cellsByConfiguration: Map<string, Map<string, DisplayCell>>;
-  reviewedObservationsByConfiguration: Map<string, ObservationIndex[]>;
+  cellsByConfiguration: Map<string, Map<string, ComparisonCell>>;
+  saturationByBenchmark: Map<string, Map<string | null, string>>;
   reviewedCountByConfiguration: Map<string, number>;
   observationsById: Map<string, ObservationIndex>;
-  observationSeriesStatus: Map<string, string | null | undefined>;
   parameterClaims: Map<string, AppData['catalog']['metadata_claims'][number]>;
   routesByModel: Map<string, ServingRoute[]>;
   pricesByRoute: Map<string, PriceObservation[]>;
@@ -33,6 +36,34 @@ type SelectorIndexes = {
 };
 const indexesByData = new WeakMap<AppData, SelectorIndexes>();
 const claimKey = (modelId: string, field: ParameterField) => `${modelId}\u0000${field}`;
+
+export function evaluationSeriesCells(cell: ComparisonCell): readonly DisplayCell[] {
+  return cell.state === 'multiple_series' ? cell.seriesCells : [cell];
+}
+
+function summarizeSeries(seriesCells: DisplayCell[]): ComparisonCell | undefined {
+  const [first] = seriesCells;
+  if (seriesCells.length < 2) return first;
+  return {
+    configuration_id: first.configuration_id, benchmark_id: first.benchmark_id, series_id: null,
+    state: 'multiple_series', unit: null, value: null, seriesCells,
+    observation_ids: seriesCells.flatMap(cell => cell.observation_ids),
+  };
+}
+
+function combinePublishedCells(previous: ComparisonCell, incoming: DisplayCell): ComparisonCell {
+  const series = evaluationSeriesCells(previous);
+  const same = series.find(cell => (cell.series_id ?? null) === (incoming.series_id ?? null));
+  if (!same) return summarizeSeries([...series, incoming])!;
+  const agree = same.state !== 'disputed' && incoming.state !== 'disputed'
+    && same.value !== null && same.value === incoming.value && same.unit === incoming.unit;
+  const merged: DisplayCell = {
+    ...same, state: agree ? 'agreed' : 'disputed',
+    value: agree ? same.value : null, unit: agree ? same.unit : null,
+    observation_ids: [...new Set([...same.observation_ids, ...incoming.observation_ids])],
+  };
+  return summarizeSeries(series.map(cell => cell === same ? merged : cell))!;
+}
 
 /** Sort all-model benchmark columns by the number of distinct releases with numeric scores. */
 export function orderColumnsByModelCoverage(data: AppData, ids: string[]): string[] {
@@ -67,10 +98,9 @@ function selectorIndexes(data: AppData): SelectorIndexes {
     categoryBenchmarkIds: new Map(),
     knownConfigurationIds: new Set(),
     cellsByConfiguration: new Map(),
-    reviewedObservationsByConfiguration: new Map(),
+    saturationByBenchmark: new Map(),
     reviewedCountByConfiguration: new Map(),
     observationsById: new Map(list(details.observations).map(record => [record.id, record])),
-    observationSeriesStatus: new Map(),
     parameterClaims: new Map(),
     routesByModel: new Map(),
     pricesByRoute: new Map(),
@@ -98,17 +128,7 @@ function selectorIndexes(data: AppData): SelectorIndexes {
     let byBenchmark = indexes.cellsByConfiguration.get(cell.configuration_id);
     if (!byBenchmark) indexes.cellsByConfiguration.set(cell.configuration_id, byBenchmark = new Map());
     const found = byBenchmark.get(cell.benchmark_id);
-    if (!found) byBenchmark.set(cell.benchmark_id, cell);
-    else if (found.state !== 'disputed') byBenchmark.set(cell.benchmark_id, {
-      ...found,
-      state: 'disputed',
-      value: null,
-      observation_ids: [...found.observation_ids, ...cell.observation_ids],
-    });
-    else byBenchmark.set(cell.benchmark_id, {
-      ...found,
-      observation_ids: [...found.observation_ids, ...cell.observation_ids],
-    });
+    byBenchmark.set(cell.benchmark_id, found ? combinePublishedCells(found, cell) : cell);
   }
   const benchmarkOrder = new Map(list(catalog.benchmarks).map((benchmark, index) => [benchmark.id, index]));
   for (const byBenchmark of indexes.cellsByConfiguration.values()) {
@@ -116,12 +136,10 @@ function selectorIndexes(data: AppData): SelectorIndexes {
     byBenchmark.clear();
     for (const [id, cell] of sorted) byBenchmark.set(id, cell);
   }
-  for (const observation of list(details.observations)) {
-    const status = indexes.seriesById.get(observation.series_id ?? '')?.comparability_status;
-    indexes.observationSeriesStatus.set(observation.id, status);
-    if (observation.review_state !== 'reviewed') continue;
-    const group = indexes.reviewedObservationsByConfiguration.get(observation.configuration_id);
-    if (group) group.push(observation); else indexes.reviewedObservationsByConfiguration.set(observation.configuration_id, [observation]);
+  for (const assessment of list(catalog.saturation)) {
+    let series = indexes.saturationByBenchmark.get(assessment.benchmark_id);
+    if (!series) indexes.saturationByBenchmark.set(assessment.benchmark_id, series = new Map());
+    series.set(assessment.series_id ?? null, assessment.state);
   }
   for (const claim of list(catalog.metadata_claims)) {
     if (claim.entity_type !== 'model' || !claim.selected || !['total_parameters', 'active_parameters'].includes(claim.field)) continue;
@@ -178,6 +196,46 @@ function completeSetup(o: ObservationIndex, seriesComparability?: string | null)
   const seriesDeclared = seriesComparability === 'comparable';
   return required.filter(known).length >= 4 && seriesDeclared && Object.values(setup).every(value => value !== null && value !== undefined && value !== 'unknown' && value !== 'not reported' && value !== 'not stated');
 }
+
+function reportFiltersActive(filters: ViewState['filters']): boolean {
+  return filters.independentOnly || !filters.providerReportedAllowed || !filters.incompleteSetupAllowed;
+}
+
+function cellWithMatchingReports(indexes: SelectorIndexes, cell: ComparisonCell, filters: ViewState['filters']): ComparisonCell | undefined {
+  const eligible = evaluationSeriesCells(cell).flatMap(group => {
+    const series = indexes.seriesById.get(group.series_id ?? '');
+    const comparable = series?.benchmark_id === group.benchmark_id && isComparable(series.comparability_status);
+    const reports = group.observation_ids.flatMap(id => {
+      const report = indexes.observationsById.get(id);
+      if (report?.review_state !== 'reviewed' || report.configuration_id !== group.configuration_id
+        || report.benchmark_id !== group.benchmark_id || (report.series_id ?? null) !== (group.series_id ?? null)) return [];
+      const relationship = report.reporting_relationship;
+      if (!filters.providerReportedAllowed && (relationship === 'self_report' || relationship === 'quoted_result')) return [];
+      if (filters.independentOnly && relationship !== 'evaluator_measurement' && relationship !== 'third_party_reproduction') return [];
+      if (!filters.incompleteSetupAllowed && !completeSetup(report, comparable ? 'comparable' : undefined)) return [];
+      return [report];
+    });
+    if (!reports.length) return [];
+    if (reports.length === group.observation_ids.length) return [group];
+    const [first] = reports;
+    const agrees = reports.every(report => report.value === first.value && report.unit === first.unit);
+    return [{
+      ...group, state: reports.length === 1 ? 'selected' as const : agrees ? 'agreed' as const : 'disputed' as const,
+      value: agrees ? first.value : null, unit: agrees ? first.unit : null,
+      observation_ids: reports.map(report => report.id),
+    }];
+  });
+  return summarizeSeries(eligible);
+}
+
+/** Evidence for one exact configuration and benchmark, optionally within the active comparison policy. */
+export function comparisonCell(data: AppData, configurationId: string, benchmarkId: string, filters?: ViewState['filters']): ComparisonCell | undefined {
+  const indexes = selectorIndexes(data);
+  const cell = indexes.cellsByConfiguration.get(configurationId)?.get(benchmarkId);
+  if (!cell || !filters) return cell;
+  const eligible = reportFiltersActive(filters) ? cellWithMatchingReports(indexes, cell, filters) : cell;
+  return cellForSaturation(data, eligible, filters.saturationStates);
+}
 export type OutsideViewBenchmarkMatch = { benchmarkId: string; name: string; presetIds: string[] };
 export type OutsideViewSearch = {
   totalCount: number;
@@ -230,7 +288,7 @@ export function benchmarkSearchForView(data: AppData, view: ViewState) {
   return { benchmarks: matches.length ? matches : benchmarks, matchesBenchmark: matches.length > 0 };
 }
 
-function applyFilters(data: AppData, indexes: SelectorIndexes, row: DisplayRow, view: ViewState, matchesBenchmark: boolean): boolean {
+function applyFilters(data: AppData, indexes: SelectorIndexes, row: DisplayRow, view: ViewState, matchesBenchmark: boolean, evidenceBenchmarkIds: string[]): boolean {
   const f = view.filters;
   if (view.compare && !view.selectedConfigurationIds.includes(row.configuration.id)) return false;
   if (view.search.trim() && !matchesBenchmark && !`${row.model.name} ${row.model.version ?? ''} ${row.labs.map(lab => lab.name).join(' ')} ${row.configuration.reasoning_label ?? ''}`.toLowerCase().includes(view.search.trim().toLowerCase())) return false;
@@ -242,18 +300,22 @@ function applyFilters(data: AppData, indexes: SelectorIndexes, row: DisplayRow, 
   if (f.modalities.length && !f.modalities.some(x => list(row.model.modalities).includes(x))) return false;
   if (f.architectureIds.length) return false; // The current canonical model contract has no architecture field.
   if (f.reasoningModes.length && !f.reasoningModes.includes(row.configuration.reasoning_label ?? row.configuration.mode ?? 'unknown')) return false;
-  if (f.benchmarkIds.length && !f.benchmarkIds.some(id => { const cell = row.observations.get(id); return cell && cell.state !== 'disputed' && cell.value !== null; })) return false;
-  if (view.categoryId && !list(indexes.categoryBenchmarkIds.get(view.categoryId)).some(id => row.observations.get(id)?.value != null && row.observations.get(id)?.state !== 'disputed')) return false;
+  const seriesFor = (id: string) => {
+    const cell = cellForSaturation(data, row.observations.get(id), f.saturationStates);
+    return cell ? evaluationSeriesCells(cell) : [];
+  };
+  const numericReport = (cell: DisplayCell) => cell.state !== 'disputed'
+    && cell.unit === indexes.benchmarkUnits.get(cell.benchmark_id) && numeric(cell.value) !== null;
+  const hasNumericReport = (id: string) => seriesFor(id).some(numericReport);
+  if (f.benchmarkIds.length && !f.benchmarkIds.some(hasNumericReport)) return false;
+  if (view.categoryId && !list(indexes.categoryBenchmarkIds.get(view.categoryId)).some(hasNumericReport)) return false;
   for (const condition of f.scoreConditions) { const v = exactScore(data, row, condition.benchmarkId, f.saturationStates); if (v === null) return false; const c = condition.value; if (!(condition.operator === '>=' ? v >= c : condition.operator === '<=' ? v <= c : condition.operator === '>' ? v > c : condition.operator === '<' ? v < c : v === c)) return false; }
-  if (f.comparableOnly) {
-    const comparable = [...row.observations.values()].some(cell => cell.state !== 'disputed' && cell.observation_ids.some(id => isComparable(indexes.observationSeriesStatus.get(id))));
-    if (!comparable) return false;
-  }
-  const selectedObs = list(indexes.reviewedObservationsByConfiguration.get(row.configuration.id));
-  if ((!f.providerReportedAllowed || f.independentOnly || !f.incompleteSetupAllowed) && selectedObs.length === 0) return false;
-  if (!f.providerReportedAllowed && selectedObs.some(o => o.reporting_relationship === 'self_report' || o.reporting_relationship === 'quoted_result')) return false;
-  if (f.independentOnly && selectedObs.some(o => !['evaluator_measurement', 'third_party_reproduction'].includes(o.reporting_relationship))) return false;
-  if (!f.incompleteSetupAllowed && selectedObs.some(o => !completeSetup(o, indexes.observationSeriesStatus.get(o.id)))) return false;
+  if (reportFiltersActive(f) && evidenceBenchmarkIds.length
+    && !evidenceBenchmarkIds.some(id => seriesFor(id).some(cell => cell.observation_ids.length > 0))) return false;
+  if (f.comparableOnly && evidenceBenchmarkIds.length && !evidenceBenchmarkIds.some(id => seriesFor(id).some(cell => {
+    const series = indexes.seriesById.get(cell.series_id ?? '');
+    return numericReport(cell) && series?.benchmark_id === id && isComparable(series.comparability_status);
+  }))) return false;
   const sizeConditions = [f.minTotalParametersB, f.maxTotalParametersB, f.minActiveParametersB, f.maxActiveParametersB].some(x => x !== null);
   if (sizeConditions) {
     const total = parameterRange(indexes, row.model.id, 'total_parameters', f.includeEstimates); const active = parameterRange(indexes, row.model.id, 'active_parameters', f.includeEstimates);
@@ -288,16 +350,38 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
     if (group) group.push(configuration); else configurationsByModel.set(configuration.model_id, [configuration]);
   }
   const benchmarkSearch = benchmarkSearchForView(data, view);
+  const selectedBenchmarks = benchmarkSearch.benchmarks.map(benchmark => benchmark.id);
+  const evidenceBenchmarks = resultBenchmarkId ? [resultBenchmarkId] : selectedBenchmarks;
+  const filterReports = reportFiltersActive(view.filters);
+  const scopeEvidence = evidenceBenchmarks.length > 0 && (view.filters.comparableOnly || filterReports);
+  const reportBenchmarks = new Set([
+    ...evidenceBenchmarks, ...view.filters.benchmarkIds, ...view.filters.scoreConditions.map(condition => condition.benchmarkId),
+  ]);
+  if (view.sort) reportBenchmarks.add(view.sort.id);
   const candidates: DisplayRow[] = configurations.map(configuration => {
     const model = indexes.modelsById.get(configuration.model_id)!; const labs = model.lab_ids.map(id => indexes.labsById.get(id)).filter((x): x is Lab => !!x); const lab = labs[0]!;
     const routes = list(indexes.routesByModel.get(model.id));
-    return { id: configuration.id, configuration, model, lab, labs, expanded: expandedIds.has(model.id), observations: indexes.cellsByConfiguration.get(configuration.id) ?? new Map(), prices: eligiblePrices(list(indexes.pricesByModel.get(model.id)), routes, view.filters, asOf), routes, usage: list(indexes.usageByModel.get(model.id)), reviewedCount: indexes.reviewedCountByConfiguration.get(configuration.id) ?? 0 };
-  }).filter(row => !!row.model && !!row.lab && applyFilters(data, indexes, row, view, benchmarkSearch.matchesBenchmark));
+    const published = indexes.cellsByConfiguration.get(configuration.id) ?? new Map<string, ComparisonCell>();
+    let observations = published;
+    if (filterReports) {
+      observations = new Map(published);
+      for (const id of reportBenchmarks) {
+        const cell = published.get(id);
+        if (!cell) continue;
+        const filtered = cellWithMatchingReports(indexes, cell, view.filters);
+        if (filtered) observations.set(id, filtered);
+        else observations.delete(id);
+      }
+    }
+    return { id: configuration.id, configuration, model, lab, labs, expanded: expandedIds.has(model.id), observations, prices: eligiblePrices(list(indexes.pricesByModel.get(model.id)), routes, view.filters, asOf), routes, usage: list(indexes.usageByModel.get(model.id)), reviewedCount: indexes.reviewedCountByConfiguration.get(configuration.id) ?? 0 };
+  }).filter(row => !!row.model && !!row.lab && applyFilters(data, indexes, row, view, benchmarkSearch.matchesBenchmark, evidenceBenchmarks));
   const byModel = new Map<string, DisplayRow[]>();
   for (const row of candidates) { const group = byModel.get(row.model.id); if (group) group.push(row); else byModel.set(row.model.id, [row]); }
   const output: DisplayRow[] = [];
   if (view.compare) return candidates.filter(row => view.selectedConfigurationIds.includes(row.configuration.id));
-  const selectedBenchmarks = benchmarkSearch.benchmarks.map(benchmark => benchmark.id);
+  const reportCount = (row: DisplayRow) => scopeEvidence ? evidenceBenchmarks.reduce((count, id) =>
+    count + (cellForSaturation(data, row.observations.get(id), view.filters.saturationStates)?.observation_ids.length ?? 0), 0)
+    : row.reviewedCount;
   for (const [modelId, matched] of byModel) {
     const allConfigIds = new Set(list(configurationsByModel.get(modelId)).map(c => c.id));
     const matchedOptions = matched.filter(row => allConfigIds.has(row.configuration.id));
@@ -306,7 +390,7 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
         const coverage = (row: DisplayRow) => selectedBenchmarks.reduce((count, id) => count + Number(exactScore(data, row, id, view.filters.saturationStates) !== null), 0);
         return coverage(b) - coverage(a) || (indexes.configurationOrder.get(a.configuration.id) ?? 0) - (indexes.configurationOrder.get(b.configuration.id) ?? 0);
       })[0]
-      : matchedOptions.find(row => presetConfigIds.has(row.configuration.id)) ?? [...matchedOptions].sort((a,b) => b.reviewedCount - a.reviewedCount || (a.configuration.reasoning_label ?? '').localeCompare(b.configuration.reasoning_label ?? ''))[0];
+      : matchedOptions.find(row => presetConfigIds.has(row.configuration.id)) ?? [...matchedOptions].sort((a,b) => reportCount(b) - reportCount(a) || (a.configuration.reasoning_label ?? '').localeCompare(b.configuration.reasoning_label ?? ''))[0];
     if (!primary) continue;
     if (resultBenchmarkId) {
       // A single-benchmark model card represents the configuration that reported
@@ -333,38 +417,44 @@ export function presetIncludesAllModels(data: AppData, presetId: string): boolea
 }
 export function setupComplete(o: Observation): boolean { return completeSetup(o); }
 export function numeric(value: number | string | null | undefined): number | null { if (value === null || value === undefined) return null; const n = Number(value); return Number.isFinite(n) ? n : null; }
-export function valueForCell(row: DisplayRow, benchmarkId: string): DisplayCell | undefined { return row.observations.get(benchmarkId); }
-/** A disputed cell still has reported evidence and keeps its row visible. */
+export function valueForCell(row: DisplayRow, benchmarkId: string): ComparisonCell | undefined { return row.observations.get(benchmarkId); }
+/** Disputed and multi-series cells still have reported evidence and keep their rows visible. */
 export function hasResultOnBenchmarks(row: DisplayRow, benchmarkIds: readonly string[]): boolean {
-  return benchmarkIds.some(id => { const cell = row.observations.get(id); return !!cell && (cell.state === 'disputed' || cell.value !== null && Number.isFinite(Number(cell.value))); });
+  return benchmarkIds.some(id => { const cell = row.observations.get(id); return !!cell && (cell.state === 'disputed' || cell.state === 'multiple_series' || numeric(cell.value) !== null); });
 }
 /** The single unambiguous reported value on one exact configuration. Disputed, multi-report, and missing cells never qualify. */
 export function singleReportedValue(row: DisplayRow, benchmarkId: string): number | null {
-  const cell = row.observations.get(benchmarkId);
-  if (!cell || !['selected', 'agreed'].includes(cell.state) || cell.observation_ids.length !== 1) return null;
+  return singleCellValue(row.observations.get(benchmarkId));
+}
+function singleCellValue(cell?: ComparisonCell): number | null {
+  if (!cell || (cell.state !== 'selected' && cell.state !== 'agreed') || cell.observation_ids.length !== 1) return null;
   return numeric(cell.value);
 }
-/** Whether this cell is hidden by the selected saturation filter (shown as missing). Mirrors the matrix score button. */
-export function isSaturationExcluded(data: AppData, benchmarkId: string, cell: DisplayCell, saturationStates: string[]): boolean {
-  return saturationStates.length > 0 && !cell.observation_ids.some(id => {
-    const observation = data.details.observations.find(o => o.id === id);
-    return data.catalog.saturation.some(a => a.benchmark_id === benchmarkId && a.series_id === (observation?.series_id ?? null) && saturationStates.includes(a.state));
-  });
+/** Saturation applies to each series independently. */
+export function cellForSaturation(data: AppData, cell: ComparisonCell | undefined, saturationStates: string[]): ComparisonCell | undefined {
+  if (!cell || !saturationStates.length) return cell;
+  const states = selectorIndexes(data).saturationByBenchmark.get(cell.benchmark_id);
+  if (!states) return undefined;
+  return summarizeSeries(evaluationSeriesCells(cell).filter(group => {
+    const state = states.get(group.series_id ?? null);
+    return state !== undefined && saturationStates.includes(state);
+  }));
 }
 /** One exact, unambiguous score drives display, sorting, colors, and mobile bars. */
 export function exactScore(data: AppData, row: DisplayRow, benchmarkId: string, saturationStates: string[] = []): number | null {
-  const cell = row.observations.get(benchmarkId);
-  if (!cell || isSaturationExcluded(data, benchmarkId, cell, saturationStates)) return null;
+  const cell = cellForSaturation(data, row.observations.get(benchmarkId), saturationStates);
+  if (!cell) return null;
   const unit = selectorIndexes(data).benchmarkUnits.get(benchmarkId);
   if (cell.unit !== unit) return null;
-  return singleReportedValue(row, benchmarkId);
+  return singleCellValue(cell);
 }
 /** A reviewed report can be highlighted only against peers in its declared comparable series. */
-export function comparableScoreSeries(data: AppData, row: DisplayRow, benchmarkId: string) {
+export function comparableScoreSeries(data: AppData, row: DisplayRow, benchmarkId: string, saturationStates: string[] = []) {
   const indexes = selectorIndexes(data);
-  const cell = row.observations.get(benchmarkId);
+  const cell = cellForSaturation(data, row.observations.get(benchmarkId), saturationStates);
   const report = cell?.observation_ids.length === 1 ? indexes.observationsById.get(cell.observation_ids[0]) : undefined;
-  if (report?.review_state !== 'reviewed' || report.configuration_id !== row.configuration.id || report.benchmark_id !== benchmarkId || !report.series_id) return undefined;
+  if (report?.review_state !== 'reviewed' || report.configuration_id !== row.configuration.id || report.benchmark_id !== benchmarkId
+    || !report.series_id || report.series_id !== cell?.series_id) return undefined;
   const series = indexes.seriesById.get(report.series_id);
   return series?.benchmark_id === benchmarkId && isComparable(series.comparability_status) ? series : undefined;
 }
@@ -382,24 +472,26 @@ export function numericScoreCount(row: DisplayRow, benchmarkIds?: readonly strin
 export function categoryLabels(benchmarks: AppData['catalog']['benchmarks']): string[] { return [...new Set(benchmarks.map(b => b.category))]; }
 
 /** Evidence attached to sibling configurations of this release for this exact benchmark. */
-export function alternateSetupReports(data: AppData, configurationId: string, benchmarkId: string) {
+export function alternateSetupReports(data: AppData, configurationId: string, benchmarkId: string, filters?: ViewState['filters']) {
   const index = selectorIndexes(data);
   const current = index.configurationsById.get(configurationId);
   if (!current) return [];
   return list(index.configurationsByModel.get(current.model_id)).flatMap(configuration => {
     if (configuration.id === configurationId) return [];
-    const cell = index.cellsByConfiguration.get(configuration.id)?.get(benchmarkId);
+    const cell = comparisonCell(data, configuration.id, benchmarkId, filters);
     return cell?.observation_ids.length ? [{ configuration, cell }] : [];
   });
 }
 
 /** Summarize only the published reports attached to this exact cell, in its benchmark unit. */
-export function reportedCellScores(data: AppData, cell: DisplayCell, unit: string): number[] {
+export function reportedCellScores(data: AppData, cell: ComparisonCell, unit: string): number[] {
+  if (cell.state === 'multiple_series') return [];
   const index = selectorIndexes(data);
   const reports = cell.observation_ids.map(id => index.observationsById.get(id));
   // An incomplete or mixed-unit set cannot truthfully be presented as a complete range.
   if (!reports.length || reports.some(record => !record || record.configuration_id !== cell.configuration_id
-    || record.benchmark_id !== cell.benchmark_id || record.unit !== unit || !Number.isFinite(record.value)
+    || record.benchmark_id !== cell.benchmark_id || (record.series_id ?? null) !== (cell.series_id ?? null)
+    || record.unit !== unit || !Number.isFinite(record.value)
     || !['reviewed', 'disputed'].includes(record.review_state ?? ''))) return [];
   return [...new Set(reports.map(record => record!.value))].sort((a, b) => a - b);
 }

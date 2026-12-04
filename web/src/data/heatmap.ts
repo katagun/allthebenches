@@ -27,7 +27,7 @@ export function summarizeScores(
 }
 
 export function benchmarkScoreSummary(data: AppData, rows: readonly DisplayRow[], benchmarkId: string, saturationStates: string[]): BenchmarkScoreSummary {
-  return summarizeScores(rows, row => exactScore(data, row, benchmarkId, saturationStates), row => comparableScoreSeries(data, row, benchmarkId)?.id);
+  return summarizeScores(rows, row => exactScore(data, row, benchmarkId, saturationStates), row => comparableScoreSeries(data, row, benchmarkId, saturationStates)?.id);
 }
 
 export function hasComparablePair(range: ScoreRange | undefined): range is ScoreRange {

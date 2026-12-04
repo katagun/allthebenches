@@ -102,3 +102,7 @@ This pass adds 15 sourced releases and 25 reviewed observations. The **Models** 
 ### Default Frontier view
 
 Frontier now starts from the December preset. It places the 12 releases with reviewed results from the catalog refresh first, in release-date order. Their exact Vals AI configurations supply scores in the first row, Vals Index v2.2. The preset also includes Terminal-Bench 4.1, the prior benchmark rows, and the October comparison models. The October preset remains available in **More views** and through its saved and shared links. [December Frontier preset](../data/presets/frontier_dec2026.json) · [October Frontier preset](../data/presets/frontier_oct2026.json)
+
+## November 22 Arena Text review
+
+The reviewed Text Overall snapshot adds eight Arena ratings for seven releases using existing exact model and effort mappings. The November partition has a revision-specific source and its own dated benchmark and series. All models includes the new variant. The source's rating points, published bounds, vote counts, and ranks are preserved. The 142 conflicts in the original Arena proposal remain staged for review. [Review records and source captures](../data/expansion/source-snapshots/arena/2026-11-22-text-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

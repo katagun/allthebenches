@@ -1,12 +1,15 @@
-"""Read-only freshness and provenance report for curated data."""
+"""Read-only freshness and provenance reports for curated data and published prices."""
 from __future__ import annotations
 
 import argparse
 from datetime import date, datetime, time, timedelta, timezone
+import hashlib
 import json
 from pathlib import Path
 import sys
 from typing import Any
+
+import httpx
 
 PRICE_MAX_AGE = timedelta(hours=48)
 USAGE_MAX_AGE = timedelta(hours=48)
@@ -129,24 +132,71 @@ def build_report(raw: dict[str, Any], as_of: datetime) -> dict[str, Any]:
     }
 
 
+def load_deployed_prices(client: httpx.Client, data_url: str) -> tuple[dict, str]:
+    base = data_url.rstrip("/")
+
+    def fetch(name: str) -> httpx.Response:
+        response = client.get(f"{base}/{name}", headers={"Cache-Control": "no-cache"})
+        response.raise_for_status()
+        return response
+
+    # A deployment can replace the files after we read the manifest. Retry the
+    # whole snapshot, and only report prices and provenance from matching bytes.
+    for attempt in range(2):
+        try:
+            manifest = fetch("manifest.json").json()
+            snapshot_id = manifest["snapshot_id"]
+            if not isinstance(snapshot_id, str) or not snapshot_id:
+                raise ValueError("Deployed manifest has no snapshot ID")
+            payloads = {}
+            for filename in ("market.json", "details.json"):
+                response = fetch(filename)
+                expected = manifest["files"][filename]
+                if (len(response.content) != expected["bytes"]
+                        or hashlib.sha256(response.content).hexdigest() != expected["sha256"]):
+                    raise ValueError(f"Deployed {filename} does not match manifest {snapshot_id}")
+                payloads[filename] = response.json()
+            prices = payloads["market.json"]["prices"]
+            sources = payloads["details.json"]["sources"]
+            if not isinstance(prices, list) or not prices or not isinstance(sources, list):
+                raise ValueError("Deployed snapshot has no price rows or valid source list")
+            return {"prices": prices, "sources": sources}, snapshot_id
+        except (httpx.HTTPError, ValueError, TypeError, KeyError):
+            if attempt == 1:
+                raise
+    raise AssertionError("unreachable")
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=DEFAULT_DATASET)
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--input", type=Path, default=DEFAULT_DATASET)
+    inputs.add_argument("--deployed-data-url", help="Published data directory to check for price freshness only")
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--as-of", help="UTC instant for deterministic checks (ISO 8601)")
     args = parser.parse_args(argv)
     try:
-        raw = json.loads(args.input.read_text(encoding="utf-8"))
         if args.as_of:
             moment = _as_datetime(args.as_of)
             if moment is None:
                 raise ValueError(f"invalid --as-of ISO 8601 datetime: {args.as_of}")
         else:
             moment = datetime.now(timezone.utc)
+        if args.deployed_data_url:
+            with httpx.Client(timeout=30, follow_redirects=True) as client:
+                raw, snapshot_id = load_deployed_prices(client, args.deployed_data_url)
+        else:
+            raw = json.loads(args.input.read_text(encoding="utf-8"))
         report = build_report(raw, moment)
     except Exception as exc:
         print(f"Freshness check failed: {type(exc).__name__}: {exc}", file=sys.stderr)
         return 1
+    if args.deployed_data_url:
+        prices = report["mutable_data"]["prices"]
+        current = sum(not item["stale"] and not item["future"] for item in prices)
+        report["deployed_snapshot"] = {"id": snapshot_id, "data_url": args.deployed_data_url,
+                                       "price_count": len(prices), "current_price_count": current}
+        print(f"Deployed snapshot {snapshot_id}: {current}/{len(prices)} published price records within the freshness window")
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Freshness report: {args.report}; stale mutable records={report['stale_count']}; future timestamps={report['future_count']}; missing provenance={report['missing_provenance_count']}")

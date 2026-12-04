@@ -97,8 +97,26 @@ FIELD_MAP = [
 
 
 def extract_flight_payload(raw: bytes) -> list[dict[str, Any]]:
+    return extract_flight_models(raw)[0]
+
+
+def extract_flight_models(raw: bytes) -> tuple[list[dict[str, Any]], str]:
     text = raw.decode("utf-8")
     decoder = json.JSONDecoder()
+    initial_models = list(re.finditer(r'"initialModels":\s*(?=\[)', text))
+    if initial_models:
+        if len(initial_models) != 1:
+            raise ValueError("Ambiguous Artificial Analysis initialModels lists")
+        rows, _ = decoder.raw_decode(text, initial_models[0].end())
+        if not rows or any(not isinstance(row, dict) or not row.get("id")
+                           or not isinstance(row.get("slug"), str)
+                           or not isinstance(row.get("release"), dict)
+                           or not isinstance(row["release"].get("slug"), str) for row in rows):
+            raise ValueError("Artificial Analysis initialModels lacks model identity")
+        if len({row["slug"] for row in rows}) != len(rows):
+            raise ValueError("Duplicate model slugs in Artificial Analysis initialModels")
+        return rows, "initialModels"
+
     current_marker, models_marker = '"currentModel":', '"models":['
     current_pos, models_pos = text.find(current_marker), text.find(models_marker)
     if current_pos < 0 or models_pos < 0:
@@ -109,7 +127,7 @@ def extract_flight_payload(raw: bytes) -> list[dict[str, Any]]:
         raise ValueError("flight payload currentModel/models fields have unexpected types")
     if not any(isinstance(row, dict) and row.get("id") == current.get("id") for row in models):
         models.append(current)
-    return [row for row in models if isinstance(row, dict)]
+    return [row for row in models if isinstance(row, dict)], "models"
 
 
 def _load_models(payload: Any) -> list[dict[str, Any]]:
@@ -179,7 +197,7 @@ def _bench_meta(bench_id: str) -> dict[str, Any]:
 
 def _observation(row: dict[str, Any], canonical_model: str, config_id: str,
                  bench_id: str, field: str, raw_value: float, scale: float,
-                 source_id: str, config_key: str) -> tuple[dict[str, Any], dict[str, Any]]:
+                 source_id: str, config_key: str, model_array: str) -> tuple[dict[str, Any], dict[str, Any]]:
     meta = _bench_meta(bench_id)
     value = raw_value * scale
     provider_key = _slugify(str(row.get("slug", row.get("id", "provider-model"))))
@@ -214,7 +232,7 @@ def _observation(row: dict[str, Any], canonical_model: str, config_id: str,
         "id": observation_id, "configuration_id": config_id,
         "benchmark_id": bench_id, "series_id": series_id, "value": value,
         "unit": meta["unit"], "source_id": source_id,
-        "locator": f"models[{row.get('slug')}].{field}",
+        "locator": f"{model_array}[{row.get('slug')}].{field}",
         "evaluator": "Artificial Analysis", "reporting_relationship": "evaluator_measurement",
         "reported_at": None, "evaluated_at": None, "setup": setup,
         "uncertainty": None, "review_state": "candidate", "supersedes": [],
@@ -222,7 +240,7 @@ def _observation(row: dict[str, Any], canonical_model: str, config_id: str,
     return obs, series
 
 
-def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str) -> dict[str, Any]:
+def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_array: str = "models") -> dict[str, Any]:
     digest = hashlib.sha256(raw_bytes).hexdigest()
     models = _load_models(payload)
     source_id = "aa_public_pages_20261018"
@@ -239,6 +257,9 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str) -> dict[st
         "locator": "Serialized models array and currentModel; field-level locators are recorded on each observation.",
         "excerpt": None,
     }]
+    if model_array == "initialModels":
+        sources[0].update(title="Artificial Analysis public model-page chart data",
+                          version="Public initialModels capture", locator="Public initialModels array; field-level locators on observations.")
     observations: list[dict[str, Any]] = []
     series_by_id: dict[str, dict[str, Any]] = {}
     configurations: dict[str, dict[str, Any]] = {}
@@ -265,11 +286,11 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str) -> dict[st
             raw_value = row.get(field)
             if not isinstance(raw_value, (int, float)) or isinstance(raw_value, bool):
                 continue
-            if field == "intelligenceIndex" and row.get("intelligenceIndexIsEstimated") is True:
+            if field == "intelligenceIndex" and (model_array == "initialModels" or row.get("intelligenceIndexIsEstimated") is True):
                 continue
             if not isinstance(raw_value, (int, float)):
                 continue
-            obs, series = _observation(row, canonical_model, config_id, bench_id, field, float(raw_value), scale, source_id, config_key)
+            obs, series = _observation(row, canonical_model, config_id, bench_id, field, float(raw_value), scale, source_id, config_key, model_array)
             observations.append(obs)
             series_by_id[series["id"]] = series
 
@@ -280,8 +301,7 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str) -> dict[st
         elo = briefcase.get("score") if briefcase else None
         if isinstance(elo, (int, float)) and not isinstance(elo, bool):
             bench_id = "aa_briefcase_v11"
-            obs, series = _observation(row, canonical_model, config_id, bench_id, "intelligenceIndexEvaluations[aa-briefcase].score", float(elo), 1, source_id, config_key)
-            obs["locator"] = f"models[{row.get('slug')}].intelligenceIndexEvaluations[aa-briefcase].score"
+            obs, series = _observation(row, canonical_model, config_id, bench_id, "intelligenceIndexEvaluations[aa-briefcase].score", float(elo), 1, source_id, config_key, model_array)
             bd = row.get("briefcaseBreakdown")
             overall = bd.get("overall") if isinstance(bd, dict) else None
             lower, upper = (overall or {}).get("lower95ci"), (overall or {}).get("upper95ci")
@@ -304,11 +324,21 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str) -> dict[st
     }
 
 
-def _load_payload(raw: bytes) -> Any:
+def load_payload(raw: bytes) -> tuple[Any, str]:
     try:
-        return json.loads(raw)
+        return json.loads(raw), "models"
     except (json.JSONDecodeError, UnicodeDecodeError):
-        return extract_flight_payload(raw)
+        pass
+    if raw.lstrip().startswith(b"<"):
+        chunks = []
+        for encoded in re.findall(r"self\.__next_f\.push\((\[.*?\])\)\s*;?\s*</script>", raw.decode("utf-8"), re.S):
+            chunk = json.loads(encoded)
+            if len(chunk) == 2 and chunk[0] == 1 and isinstance(chunk[1], str):
+                chunks.append(chunk[1])
+        if not chunks:
+            raise ValueError("AA HTML has no recognized Next.js flight chunks")
+        raw = "".join(chunks).encode()
+    return extract_flight_models(raw)
 
 
 def main() -> None:
@@ -318,7 +348,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, help="Write the schema-compatible fragment here (stdout by default)")
     args = parser.parse_args()
     raw = args.payload.read_bytes()
-    fragment = build_fragment(_load_payload(raw), raw, args.retrieved_at)
+    payload, model_array = load_payload(raw)
+    fragment = build_fragment(payload, raw, args.retrieved_at, model_array=model_array)
     rendered = json.dumps(fragment, indent=2, ensure_ascii=False) + "\n"
     if args.output:
         args.output.write_text(rendered, encoding="utf-8")

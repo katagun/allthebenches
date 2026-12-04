@@ -25,6 +25,11 @@ V2_URL = f"https://livebench.ai/table_{V2_FILE_KEY}.csv"
 V1_CATEGORIES_URL = f"https://livebench.ai/v1/categories_{V1_FILE_KEY}.json"
 V2_CATEGORIES_URL = f"https://livebench.ai/categories_{V2_FILE_KEY}.json"
 V2_BREAKDOWN_URL = f"https://livebench.ai/breakdown_{V2_FILE_KEY}.json"
+V2_ARCHIVE_URLS = (V2_URL, V2_CATEGORIES_URL, V2_BREAKDOWN_URL)
+V2_RELEASE_ROOT = "https://livebench.ai/data/20261014/"
+V2_RELEASE_URLS = tuple(V2_RELEASE_ROOT + name for name in ("table.csv", "categories.json", "breakdown.json"))
+V2_RENAMED_COLUMNS = {"design": "design_layout", "long_agentic": "long_horizon"}
+V2_REVIEWED_COLUMNS = {"design", "long_agentic", "reasoning", "coding", "browser", "data_analysis", "research"}
 
 
 def sha256(path: Path) -> str:
@@ -45,11 +50,18 @@ def read_csv(path: Path) -> list[dict[str, str]]:
 
 def extract_frontend_models(js: str) -> dict[str, dict[str, str]]:
     """Extract the exact v2 leaderboard model key/display name/effort triples."""
-    start = js.find("Ye={")
-    end = js.find("},Qt={},Wt={}", start)
-    if start < 0 or end < 0:
+    legacy_start = js.find("Ye={")
+    legacy_end = js.find("},Qt={},Wt={}", legacy_start)
+    if legacy_start >= 0 and legacy_end >= 0:
+        block = js[legacy_start + len("Ye={"):legacy_end + 1]
+    else:
+        # The current bundle builds two variant indexes from the metadata table.
+        # Anchor on that structure because the bundle's variable names are minified.
+        index = re.search(r"},[\w$]+={},[\w$]+={};Object\.entries\(([\w$]+)\)\.forEach\(", js)
+        assignment = list(re.finditer(rf"(?<![\w$]){re.escape(index[1])}=\{{", js[:index.start()])) if index else []
+        block = js[assignment[-1].end():index.start() + 1] if assignment else ""
+    if not block:
         raise ValueError("Could not locate the LiveBench model metadata object")
-    block = js[start + len("Ye={"):end + 1]
     result: dict[str, dict[str, str]] = {}
     pattern = re.compile(r'"?([a-zA-Z0-9._-]+)"?:\{[^{}]*?displayName:"([^"]+)"[^{}]*?effort:"([^"]+)"[^{}]*?\}')
     for key, display, effort in pattern.findall(block):
@@ -104,7 +116,8 @@ def config_lookup(dataset: dict) -> dict[tuple[str, str], str]:
 
 def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
           categories_v2_path: Path, breakdown_v2_path: Path, frontend_config_path: Path,
-          retrieved_at: str = "2026-10-18T00:00:00Z") -> tuple[dict, dict]:
+          retrieved_at: str = "2026-10-18T00:00:00Z", *,
+          v2_urls: tuple[str, str, str] = V2_ARCHIVE_URLS) -> tuple[dict, dict]:
     model_lookup = canonical_model_lookup(dataset)
     from pipeline.arena_import import source_configuration_index
 
@@ -112,6 +125,8 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
     configurations = {c["id"]: c for c in dataset["configurations"]}
     frontend_capture = json.loads(frontend_config_path.read_text(encoding="utf-8"))
     frontend = frontend_capture["v2_models"]
+    frontend_url = frontend_capture.get("source_url", FRONTEND_URL)
+    v2_table_url, v2_categories_url, v2_breakdown_url = v2_urls
     v1_categories = json.loads(categories_v1_path.read_text(encoding="utf-8"))
     v2_categories = json.loads(categories_v2_path.read_text(encoding="utf-8"))
     breakdown = json.loads(breakdown_v2_path.read_text(encoding="utf-8"))
@@ -131,9 +146,12 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
 
     for generation, path, table_url, cats, release_key, display_date in (
         ("v1", v1_path, V1_URL, v1_categories, V1_DATE, V1_DATE),
-        ("v2", v2_path, V2_URL, v2_categories, V2_KEY, V2_DISPLAY_DATE),
+        ("v2", v2_path, v2_table_url, v2_categories, V2_KEY, V2_DISPLAY_DATE),
     ):
         rows = read_csv(path)
+        relocated = generation == "v2" and v2_urls == V2_RELEASE_URLS
+        if relocated and set(rows[0]) != {"model", *V2_REVIEWED_COLUMNS}:
+            raise ValueError("Unexpected columns in the relocated LiveBench V2 release")
         cat_for_column = {column: category for category, columns in cats.items() for column in columns}
         if set(rows[0]) - {"model"} - set(cat_for_column):
             raise ValueError(f"Unclassified {generation} columns: {set(rows[0]) - {'model'} - set(cat_for_column)}")
@@ -144,15 +162,15 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
             "published_at": display_date + "T00:00:00Z", "version": f"{generation.upper()} release key {release_key}; display date {display_date}",
             "content_sha256": sha256(path), "license": "Apache-2.0", "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
             "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
-            "locator": f"CSV header and all model rows; categories from {V1_CATEGORIES_URL if generation == 'v1' else V2_CATEGORIES_URL}"})
+            "locator": f"CSV header and all model rows; categories from {V1_CATEGORIES_URL if generation == 'v1' else v2_categories_url}"})
         # Every numeric cell in the full source snapshot is in the denominator.
         available_cells = sum(1 for row in rows for col in row if col != "model" and row[col].strip() not in ("", "-", "n/a", "N/A"))
         coverage["captures"].append({"generation": generation, "release_key": release_key,
             "display_date": display_date, "table_url": table_url, "sha256": sha256(path),
             "rows": len(rows), "columns": len(rows[0]) - 1, "numeric_cells": available_cells,
-            "categories_url": V1_CATEGORIES_URL if generation == "v1" else V2_CATEGORIES_URL,
+            "categories_url": V1_CATEGORIES_URL if generation == "v1" else v2_categories_url,
             "categories_sha256": sha256(categories_v1_path if generation == "v1" else categories_v2_path),
-            "breakdown_url": None if generation == "v1" else V2_BREAKDOWN_URL,
+            "breakdown_url": None if generation == "v1" else v2_breakdown_url,
             "breakdown_sha256": None if generation == "v1" else sha256(breakdown_v2_path),
             "frontend_config_sha256": sha256(frontend_config_path)})
         coverage["denominators"][generation] = {"source_rows": len(rows), "numeric_score_cells": available_cells}
@@ -160,14 +178,16 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
             if column == "model":
                 continue
             category = cat_for_column[column]
+            if relocated and column == "long_agentic":
+                category = "Long-Horizon"
+            metric_column = V2_RENAMED_COLUMNS.get(column, column) if relocated else column
             version = f"LiveBench {generation.upper()} {release_key}"
-            benchmark_id = f"livebench_{generation}_{release_key.replace('-', '')}_{re.sub(r'[^a-z0-9]+', '_', column.lower()).strip('_')}"
-            pretty = column.replace("_", " ")
-            if column == "design_layout": pretty = "Design"
+            benchmark_id = f"livebench_{generation}_{release_key.replace('-', '')}_{re.sub(r'[^a-z0-9]+', '_', metric_column.lower()).strip('_')}"
+            pretty = "Design" if metric_column == "design_layout" else metric_column.replace("_", " ")
             metric_label = "task mean score" if generation == "v1" else "suite score"
             modality = "code, tools" if category in {"Coding", "Agentic Coding"} else "text, tools" if category == "Browser" else "text"
             parts = breakdown.get(pretty, {}).get("parts", []) if generation == "v2" else []
-            fragment["benchmarks"].append({"id": benchmark_id, "family_id": f"livebench_{generation}_{column}",
+            fragment["benchmarks"].append({"id": benchmark_id, "family_id": f"livebench_{generation}_{metric_column}",
                 "name": f"LiveBench {generation.upper()} · {pretty}", "version": version,
                 "subset": column if generation == "v1" else json.dumps(parts, ensure_ascii=False, separators=(",", ":")) if parts else None,
                 "category": category.lower(), "modality": modality,
@@ -238,7 +258,7 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                     "evaluator": "LiveBench", "reporting_relationship": "evaluator_measurement", "reported_at": display_date + "T00:00:00Z",
                     "setup": {"upstream_model_id": external_name, "reasoning_effort": effort,
                         "release_key": release_key, "display_date": display_date, "category": category,
-                        "effort_metadata_source": FRONTEND_URL if generation == "v2" or external_name in frontend else None,
+                        "effort_metadata_source": frontend_url if generation == "v2" or external_name in frontend else None,
                         "effort_metadata_sha256": frontend_capture.get("frontend_sha256") if generation == "v2" or external_name in frontend else None,
                         "metric_scope": "single task" if generation == "v1" else "suite score; not an average of suite categories"},
                     "review_state": "candidate"}

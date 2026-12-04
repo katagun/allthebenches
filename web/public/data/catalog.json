@@ -11266,6 +11266,44 @@
       "unit": "%",
       "upper_bound": 100.0,
       "version": "LiveBench V2 2026-09-02"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://www.vals.ai/benchmarks/vals_index",
+      "family_id": "vals_index",
+      "id": "vals_index_v22",
+      "lower_bound": 0.0,
+      "metric_name": "GDP-weighted accuracy",
+      "modality": "text",
+      "name": "Vals Index v2.2",
+      "owner": "Vals AI",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "2.2"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://www.tbench.ai/news/terminal-bench-4-1",
+      "family_id": "terminal",
+      "id": "terminal_bench_41_adjusted",
+      "lower_bound": 0.0,
+      "metric_name": "cheating-adjusted accuracy",
+      "modality": "text",
+      "name": "Terminal-Bench 4.1",
+      "owner": "Terminal-Bench authors",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "4.1"
     }
   ],
   "configurations": [
@@ -14020,6 +14058,206 @@
       "precision": null,
       "reasoning_budget_tokens": null,
       "reasoning_label": "OpenRouter/model default; reasoning setting unreported"
+    },
+    {
+      "id": "vals_claude_fable52_overall_v22",
+      "mode": "unknown",
+      "model_id": "claude_fable52",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_gemini4_carbon_overall_v22",
+      "mode": "unknown",
+      "model_id": "gemini4_carbon",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_gemini4_hydrogen_overall_v22",
+      "mode": "unknown",
+      "model_id": "gemini4_hydrogen",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_gemini4_neon_overall_v22",
+      "mode": "unknown",
+      "model_id": "gemini4_neon",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_amazon_ergo_overall_v22",
+      "mode": "unknown",
+      "model_id": "amazon_ergo",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_inkling2_small_overall_v22",
+      "mode": "unknown",
+      "model_id": "inkling2_small",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_inkling2_mini_overall_v22",
+      "mode": "unknown",
+      "model_id": "inkling2_mini",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_deepseek_v41_flash_1017_overall_v22",
+      "mode": "unknown",
+      "model_id": "deepseek_v41_flash_1017",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_kimi_k31_pro_overall_v22",
+      "mode": "unknown",
+      "model_id": "kimi_k31_pro",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_minimax_m31_flash_overall_v22",
+      "mode": "unknown",
+      "model_id": "minimax_m31_flash",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_minimax_m4_overall_v22",
+      "mode": "unknown",
+      "model_id": "minimax_m4",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "vals_qwen4_max_overall_v22",
+      "mode": "unknown",
+      "model_id": "qwen4_max",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "Vals AI overall; reasoning unreported"
+    },
+    {
+      "id": "claude_fable52_proximus_reported",
+      "mode": "unknown",
+      "model_id": "claude_fable52",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "gemini4_carbon_google_reported",
+      "mode": "unknown",
+      "model_id": "gemini4_carbon",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "amazon_ergo_amazon_reported",
+      "mode": "unknown",
+      "model_id": "amazon_ergo",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "inkling2_small_tml_reported",
+      "mode": "unknown",
+      "model_id": "inkling2_small",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "inkling2_mini_tml_reported",
+      "mode": "unknown",
+      "model_id": "inkling2_mini",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "deepseek_v41_flash_1017_deepseek_reported",
+      "mode": "unknown",
+      "model_id": "deepseek_v41_flash_1017",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "kimi_k31_pro_kimi_reported",
+      "mode": "unknown",
+      "model_id": "kimi_k31_pro",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "minimax_m31_flash_minimax_reported",
+      "mode": "unknown",
+      "model_id": "minimax_m31_flash",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "gemini4_hydrogen_google_high",
+      "mode": "enabled",
+      "model_id": "gemini4_hydrogen",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "high"
+    },
+    {
+      "id": "gemini4_neon_aa_antigravity_reported",
+      "mode": "unknown",
+      "model_id": "gemini4_neon",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "gemini_decision1_unscored",
+      "mode": "unknown",
+      "model_id": "gemini_decision1",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "glm54_unscored",
+      "mode": "unknown",
+      "model_id": "glm54",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "tml_d24_varloop_research_unscored",
+      "mode": "unknown",
+      "model_id": "tml_d24_varloop_research",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
     }
   ],
   "coverage_gaps": [
@@ -14221,7 +14459,7 @@
     }
   ],
   "data_version": "0.3.0-dev",
-  "generated_at": "2026-10-24T17:38:49.118977+00:00",
+  "generated_at": "2026-12-04T16:14:58+00:00",
   "labs": [
     {
       "aliases": [
@@ -14380,6 +14618,51 @@
         "arc_prize_dots3_note_preview"
       ],
       "verified_at": "2026-10-18"
+    },
+    {
+      "aliases": [
+        "AWS",
+        "Amazon FMR"
+      ],
+      "hq_country_codes": [
+        "us"
+      ],
+      "id": "amazon",
+      "name": "Amazon",
+      "source_ids": [
+        "amazon_ergo_launch",
+        "amazon_ergo_weights"
+      ],
+      "verified_at": "2026-12-04"
+    },
+    {
+      "aliases": [
+        "Thinking Machines",
+        "TML"
+      ],
+      "hq_country_codes": [
+        "us"
+      ],
+      "id": "thinking_machines",
+      "name": "Thinking Machines Lab",
+      "source_ids": [
+        "tml_inkling2_small_launch",
+        "tml_inkling2_mini_launch"
+      ],
+      "verified_at": "2026-12-04"
+    },
+    {
+      "aliases": [],
+      "hq_country_codes": [
+        "cn"
+      ],
+      "id": "minimax",
+      "name": "MiniMax",
+      "source_ids": [
+        "minimax_m31flash_release",
+        "minimax_m4_launch"
+      ],
+      "verified_at": "2026-12-04"
     }
   ],
   "metadata_claims": [
@@ -15823,6 +16106,376 @@
       },
       "version": "3",
       "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "claude",
+      "first_seen_at": null,
+      "id": "claude_fable52",
+      "lab_ids": [
+        "anthropic"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Claude Fable 5.2",
+      "release_date": "2026-11-09",
+      "release_date_precision": "day",
+      "source_ids": [
+        "anthropic_fable52_launch"
+      ],
+      "upstream_ids": {
+        "anthropic": "claude-fable-5-2"
+      },
+      "version": "5.2",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "gemini",
+      "first_seen_at": null,
+      "id": "gemini4_carbon",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Gemini 4 Carbon",
+      "release_date": "2026-11-10",
+      "release_date_precision": "day",
+      "source_ids": [
+        "google_carbon_launch",
+        "google_gemini4_november_results",
+        "google_carbon_method"
+      ],
+      "upstream_ids": {},
+      "version": "4 Carbon",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "gemini",
+      "first_seen_at": null,
+      "id": "gemini4_hydrogen",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Gemini 4 Hydrogen",
+      "release_date": "2026-11-12",
+      "release_date_precision": "day",
+      "source_ids": [
+        "google_hydrogen_launch",
+        "google_gemini4_november_results",
+        "google_hydrogen_method"
+      ],
+      "upstream_ids": {},
+      "version": "4 Hydrogen",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "gemini",
+      "first_seen_at": null,
+      "id": "gemini4_neon",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Gemini 4 Neon",
+      "release_date": "2026-11-18",
+      "release_date_precision": "day",
+      "source_ids": [
+        "google_neon_launch",
+        "google_gemini4_november_results",
+        "google_neon_method"
+      ],
+      "upstream_ids": {},
+      "version": "4 Neon",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "gemini",
+      "first_seen_at": null,
+      "id": "gemini_decision1",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Gemini Decision 1",
+      "release_date": "2026-11-11",
+      "release_date_precision": "day",
+      "source_ids": [
+        "google_decision1_launch"
+      ],
+      "upstream_ids": {
+        "google": "gemini-decision-1"
+      },
+      "version": "1",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "ergo",
+      "first_seen_at": null,
+      "id": "amazon_ergo",
+      "lab_ids": [
+        "amazon"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "name": "Amazon Ergo",
+      "release_date": "2026-12-01",
+      "release_date_precision": "day",
+      "source_ids": [
+        "amazon_ergo_launch",
+        "amazon_ergo_weights"
+      ],
+      "upstream_ids": {
+        "huggingface": "Amazon-FMR/Ergo"
+      },
+      "version": "1.0",
+      "weights_state": "available"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "inkling",
+      "first_seen_at": null,
+      "id": "inkling2_small",
+      "lab_ids": [
+        "thinking_machines"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Inkling 2 Small",
+      "release_date": "2026-11-05",
+      "release_date_precision": "day",
+      "source_ids": [
+        "tml_inkling2_small_launch"
+      ],
+      "upstream_ids": {},
+      "version": "2 Small",
+      "weights_state": "available"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "inkling",
+      "first_seen_at": null,
+      "id": "inkling2_mini",
+      "lab_ids": [
+        "thinking_machines"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Inkling 2 Mini",
+      "release_date": "2026-11-20",
+      "release_date_precision": "day",
+      "source_ids": [
+        "tml_inkling2_mini_launch"
+      ],
+      "upstream_ids": {},
+      "version": "2 Mini",
+      "weights_state": "available"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "inkling",
+      "first_seen_at": null,
+      "id": "tml_d24_varloop_research",
+      "lab_ids": [
+        "thinking_machines"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "TML-d24-varloop-research",
+      "release_date": "2026-11-20",
+      "release_date_precision": "day",
+      "source_ids": [
+        "tml_d24_varloop_card"
+      ],
+      "upstream_ids": {},
+      "version": "d24-varloop",
+      "weights_state": "available"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "deepseek-v4",
+      "first_seen_at": null,
+      "id": "deepseek_v41_flash_1017",
+      "lab_ids": [
+        "deepseek"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "DeepSeek V4.1 Flash 1017",
+      "release_date": "2026-10-17",
+      "release_date_precision": "day",
+      "source_ids": [
+        "deepseek_flash1017_launch",
+        "deepseek_flash1017_card"
+      ],
+      "upstream_ids": {
+        "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      },
+      "version": "4.1 Flash 1017",
+      "weights_state": "available"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "kimi",
+      "first_seen_at": null,
+      "id": "kimi_k31_pro",
+      "lab_ids": [
+        "moonshot"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Kimi K3.1 Pro",
+      "release_date": "2026-10-23",
+      "release_date_precision": "day",
+      "source_ids": [
+        "kimi_k31_release",
+        "kimi_k31_card"
+      ],
+      "upstream_ids": {
+        "huggingface": "moonshotai/Kimi-K3.1-Pro"
+      },
+      "version": "K3.1 Pro",
+      "weights_state": "available"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "minimax-m",
+      "first_seen_at": null,
+      "id": "minimax_m31_flash",
+      "lab_ids": [
+        "minimax"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "name": "MiniMax M3.1 Flash",
+      "release_date": "2026-10-19",
+      "release_date_precision": "day",
+      "source_ids": [
+        "minimax_m31flash_release",
+        "minimax_m31flash_card"
+      ],
+      "upstream_ids": {
+        "huggingface": "MiniMaxAI/MiniMax-M3.1-Flash"
+      },
+      "version": "3.1 Flash",
+      "weights_state": "available"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "minimax-m",
+      "first_seen_at": null,
+      "id": "minimax_m4",
+      "lab_ids": [
+        "minimax"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "name": "MiniMax M4",
+      "release_date": "2026-12-04",
+      "release_date_precision": "day",
+      "source_ids": [
+        "minimax_m4_launch",
+        "minimax_release_archive"
+      ],
+      "upstream_ids": {},
+      "version": "4",
+      "weights_state": "announced"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "qwen4",
+      "first_seen_at": null,
+      "id": "qwen4_max",
+      "lab_ids": [
+        "qwen"
+      ],
+      "modalities": [
+        "text"
+      ],
+      "name": "Qwen4-Max",
+      "release_date": "2026-11-16",
+      "release_date_precision": "day",
+      "source_ids": [
+        "alibaba_qwen4max_launch"
+      ],
+      "upstream_ids": {
+        "alibaba": "qwen4-max"
+      },
+      "version": "4 Max",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "glm",
+      "first_seen_at": null,
+      "id": "glm54",
+      "lab_ids": [
+        "zai"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "GLM-5.4",
+      "release_date": "2026-11-23",
+      "release_date_precision": "day",
+      "source_ids": [
+        "zai_glm54_launch"
+      ],
+      "upstream_ids": {},
+      "version": "5.4",
+      "weights_state": "announced"
     }
   ],
   "presets": [
@@ -16512,7 +17165,9 @@
         "vals_vals_multimodal_index_unversioned_as_reported",
         "vals_vals_web_search_index_unversioned_as_reported",
         "vals_vibe_code_bench_1_100_unversioned_as_reported",
-        "vibe_code_bench_reported"
+        "vibe_code_bench_reported",
+        "vals_index_v22",
+        "terminal_bench_41_adjusted"
       ],
       "id": "all_models_oct2026",
       "model_configuration_ids": [
@@ -16859,13 +17514,38 @@
         "vals_qwen38_27b_vals_profile_alibaba_qwen3_8_27b_unverified",
         "vals_qwen38_max_vals_profile_alibaba_qwen3_8_max_unverified",
         "gpt4o_traces_default",
-        "grok3_traces_default"
+        "grok3_traces_default",
+        "vals_claude_fable52_overall_v22",
+        "vals_gemini4_carbon_overall_v22",
+        "vals_gemini4_hydrogen_overall_v22",
+        "vals_gemini4_neon_overall_v22",
+        "vals_amazon_ergo_overall_v22",
+        "vals_inkling2_small_overall_v22",
+        "vals_inkling2_mini_overall_v22",
+        "vals_deepseek_v41_flash_1017_overall_v22",
+        "vals_kimi_k31_pro_overall_v22",
+        "vals_minimax_m31_flash_overall_v22",
+        "vals_minimax_m4_overall_v22",
+        "vals_qwen4_max_overall_v22",
+        "claude_fable52_proximus_reported",
+        "gemini4_carbon_google_reported",
+        "amazon_ergo_amazon_reported",
+        "inkling2_small_tml_reported",
+        "inkling2_mini_tml_reported",
+        "deepseek_v41_flash_1017_deepseek_reported",
+        "kimi_k31_pro_kimi_reported",
+        "minimax_m31_flash_minimax_reported",
+        "gemini4_hydrogen_google_high",
+        "gemini4_neon_aa_antigravity_reported",
+        "gemini_decision1_unscored",
+        "glm54_unscored",
+        "tml_d24_varloop_research_unscored"
       ],
-      "name": "All models — October 2026",
-      "reason": "Discovery and benchmarked releases, including explicitly unscored current rows and historical GPT-4. Includes all exact configurations and all curated benchmark variants, including BullshitBench V1/V2 and TRACES.",
-      "reviewed_at": "2026-10-18",
+      "name": "All models",
+      "reason": "All curated models and benchmark variants, including unscored releases when explicitly requested.",
+      "reviewed_at": "2026-12-04",
       "saturation_policy_version": null,
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "benchmark_ids": [
@@ -19575,6 +20255,70 @@
     {
       "benchmark_id": "terminal_bench_4",
       "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "amazon_ergo_amazon_reported"
+          ],
+          "conservative_value": 46.2,
+          "lab_ids": [
+            "amazon"
+          ],
+          "model_id": "amazon_ergo",
+          "observation_ids": [
+            "o_amazon_ergo_amazon_reported_terminal_bench_4"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_amazon_ergo_amazon_reported_terminal_bench_4",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "deepseek_v41_flash_1017_deepseek_reported"
+          ],
+          "conservative_value": 42.3,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "distinct_lab_count": 1,
       "distinct_model_count": 2,
       "eligible": true,
       "evidence": [
@@ -19613,6 +20357,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_meta_terminal_bench_4_aa",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "minimax_m31_flash_minimax_reported"
+          ],
+          "conservative_value": 38.1,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_minimax_m31_flash_minimax_reported_terminal_bench_4"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_minimax_m31_flash_minimax_reported_terminal_bench_4",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -20556,6 +21332,38 @@
     },
     {
       "benchmark_id": "deepswe_v11",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "deepseek_v41_flash_1017_deepseek_reported"
+          ],
+          "conservative_value": 77.0,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
       "distinct_lab_count": 3,
       "distinct_model_count": 4,
       "eligible": true,
@@ -20699,6 +21507,102 @@
     {
       "benchmark_id": "deepswe_v11",
       "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "inkling2_mini_tml_reported"
+          ],
+          "conservative_value": 48.2,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_inkling2_mini_tml_reported_deepswe_v11"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_inkling2_mini_tml_reported_deepswe_v11",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "inkling2_small_tml_reported"
+          ],
+          "conservative_value": 72.1,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_inkling2_small_tml_reported_deepswe_v11"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_inkling2_small_tml_reported_deepswe_v11",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "kimi_k31_pro_kimi_reported"
+          ],
+          "conservative_value": 75.5,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_kimi_k31_pro_kimi_reported_deepswe_v11"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_kimi_k31_pro_kimi_reported_deepswe_v11",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "distinct_lab_count": 1,
       "distinct_model_count": 2,
       "eligible": true,
       "evidence": [
@@ -20737,6 +21641,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_meta_deepswe_v11_datacurve",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "minimax_m31_flash_minimax_reported"
+          ],
+          "conservative_value": 73.7,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_minimax_m31_flash_minimax_reported_deepswe_v11"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_minimax_m31_flash_minimax_reported_deepswe_v11",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -24251,6 +25187,38 @@
     },
     {
       "benchmark_id": "frontierswe_v2",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "amazon_ergo_amazon_reported"
+          ],
+          "conservative_value": 31.5,
+          "lab_ids": [
+            "amazon"
+          ],
+          "model_id": "amazon_ergo",
+          "observation_ids": [
+            "o_amazon_ergo_amazon_reported_frontierswe_v2"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_amazon_ergo_amazon_reported_frontierswe_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "frontierswe_v2",
       "distinct_lab_count": 3,
       "distinct_model_count": 4,
       "eligible": true,
@@ -24316,6 +25284,70 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_frontierswe_v2_google_card",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "frontierswe_v2",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "gemini4_carbon_google_reported"
+          ],
+          "conservative_value": 61.2,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_gemini4_carbon_google_reported_frontierswe_v2"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_gemini4_carbon_google_reported_frontierswe_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "frontierswe_v2",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable52_proximus_reported"
+          ],
+          "conservative_value": 69.9,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_claude_fable52_proximus_reported_frontierswe_v2"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_proximal_fable52_frontierswe_v2",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -137967,6 +138999,245 @@
       "required_models": 3,
       "series_id": "livebench_v2_20260902_reasoning_series",
       "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "distinct_lab_count": 8,
+      "distinct_model_count": 12,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_amazon_ergo_overall_v22"
+          ],
+          "conservative_value": 56.24,
+          "lab_ids": [
+            "amazon"
+          ],
+          "model_id": "amazon_ergo",
+          "observation_ids": [
+            "o_vals_amazon_ergo_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_claude_fable52_overall_v22"
+          ],
+          "conservative_value": 70.06,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_vals_claude_fable52_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_deepseek_v41_flash_1017_overall_v22"
+          ],
+          "conservative_value": 59.66,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_vals_deepseek_v41_flash_1017_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_gemini4_carbon_overall_v22"
+          ],
+          "conservative_value": 68.83,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_vals_gemini4_carbon_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_gemini4_hydrogen_overall_v22"
+          ],
+          "conservative_value": 67.07,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_vals_gemini4_hydrogen_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_gemini4_neon_overall_v22"
+          ],
+          "conservative_value": 69.23,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_vals_gemini4_neon_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_inkling2_mini_overall_v22"
+          ],
+          "conservative_value": 44.03,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_vals_inkling2_mini_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_inkling2_small_overall_v22"
+          ],
+          "conservative_value": 54.28,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_vals_inkling2_small_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_kimi_k31_pro_overall_v22"
+          ],
+          "conservative_value": 60.88,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_vals_kimi_k31_pro_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_minimax_m31_flash_overall_v22"
+          ],
+          "conservative_value": 51.75,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_vals_minimax_m31_flash_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_minimax_m4_overall_v22"
+          ],
+          "conservative_value": 61.65,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_vals_minimax_m4_overall_v22_vals_index_v22"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "vals_qwen4_max_overall_v22"
+          ],
+          "conservative_value": 61.66,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_vals_qwen4_max_overall_v22_vals_index_v22"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_vals_index_v22_overall",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "gemini4_neon_aa_antigravity_reported"
+          ],
+          "conservative_value": 65.2,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_gemini4_neon_aa_antigravity_reported_terminal_bench_41_adjusted"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_neon_tb41_antigravity",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "gemini4_hydrogen_google_high"
+          ],
+          "conservative_value": 57.0,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_gemini4_hydrogen_google_high_terminal_bench_41_adjusted"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_google_hydrogen_tb41",
+      "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     }

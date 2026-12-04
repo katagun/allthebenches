@@ -9961,6 +9961,36 @@
       "owner": "LiveBench",
       "task": "LiveBench 2.0 suite score for reasoning; the published value is source-reported, not reconstructed from breakdowns.",
       "documentation_url": "https://livebench.ai/methodology"
+    },
+    {
+      "id": "vals_index_v22",
+      "family_id": "vals_index",
+      "name": "Vals Index v2.2",
+      "version": "2.2",
+      "category": "agent",
+      "modality": "text",
+      "metric_name": "GDP-weighted accuracy",
+      "unit": "%",
+      "lower_bound": 0,
+      "upper_bound": 100,
+      "direction": "higher",
+      "owner": "Vals AI",
+      "documentation_url": "https://www.vals.ai/benchmarks/vals_index"
+    },
+    {
+      "id": "terminal_bench_41_adjusted",
+      "family_id": "terminal",
+      "name": "Terminal-Bench 4.1",
+      "version": "4.1",
+      "category": "coding",
+      "modality": "text",
+      "metric_name": "cheating-adjusted accuracy",
+      "unit": "%",
+      "lower_bound": 0,
+      "upper_bound": 100,
+      "direction": "higher",
+      "owner": "Terminal-Bench authors",
+      "documentation_url": "https://www.tbench.ai/news/terminal-bench-4-1"
     }
   ],
   "configurations": [
@@ -12292,6 +12322,156 @@
       "id": "grok3_traces_default",
       "model_id": "grok3",
       "reasoning_label": "OpenRouter/model default; reasoning setting unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_claude_fable52_overall_v22",
+      "model_id": "claude_fable52",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_gemini4_carbon_overall_v22",
+      "model_id": "gemini4_carbon",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_gemini4_hydrogen_overall_v22",
+      "model_id": "gemini4_hydrogen",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_gemini4_neon_overall_v22",
+      "model_id": "gemini4_neon",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_amazon_ergo_overall_v22",
+      "model_id": "amazon_ergo",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_inkling2_small_overall_v22",
+      "model_id": "inkling2_small",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_inkling2_mini_overall_v22",
+      "model_id": "inkling2_mini",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_deepseek_v41_flash_1017_overall_v22",
+      "model_id": "deepseek_v41_flash_1017",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_kimi_k31_pro_overall_v22",
+      "model_id": "kimi_k31_pro",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_minimax_m31_flash_overall_v22",
+      "model_id": "minimax_m31_flash",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_minimax_m4_overall_v22",
+      "model_id": "minimax_m4",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "vals_qwen4_max_overall_v22",
+      "model_id": "qwen4_max",
+      "reasoning_label": "Vals AI overall; reasoning unreported",
+      "mode": "unknown"
+    },
+    {
+      "id": "claude_fable52_proximus_reported",
+      "model_id": "claude_fable52",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "gemini4_carbon_google_reported",
+      "model_id": "gemini4_carbon",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "amazon_ergo_amazon_reported",
+      "model_id": "amazon_ergo",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "inkling2_small_tml_reported",
+      "model_id": "inkling2_small",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "inkling2_mini_tml_reported",
+      "model_id": "inkling2_mini",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "deepseek_v41_flash_1017_deepseek_reported",
+      "model_id": "deepseek_v41_flash_1017",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "kimi_k31_pro_kimi_reported",
+      "model_id": "kimi_k31_pro",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "minimax_m31_flash_minimax_reported",
+      "model_id": "minimax_m31_flash",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "gemini4_hydrogen_google_high",
+      "model_id": "gemini4_hydrogen",
+      "reasoning_label": "high",
+      "mode": "enabled"
+    },
+    {
+      "id": "gemini4_neon_aa_antigravity_reported",
+      "model_id": "gemini4_neon",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "gemini_decision1_unscored",
+      "model_id": "gemini_decision1",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "glm54_unscored",
+      "model_id": "glm54",
+      "reasoning_label": null,
+      "mode": "unknown"
+    },
+    {
+      "id": "tml_d24_varloop_research_unscored",
+      "model_id": "tml_d24_varloop_research",
+      "reasoning_label": null,
       "mode": "unknown"
     }
   ],
@@ -15799,7 +15979,7 @@
       "evidence": "The curated release date is 2024-05-13. Use the explicit May 13 endpoint, not the floating GPT-4o alias or August/November checkpoints."
     }
   ],
-  "generated_at": "2026-10-24T17:38:49.118977+00:00",
+  "generated_at": "2026-12-04T16:14:58+00:00",
   "labs": [
     {
       "aliases": [
@@ -15954,6 +16134,51 @@
         "arc_prize_dots3_note_preview"
       ],
       "verified_at": "2026-10-18"
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "hq_country_codes": [
+        "us"
+      ],
+      "aliases": [
+        "AWS",
+        "Amazon FMR"
+      ],
+      "source_ids": [
+        "amazon_ergo_launch",
+        "amazon_ergo_weights"
+      ],
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "thinking_machines",
+      "name": "Thinking Machines Lab",
+      "hq_country_codes": [
+        "us"
+      ],
+      "aliases": [
+        "Thinking Machines",
+        "TML"
+      ],
+      "source_ids": [
+        "tml_inkling2_small_launch",
+        "tml_inkling2_mini_launch"
+      ],
+      "verified_at": "2026-12-04"
+    },
+    {
+      "id": "minimax",
+      "name": "MiniMax",
+      "hq_country_codes": [
+        "cn"
+      ],
+      "aliases": [],
+      "source_ids": [
+        "minimax_m31flash_release",
+        "minimax_m4_launch"
+      ],
+      "verified_at": "2026-12-04"
     }
   ],
   "metadata_claims": [
@@ -17385,6 +17610,346 @@
       "source_ids": [
         "xai_grok3_launch"
       ]
+    },
+    {
+      "id": "claude_fable52",
+      "lab_ids": [
+        "anthropic"
+      ],
+      "family_id": "claude",
+      "name": "Claude Fable 5.2",
+      "version": "5.2",
+      "release_date": "2026-11-09",
+      "release_date_precision": "day",
+      "weights_state": "closed",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "anthropic_fable52_launch"
+      ],
+      "upstream_ids": {
+        "anthropic": "claude-fable-5-2"
+      }
+    },
+    {
+      "id": "gemini4_carbon",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "family_id": "gemini",
+      "name": "Gemini 4 Carbon",
+      "version": "4 Carbon",
+      "release_date": "2026-11-10",
+      "release_date_precision": "day",
+      "weights_state": "closed",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "google_carbon_launch",
+        "google_gemini4_november_results",
+        "google_carbon_method"
+      ],
+      "upstream_ids": {}
+    },
+    {
+      "id": "gemini4_hydrogen",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "family_id": "gemini",
+      "name": "Gemini 4 Hydrogen",
+      "version": "4 Hydrogen",
+      "release_date": "2026-11-12",
+      "release_date_precision": "day",
+      "weights_state": "closed",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "google_hydrogen_launch",
+        "google_gemini4_november_results",
+        "google_hydrogen_method"
+      ],
+      "upstream_ids": {}
+    },
+    {
+      "id": "gemini4_neon",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "family_id": "gemini",
+      "name": "Gemini 4 Neon",
+      "version": "4 Neon",
+      "release_date": "2026-11-18",
+      "release_date_precision": "day",
+      "weights_state": "closed",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "google_neon_launch",
+        "google_gemini4_november_results",
+        "google_neon_method"
+      ],
+      "upstream_ids": {}
+    },
+    {
+      "id": "gemini_decision1",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "family_id": "gemini",
+      "name": "Gemini Decision 1",
+      "version": "1",
+      "release_date": "2026-11-11",
+      "release_date_precision": "day",
+      "weights_state": "closed",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "google_decision1_launch"
+      ],
+      "upstream_ids": {
+        "google": "gemini-decision-1"
+      }
+    },
+    {
+      "id": "amazon_ergo",
+      "lab_ids": [
+        "amazon"
+      ],
+      "family_id": "ergo",
+      "name": "Amazon Ergo",
+      "version": "1.0",
+      "release_date": "2026-12-01",
+      "release_date_precision": "day",
+      "weights_state": "available",
+      "access_state": "available",
+      "modalities": [
+        "text"
+      ],
+      "source_ids": [
+        "amazon_ergo_launch",
+        "amazon_ergo_weights"
+      ],
+      "upstream_ids": {
+        "huggingface": "Amazon-FMR/Ergo"
+      }
+    },
+    {
+      "id": "inkling2_small",
+      "lab_ids": [
+        "thinking_machines"
+      ],
+      "family_id": "inkling",
+      "name": "Inkling 2 Small",
+      "version": "2 Small",
+      "release_date": "2026-11-05",
+      "release_date_precision": "day",
+      "weights_state": "available",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "tml_inkling2_small_launch"
+      ],
+      "upstream_ids": {}
+    },
+    {
+      "id": "inkling2_mini",
+      "lab_ids": [
+        "thinking_machines"
+      ],
+      "family_id": "inkling",
+      "name": "Inkling 2 Mini",
+      "version": "2 Mini",
+      "release_date": "2026-11-20",
+      "release_date_precision": "day",
+      "weights_state": "available",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "tml_inkling2_mini_launch"
+      ],
+      "upstream_ids": {}
+    },
+    {
+      "id": "tml_d24_varloop_research",
+      "lab_ids": [
+        "thinking_machines"
+      ],
+      "family_id": "inkling",
+      "name": "TML-d24-varloop-research",
+      "version": "d24-varloop",
+      "release_date": "2026-11-20",
+      "release_date_precision": "day",
+      "weights_state": "available",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "tml_d24_varloop_card"
+      ],
+      "upstream_ids": {}
+    },
+    {
+      "id": "deepseek_v41_flash_1017",
+      "lab_ids": [
+        "deepseek"
+      ],
+      "family_id": "deepseek-v4",
+      "name": "DeepSeek V4.1 Flash 1017",
+      "version": "4.1 Flash 1017",
+      "release_date": "2026-10-17",
+      "release_date_precision": "day",
+      "weights_state": "available",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "deepseek_flash1017_launch",
+        "deepseek_flash1017_card"
+      ],
+      "upstream_ids": {
+        "huggingface": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      }
+    },
+    {
+      "id": "kimi_k31_pro",
+      "lab_ids": [
+        "moonshot"
+      ],
+      "family_id": "kimi",
+      "name": "Kimi K3.1 Pro",
+      "version": "K3.1 Pro",
+      "release_date": "2026-10-23",
+      "release_date_precision": "day",
+      "weights_state": "available",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "kimi_k31_release",
+        "kimi_k31_card"
+      ],
+      "upstream_ids": {
+        "huggingface": "moonshotai/Kimi-K3.1-Pro"
+      }
+    },
+    {
+      "id": "minimax_m31_flash",
+      "lab_ids": [
+        "minimax"
+      ],
+      "family_id": "minimax-m",
+      "name": "MiniMax M3.1 Flash",
+      "version": "3.1 Flash",
+      "release_date": "2026-10-19",
+      "release_date_precision": "day",
+      "weights_state": "available",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "source_ids": [
+        "minimax_m31flash_release",
+        "minimax_m31flash_card"
+      ],
+      "upstream_ids": {
+        "huggingface": "MiniMaxAI/MiniMax-M3.1-Flash"
+      }
+    },
+    {
+      "id": "minimax_m4",
+      "lab_ids": [
+        "minimax"
+      ],
+      "family_id": "minimax-m",
+      "name": "MiniMax M4",
+      "version": "4",
+      "release_date": "2026-12-04",
+      "release_date_precision": "day",
+      "weights_state": "announced",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "source_ids": [
+        "minimax_m4_launch",
+        "minimax_release_archive"
+      ],
+      "upstream_ids": {}
+    },
+    {
+      "id": "qwen4_max",
+      "lab_ids": [
+        "qwen"
+      ],
+      "family_id": "qwen4",
+      "name": "Qwen4-Max",
+      "version": "4 Max",
+      "release_date": "2026-11-16",
+      "release_date_precision": "day",
+      "weights_state": "closed",
+      "access_state": "available",
+      "modalities": [
+        "text"
+      ],
+      "source_ids": [
+        "alibaba_qwen4max_launch"
+      ],
+      "upstream_ids": {
+        "alibaba": "qwen4-max"
+      }
+    },
+    {
+      "id": "glm54",
+      "lab_ids": [
+        "zai"
+      ],
+      "family_id": "glm",
+      "name": "GLM-5.4",
+      "version": "5.4",
+      "release_date": "2026-11-23",
+      "release_date_precision": "day",
+      "weights_state": "announced",
+      "access_state": "available",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "source_ids": [
+        "zai_glm54_launch"
+      ],
+      "upstream_ids": {}
     }
   ],
   "observations": [
@@ -230600,6 +231165,448 @@
       "uncertainty": null,
       "unit": "index",
       "value": 0.286166
+    },
+    {
+      "id": "o_vals_claude_fable52_overall_v22_vals_index_v22",
+      "configuration_id": "vals_claude_fable52_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 70.06,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Claude Fable 5.2 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_gemini4_carbon_overall_v22_vals_index_v22",
+      "configuration_id": "vals_gemini4_carbon_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 68.83,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Gemini 4 Carbon row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_gemini4_hydrogen_overall_v22_vals_index_v22",
+      "configuration_id": "vals_gemini4_hydrogen_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 67.07,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Gemini 4 Hydrogen row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_gemini4_neon_overall_v22_vals_index_v22",
+      "configuration_id": "vals_gemini4_neon_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 69.23,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Gemini 4 Neon row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_amazon_ergo_overall_v22_vals_index_v22",
+      "configuration_id": "vals_amazon_ergo_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 56.24,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Ergo 1.0 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_inkling2_small_overall_v22_vals_index_v22",
+      "configuration_id": "vals_inkling2_small_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 54.28,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Inkling 2 Small row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_inkling2_mini_overall_v22_vals_index_v22",
+      "configuration_id": "vals_inkling2_mini_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 44.03,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Inkling 2 Mini row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_deepseek_v41_flash_1017_overall_v22_vals_index_v22",
+      "configuration_id": "vals_deepseek_v41_flash_1017_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 59.66,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, DeepSeek V4.1 Flash 1017 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_kimi_k31_pro_overall_v22_vals_index_v22",
+      "configuration_id": "vals_kimi_k31_pro_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 60.88,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Kimi K3.1 Pro row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_minimax_m31_flash_overall_v22_vals_index_v22",
+      "configuration_id": "vals_minimax_m31_flash_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 51.75,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, MiniMax-M3.1-Flash row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_minimax_m4_overall_v22_vals_index_v22",
+      "configuration_id": "vals_minimax_m4_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 61.65,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, MiniMax-M4 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_vals_qwen4_max_overall_v22_vals_index_v22",
+      "configuration_id": "vals_qwen4_max_overall_v22",
+      "benchmark_id": "vals_index_v22",
+      "series_id": "series_vals_index_v22_overall",
+      "value": 61.66,
+      "unit": "%",
+      "source_id": "vals_index_v22_20261203",
+      "evaluator": "Vals AI",
+      "locator": "December 3 overall leaderboard, Qwen 4 Max row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_claude_fable52_proximus_reported_frontierswe_v2",
+      "configuration_id": "claude_fable52_proximus_reported",
+      "benchmark_id": "frontierswe_v2",
+      "series_id": "series_proximal_fable52_frontierswe_v2",
+      "value": 69.9,
+      "unit": "%",
+      "source_id": "proximal_frontierswe_v2_20261204",
+      "evaluator": "Proximal",
+      "locator": "Proximus leaderboard, Claude Fable 5.2 row, score column.",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "Proximus",
+        "task_count": 34,
+        "trials_per_task": 5,
+        "budget": "20 hours per trial",
+        "reasoning": "not reported"
+      }
+    },
+    {
+      "id": "o_gemini4_carbon_google_reported_frontierswe_v2",
+      "configuration_id": "gemini4_carbon_google_reported",
+      "benchmark_id": "frontierswe_v2",
+      "series_id": "series_gemini4_carbon_google_reported_frontierswe_v2",
+      "value": 61.2,
+      "unit": "%",
+      "source_id": "google_gemini4_november_results",
+      "evaluator": "Proximal",
+      "locator": "Carbon benchmark table, FrontierSWE 2, Carbon column.",
+      "reported_at": "2026-11-10T00:00:00Z",
+      "reporting_relationship": "quoted_result",
+      "review_state": "reviewed",
+      "setup": {
+        "methodology_source": "google_carbon_method"
+      }
+    },
+    {
+      "id": "o_amazon_ergo_amazon_reported_frontierswe_v2",
+      "configuration_id": "amazon_ergo_amazon_reported",
+      "benchmark_id": "frontierswe_v2",
+      "series_id": "series_amazon_ergo_amazon_reported_frontierswe_v2",
+      "value": 31.5,
+      "unit": "%",
+      "source_id": "amazon_ergo_launch",
+      "evaluator": "Amazon",
+      "locator": "Benchmark results, FrontierSWE v2, Ergo (ours) column.",
+      "reported_at": "2026-12-01T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {}
+    },
+    {
+      "id": "o_amazon_ergo_amazon_reported_terminal_bench_4",
+      "configuration_id": "amazon_ergo_amazon_reported",
+      "benchmark_id": "terminal_bench_4",
+      "series_id": "series_amazon_ergo_amazon_reported_terminal_bench_4",
+      "value": 46.2,
+      "unit": "%",
+      "source_id": "amazon_ergo_launch",
+      "evaluator": "Amazon",
+      "locator": "Benchmark results, Terminal-Bench 4.0, Ergo (ours) column.",
+      "reported_at": "2026-12-01T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {}
+    },
+    {
+      "id": "o_inkling2_small_tml_reported_deepswe_v11",
+      "configuration_id": "inkling2_small_tml_reported",
+      "benchmark_id": "deepswe_v11",
+      "series_id": "series_inkling2_small_tml_reported_deepswe_v11",
+      "value": 72.1,
+      "unit": "%",
+      "source_id": "tml_inkling2_small_launch",
+      "evaluator": "Thinking Machines Lab",
+      "locator": "Coding and Autoresearch table, DeepSWE v1.1, Inkling 2 Small column.",
+      "reported_at": "2026-11-05T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "mini-swe-agent v2.4.6"
+      }
+    },
+    {
+      "id": "o_inkling2_mini_tml_reported_deepswe_v11",
+      "configuration_id": "inkling2_mini_tml_reported",
+      "benchmark_id": "deepswe_v11",
+      "series_id": "series_inkling2_mini_tml_reported_deepswe_v11",
+      "value": 48.2,
+      "unit": "%",
+      "source_id": "tml_inkling2_mini_launch",
+      "evaluator": "Thinking Machines Lab",
+      "locator": "Coding and Autoresearch table, DeepSWE v1.1, Inkling 2 Mini column.",
+      "reported_at": "2026-11-20T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "mini-swe-agent v2.4.6"
+      }
+    },
+    {
+      "id": "o_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11",
+      "configuration_id": "deepseek_v41_flash_1017_deepseek_reported",
+      "benchmark_id": "deepswe_v11",
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11",
+      "value": 77.0,
+      "unit": "%",
+      "source_id": "deepseek_flash1017_card",
+      "evaluator": "DeepSeek-AI",
+      "locator": "Benchmark Results, DeepSWE v1.1, DS-V4.1-Flash-1017 column.",
+      "reported_at": "2026-10-17T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "Mini-SWE-V2"
+      }
+    },
+    {
+      "id": "o_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4",
+      "configuration_id": "deepseek_v41_flash_1017_deepseek_reported",
+      "benchmark_id": "terminal_bench_4",
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4",
+      "value": 42.3,
+      "unit": "%",
+      "source_id": "deepseek_flash1017_card",
+      "evaluator": "DeepSeek-AI",
+      "locator": "Benchmark Results, Terminal-Bench 4.0, DS-V4.1-Flash-1017 column.",
+      "reported_at": "2026-10-17T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "Claude Code"
+      }
+    },
+    {
+      "id": "o_kimi_k31_pro_kimi_reported_deepswe_v11",
+      "configuration_id": "kimi_k31_pro_kimi_reported",
+      "benchmark_id": "deepswe_v11",
+      "series_id": "series_kimi_k31_pro_kimi_reported_deepswe_v11",
+      "value": 75.5,
+      "unit": "%",
+      "source_id": "kimi_k31_card",
+      "evaluator": "Moonshot AI",
+      "locator": "Coding table, DeepSWE v1.1, Kimi K3.1 Pro column; evaluation note 5.",
+      "reported_at": "2026-11-02T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "Claude Code"
+      }
+    },
+    {
+      "id": "o_minimax_m31_flash_minimax_reported_deepswe_v11",
+      "configuration_id": "minimax_m31_flash_minimax_reported",
+      "benchmark_id": "deepswe_v11",
+      "series_id": "series_minimax_m31_flash_minimax_reported_deepswe_v11",
+      "value": 73.7,
+      "unit": "%",
+      "source_id": "minimax_m31flash_card",
+      "evaluator": "MiniMax",
+      "locator": "Benchmarks, DeepSWE v1.1, M3.1 Flash column and Evaluation Notes.",
+      "reported_at": "2026-10-19T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "mini-SWE-agent 2.4.5",
+        "context": "512K"
+      }
+    },
+    {
+      "id": "o_minimax_m31_flash_minimax_reported_terminal_bench_4",
+      "configuration_id": "minimax_m31_flash_minimax_reported",
+      "benchmark_id": "terminal_bench_4",
+      "series_id": "series_minimax_m31_flash_minimax_reported_terminal_bench_4",
+      "value": 38.1,
+      "unit": "%",
+      "source_id": "minimax_m31flash_card",
+      "evaluator": "MiniMax",
+      "locator": "Benchmarks, Terminal Bench 4.0, M3.1 Flash column and Evaluation Notes.",
+      "reported_at": "2026-10-19T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "Codex 0.149.1"
+      }
+    },
+    {
+      "id": "o_gemini4_hydrogen_google_high_terminal_bench_41_adjusted",
+      "configuration_id": "gemini4_hydrogen_google_high",
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "series_id": "series_google_hydrogen_tb41",
+      "value": 57.0,
+      "unit": "%",
+      "source_id": "google_gemini4_november_results",
+      "evaluator": "Google DeepMind",
+      "locator": "Hydrogen benchmark table, Terminal-Bench 4.1; Hydrogen methodology, Agentic Coding.",
+      "reported_at": "2026-11-12T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "mini-swe-agent vision harness",
+        "attempts_per_task": 5,
+        "reasoning": "high",
+        "methodology_source": "google_hydrogen_method"
+      }
+    },
+    {
+      "id": "o_gemini4_neon_aa_antigravity_reported_terminal_bench_41_adjusted",
+      "configuration_id": "gemini4_neon_aa_antigravity_reported",
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "series_id": "series_aa_neon_tb41_antigravity",
+      "value": 65.2,
+      "unit": "%",
+      "source_id": "google_gemini4_november_results",
+      "evaluator": "Artificial Analysis",
+      "locator": "Neon benchmark table, Terminal-Bench 4.1; Neon methodology, Agentic Coding.",
+      "reported_at": "2026-11-18T00:00:00Z",
+      "reporting_relationship": "quoted_result",
+      "review_state": "reviewed",
+      "setup": {
+        "harness": "Antigravity CLI 1.5.9",
+        "methodology_source": "google_neon_method"
+      }
     }
   ],
   "presets": [
@@ -231289,7 +232296,9 @@
         "vals_vals_multimodal_index_unversioned_as_reported",
         "vals_vals_web_search_index_unversioned_as_reported",
         "vals_vibe_code_bench_1_100_unversioned_as_reported",
-        "vibe_code_bench_reported"
+        "vibe_code_bench_reported",
+        "vals_index_v22",
+        "terminal_bench_41_adjusted"
       ],
       "id": "all_models_oct2026",
       "model_configuration_ids": [
@@ -231636,13 +232645,38 @@
         "vals_qwen38_27b_vals_profile_alibaba_qwen3_8_27b_unverified",
         "vals_qwen38_max_vals_profile_alibaba_qwen3_8_max_unverified",
         "gpt4o_traces_default",
-        "grok3_traces_default"
+        "grok3_traces_default",
+        "vals_claude_fable52_overall_v22",
+        "vals_gemini4_carbon_overall_v22",
+        "vals_gemini4_hydrogen_overall_v22",
+        "vals_gemini4_neon_overall_v22",
+        "vals_amazon_ergo_overall_v22",
+        "vals_inkling2_small_overall_v22",
+        "vals_inkling2_mini_overall_v22",
+        "vals_deepseek_v41_flash_1017_overall_v22",
+        "vals_kimi_k31_pro_overall_v22",
+        "vals_minimax_m31_flash_overall_v22",
+        "vals_minimax_m4_overall_v22",
+        "vals_qwen4_max_overall_v22",
+        "claude_fable52_proximus_reported",
+        "gemini4_carbon_google_reported",
+        "amazon_ergo_amazon_reported",
+        "inkling2_small_tml_reported",
+        "inkling2_mini_tml_reported",
+        "deepseek_v41_flash_1017_deepseek_reported",
+        "kimi_k31_pro_kimi_reported",
+        "minimax_m31_flash_minimax_reported",
+        "gemini4_hydrogen_google_high",
+        "gemini4_neon_aa_antigravity_reported",
+        "gemini_decision1_unscored",
+        "glm54_unscored",
+        "tml_d24_varloop_research_unscored"
       ],
-      "name": "All models — October 2026",
-      "reason": "Discovery and benchmarked releases, including explicitly unscored current rows and historical GPT-4. Includes all exact configurations and all curated benchmark variants, including BullshitBench V1/V2 and TRACES.",
-      "reviewed_at": "2026-10-18",
+      "name": "All models",
+      "reason": "All curated models and benchmark variants, including unscored releases when explicitly requested.",
+      "reviewed_at": "2026-12-04",
       "saturation_policy_version": null,
-      "version": "1.2.0"
+      "version": "1.3.0"
     },
     {
       "benchmark_ids": [
@@ -272400,6 +273434,147 @@
       "protocol_version": "LiveBench V2 2026-09-02",
       "comparability_status": "comparable",
       "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites."
+    },
+    {
+      "id": "series_vals_index_v22_overall",
+      "benchmark_id": "vals_index_v22",
+      "evaluator": "Vals AI",
+      "protocol": "Overall leaderboard for Vals Index version 2.2 with fixed sector weights and component benchmark versions.",
+      "comparability": "One evaluation series for Vals AI’s December 3 overall table. Model settings are as published by Vals AI.",
+      "comparability_status": "comparable",
+      "tools": null,
+      "sampling": "Overall leaderboard aggregate"
+    },
+    {
+      "id": "series_proximal_fable52_frontierswe_v2",
+      "benchmark_id": "frontierswe_v2",
+      "evaluator": "Proximal",
+      "protocol": "FrontierSWE v2 official leaderboard, Proximus, 34 tasks and a 20-hour budget per trial.",
+      "comparability": "Official series for the Proximus run; reports with a different or unassessed harness are separate.",
+      "comparability_status": "unknown",
+      "tools": "Proximus",
+      "sampling": "Mean over 5 trials per task",
+      "budget": "20 hours per trial"
+    },
+    {
+      "id": "series_gemini4_carbon_google_reported_frontierswe_v2",
+      "benchmark_id": "frontierswe_v2",
+      "evaluator": "Proximal",
+      "protocol": "Proximal public leaderboard result quoted in Google’s Carbon table.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": null,
+      "sampling": null
+    },
+    {
+      "id": "series_amazon_ergo_amazon_reported_frontierswe_v2",
+      "benchmark_id": "frontierswe_v2",
+      "evaluator": "Amazon",
+      "protocol": "Provider launch evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": null,
+      "sampling": null
+    },
+    {
+      "id": "series_amazon_ergo_amazon_reported_terminal_bench_4",
+      "benchmark_id": "terminal_bench_4",
+      "evaluator": "Amazon",
+      "protocol": "Provider launch evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": null,
+      "sampling": null
+    },
+    {
+      "id": "series_inkling2_small_tml_reported_deepswe_v11",
+      "benchmark_id": "deepswe_v11",
+      "evaluator": "Thinking Machines Lab",
+      "protocol": "Provider launch evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "mini-swe-agent v2.4.6",
+      "sampling": null
+    },
+    {
+      "id": "series_inkling2_mini_tml_reported_deepswe_v11",
+      "benchmark_id": "deepswe_v11",
+      "evaluator": "Thinking Machines Lab",
+      "protocol": "Provider launch evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "mini-swe-agent v2.4.6",
+      "sampling": null
+    },
+    {
+      "id": "series_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11",
+      "benchmark_id": "deepswe_v11",
+      "evaluator": "DeepSeek-AI",
+      "protocol": "Provider model-card evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "Mini-SWE-V2",
+      "sampling": null
+    },
+    {
+      "id": "series_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4",
+      "benchmark_id": "terminal_bench_4",
+      "evaluator": "DeepSeek-AI",
+      "protocol": "Provider model-card evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "Claude Code",
+      "sampling": null
+    },
+    {
+      "id": "series_kimi_k31_pro_kimi_reported_deepswe_v11",
+      "benchmark_id": "deepswe_v11",
+      "evaluator": "Moonshot AI",
+      "protocol": "Provider model-card evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "Claude Code",
+      "sampling": null
+    },
+    {
+      "id": "series_minimax_m31_flash_minimax_reported_deepswe_v11",
+      "benchmark_id": "deepswe_v11",
+      "evaluator": "MiniMax",
+      "protocol": "Provider model-card evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "mini-SWE-agent 2.4.5",
+      "sampling": null
+    },
+    {
+      "id": "series_minimax_m31_flash_minimax_reported_terminal_bench_4",
+      "benchmark_id": "terminal_bench_4",
+      "evaluator": "MiniMax",
+      "protocol": "Provider model-card evaluation.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "Codex 0.149.1",
+      "sampling": null
+    },
+    {
+      "id": "series_google_hydrogen_tb41",
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "evaluator": "Google DeepMind",
+      "protocol": "Google’s Hydrogen 4.1 evaluation in the vision harness.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "mini-swe-agent vision harness",
+      "sampling": "Mean reward over 5 attempts per task"
+    },
+    {
+      "id": "series_aa_neon_tb41_antigravity",
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "evaluator": "Artificial Analysis",
+      "protocol": "Artificial Analysis result quoted by Google in its Neon table.",
+      "comparability": "Source-specific protocol. Treat compatible-looking reports from other evaluators independently.",
+      "comparability_status": "unknown",
+      "tools": "Antigravity CLI 1.5.9",
+      "sampling": null
     }
   ],
   "sources": [
@@ -276222,6 +277397,238 @@
       "content_sha256": "4ed97796d9db62a5fcb7627bbfae6038422e4560cd503e148df405f990fcec4e",
       "method": "Manual review of the official model-specific pricing table; standard Singapore International input/output and implicit-cache rates.",
       "locator": "Model ID qwen3.8-max; Pricing > Singapore > Scope: International; rates USD per 1M tokens"
+    },
+    {
+      "id": "anthropic_fable52_launch",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2",
+      "publisher": "Anthropic",
+      "locator": "Availability and Claude API model ID",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-09T00:00:00Z"
+    },
+    {
+      "id": "google_carbon_launch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "title": "Gemini 4 Carbon is now available",
+      "publisher": "Google",
+      "locator": "Public developer availability",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-10T00:00:00Z"
+    },
+    {
+      "id": "google_hydrogen_launch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/",
+      "title": "Introducing Gemini 4 Hydrogen",
+      "publisher": "Google",
+      "locator": "Launch and availability",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-12T00:00:00Z"
+    },
+    {
+      "id": "google_neon_launch",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "title": "Introducing Gemini 4 Neon",
+      "publisher": "Google",
+      "locator": "Launch and November 23 availability update",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-18T00:00:00Z"
+    },
+    {
+      "id": "google_decision1_launch",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/",
+      "title": "Introducing the Gemini Decisions API",
+      "publisher": "Google",
+      "locator": "Gemini Decision 1 availability",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-11T00:00:00Z"
+    },
+    {
+      "id": "google_gemini4_november_results",
+      "url": "https://deepmind.google/models/gemini/",
+      "title": "Gemini 4 benchmark tables",
+      "publisher": "Google DeepMind",
+      "locator": "Separate results tables for Carbon, Hydrogen and Neon",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "google_hydrogen_method",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/",
+      "title": "Gemini 4 Hydrogen model evaluation",
+      "publisher": "Google DeepMind",
+      "locator": "Agentic coding methodology and Terminal-Bench 4.1 setup",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "google_neon_method",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-4-neon/",
+      "title": "Gemini 4 Neon model evaluation",
+      "publisher": "Google DeepMind",
+      "locator": "Agentic coding methodology and Terminal-Bench 4.1 original evaluator",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "amazon_ergo_launch",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "title": "Introducing Amazon Ergo",
+      "publisher": "Amazon",
+      "locator": "Launch, availability, weights, and public benchmark results",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-12-01T00:00:00Z"
+    },
+    {
+      "id": "amazon_ergo_weights",
+      "url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "title": "Amazon Ergo official model card and weights",
+      "publisher": "Amazon FMR",
+      "locator": "Model card and Amazon Ergo Open-Weights License",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "tml_inkling2_small_launch",
+      "url": "https://thinkingmachines.ai/news/inkling-2-small/",
+      "title": "Introducing Inkling 2 Small",
+      "publisher": "Thinking Machines Lab",
+      "locator": "Release, November 12 weights update, and Coding and Autoresearch table",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-05T00:00:00Z"
+    },
+    {
+      "id": "tml_inkling2_mini_launch",
+      "url": "https://thinkingmachines.ai/news/inkling-2-mini/",
+      "title": "Introducing Inkling 2 Mini",
+      "publisher": "Thinking Machines Lab",
+      "locator": "Release, weights, and Coding and Autoresearch table",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-20T00:00:00Z"
+    },
+    {
+      "id": "tml_d24_varloop_card",
+      "url": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/",
+      "title": "TML-d24-varloop-research model card",
+      "publisher": "Thinking Machines Lab",
+      "locator": "Release date, downloadable checkpoint and license",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-20T00:00:00Z"
+    },
+    {
+      "id": "deepseek_flash1017_launch",
+      "url": "https://api-docs.deepseek.com/news/news261017/",
+      "title": "DeepSeek-V4.1-Flash-1017 release",
+      "publisher": "DeepSeek-AI",
+      "locator": "API checkpoint update and release",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-10-17T00:00:00Z"
+    },
+    {
+      "id": "deepseek_flash1017_card",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "title": "DeepSeek-V4.1-Flash-1017 model card",
+      "publisher": "DeepSeek-AI",
+      "locator": "Weights and Benchmark Results; checkpoint column and evaluation notes",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "kimi_k31_release",
+      "url": "https://forum.moonshot.ai/t/kimi-k3-1-pro-has-launched-start-exploring-now/629",
+      "title": "Kimi K3.1 Pro launch announcement",
+      "publisher": "Moonshot AI",
+      "locator": "October 23 Kimi K3.1 Pro launch",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-10-23T00:00:00Z"
+    },
+    {
+      "id": "kimi_k31_card",
+      "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "title": "Kimi K3.1 Pro model card",
+      "publisher": "Moonshot AI",
+      "locator": "Weights, Coding table, and benchmark methodology notes",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "minimax_m31flash_release",
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "title": "MiniMax M3.1 Flash release",
+      "publisher": "MiniMax",
+      "locator": "M3.1 Flash release announcement",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-10-19T00:00:00Z"
+    },
+    {
+      "id": "minimax_m31flash_card",
+      "url": "https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash",
+      "title": "MiniMax M3.1 Flash model card",
+      "publisher": "MiniMax",
+      "locator": "Weights, Benchmarks table and Evaluation Notes",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "minimax_m4_launch",
+      "url": "https://www.minimax.io/blog/m4",
+      "title": "Introducing MiniMax M4",
+      "publisher": "MiniMax",
+      "locator": "Service availability and planned release of weights",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-12-04T00:00:00Z"
+    },
+    {
+      "id": "alibaba_qwen4max_launch",
+      "url": "https://qwen.ai/blog/qwen4-max",
+      "title": "Introducing Qwen4-Max",
+      "publisher": "Qwen / Alibaba Cloud",
+      "locator": "Release, availability and model identity",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-16T00:00:00Z"
+    },
+    {
+      "id": "zai_glm54_launch",
+      "url": "https://z.ai/blog/glm-5.4?lang=en",
+      "title": "Introducing GLM-5.4",
+      "publisher": "Z.ai",
+      "locator": "GLM-5.4 launch and GLM Coding Plan availability",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-11-23T00:00:00Z"
+    },
+    {
+      "id": "vals_index_v22_20261203",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "title": "Vals Index v2.2 leaderboard and methodology (December 3 snapshot)",
+      "publisher": "Vals AI",
+      "locator": "December 3 overall leaderboard, accuracy column, and December 3 version label",
+      "retrieved_at": "2026-12-04T16:14:58+00:00",
+      "published_at": "2026-12-03T00:00:00Z"
+    },
+    {
+      "id": "terminal_bench_41_release",
+      "url": "https://www.tbench.ai/news/terminal-bench-4-1",
+      "title": "Terminal-Bench 4.1 release",
+      "publisher": "Terminal-Bench authors",
+      "locator": "Version 4.1 and updated scoring",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "proximal_frontierswe_v2_20261204",
+      "url": "https://www.frontierswe.com/",
+      "title": "FrontierSWE v2 leaderboard",
+      "publisher": "Proximal",
+      "locator": "Proximus leaderboard, Claude Fable 5.2, mean score",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "google_carbon_method",
+      "url": "https://deepmind.google/models/evals-methodology/gemini-4-carbon/",
+      "title": "Gemini 4 Carbon model evaluation",
+      "publisher": "Google DeepMind",
+      "locator": "Agentic Coding; FrontierSWE 2 provenance",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
+    },
+    {
+      "id": "minimax_release_archive",
+      "url": "https://ir.minimax.io/news-events/new-releases",
+      "title": "MiniMax official releases",
+      "publisher": "MiniMax",
+      "locator": "December 4 MiniMax M4 announcement",
+      "retrieved_at": "2026-12-04T16:14:58+00:00"
     }
   ],
   "usage": [],

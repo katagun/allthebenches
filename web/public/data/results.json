@@ -11903,6 +11903,28 @@
       "value": 11.9047619047619
     },
     {
+      "benchmark_id": "frontierswe_v2",
+      "configuration_id": "amazon_ergo_amazon_reported",
+      "observation_ids": [
+        "o_amazon_ergo_amazon_reported_frontierswe_v2"
+      ],
+      "series_id": "series_amazon_ergo_amazon_reported_frontierswe_v2",
+      "state": "selected",
+      "unit": "%",
+      "value": 31.5
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "configuration_id": "amazon_ergo_amazon_reported",
+      "observation_ids": [
+        "o_amazon_ergo_amazon_reported_terminal_bench_4"
+      ],
+      "series_id": "series_amazon_ergo_amazon_reported_terminal_bench_4",
+      "state": "selected",
+      "unit": "%",
+      "value": 46.2
+    },
+    {
       "benchmark_id": "arena_hf_text_chinese_20261015",
       "configuration_id": "arena_hf_claude35_sonnet_june_unknown",
       "observation_ids": [
@@ -33815,6 +33837,17 @@
       "value": 52.6
     },
     {
+      "benchmark_id": "frontierswe_v2",
+      "configuration_id": "claude_fable52_proximus_reported",
+      "observation_ids": [
+        "o_claude_fable52_proximus_reported_frontierswe_v2"
+      ],
+      "series_id": "series_proximal_fable52_frontierswe_v2",
+      "state": "selected",
+      "unit": "%",
+      "value": 69.9
+    },
+    {
       "benchmark_id": "arc_agi_1_semi_private",
       "configuration_id": "claude_opus55_arc_high",
       "observation_ids": [
@@ -37201,6 +37234,28 @@
       "state": "selected",
       "unit": "%",
       "value": 84.9
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "deepseek_v41_flash_1017_deepseek_reported",
+      "observation_ids": [
+        "o_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11"
+      ],
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11",
+      "state": "selected",
+      "unit": "%",
+      "value": 77.0
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "configuration_id": "deepseek_v41_flash_1017_deepseek_reported",
+      "observation_ids": [
+        "o_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4"
+      ],
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4",
+      "state": "selected",
+      "unit": "%",
+      "value": 42.3
     },
     {
       "benchmark_id": "arc_agi_1_semi_private",
@@ -48222,6 +48277,39 @@
       "value": 91.9
     },
     {
+      "benchmark_id": "frontierswe_v2",
+      "configuration_id": "gemini4_carbon_google_reported",
+      "observation_ids": [
+        "o_gemini4_carbon_google_reported_frontierswe_v2"
+      ],
+      "series_id": "series_gemini4_carbon_google_reported_frontierswe_v2",
+      "state": "selected",
+      "unit": "%",
+      "value": 61.2
+    },
+    {
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "configuration_id": "gemini4_hydrogen_google_high",
+      "observation_ids": [
+        "o_gemini4_hydrogen_google_high_terminal_bench_41_adjusted"
+      ],
+      "series_id": "series_google_hydrogen_tb41",
+      "state": "selected",
+      "unit": "%",
+      "value": 57.0
+    },
+    {
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "configuration_id": "gemini4_neon_aa_antigravity_reported",
+      "observation_ids": [
+        "o_gemini4_neon_aa_antigravity_reported_terminal_bench_41_adjusted"
+      ],
+      "series_id": "series_aa_neon_tb41_antigravity",
+      "state": "selected",
+      "unit": "%",
+      "value": 65.2
+    },
+    {
       "benchmark_id": "arc_agi_1_semi_private",
       "configuration_id": "glm53_flash_arc_high",
       "observation_ids": [
@@ -56659,6 +56747,39 @@
       "value": 37.6
     },
     {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "inkling2_mini_tml_reported",
+      "observation_ids": [
+        "o_inkling2_mini_tml_reported_deepswe_v11"
+      ],
+      "series_id": "series_inkling2_mini_tml_reported_deepswe_v11",
+      "state": "selected",
+      "unit": "%",
+      "value": 48.2
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "inkling2_small_tml_reported",
+      "observation_ids": [
+        "o_inkling2_small_tml_reported_deepswe_v11"
+      ],
+      "series_id": "series_inkling2_small_tml_reported_deepswe_v11",
+      "state": "selected",
+      "unit": "%",
+      "value": 72.1
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "kimi_k31_pro_kimi_reported",
+      "observation_ids": [
+        "o_kimi_k31_pro_kimi_reported_deepswe_v11"
+      ],
+      "series_id": "series_kimi_k31_pro_kimi_reported_deepswe_v11",
+      "state": "selected",
+      "unit": "%",
+      "value": 75.5
+    },
+    {
       "benchmark_id": "arc_agi_1_semi_private",
       "configuration_id": "kimi_k3_arc_high",
       "observation_ids": [
@@ -60166,6 +60287,28 @@
       "state": "selected",
       "unit": "fraction",
       "value": 0.969048
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "minimax_m31_flash_minimax_reported",
+      "observation_ids": [
+        "o_minimax_m31_flash_minimax_reported_deepswe_v11"
+      ],
+      "series_id": "series_minimax_m31_flash_minimax_reported_deepswe_v11",
+      "state": "selected",
+      "unit": "%",
+      "value": 73.7
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "configuration_id": "minimax_m31_flash_minimax_reported",
+      "observation_ids": [
+        "o_minimax_m31_flash_minimax_reported_terminal_bench_4"
+      ],
+      "series_id": "series_minimax_m31_flash_minimax_reported_terminal_bench_4",
+      "state": "selected",
+      "unit": "%",
+      "value": 38.1
     },
     {
       "benchmark_id": "hist_mistral7b_arc_challenge_0_shot",
@@ -65844,6 +65987,17 @@
       "value": 49.55
     },
     {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_amazon_ergo_overall_v22",
+      "observation_ids": [
+        "o_vals_amazon_ergo_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 56.24
+    },
+    {
       "benchmark_id": "dsr1_gpqa_diamond",
       "configuration_id": "vals_claude_fable51_claude_fable51_unverified",
       "observation_ids": [
@@ -66194,6 +66348,17 @@
       "state": "selected",
       "unit": "%",
       "value": 90.26
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_claude_fable52_overall_v22",
+      "observation_ids": [
+        "o_vals_claude_fable52_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 70.06
     },
     {
       "benchmark_id": "meta_programbench",
@@ -66964,6 +67129,17 @@
       "state": "selected",
       "unit": "%",
       "value": 72.28
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_deepseek_v41_flash_1017_overall_v22",
+      "observation_ids": [
+        "o_vals_deepseek_v41_flash_1017_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 59.66
     },
     {
       "benchmark_id": "meta_programbench",
@@ -67822,6 +67998,39 @@
       "state": "selected",
       "unit": "%",
       "value": 91.91
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_gemini4_carbon_overall_v22",
+      "observation_ids": [
+        "o_vals_gemini4_carbon_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 68.83
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_gemini4_hydrogen_overall_v22",
+      "observation_ids": [
+        "o_vals_gemini4_hydrogen_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 67.07
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_gemini4_neon_overall_v22",
+      "observation_ids": [
+        "o_vals_gemini4_neon_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 69.23
     },
     {
       "benchmark_id": "dsr1_gpqa_diamond",
@@ -69936,6 +70145,39 @@
       "value": 86.17
     },
     {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_inkling2_mini_overall_v22",
+      "observation_ids": [
+        "o_vals_inkling2_mini_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 44.03
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_inkling2_small_overall_v22",
+      "observation_ids": [
+        "o_vals_inkling2_small_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 54.28
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_kimi_k31_pro_overall_v22",
+      "observation_ids": [
+        "o_vals_kimi_k31_pro_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 60.88
+    },
+    {
       "benchmark_id": "dsr1_gpqa_diamond",
       "configuration_id": "vals_kimi_k3_kimi_k3_unverified",
       "observation_ids": [
@@ -70286,6 +70528,28 @@
       "state": "selected",
       "unit": "%",
       "value": 84.97
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_minimax_m31_flash_overall_v22",
+      "observation_ids": [
+        "o_vals_minimax_m31_flash_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 51.75
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_minimax_m4_overall_v22",
+      "observation_ids": [
+        "o_vals_minimax_m4_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 61.65
     },
     {
       "benchmark_id": "terminal_bench_4",
@@ -71705,6 +71969,17 @@
       "state": "selected",
       "unit": "%",
       "value": 64.7
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_qwen4_max_overall_v22",
+      "observation_ids": [
+        "o_vals_qwen4_max_overall_v22_vals_index_v22"
+      ],
+      "series_id": "series_vals_index_v22_overall",
+      "state": "selected",
+      "unit": "%",
+      "value": 61.66
     }
   ],
   "observations": [
@@ -295460,6 +295735,523 @@
       "uncertainty": null,
       "unit": "index",
       "value": 0.286166
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_claude_fable52_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_claude_fable52_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Claude Fable 5.2 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 70.06
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_gemini4_carbon_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_gemini4_carbon_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Gemini 4 Carbon row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 68.83
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_gemini4_hydrogen_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_gemini4_hydrogen_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Gemini 4 Hydrogen row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 67.07
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_gemini4_neon_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_gemini4_neon_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Gemini 4 Neon row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 69.23
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_amazon_ergo_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_amazon_ergo_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Ergo 1.0 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 56.24
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_inkling2_small_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_inkling2_small_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Inkling 2 Small row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 54.28
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_inkling2_mini_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_inkling2_mini_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Inkling 2 Mini row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 44.03
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_deepseek_v41_flash_1017_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_deepseek_v41_flash_1017_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, DeepSeek V4.1 Flash 1017 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 59.66
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_kimi_k31_pro_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_kimi_k31_pro_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Kimi K3.1 Pro row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 60.88
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_minimax_m31_flash_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_minimax_m31_flash_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, MiniMax-M3.1-Flash row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 51.75
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_minimax_m4_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_minimax_m4_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, MiniMax-M4 row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 61.65
+    },
+    {
+      "benchmark_id": "vals_index_v22",
+      "configuration_id": "vals_qwen4_max_overall_v22",
+      "evaluated_at": null,
+      "evaluator": "Vals AI",
+      "id": "o_vals_qwen4_max_overall_v22_vals_index_v22",
+      "locator": "December 3 overall leaderboard, Qwen 4 Max row, Accuracy column.",
+      "reported_at": "2026-12-03T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_vals_index_v22_overall",
+      "setup": {
+        "aggregation": "v2.2 published overall sector-weighted score",
+        "reasoning": "not reported"
+      },
+      "source_id": "vals_index_v22_20261203",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 61.66
+    },
+    {
+      "benchmark_id": "frontierswe_v2",
+      "configuration_id": "claude_fable52_proximus_reported",
+      "evaluated_at": null,
+      "evaluator": "Proximal",
+      "id": "o_claude_fable52_proximus_reported_frontierswe_v2",
+      "locator": "Proximus leaderboard, Claude Fable 5.2 row, score column.",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_proximal_fable52_frontierswe_v2",
+      "setup": {
+        "budget": "20 hours per trial",
+        "harness": "Proximus",
+        "reasoning": "not reported",
+        "task_count": 34,
+        "trials_per_task": 5
+      },
+      "source_id": "proximal_frontierswe_v2_20261204",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 69.9
+    },
+    {
+      "benchmark_id": "frontierswe_v2",
+      "configuration_id": "gemini4_carbon_google_reported",
+      "evaluated_at": null,
+      "evaluator": "Proximal",
+      "id": "o_gemini4_carbon_google_reported_frontierswe_v2",
+      "locator": "Carbon benchmark table, FrontierSWE 2, Carbon column.",
+      "reported_at": "2026-11-10T00:00:00Z",
+      "reporting_relationship": "quoted_result",
+      "review_state": "reviewed",
+      "series_id": "series_gemini4_carbon_google_reported_frontierswe_v2",
+      "setup": {
+        "methodology_source": "google_carbon_method"
+      },
+      "source_id": "google_gemini4_november_results",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 61.2
+    },
+    {
+      "benchmark_id": "frontierswe_v2",
+      "configuration_id": "amazon_ergo_amazon_reported",
+      "evaluated_at": null,
+      "evaluator": "Amazon",
+      "id": "o_amazon_ergo_amazon_reported_frontierswe_v2",
+      "locator": "Benchmark results, FrontierSWE v2, Ergo (ours) column.",
+      "reported_at": "2026-12-01T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_amazon_ergo_amazon_reported_frontierswe_v2",
+      "setup": {},
+      "source_id": "amazon_ergo_launch",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 31.5
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "configuration_id": "amazon_ergo_amazon_reported",
+      "evaluated_at": null,
+      "evaluator": "Amazon",
+      "id": "o_amazon_ergo_amazon_reported_terminal_bench_4",
+      "locator": "Benchmark results, Terminal-Bench 4.0, Ergo (ours) column.",
+      "reported_at": "2026-12-01T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_amazon_ergo_amazon_reported_terminal_bench_4",
+      "setup": {},
+      "source_id": "amazon_ergo_launch",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 46.2
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "inkling2_small_tml_reported",
+      "evaluated_at": null,
+      "evaluator": "Thinking Machines Lab",
+      "id": "o_inkling2_small_tml_reported_deepswe_v11",
+      "locator": "Coding and Autoresearch table, DeepSWE v1.1, Inkling 2 Small column.",
+      "reported_at": "2026-11-05T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_inkling2_small_tml_reported_deepswe_v11",
+      "setup": {
+        "harness": "mini-swe-agent v2.4.6"
+      },
+      "source_id": "tml_inkling2_small_launch",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 72.1
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "inkling2_mini_tml_reported",
+      "evaluated_at": null,
+      "evaluator": "Thinking Machines Lab",
+      "id": "o_inkling2_mini_tml_reported_deepswe_v11",
+      "locator": "Coding and Autoresearch table, DeepSWE v1.1, Inkling 2 Mini column.",
+      "reported_at": "2026-11-20T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_inkling2_mini_tml_reported_deepswe_v11",
+      "setup": {
+        "harness": "mini-swe-agent v2.4.6"
+      },
+      "source_id": "tml_inkling2_mini_launch",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 48.2
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "deepseek_v41_flash_1017_deepseek_reported",
+      "evaluated_at": null,
+      "evaluator": "DeepSeek-AI",
+      "id": "o_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11",
+      "locator": "Benchmark Results, DeepSWE v1.1, DS-V4.1-Flash-1017 column.",
+      "reported_at": "2026-10-17T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_deepswe_v11",
+      "setup": {
+        "harness": "Mini-SWE-V2"
+      },
+      "source_id": "deepseek_flash1017_card",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 77.0
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "configuration_id": "deepseek_v41_flash_1017_deepseek_reported",
+      "evaluated_at": null,
+      "evaluator": "DeepSeek-AI",
+      "id": "o_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4",
+      "locator": "Benchmark Results, Terminal-Bench 4.0, DS-V4.1-Flash-1017 column.",
+      "reported_at": "2026-10-17T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_deepseek_v41_flash_1017_deepseek_reported_terminal_bench_4",
+      "setup": {
+        "harness": "Claude Code"
+      },
+      "source_id": "deepseek_flash1017_card",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 42.3
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "kimi_k31_pro_kimi_reported",
+      "evaluated_at": null,
+      "evaluator": "Moonshot AI",
+      "id": "o_kimi_k31_pro_kimi_reported_deepswe_v11",
+      "locator": "Coding table, DeepSWE v1.1, Kimi K3.1 Pro column; evaluation note 5.",
+      "reported_at": "2026-11-02T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_kimi_k31_pro_kimi_reported_deepswe_v11",
+      "setup": {
+        "harness": "Claude Code"
+      },
+      "source_id": "kimi_k31_card",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 75.5
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "minimax_m31_flash_minimax_reported",
+      "evaluated_at": null,
+      "evaluator": "MiniMax",
+      "id": "o_minimax_m31_flash_minimax_reported_deepswe_v11",
+      "locator": "Benchmarks, DeepSWE v1.1, M3.1 Flash column and Evaluation Notes.",
+      "reported_at": "2026-10-19T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_minimax_m31_flash_minimax_reported_deepswe_v11",
+      "setup": {
+        "context": "512K",
+        "harness": "mini-SWE-agent 2.4.5"
+      },
+      "source_id": "minimax_m31flash_card",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 73.7
+    },
+    {
+      "benchmark_id": "terminal_bench_4",
+      "configuration_id": "minimax_m31_flash_minimax_reported",
+      "evaluated_at": null,
+      "evaluator": "MiniMax",
+      "id": "o_minimax_m31_flash_minimax_reported_terminal_bench_4",
+      "locator": "Benchmarks, Terminal Bench 4.0, M3.1 Flash column and Evaluation Notes.",
+      "reported_at": "2026-10-19T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_minimax_m31_flash_minimax_reported_terminal_bench_4",
+      "setup": {
+        "harness": "Codex 0.149.1"
+      },
+      "source_id": "minimax_m31flash_card",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 38.1
+    },
+    {
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "configuration_id": "gemini4_hydrogen_google_high",
+      "evaluated_at": null,
+      "evaluator": "Google DeepMind",
+      "id": "o_gemini4_hydrogen_google_high_terminal_bench_41_adjusted",
+      "locator": "Hydrogen benchmark table, Terminal-Bench 4.1; Hydrogen methodology, Agentic Coding.",
+      "reported_at": "2026-11-12T00:00:00Z",
+      "reporting_relationship": "self_report",
+      "review_state": "reviewed",
+      "series_id": "series_google_hydrogen_tb41",
+      "setup": {
+        "attempts_per_task": 5,
+        "harness": "mini-swe-agent vision harness",
+        "methodology_source": "google_hydrogen_method",
+        "reasoning": "high"
+      },
+      "source_id": "google_gemini4_november_results",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 57.0
+    },
+    {
+      "benchmark_id": "terminal_bench_41_adjusted",
+      "configuration_id": "gemini4_neon_aa_antigravity_reported",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_gemini4_neon_aa_antigravity_reported_terminal_bench_41_adjusted",
+      "locator": "Neon benchmark table, Terminal-Bench 4.1; Neon methodology, Agentic Coding.",
+      "reported_at": "2026-11-18T00:00:00Z",
+      "reporting_relationship": "quoted_result",
+      "review_state": "reviewed",
+      "series_id": "series_aa_neon_tb41_antigravity",
+      "setup": {
+        "harness": "Antigravity CLI 1.5.9",
+        "methodology_source": "google_neon_method"
+      },
+      "source_id": "google_gemini4_november_results",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 65.2
     }
   ],
   "schema_version": "1.0.0"

@@ -359,6 +359,15 @@ export function exactScore(data: AppData, row: DisplayRow, benchmarkId: string, 
   if (cell.unit !== unit) return null;
   return singleReportedValue(row, benchmarkId);
 }
+/** A reviewed report can be highlighted only against peers in its declared comparable series. */
+export function comparableScoreSeries(data: AppData, row: DisplayRow, benchmarkId: string) {
+  const indexes = selectorIndexes(data);
+  const cell = row.observations.get(benchmarkId);
+  const report = cell?.observation_ids.length === 1 ? indexes.observationsById.get(cell.observation_ids[0]) : undefined;
+  if (report?.review_state !== 'reviewed' || report.configuration_id !== row.configuration.id || report.benchmark_id !== benchmarkId || !report.series_id) return undefined;
+  const series = indexes.seriesById.get(report.series_id);
+  return series?.benchmark_id === benchmarkId && isComparable(series.comparability_status) ? series : undefined;
+}
 /** Compact configuration label shared by the desktop badge and portrait cards. */
 export function shortReasoning(row: DisplayRow): string {
   const label = row.configuration.reasoning_label;
@@ -372,26 +381,16 @@ export function numericScoreCount(row: DisplayRow, benchmarkIds?: readonly strin
 }
 export function categoryLabels(benchmarks: AppData['catalog']['benchmarks']): string[] { return [...new Set(benchmarks.map(b => b.category))]; }
 
-/** Exact benchmark only; alternative setups remain explicitly labeled. */
-export function otherConfigurationResults(data: AppData, row: DisplayRow, benchmarkId: string): string[] {
+/** Evidence attached to sibling configurations of this release for this exact benchmark. */
+export function alternateSetupReports(data: AppData, configurationId: string, benchmarkId: string) {
   const index = selectorIndexes(data);
-  return list(index.configurationsByModel.get(row.model.id)).filter(configuration => {
-    if (configuration.id === row.configuration.id) return false;
-    return !!index.cellsByConfiguration.get(configuration.id)?.get(benchmarkId)?.observation_ids.length;
-  }).map(configuration => configuration.id);
-}
-
-/** Evidence-only summary of alternative setups; never used for ranking or cell display. */
-export function otherConfigurationScores(data: AppData, row: DisplayRow, benchmarkId: string): number[] {
-  const ids = otherConfigurationResults(data, row, benchmarkId);
-  const index = selectorIndexes(data);
-  const unit = selectorIndexes(data).benchmarkUnits.get(benchmarkId);
-  return [...new Set(ids.flatMap(id => {
-    const cell = index.cellsByConfiguration.get(id)?.get(benchmarkId);
-    return cell ? [cell] : [];
-  }).filter(cell => cell.unit === unit && cell.state !== 'disputed'
-    && cell.observation_ids.length === 1 && cell.value !== null && Number.isFinite(cell.value))
-    .map(cell => cell.value!))].sort((a, b) => a - b);
+  const current = index.configurationsById.get(configurationId);
+  if (!current) return [];
+  return list(index.configurationsByModel.get(current.model_id)).flatMap(configuration => {
+    if (configuration.id === configurationId) return [];
+    const cell = index.cellsByConfiguration.get(configuration.id)?.get(benchmarkId);
+    return cell?.observation_ids.length ? [{ configuration, cell }] : [];
+  });
 }
 
 /** Summarize only the published reports attached to this exact cell, in its benchmark unit. */

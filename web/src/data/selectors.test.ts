@@ -1,7 +1,7 @@
 import { queryRows } from './rowQuery';
-import { displayedScoreRanges } from './heatmap';
+import { benchmarkScoreSummary } from './heatmap';
 import { describe, expect, it } from 'vitest';
-import { benchmarkMatchesOutsideView, benchmarkSearchForView, otherConfigurationScores, exactScore, reportedCellScores, hasResultOnBenchmarks, numericScoreCount, orderColumnsByModelCoverage, rowsForView } from './selectors';
+import { benchmarkMatchesOutsideView, benchmarkSearchForView, alternateSetupReports, exactScore, reportedCellScores, hasResultOnBenchmarks, numericScoreCount, orderColumnsByModelCoverage, rowsForView } from './selectors';
 import type { AppData } from './snapshots';
 import { DEFAULT_VIEW } from '../state/viewState';
 
@@ -213,21 +213,21 @@ describe('outside-view benchmark matches', () => {
   });
 });
 
-describe('alternate setup numeric previews', () => {
-  it('shows a sorted range including zero for the exact benchmark, without changing the selected row', () => {
+describe('alternate setup evidence', () => {
+  it('finds siblings for the exact benchmark, leaving the selected configuration unchanged', () => {
     const data = dataset({ c1: { b1: 90 }, c2: { b2: 42 }, c3: { b2: 0 }, c4: { b2: 42 } });
+    data.catalog.configurations[3].model_id = 'other-model';
     const row = rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0];
-    expect(otherConfigurationScores(data, row, 'b2')).toEqual([0, 42]);
+    expect(alternateSetupReports(data, row.id, 'b2').map(report => report.configuration.id)).toEqual(['c2', 'c3']);
     expect(row.observations.has('b2')).toBe(false);
-    expect(otherConfigurationScores(data, row, 'b1')).toEqual([]);
+    expect(alternateSetupReports(data, row.id, 'b1')).toEqual([]);
   });
-  it('excludes disputed, multiple-report and incompatible-unit results', () => {
+  it('finds disputed, multiple and incompatible-unit reports as evidence', () => {
     const data = dataset({ c1: { b1: 90 }, c2: { b2: 42 }, c3: { b2: 15 }, c4: { b2: 3 } });
     data.results.cells[1].state = 'disputed';
     data.results.cells[2].observation_ids.push('conflicting-report');
     data.results.cells[3].unit = 'rating';
-    const row = rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0];
-    expect(otherConfigurationScores(data, row, 'b2')).toEqual([]);
+    expect(alternateSetupReports(data, 'c1', 'b2').map(report => report.configuration.id)).toEqual(['c2', 'c3', 'c4']);
   });
 });
 
@@ -313,17 +313,44 @@ describe('shared score policy across sorting, filters, and heat scales', () => {
     const rows = queryRows(data, view, new Set(['model']));
     expect(rows[0].id).toBe('c2');
     expect(rows.filter(row => exactScore(data, row, 'b1') === null).map(row => row.id).sort()).toEqual(['c1', 'c3']);
-    expect(displayedScoreRanges(data, rows, ['b1']).get('b1')).toEqual({ min: 20, max: 20 });
+    expect(benchmarkScoreSummary(data, rows, 'b1', [])).toEqual({ scored: 1, ranges: new Map() });
     expect(rowsForView(data, { ...view, filters: { ...view.filters, scoreConditions: [{ benchmarkId: 'b1', operator: '>=', value: 50 }] } }, new Set(['model']))).toEqual([]);
+  });
+  it('counts all eligible numbers but groups only reviewed scores within the same comparable series and variant', () => {
+    const data = dataset({ c1: { b1: 0 }, c2: { b1: 20 }, c3: { b1: 99 }, c4: { b1: 75 }, c5: { b1: 80 }, c6: { b1: 85 }, c7: { b1: 90 } });
+    data.details.series = [
+      { id: 'shared', benchmark_id: 'b1', comparability_status: 'comparable' },
+      { id: 'separate', benchmark_id: 'b1', comparability_status: 'comparable' },
+      { id: 'heterogeneous', benchmark_id: 'b1', comparability_status: 'heterogeneous' },
+      { id: 'wrong-variant', benchmark_id: 'b2', comparability_status: 'comparable' },
+    ];
+    const seriesIds = ['shared', 'shared', 'separate', 'heterogeneous', 'wrong-variant', 'shared', 'shared'];
+    data.details.observations = data.results.cells.map((cell, index) => ({
+      id: cell.observation_ids[0], configuration_id: cell.configuration_id, benchmark_id: cell.benchmark_id,
+      value: cell.value!, unit: '%', reporting_relationship: 'self_report', series_id: seriesIds[index],
+      review_state: index === 5 ? 'candidate' : 'reviewed',
+    }));
+    data.results.cells[6].unit = 'rating';
+    const rows = queryRows(data, structuredClone(DEFAULT_VIEW), new Set(['model']));
+    const summary = benchmarkScoreSummary(data, rows, 'b1', []);
+    expect(summary.scored).toBe(6);
+    expect([...summary.ranges]).toEqual([
+      ['shared', { count: 2, min: 0, max: 20 }],
+      ['separate', { count: 1, min: 99, max: 99 }],
+    ]);
   });
   it('excludes saturation-hidden scores from sorting, thresholds, and winner scales', () => {
     const data = dataset({ c1: { b1: 99 }, c2: { b1: 0 } });
-    data.details.observations = [99, 0].map((value, index) => ({ id: `o-c${index + 1}-b1`, configuration_id: `c${index + 1}`, benchmark_id: 'b1', value, unit: '%', reporting_relationship: 'self_report', series_id: `s${index}` }));
+    data.details.series = ['s0', 's1'].map(id => ({ id, benchmark_id: 'b1', comparability_status: 'comparable' }));
+    data.details.observations = [99, 0].map((value, index) => ({ id: `o-c${index + 1}-b1`, configuration_id: `c${index + 1}`, benchmark_id: 'b1', value, unit: '%', reporting_relationship: 'self_report', series_id: `s${index}`, review_state: 'reviewed' }));
     data.catalog.saturation = [{ benchmark_id: 'b1', series_id: 's1', state: 'not_saturated' } as never];
     const view = { ...structuredClone(DEFAULT_VIEW), filters: { ...DEFAULT_VIEW.filters, saturationStates: ['not_saturated'] }, sort: { id: 'b1', direction: 'desc' as const } };
     const rows = queryRows(data, view, new Set(['model']));
     expect(rows.map(row => row.id)).toEqual(['c2', 'c1']);
-    expect(displayedScoreRanges(data, rows, ['b1'], view.filters.saturationStates).get('b1')).toEqual({ min: 0, max: 0 });
+    expect(benchmarkScoreSummary(data, rows, 'b1', view.filters.saturationStates)).toEqual({
+      scored: 1,
+      ranges: new Map([['s1', { count: 1, min: 0, max: 0 }]]),
+    });
     expect(rowsForView(data, { ...view, filters: { ...view.filters, scoreConditions: [{ benchmarkId: 'b1', operator: '>', value: 0 }] } }, new Set(['model']))).toEqual([]);
   });
 });

@@ -26,7 +26,7 @@ for (const width of [320, 390, 844]) {
     await page.getByRole('button', { name: 'Hide prices', exact: true }).click();
     await expect(price).toHaveCount(0);
     await expect(page.locator('.portrait-model-score .score-button').first()).toBeVisible();
-    await expect(page.locator('.portrait-model-score').filter({ hasText: 'Other setups' })).toHaveCount(0);
+    await expect(page.locator('.portrait-model-score [data-other-setups]')).toHaveCount(0);
   });
 }
 

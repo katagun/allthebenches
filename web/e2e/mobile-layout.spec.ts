@@ -1,7 +1,8 @@
 import { test, expect, type Page } from '@playwright/test';
+import { octoberFrontierUrl } from './fixtures/frontier';
 
-async function ready(page: Page, matrix = true) {
-  await page.goto('./');
+async function ready(page: Page, matrix = true, url = './') {
+  await page.goto(url);
   if (page.viewportSize()!.width <= 1100) {
     await expect(page.locator('.portrait-model-card').first()).toBeVisible();
     if (matrix) await showMatrix(page);
@@ -440,9 +441,9 @@ test('portrait cards switch benchmarks and keep evidence, model details, selecti
   await page.getByRole('button', { name: 'Close' }).click();
 
   const selectedModel = page.locator('.portrait-model-card .model-link').first();
-  const modelName = (await selectedModel.innerText()).trim();
+  const modelName = (await selectedModel.locator('.model-name').innerText()).trim();
   await selectedModel.click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(modelName);
+  await expect(page.getByRole('heading', { level: 1, name: modelName, exact: true })).toBeVisible();
   await page.locator('.entity-back').click();
   await expect(page.locator('.portrait-comparison')).toBeVisible();
   await options(page);
@@ -534,7 +535,7 @@ test('Mistral missing cells link to other setups without substituting their scor
 
 test('benchmark coverage and comparable-series winners follow the visible model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
-  await ready(page);
+  await ready(page, true, octoberFrontierUrl);
   const vals = page.locator('tbody tr').filter({ has: page.getByRole('link', { name: 'Vals Index', exact: true }) });
   await expect(vals.locator('.benchmark-coverage')).toHaveText('1 of 13 scored');
   await expect(vals.getByRole('button', { name: /Gemini 4 Argon, Vals Index: 68.9/ })).toBeVisible();
@@ -558,7 +559,7 @@ test('benchmark coverage and comparable-series winners follow the visible model 
 
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
-  await ready(page);
+  await ready(page, true, octoberFrontierUrl);
   const filter = page.getByRole('checkbox', { name: '2+ comparable scores', exact: true });
   const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
   const benchmarks = table.locator('tbody .benchmark-detail-link');

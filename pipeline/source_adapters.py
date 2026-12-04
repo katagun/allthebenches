@@ -66,6 +66,17 @@ class Tables(HTMLParser):
             self.table = None
 
 
+def _vals_table_contract(slug: str, headers: list[str]) -> list[str]:
+    """Allow reviewed presentation changes without changing score or protocol identity."""
+    auxiliary = {"Input / Output Cost", "Input / Output Tokens", "Tokens / Test"}
+    aliases = {"Duration / Test": "Duration"}
+    if slug == "sage":
+        aliases["Total Cost"] = "Cost In / Out"
+    if slug == "voice-code-bench":
+        aliases["TSR"] = "TSR ↑"
+    return [aliases.get(header, header) for header in headers if header not in auxiliary]
+
+
 def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dict]:
     from pipeline.vals_import import build_expansion
 
@@ -76,10 +87,8 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
     decisions = []
     # Only explicitly reviewed protocol fields distinguish repeated model entries.
     # Price, duration, rank and scores are measurements, never identity keys.
-    protocol_fields = {"web_search": ("Search Tool",)}
-
     def identity(slug, label, href, cells):
-        return (slug, label, href, *(cells.get(field) for field in protocol_fields.get(slug, ())))
+        return (slug, label, href, cells.get("Harness"), cells.get("Search Tool"))
 
     contracts = {}
     for row in baseline["rows"]:
@@ -89,28 +98,35 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
         raw = archive.fetch(page["url"]).read_bytes()
         parser = Tables()
         parser.feed(raw.decode("utf-8"))
-        expected = page["table_headers"]
-        matches = [table for table in parser.tables if table and table[0]["cells"] == expected]
+        slug = page["slug"]
+        expected = _vals_table_contract(slug, page["table_headers"])
+        matches = [table for table in parser.tables if table
+                   and _vals_table_contract(slug, table[0]["cells"]) == expected]
         if len(matches) != 1:
             raise ValueError(f"Vals table contract drift at {page['url']}: expected one table with {expected}")
+        headers = matches[0][0]["cells"]
+        if len(headers) != len(set(headers)):
+            raise ValueError(f"Duplicate Vals table headers: {page['url']}")
+        page["table_headers"] = headers
         page["sha256"] = hashlib.sha256(raw).hexdigest()
         page["bytes"] = len(raw)
         rows = matches[0][1:]
         if not rows:
             raise ValueError(f"Empty Vals leaderboard: {page['url']}")
         identity_counts = Counter(
-            identity(page["slug"], r["cells"][expected.index("Model")], r["hrefs"][0],
-                     dict(zip(expected, r["cells"], strict=True)))
-            for r in rows if len(r["cells"]) == len(expected) and len(set(r["hrefs"])) == 1
+            identity(slug, r["cells"][headers.index("Model")], r["hrefs"][0],
+                     dict(zip(headers, r["cells"], strict=True)))
+            for r in rows if len(r["cells"]) == len(headers) and len(set(r["hrefs"])) == 1
         )
         for position, row in enumerate(rows, 1):
             cells = row["cells"]
             decision = {"page": page["slug"], "row": position, "cells": cells}
-            if len(cells) != len(expected) or len(set(row["hrefs"])) > 1:
+            if len(cells) != len(headers) or len(set(row["hrefs"])) > 1:
                 raise ValueError(f"Vals row shape drift: {page['slug']} row {position}")
-            label = cells[expected.index("Model")]
+            fields = dict(zip(headers, cells, strict=True))
+            label = fields["Model"]
             href = row["hrefs"][0] if row["hrefs"] else ""
-            key = identity(page["slug"], label, href, dict(zip(expected, cells, strict=True)))
+            key = identity(slug, label, href, fields)
             if identity_counts[key] > 1 or len(contracts.get(key, [])) > 1:
                 decisions.append({**decision, "status": "unresolved_duplicate_identity"})
                 continue
@@ -119,7 +135,10 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
                 decisions.append({**decision, "status": "unresolved_identity"})
                 continue
             template = templates[0]
-            score = cells[expected.index(template["score_header"])].strip()
+            score_header = template["score_header"]
+            if score_header == "TSR ↑" and slug == "voice-code-bench" and "TSR" in fields:
+                score_header = "TSR"
+            score = fields[score_header].strip()
             pattern = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)" + ("%" if template["unit"] == "%" else "")
             if re.fullmatch(pattern, score) is None:
                 decisions.append({**decision, "status": "excluded_unreviewed_score_format"})
@@ -128,10 +147,9 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
             if not math.isfinite(value) or (template["unit"] == "%" and not 0 <= value <= 100):
                 raise ValueError(f"Invalid Vals score: {score}")
             item = deepcopy(template)
-            item.update(value=value, raw_score=score, rank=cells[expected.index("Rank")],
+            item.update(value=value, raw_score=score, rank=fields["Rank"],
                         rank_population=len(rows), cells=cells,
-                        protocol_cells={k: v for k, v in zip(expected, cells, strict=True)
-                                        if k not in {"Rank", "Model", template["score_header"]}},
+                        protocol_cells={k: v for k, v in fields.items() if k not in {"Rank", "Model", score_header}},
                         locator=f"table row {position}; model link {href}; exact displayed score {score}")
             snapshot["rows"].append(item)
             decisions.append({**decision, "status": "candidate_import", "observation_id": item["observation_id"]})
@@ -142,6 +160,7 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
         if source["id"] in profiles:
             source["retrieved_at"] = baseline.get("retrieved_at")
     return fragment, {"source": "Vals", "retrieved_at": retrieved_at, "decisions": decisions,
+                      "table_headers": {page["slug"]: page["table_headers"] for page in snapshot["pages"]},
                       "counts": {"rows_seen": len(decisions), "candidate_observations": len(snapshot["rows"])},
                       "scope": "Reviewed pages and exact page/model/link contracts only; new identities require review."}
 
@@ -159,18 +178,8 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
         if any(dataset.get(key) != aa._CANONICAL.get(key) for key in ("models", "configurations", "benchmarks")):
             raise ValueError("AA adapter requires the current canonical dataset; custom identity contracts need review")
         raw = archive.fetch("https://artificialanalysis.ai/models/mistral-large-4").read_bytes()
-        try:
-            payload = aa._load_payload(raw)
-        except ValueError:
-            chunks = []
-            for encoded in re.findall(r"self\.__next_f\.push\((\[.*?\])\)</script>", raw.decode("utf-8"), re.S):
-                chunk = json.loads(encoded)
-                if len(chunk) == 2 and chunk[0] == 1 and isinstance(chunk[1], str):
-                    chunks.append(chunk[1])
-            if not chunks:
-                raise ValueError("AA HTML has no recognized Next.js flight chunks") from None
-            payload = aa.extract_flight_payload("".join(chunks).encode())
-        fragment = aa.build_fragment(payload, raw, retrieved_at)
+        payload, model_array = aa.load_payload(raw)
+        fragment = aa.build_fragment(payload, raw, retrieved_at, model_array=model_array)
         models = aa._load_models(payload)
         decisions = []
         for row in models:
@@ -178,9 +187,9 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
             config = aa._resolve_configuration(row, model)[0] if model else None
             decisions.append({"source_model": row.get("slug"), "model_id": model,
                               "status": "mapped" if config else "unresolved_identity_or_configuration"})
-        return fragment, {"source": "Artificial Analysis", "decisions": decisions,
+        return fragment, {"source": "Artificial Analysis", "decisions": decisions, "source_array": model_array,
                           "counts": {"source_models": len(models), "candidate_observations": len(fragment["observations"])},
-                          "scope": "Reviewed FIELD_MAP metrics only; estimated intelligence indices excluded. Embedded metrics outside that contract are not imported."}
+                          "scope": "Reviewed metrics from public model records. The initialModels layout covers only the chart's initial selection and does not establish an Intelligence Index version."}
     if source == "arena":
         from pipeline import arena_import as arena
         info = json.loads(archive.fetch(f"https://huggingface.co/api/datasets/{arena.DATASET}").read_text())
@@ -212,23 +221,31 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
         return fragment, coverage
     if source == "livebench":
         from pipeline import livebench_import as lb
-        homepage = archive.fetch("https://livebench.ai/").read_text()
-        discovered_assets = re.findall(r'(?:src=["\'])([^"\']*static/js/main\.[^"\']+\.js)', homepage)
-        pinned_asset = urlparse(lb.FRONTEND_URL).path
-        changed_assets = [asset for asset in discovered_assets if urlparse(urljoin("https://livebench.ai/", asset)).path != pinned_asset]
-        paths = [archive.fetch(url) for url in (lb.V1_URL, lb.V2_URL, lb.V1_CATEGORIES_URL,
-                                               lb.V2_CATEGORIES_URL, lb.V2_BREAKDOWN_URL)]
-        js_path = archive.fetch(lb.FRONTEND_URL)
+        home_url = "https://livebench.ai/"
+        homepage = archive.fetch(home_url).read_text()
+        discovered_assets = re.findall(r'''\bsrc=["']([^"']*static/js/main\.[a-f0-9]+\.js)["']''', homepage)
+        if len(discovered_assets) != 1:
+            raise ValueError("LiveBench homepage must identify one frontend bundle")
+        frontend_url = urljoin(home_url, discovered_assets[0])
+        frontend = urlparse(frontend_url)
+        if frontend.scheme != "https" or frontend.netloc != "livebench.ai" or not re.fullmatch(
+            r"/static/js/main\.[a-f0-9]+\.js", frontend.path
+        ):
+            raise ValueError("LiveBench homepage references an unexpected frontend bundle")
+        v2_urls = lb.V2_ARCHIVE_URLS if frontend_url == lb.FRONTEND_URL else lb.V2_RELEASE_URLS
+        v2_table, v2_categories, v2_breakdown = v2_urls
+        paths = [archive.fetch(url) for url in (lb.V1_URL, v2_table, lb.V1_CATEGORIES_URL, v2_categories, v2_breakdown)]
+        js_path = archive.fetch(frontend_url)
         metadata = lb.extract_frontend_models(js_path.read_text())
         if not metadata:
             raise ValueError("LiveBench frontend model metadata was empty")
         archive.work.mkdir(parents=True, exist_ok=True)
         config = archive.work / "livebench-frontend-config.json"
-        config.write_text(json.dumps({"v2_models": metadata, "source_url": lb.FRONTEND_URL,
+        config.write_text(json.dumps({"v2_models": metadata, "source_url": frontend_url,
                                       "frontend_sha256": hashlib.sha256(js_path.read_bytes()).hexdigest()}, sort_keys=True))
-        fragment, coverage = lb.build(dataset, *paths, config, retrieved_at=retrieved_at)
-        coverage["scope"] = "Pinned reviewed v1/v2 release keys and frontend asset; new releases require contract review."
+        fragment, coverage = lb.build(dataset, *paths, config, retrieved_at=retrieved_at, v2_urls=v2_urls)
+        coverage["scope"] = "Reviewed v1/v2 releases and live frontend metadata; new releases require contract review."
         coverage["discovered_frontend_assets"] = discovered_assets
-        coverage["release_discovery_required"] = bool(changed_assets) or not discovered_assets
+        coverage["release_discovery_required"] = frontend_url != lb.FRONTEND_URL
         return fragment, coverage
     raise ValueError(f"Unknown source adapter: {source}")

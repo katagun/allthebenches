@@ -350,10 +350,11 @@ function App() {
 
 function ScoreButton({ data, row, benchmark, filters, onOpen, summary, showAlternateSetups = true }: { showAlternateSetups?: boolean; summary?: BenchmarkScoreSummary; data: AppData; row: DisplayRow; benchmark: BenchmarkVariant; filters: ViewState['filters']; onOpen: () => void }) {
   const { saturationStates } = filters;
-  const published = row.observations.get(benchmark.id);
-  const cell = cellForSaturation(data, published, saturationStates);
-  const excludedBySaturation = !!published && !cell;
-  const missing = cell ? undefined : data.catalog.missing_cells.find(x => x.configuration_id === row.configuration.id && x.benchmark_id === benchmark.id);
+  const reports = row.observations.get(benchmark.id);
+  const cell = cellForSaturation(data, reports, saturationStates);
+  const excludedBySaturation = !!reports && !cell;
+  const excludedByEvidence = !reports && !!comparisonCell(data, row.configuration.id, benchmark.id);
+  const missing = cell || excludedByEvidence ? undefined : data.catalog.missing_cells.find(x => x.configuration_id === row.configuration.id && x.benchmark_id === benchmark.id);
   const multipleSeries = cell?.state === 'multiple_series';
   const multipleReports = !!cell && !multipleSeries && cell.observation_ids.length > 1;
   const value = exactScore(data, row, benchmark.id, saturationStates);
@@ -367,6 +368,7 @@ function ScoreButton({ data, row, benchmark, filters, onOpen, summary, showAlter
   const percentSuffix = ['%', 'percent'].includes(benchmark.unit) ? '%' : '';
   const label = excludedBySaturation ? 'Outside the selected saturation state'
     : hasAlternates ? 'No score for this setup. View reports from other setups'
+    : excludedByEvidence ? 'No reports match the evidence filters'
     : !cell ? missing?.reason?.replaceAll('_', ' ') ?? 'No reported result'
     : cell.state === 'disputed' ? 'Disputed result'
     : multipleSeries ? 'Multiple evaluation series'
@@ -538,6 +540,7 @@ function downloadCsv(data: FullAppData, rows: DisplayRow[], benchmarks: Benchmar
   const selected = rows.filter(r => !view.compare || view.selectedConfigurationIds.includes(r.configuration.id));
   for (const row of selected) for (const benchmark of benchmarks) {
     const cell = cellForSaturation(data, row.observations.get(benchmark.id), view.filters.saturationStates);
+    const wasFiltered = !cell && !!comparisonCell(data, row.configuration.id, benchmark.id);
     const missing = data.catalog.missing_cells.find(m => m.configuration_id === row.configuration.id && m.benchmark_id === benchmark.id);
     const reports = cell?.observation_ids.flatMap(id => {
       const observation = data.details.observations.find(o => o.id === id);
@@ -545,10 +548,11 @@ function downloadCsv(data: FullAppData, rows: DisplayRow[], benchmarks: Benchmar
     });
     const observations = reports?.length ? reports : [undefined];
     const comparisonValue = exactScore(data, row, benchmark.id, view.filters.saturationStates);
+    const missingReason = cell ? '' : wasFiltered ? 'excluded by active filters' : missing?.reason ?? 'not reported in this snapshot';
     for (const observation of observations) {
       const source = observation ? data.details.sources.find(s => s.id === observation.source_id) : undefined; const series = observation ? data.details.series.find(s => s.id === observation.series_id) : undefined;
       const routePrice = row.prices[0]; const route = routePrice ? row.routes.find(r => r.id === routePrice.route_id) : undefined; const usage = row.usage[0];
-      const record: Record<string, string> = { model_id: row.model.id, model: row.model.name, lab: row.lab.name, release_date: row.model.release_date ?? '', configuration_id: row.configuration.id, reasoning_label: row.configuration.reasoning_label ?? 'unknown', benchmark_id: benchmark.id, benchmark: cleanBenchmarkName(benchmark), version: displayVersion(benchmark.version), category: benchmark.category, value: observation ? String(observation.value) : cell?.value == null ? '' : String(cell.value), unit: observation?.unit ?? cell?.unit ?? benchmark.unit, comparison_value: comparisonValue?.toString() ?? '', comparison_eligible: String(comparisonValue !== null), cell_state: cell?.state ?? 'missing', missing_reason: missing?.reason ?? (cell ? '' : 'not reported in this snapshot'), observation_id: observation?.id ?? '', source_id: observation?.source_id ?? '', source_url: source?.url ?? '', source_locator: observation?.locator ?? source?.locator ?? '', evaluator: observation?.evaluator ?? '', reporting_relationship: observation?.reporting_relationship ?? '', series_id: observation?.series_id ?? '', comparability: series?.comparability ?? 'not established', setup: observation ? JSON.stringify(observation.setup ?? {}) : '', route_id: route?.id ?? '', provider: route?.provider ?? '', input_price: routePrice?.input_price == null ? '' : String(routePrice.input_price), output_price: routePrice?.output_price == null ? '' : String(routePrice.output_price), price_unit: routePrice?.price_unit ?? '', price_source_id: routePrice?.source_id ?? '', usage_platform: usage?.platform ?? '', usage_total: usage?.total == null ? '' : String(usage.total), usage_period_start: usage?.period_start ?? '', usage_period_end: usage?.period_end ?? '', usage_coverage: usage?.coverage ?? (row.usage.length ? 'unknown' : 'outside published top 50 / unavailable'), route_quotes: JSON.stringify(row.prices.map(p => ({ price_id: p.id, route_id: p.route_id, provider: row.routes.find(r => r.id === p.route_id)?.provider, input: p.input_price, output: p.output_price, unit: p.price_unit, source_id: p.source_id, observed_at: p.observed_at }))), usage_observations: JSON.stringify(row.usage.map(u => ({ id: u.id, platform: u.platform, total: u.total, rank: u.rank, period_start: u.period_start, period_end: u.period_end, coverage: u.coverage, source_id: u.source_id }))) };
+      const record: Record<string, string> = { model_id: row.model.id, model: row.model.name, lab: row.lab.name, release_date: row.model.release_date ?? '', configuration_id: row.configuration.id, reasoning_label: row.configuration.reasoning_label ?? 'unknown', benchmark_id: benchmark.id, benchmark: cleanBenchmarkName(benchmark), version: displayVersion(benchmark.version), category: benchmark.category, value: observation ? String(observation.value) : cell?.value == null ? '' : String(cell.value), unit: observation?.unit ?? cell?.unit ?? benchmark.unit, comparison_value: comparisonValue?.toString() ?? '', comparison_eligible: String(comparisonValue !== null), cell_state: cell?.state ?? 'missing', missing_reason: missingReason, observation_id: observation?.id ?? '', source_id: observation?.source_id ?? '', source_url: source?.url ?? '', source_locator: observation?.locator ?? source?.locator ?? '', evaluator: observation?.evaluator ?? '', reporting_relationship: observation?.reporting_relationship ?? '', series_id: observation?.series_id ?? '', comparability: series?.comparability ?? 'not established', setup: observation ? JSON.stringify(observation.setup ?? {}) : '', route_id: route?.id ?? '', provider: route?.provider ?? '', input_price: routePrice?.input_price == null ? '' : String(routePrice.input_price), output_price: routePrice?.output_price == null ? '' : String(routePrice.output_price), price_unit: routePrice?.price_unit ?? '', price_source_id: routePrice?.source_id ?? '', usage_platform: usage?.platform ?? '', usage_total: usage?.total == null ? '' : String(usage.total), usage_period_start: usage?.period_start ?? '', usage_period_end: usage?.period_end ?? '', usage_coverage: usage?.coverage ?? (row.usage.length ? 'unknown' : 'outside published top 50 / unavailable'), route_quotes: JSON.stringify(row.prices.map(p => ({ price_id: p.id, route_id: p.route_id, provider: row.routes.find(r => r.id === p.route_id)?.provider, input: p.input_price, output: p.output_price, unit: p.price_unit, source_id: p.source_id, observed_at: p.observed_at }))), usage_observations: JSON.stringify(row.usage.map(u => ({ id: u.id, platform: u.platform, total: u.total, rank: u.rank, period_start: u.period_start, period_end: u.period_end, coverage: u.coverage, source_id: u.source_id }))) };
       records.push(fields.map(key => record[key] ?? ''));
     }
   }

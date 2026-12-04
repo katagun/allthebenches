@@ -64,5 +64,6 @@ test('the independent filter keeps ARC-AGI and excludes the same setup’s provi
   ]);
   const csv = await readFile(await download.path(), 'utf8');
   expect(csv).toContain('"o_arc_claude_opus55_xhigh_arc_agi_1_semi_private"');
+  expect(csv).toContain('"excluded by active filters"');
   expect(csv).not.toContain('"o_claude_opus55_terminal_bench_4_021"');
 });

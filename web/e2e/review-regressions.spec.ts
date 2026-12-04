@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { HOUR, installPriceFixture } from './fixtures/prices';
+import { octoberFrontierUrl } from './fixtures/frontier';
 import { DEFAULT_VIEW, type ViewState } from '../src/state/viewState';
 
 const url = (view: ViewState) => `./#/?v=${encodeURIComponent(JSON.stringify(view))}`;
@@ -47,7 +48,7 @@ for (const width of [1440, 390]) {
   test(`reported mobile scores and exact desktop setups at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     // Use the real benchmark ID from the default chooser via its human-readable name.
-    await page.goto('./');
+    await page.goto(octoberFrontierUrl);
     if (width === 390) {
       await page.getByRole('button', { name: 'Choose benchmark', exact: true }).click();
       await page.getByRole('searchbox', { name: 'Search benchmarks' }).fill('Vals Index');
@@ -88,7 +89,7 @@ for (const width of [1440, 390]) {
 for (const width of [320, 390, 844]) {
   test(`mobile model scores replace one- and two-setup placeholders at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: width === 844 ? 390 : 844 });
-    await page.goto('./');
+    await page.goto(octoberFrontierUrl);
     await page.getByRole('button', { name: 'Choose benchmark', exact: true }).click();
     await page.getByRole('searchbox', { name: 'Search benchmarks' }).fill('Vals Index');
     await page.getByRole('option').first().click();

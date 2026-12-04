@@ -15,7 +15,7 @@ function dataset(values: Record<string, Record<string, number | null>>, routes: 
       models: [{ id: 'model', lab_ids: ['lab'], family_id: 'family', name: 'Model', access_state: 'available', weights_state: 'closed', modalities: ['text'] }],
       configurations,
       benchmarks: [{ id: 'b1', family_id: 'f1', name: 'Benchmark 1', version: '1', category: 'coding', modality: 'text', metric_name: 'score', unit: '%', direction: 'higher' }, { id: 'b2', family_id: 'f2', name: 'Benchmark 2', version: '1', category: 'math', modality: 'text', metric_name: 'score', unit: '%', direction: 'higher' }],
-      presets: [{ id: 'frontier_oct2026', version: '1', name: 'Frontier', model_configuration_ids: ['c1'], benchmark_ids: ['b1','b2'] }],
+      presets: [{ id: DEFAULT_VIEW.presetId, version: '1', name: 'Frontier', model_configuration_ids: ['c1'], benchmark_ids: ['b1','b2'] }],
       coverage_gaps: [], metadata_claims: [], missing_cells: [], saturation: [],
     },
     results: { schema_version: '1', observations: [], cells },

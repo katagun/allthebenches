@@ -16,7 +16,7 @@ import { decodeViewState, DEFAULT_VIEW } from './state/viewState';
 const fixture: AppData = { catalog, details, manifest, market, results } as unknown as AppData;
 const files = { catalog, details, manifest, market, results } as const;
 const allModels = fixture.catalog.presets.find(p => p.id === 'all_models_oct2026')!;
-const frontier = fixture.catalog.presets.find(p => p.id === 'frontier_oct2026')!;
+const frontier = fixture.catalog.presets.find(p => p.id === DEFAULT_VIEW.presetId)!;
 const selectedBenchmarkIds = allModels.benchmark_ids ?? [];
 const selectedConfigurationIds = allModels.model_configuration_ids ?? [];
 const state = { ...structuredClone(DEFAULT_VIEW), orientation: 'models-rows' as const, presetId: allModels.id, visibleColumnIds: selectedBenchmarkIds };

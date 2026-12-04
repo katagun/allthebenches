@@ -11,7 +11,9 @@ for (const width of [320, 390, 844]) {
     const price = page.getByRole('button', { name: 'API prices for Claude Opus 5.5', exact: true });
     await expect(price).toContainText('Input $');
     await expect(price).toContainText('USD / 1M tokens');
+    await page.getByRole('button', { name: 'Next model cards', exact: true }).click();
     await expect(page.getByRole('button', { name: 'API prices for Muse Wonder Full', exact: true })).toContainText('Unknown, not free');
+    await page.getByRole('button', { name: 'Previous model cards', exact: true }).click();
     await price.click();
     await expect(page.getByRole('heading', { name: 'API prices · Claude Opus 5.5' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Pricing source/ }).first()).toHaveAttribute('href', 'https://openrouter.ai/api/v1/models/anthropic/claude-opus-5.5/endpoints');

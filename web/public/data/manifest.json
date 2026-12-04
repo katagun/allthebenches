@@ -317,8 +317,8 @@
   ],
   "files": {
     "catalog.json": {
-      "bytes": 4311808,
-      "sha256": "78df162ee4adf317497e6b79fac89fd38ecf95a57d642d53ed3e8ea802810f10"
+      "bytes": 4315457,
+      "sha256": "dbf6265bf12b62a811d9e1ae68ac72df01ba5d721794ba70ff4639bf831f5a65"
     },
     "details.json": {
       "bytes": 11474222,
@@ -335,5 +335,5 @@
   },
   "generated_at": "2026-12-04T16:14:58+00:00",
   "schema_version": "1.0.0",
-  "snapshot_id": "7ae331037671aa99"
+  "snapshot_id": "d1db9974f3ca84a3"
 }

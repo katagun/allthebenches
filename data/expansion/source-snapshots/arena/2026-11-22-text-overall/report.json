@@ -1,9 +1,9 @@
 {
   "candidate_observations": 8,
   "candidate_sha256": "3d22acd05f568ed5347c4a7abbc78abc6ddd56961ea8f00eeb1331f7dd0c1d05",
-  "catalog_base_commit": "9426d31cc4d10df0b5b840154569c9620d8a1e9b",
+  "catalog_base_commit": "578072da7967d8f842838aeaa75e42c696151a48",
   "conflicts": [],
-  "dataset_sha256": "fd903158a32e82d1d5339311ecb73c8703b8ed7cbe60b2a35b02597fbe73dbf7",
+  "dataset_sha256": "fd19eb3b4942bcd685b98e30b1d37a092ff78443e1c32f8c9e278945d9d90025",
   "entities": {
     "conflict": 0,
     "new": 11,

@@ -69,7 +69,7 @@ describe('curated preset switching', () => {
   });
   it('keeps every curated frontier column in the default view, including later pages', () => {
     const data = structuredClone(fixture);
-    const frontier = data.catalog.presets.find(p => p.id === 'frontier_oct2026')!;
+    const frontier = data.catalog.presets.find(p => p.id === DEFAULT_VIEW.presetId)!;
     // More than one page ensures the default cannot silently truncate the preset.
     frontier.benchmark_ids = data.catalog.benchmarks.slice(0, 22).map(b => b.id);
     expect(makeDefault(data).orientation).toBe('benchmarks-rows');

@@ -1,5 +1,6 @@
 /** Versioned, allowlisted client view state shared by URL and browser storage. */
 export const VIEW_VERSION = 1 as const;
+export const CURRENT_FRONTIER_PRESET_ID = 'frontier_dec2026';
 export type SortDirection = 'asc' | 'desc';
 export type ScoreCondition = { benchmarkId: string; operator: '>=' | '<=' | '>' | '<' | '='; value: number };
 export type ViewState = {
@@ -33,7 +34,7 @@ export type ViewState = {
 export type SavedEnvelope = { format_version: 1; saved_at: string; view: ViewState };
 
 export const DEFAULT_VIEW: ViewState = {
-  version: 1, presetId: 'frontier_oct2026', categoryId: null, search: '',
+  version: 1, presetId: CURRENT_FRONTIER_PRESET_ID, categoryId: null, search: '',
   visibleColumnIds: [], sort: null, selectedConfigurationIds: [], compare: false, includeUnbenchmarked: false,
   hideEmptyPageRows: false, requireComparablePageScores: false, orientation: 'benchmarks-rows', portraitBenchmarkId: null,
   filters: {

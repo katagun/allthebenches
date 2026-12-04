@@ -15225,6 +15225,17 @@
       "value": 1506.90828454686
     },
     {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "arena_hf_claude_opus55_high",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_arena_hf_claude_opus55_high_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1514.1182801107798
+    },
+    {
       "benchmark_id": "arena_hf_text_russian_20261015",
       "configuration_id": "arena_hf_claude_opus55_high",
       "observation_ids": [
@@ -16345,6 +16356,17 @@
       "state": "selected",
       "unit": "Arena rating points",
       "value": 1496.209435576168
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "arena_hf_claude_opus5_high",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_arena_hf_claude_opus5_high_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1502.1947940909968
     },
     {
       "benchmark_id": "arena_hf_text_polish_20261015",
@@ -23882,6 +23904,17 @@
       "value": 1464.2966547874335
     },
     {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "arena_hf_kimi_k3_max",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_arena_hf_kimi_k3_max_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1474.7761478917705
+    },
+    {
       "benchmark_id": "arena_hf_text_polish_20261015",
       "configuration_id": "arena_hf_kimi_k3_max",
       "observation_ids": [
@@ -29998,6 +30031,17 @@
       "value": 1521.6995914579047
     },
     {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "bb_gemini4_argon_high",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_bb_gemini4_argon_high_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1527.6707454486746
+    },
+    {
       "benchmark_id": "arena_hf_text_russian_20261015",
       "configuration_id": "bb_gemini4_argon_high",
       "observation_ids": [
@@ -32757,6 +32801,17 @@
       "state": "selected",
       "unit": "Arena rating points",
       "value": 1507.4921095442312
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "claude_fable51_max",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_claude_fable51_max_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1511.7703155455783
     },
     {
       "benchmark_id": "arena_hf_text_polish_20261015",
@@ -35749,6 +35804,17 @@
       "state": "selected",
       "unit": "Arena rating points",
       "value": 1500.46341712674
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "claude_opus5_max",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_claude_opus5_max_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1506.1795360065344
     },
     {
       "benchmark_id": "arena_hf_text_polish_20261015",
@@ -62280,6 +62346,17 @@
       "value": 1480.9749193536106
     },
     {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "muse_spark13_max",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_muse_spark13_max_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1492.9022275319262
+    },
+    {
       "benchmark_id": "arena_hf_text_polish_20261015",
       "configuration_id": "muse_spark13_max",
       "observation_ids": [
@@ -64269,6 +64346,17 @@
       "state": "selected",
       "unit": "Arena rating points",
       "value": 1489.0083506462342
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "muse_wonder_max",
+      "observation_ids": [
+        "o_arena_hf_text_overall_20261122_muse_wonder_max_arena_hf_text_c1520cf6165c"
+      ],
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "selected",
+      "unit": "Arena rating points",
+      "value": 1503.6619735295121
     },
     {
       "benchmark_id": "arena_hf_text_russian_20261015",
@@ -296252,6 +296340,318 @@
       "uncertainty": null,
       "unit": "%",
       "value": 65.2
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "bb_gemini4_argon_high",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_bb_gemini4_argon_high_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Gemini 4 Argon (High)', category='overall', published 2026-11-22; rating=1527.6707454486746",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "google",
+        "rank": 2.0,
+        "reasoning_effort": "high",
+        "score_interpretation": null,
+        "source_count": 28856.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1522.6761688503434,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1532.6653220470062,
+        "source_value": 1527.6707454486746,
+        "source_variance": 6.493833869105634,
+        "upstream_model_id": "Gemini 4 Argon (High)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1522.6761688503434,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1532.6653220470062
+      },
+      "unit": "Arena rating points",
+      "value": 1527.6707454486746
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "arena_hf_claude_opus55_high",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus55_high_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Claude Opus 5.5 (High)', category='overall', published 2026-11-22; rating=1514.1182801107798",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 4.0,
+        "reasoning_effort": "high",
+        "score_interpretation": null,
+        "source_count": 18959.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1508.4813900458362,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1519.7551701757238,
+        "source_value": 1514.1182801107798,
+        "source_variance": 8.27147474107819,
+        "upstream_model_id": "Claude Opus 5.5 (High)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1508.4813900458362,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1519.7551701757238
+      },
+      "unit": "Arena rating points",
+      "value": 1514.1182801107798
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "claude_fable51_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_claude_fable51_max_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Claude Fable 5.1 (Max)', category='overall', published 2026-11-22; rating=1511.7703155455783",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 5.0,
+        "reasoning_effort": "max",
+        "score_interpretation": null,
+        "source_count": 22920.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1506.5015454459635,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1517.0390856451932,
+        "source_value": 1511.7703155455783,
+        "source_variance": 7.226405295053676,
+        "upstream_model_id": "Claude Fable 5.1 (Max)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1506.5015454459635,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1517.0390856451932
+      },
+      "unit": "Arena rating points",
+      "value": 1511.7703155455783
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "claude_opus5_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_claude_opus5_max_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Claude Opus 5 (Max)', category='overall', published 2026-11-22; rating=1506.1795360065344",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 6.0,
+        "reasoning_effort": "max",
+        "score_interpretation": null,
+        "source_count": 35495.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1501.4902633683669,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1510.8688086447019,
+        "source_value": 1506.1795360065344,
+        "source_variance": 5.724199816124159,
+        "upstream_model_id": "Claude Opus 5 (Max)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1501.4902633683669,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1510.8688086447019
+      },
+      "unit": "Arena rating points",
+      "value": 1506.1795360065344
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "muse_wonder_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_muse_wonder_max_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Muse Wonder (Max)', category='overall', published 2026-11-22; rating=1503.6619735295121",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "meta",
+        "rank": 7.0,
+        "reasoning_effort": "max",
+        "score_interpretation": null,
+        "source_count": 17102.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1498.0052889006088,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1509.3186581584155,
+        "source_value": 1503.6619735295121,
+        "source_variance": 8.329669139884203,
+        "upstream_model_id": "Muse Wonder (Max)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1498.0052889006088,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1509.3186581584155
+      },
+      "unit": "Arena rating points",
+      "value": 1503.6619735295121
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "arena_hf_claude_opus5_high",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus5_high_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Claude Opus 5 (High)', category='overall', published 2026-11-22; rating=1502.1947940909968",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 8.0,
+        "reasoning_effort": "high",
+        "score_interpretation": null,
+        "source_count": 73350.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1498.5867374744798,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1505.8028507075137,
+        "source_value": 1502.1947940909968,
+        "source_variance": 3.3888356365718355,
+        "upstream_model_id": "Claude Opus 5 (High)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1498.5867374744798,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1505.8028507075137
+      },
+      "unit": "Arena rating points",
+      "value": 1502.1947940909968
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "muse_spark13_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_muse_spark13_max_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Muse Spark 1.3 (Max)', category='overall', published 2026-11-22; rating=1492.9022275319262",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "meta",
+        "rank": 13.0,
+        "reasoning_effort": "max",
+        "score_interpretation": null,
+        "source_count": 31093.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1488.143046594038,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1497.661408469814,
+        "source_value": 1492.9022275319262,
+        "source_variance": 5.896146296698911,
+        "upstream_model_id": "Muse Spark 1.3 (Max)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1488.143046594038,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1497.661408469814
+      },
+      "unit": "Arena rating points",
+      "value": 1492.9022275319262
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "configuration_id": "arena_hf_kimi_k3_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_text_overall_20261122_arena_hf_kimi_k3_max_arena_hf_text_c1520cf6165c",
+      "locator": "text latest row 'Kimi K3 (Max)', category='overall', published 2026-11-22; rating=1474.7761478917705",
+      "reported_at": "2026-11-22T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "setup": {
+        "category": "overall",
+        "license": "Kimi K3 license",
+        "organization": "moonshot",
+        "rank": 28.0,
+        "reasoning_effort": "max",
+        "score_interpretation": null,
+        "source_count": 45111.0,
+        "source_count_name": "vote_count",
+        "source_lower_bound": 1470.635445102559,
+        "source_metric_field": "rating",
+        "source_upper_bound": 1478.916850680982,
+        "source_value": 1474.7761478917705,
+        "source_variance": 4.463257420910034,
+        "upstream_model_id": "Kimi K3 (Max)"
+      },
+      "source_id": "arena_hf_text_c1520cf6165c",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": null,
+        "kind": "published confidence interval",
+        "lower_bound": 1470.635445102559,
+        "note": "Exact source bounds retained; rating confidence level is not stated in the source card.",
+        "upper_bound": 1478.916850680982
+      },
+      "unit": "Arena rating points",
+      "value": 1474.7761478917705
     }
   ],
   "schema_version": "1.0.0"

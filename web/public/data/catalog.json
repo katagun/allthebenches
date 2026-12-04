@@ -11304,6 +11304,25 @@
       "unit": "%",
       "upper_bound": 100.0,
       "version": "4.1"
+    },
+    {
+      "category": "text",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_text_overall",
+      "id": "arena_hf_text_overall_20261122",
+      "lower_bound": null,
+      "metric_name": "Arena rating (Bradley–Terry)",
+      "modality": "text",
+      "name": "Text Arena · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "Arena rating points",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-11-22; pinned source revision c1520cf"
     }
   ],
   "configurations": [
@@ -17167,7 +17186,8 @@
         "vals_vibe_code_bench_1_100_unversioned_as_reported",
         "vibe_code_bench_reported",
         "vals_index_v22",
-        "terminal_bench_41_adjusted"
+        "terminal_bench_41_adjusted",
+        "arena_hf_text_overall_20261122"
       ],
       "id": "all_models_oct2026",
       "model_configuration_ids": [
@@ -139239,6 +139259,120 @@
       "series_id": "series_google_hydrogen_tb41",
       "state": "unknown",
       "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_text_overall_20261122",
+      "distinct_lab_count": 4,
+      "distinct_model_count": 7,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 1511.7703155455783,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_text_overall_20261122_claude_fable51_max_arena_hf_text_c1520cf6165c"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus5_high",
+            "claude_opus5_max"
+          ],
+          "conservative_value": 1502.1947940909968,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_text_overall_20261122_arena_hf_claude_opus5_high_arena_hf_text_c1520cf6165c",
+            "o_arena_hf_text_overall_20261122_claude_opus5_max_arena_hf_text_c1520cf6165c"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus55_high"
+          ],
+          "conservative_value": 1514.1182801107798,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_text_overall_20261122_arena_hf_claude_opus55_high_arena_hf_text_c1520cf6165c"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 1527.6707454486746,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_text_overall_20261122_bb_gemini4_argon_high_arena_hf_text_c1520cf6165c"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 1474.7761478917705,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_text_overall_20261122_arena_hf_kimi_k3_max_arena_hf_text_c1520cf6165c"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max"
+          ],
+          "conservative_value": 1492.9022275319262,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_text_overall_20261122_muse_spark13_max_arena_hf_text_c1520cf6165c"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 1503.6619735295121,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_text_overall_20261122_muse_wonder_max_arena_hf_text_c1520cf6165c"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_text_overall_20261122_hf_text",
+      "state": "ineligible",
+      "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     }
   ],

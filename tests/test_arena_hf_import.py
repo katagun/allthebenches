@@ -16,6 +16,11 @@ def dataset_before_staged_import(dataset, fragment_name):
     for table, records in fragment.items():
         ids = {item["id"] for item in records}
         base[table] = [item for item in base[table] if item["id"] not in ids]
+    # Later Arena snapshots can reuse configurations created by the staged import.
+    configuration_ids = {item["id"] for item in base["configurations"]}
+    base["observations"] = [
+        item for item in base["observations"] if item["configuration_id"] in configuration_ids
+    ]
     return base
 
 

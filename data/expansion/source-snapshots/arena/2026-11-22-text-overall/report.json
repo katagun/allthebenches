@@ -1,0 +1,109 @@
+{
+  "candidate_observations": 8,
+  "candidate_sha256": "3d22acd05f568ed5347c4a7abbc78abc6ddd56961ea8f00eeb1331f7dd0c1d05",
+  "catalog_base_commit": "9426d31cc4d10df0b5b840154569c9620d8a1e9b",
+  "conflicts": [],
+  "dataset_sha256": "fd903158a32e82d1d5339311ecb73c8703b8ed7cbe60b2a35b02597fbe73dbf7",
+  "entities": {
+    "conflict": 0,
+    "new": 11,
+    "unchanged": 8
+  },
+  "evidence": {
+    "captures_manifest_sha256": "f81f6cd93ee5f1431cccc5fcb309df0299a051596fdcebd5e362887027dcaa14",
+    "dataset_card": {
+      "path": "raw/7c6a4b29000985726db9da2376f64d4c0e862d12a4bfc0b99ed2f0cd32f45fcd.gz",
+      "sha256": "7c6a4b29000985726db9da2376f64d4c0e862d12a4bfc0b99ed2f0cd32f45fcd",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/raw/c1520cf6165cc53004f972f7907790bb8d0d832e/README.md"
+    },
+    "historical_mapping_source": {
+      "id": "arena_hf_text_20261018",
+      "sha256": "1735d8b7e31781eae4433c4ab32c642868dde6bb755d3367f37e51e1094d7a95",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/0ebb411abf001fa30ad48fc7e49c5cd5891d5f8a/text/latest-00000-of-00001.parquet"
+    },
+    "parquet_sha256": "2d9e2e5c4b9a3a1530d980d6a7cd867fe2409a984eacada50976d5d4b1b59dc6",
+    "revision": "c1520cf6165cc53004f972f7907790bb8d0d832e"
+  },
+  "original_proposal": {
+    "candidate_sha256": "fb9de384002378dc2630bbf16d9c179053ef144f3203d6c8c94e40f0cc035826",
+    "commit": "0e4127ccefa254de1b372076d4679b4454c3a900",
+    "conflicts_left_staged": 142,
+    "url": "https://github.com/katagun/allthebenches/pull/47"
+  },
+  "publication": "review_required",
+  "rows": [
+    {
+      "configuration_id": "bb_gemini4_argon_high",
+      "existing_external_mapping_id": "arena_text_gemini_4_argon_high",
+      "historical_parquet_zero_based_row_index": 0,
+      "model_id": "gemini4_argon",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_bb_gemini4_argon_high_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 1,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_bb_gemini4_argon_high_arena_hf_text_c1520cf6165c"
+    },
+    {
+      "configuration_id": "arena_hf_claude_opus55_high",
+      "existing_external_mapping_id": "arena_text_claude_opus_5_5_high",
+      "historical_parquet_zero_based_row_index": 1,
+      "model_id": "claude_opus55",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus55_high_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 3,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus55_high_arena_hf_text_c1520cf6165c"
+    },
+    {
+      "configuration_id": "claude_fable51_max",
+      "existing_external_mapping_id": "arena_text_claude_fable_5_1_max",
+      "historical_parquet_zero_based_row_index": 2,
+      "model_id": "claude_fable51",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_claude_fable51_max_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 4,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_claude_fable51_max_arena_hf_text_c1520cf6165c"
+    },
+    {
+      "configuration_id": "claude_opus5_max",
+      "existing_external_mapping_id": "arena_text_claude_opus_5_max",
+      "historical_parquet_zero_based_row_index": 3,
+      "model_id": "claude_opus5",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_claude_opus5_max_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 5,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_claude_opus5_max_arena_hf_text_c1520cf6165c"
+    },
+    {
+      "configuration_id": "muse_wonder_max",
+      "existing_external_mapping_id": "arena_text_muse_wonder_max",
+      "historical_parquet_zero_based_row_index": 6,
+      "model_id": "muse_wonder",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_muse_wonder_max_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 6,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_muse_wonder_max_arena_hf_text_c1520cf6165c"
+    },
+    {
+      "configuration_id": "arena_hf_claude_opus5_high",
+      "existing_external_mapping_id": "arena_text_claude_opus_5_high",
+      "historical_parquet_zero_based_row_index": 4,
+      "model_id": "claude_opus5",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus5_high_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 7,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus5_high_arena_hf_text_c1520cf6165c"
+    },
+    {
+      "configuration_id": "muse_spark13_max",
+      "existing_external_mapping_id": "arena_text_muse_spark_1_3_max",
+      "historical_parquet_zero_based_row_index": 11,
+      "model_id": "muse_spark13",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_muse_spark13_max_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 12,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_muse_spark13_max_arena_hf_text_c1520cf6165c"
+    },
+    {
+      "configuration_id": "arena_hf_kimi_k3_max",
+      "existing_external_mapping_id": "arena_text_kimi_k3_max",
+      "historical_parquet_zero_based_row_index": 24,
+      "model_id": "kimi_k3",
+      "original_observation_id": "o_arena_hf_text_overall_20261122_arena_hf_kimi_k3_max_arena_hf_text_20261018",
+      "parquet_zero_based_row_index": 27,
+      "promoted_observation_id": "o_arena_hf_text_overall_20261122_arena_hf_kimi_k3_max_arena_hf_text_c1520cf6165c"
+    }
+  ],
+  "source": "arena"
+}

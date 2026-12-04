@@ -1,0 +1,37 @@
+{
+  "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset": {
+    "bytes": 25862,
+    "content_type": "application/json; charset=utf-8",
+    "retrieved_at": "2026-12-04T07:27:34.256561+00:00",
+    "sha256": "a65d2d86a72973f3ecd7bc5da473bccf2a24bd5c894bae5ace83d406af669df9",
+    "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset"
+  },
+  "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/0ebb411abf001fa30ad48fc7e49c5cd5891d5f8a?recursive=true&expand=false": {
+    "bytes": 18158,
+    "content_type": "application/json; charset=utf-8",
+    "retrieved_at": "2026-10-18T16:20:54.437183+00:00",
+    "sha256": "44861a9fdc14f5efed8dcc6cad1c154cf200d4bbaf1a7668901f52f57efd0fae",
+    "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/0ebb411abf001fa30ad48fc7e49c5cd5891d5f8a?recursive=true&expand=false"
+  },
+  "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/c1520cf6165cc53004f972f7907790bb8d0d832e?recursive=true&expand=false": {
+    "bytes": 19647,
+    "content_type": "application/json; charset=utf-8",
+    "retrieved_at": "2026-12-04T07:27:34.360964+00:00",
+    "sha256": "fa10a86e4fd4b1174aa6700c461d647e7d50853feafcfff51428239631c2e88a",
+    "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/c1520cf6165cc53004f972f7907790bb8d0d832e?recursive=true&expand=false"
+  },
+  "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/0ebb411abf001fa30ad48fc7e49c5cd5891d5f8a/text/latest-00000-of-00001.parquet": {
+    "bytes": 613695,
+    "content_type": "application/octet-stream",
+    "retrieved_at": "2026-10-18T16:20:57.571380+00:00",
+    "sha256": "1735d8b7e31781eae4433c4ab32c642868dde6bb755d3367f37e51e1094d7a95",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/0ebb411abf001fa30ad48fc7e49c5cd5891d5f8a/text/latest-00000-of-00001.parquet"
+  },
+  "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/c1520cf6165cc53004f972f7907790bb8d0d832e/text/latest-00000-of-00001.parquet": {
+    "bytes": 637943,
+    "content_type": "application/octet-stream",
+    "retrieved_at": "2026-12-04T07:27:36.997614+00:00",
+    "sha256": "2d9e2e5c4b9a3a1530d980d6a7cd867fe2409a984eacada50976d5d4b1b59dc6",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/c1520cf6165cc53004f972f7907790bb8d0d832e/text/latest-00000-of-00001.parquet"
+  }
+}

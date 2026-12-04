@@ -594,7 +594,8 @@
     "vals_vibe_code_bench_1_100_unversioned_as_reported",
     "vibe_code_bench_reported",
     "vals_index_v22",
-    "terminal_bench_41_adjusted"
+    "terminal_bench_41_adjusted",
+    "arena_hf_text_overall_20261122"
   ],
   "id": "all_models_oct2026",
   "model_configuration_ids": [

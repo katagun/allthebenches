@@ -1,5 +1,5 @@
 minimumReleaseAgeExclude:
   - lucide-react@1.59.0
 overrides:
-  'eslint>cross-spawn': 7.1.0
+  'eslint>cross-spawn': 7.1.1
   'minimatch@>=7.0.0 <11.0.8': 11.0.10

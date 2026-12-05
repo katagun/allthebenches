@@ -1,20 +1,24 @@
 import json
 from copy import deepcopy
+from decimal import Decimal
+from hashlib import sha256
 from pathlib import Path
 
 from pipeline.livebench_import import build
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "data/expansion/source-snapshots/livebench"
+OVERALL = CAPTURE / "2026-10-14-overall"
 
 
 def dataset_before_staged_import(dataset):
     """Remove integrated LiveBench records to make importer coverage deterministic."""
     base = deepcopy(dataset)
-    fragment = json.loads((ROOT / "data/expansion/livebench.json").read_text())
-    for table, records in fragment.items():
-        ids = {item["id"] for item in records}
-        base[table] = [item for item in base[table] if item["id"] not in ids]
+    for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json"):
+        fragment = json.loads(path.read_text())
+        for table, records in fragment.items():
+            ids = {item["id"] for item in records}
+            base[table] = [item for item in base[table] if item["id"] not in ids]
     return base
 
 
@@ -74,3 +78,30 @@ def test_livebench_import_preserves_releases_categories_and_known_effort():
     )
     assert repeated["observations"] == []
     assert repeated_coverage["counts"]["duplicate_existing"] == len(fragment["observations"])
+
+
+def test_reviewed_livebench_overall_matches_source_replay_and_complete_suites():
+    dataset = json.loads((ROOT / "data/curated/dataset.json").read_text())
+    receipt = OVERALL / "overall-replay.json"
+    receipts = json.loads(receipt.read_text())["rows"]
+    series = "livebench_v2_20260902_overall_series"
+    observations = {item["id"]: item for item in dataset["observations"]}
+    published = {item["configuration_id"]: item for item in observations.values() if item.get("series_id") == series}
+    assert set(published) == {row["configuration_id"] for row in receipts}
+    source = next(item for item in dataset["sources"] if item["id"] == "livebench_v2_20260902_overall_replay")
+    assert source["content_sha256"] == sha256(receipt.read_bytes()).hexdigest()
+
+    for row in receipts:
+        result = published[row["configuration_id"]]
+        assert result["review_state"] == "reviewed"
+        assert result["source_id"] == source["id"]
+        assert result["setup"]["upstream_model_id"] == row["source_model"]
+        assert Decimal(str(result["value"])) == Decimal(row["overall_as_displayed"])
+        suites = [observations[obs_id] for obs_id in row["reviewed_category_observation_ids"]]
+        assert len(suites) == 7
+        assert all(item["configuration_id"] == result["configuration_id"] and item["review_state"] == "reviewed" for item in suites)
+        suite_values = {
+            item["benchmark_id"].removeprefix("livebench_v2_20260902_"): Decimal(str(item["value"])) for item in suites
+        }
+        assert suite_values == {name: Decimal(value) for name, value in row["suite_scores"].items()}
+        assert (sum(suite_values.values()) / 7).quantize(Decimal("0.1")) == Decimal(row["overall_as_displayed"])

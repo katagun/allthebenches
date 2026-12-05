@@ -1,0 +1,16 @@
+{
+  "candidate_sha256": "49dd724f07b3323e45b5de0ac03353b9a6673f2b5963e3bb6201061364c8fab6",
+  "dataset_sha256": "f8828c90311cf2196bf3aa281d3d67b3158c0d28fdc3187109001d2959319fa0",
+  "delta": {
+    "candidate_observations": 18,
+    "conflicts": [],
+    "entities": {
+      "conflict": 0,
+      "new": 21,
+      "unchanged": 0
+    },
+    "publication": "review_required"
+  },
+  "overall_evidence_sha256": "d5379e86e179eb52a541299783a23355a075206d0ba81d03fe872e99339120ee",
+  "reviewed_scope": "18 exact configurations with seven pre-existing reviewed suite scores, verified against the original source CSV and the publisher leaderboard replay"
+}

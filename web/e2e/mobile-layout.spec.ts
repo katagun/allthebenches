@@ -613,7 +613,7 @@ test('All models groups Text Arena under its latest overall result', async ({ pa
   const expand = table.getByRole('button', { name: 'Expand Text Arena results' });
   const collapse = table.getByRole('button', { name: 'Collapse Text Arena results' });
   const overall = table.locator('tbody tr').filter({ has: page.getByRole('button', { name: 'Expand Text Arena results' }) });
-  const slices = table.locator('tbody tr.arena-slice[data-arena-group="text"]');
+  const slices = table.locator('tbody tr.leaderboard-slice[data-leaderboard-group="text"]');
   const benchmarkPages = page.getByRole('navigation', { name: 'Benchmark row pages' });
 
   const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
@@ -679,13 +679,13 @@ test('All models expands Vision, Search, WebDev, and Document Arena independentl
   await expect(table.locator('tbody .benchmark-detail-link')).toHaveCount(groups.length + 1);
   for (const group of groups) {
     const expand = table.getByRole('button', { name: `Expand ${group.name} results`, exact: true });
-    const overall = table.locator(`tbody tr[data-arena-group="${group.id}"]`).first();
+    const overall = table.locator(`tbody tr[data-leaderboard-group="${group.id}"]`).first();
     await expect(expand).toHaveAttribute('aria-expanded', 'false');
     await expect(overall.locator('.benchmark-variant-label')).toHaveText(`Overall · ${group.date}`);
     const href = await overall.locator('.benchmark-detail-link').getAttribute('href');
     expect(href?.split('?')[0].split('/').at(-1)).toBe(group.overall);
     await expand.click();
-    const slices = table.locator(`tbody .arena-slice[data-arena-group="${group.id}"]`);
+    const slices = table.locator(`tbody .leaderboard-slice[data-leaderboard-group="${group.id}"]`);
     await expect(slices).toHaveCount(group.slices.length);
     const ids = await slices.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
     expect(ids.sort()).toEqual([...group.slices].sort());
@@ -713,8 +713,8 @@ test('All models groups Agent Arena signals under its overall IPS score', async 
   const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
   const expand = table.getByRole('button', { name: 'Expand Agent Arena results', exact: true });
   const collapse = table.getByRole('button', { name: 'Collapse Agent Arena results', exact: true });
-  const overall = table.locator('tr[data-arena-group="agent"]:not(.arena-slice)');
-  const slices = table.locator('.arena-slice[data-arena-group="agent"]');
+  const overall = table.locator('tr[data-leaderboard-group="agent"]:not(.leaderboard-slice)');
+  const slices = table.locator('.leaderboard-slice[data-leaderboard-group="agent"]');
 
   const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
   expect(response.ok()).toBeTruthy();
@@ -751,6 +751,43 @@ test('All models groups Agent Arena signals under its overall IPS score', async 
   await expect(overall.locator('.benchmark-variant-label')).toHaveText('Overall · IPS score · 2026-10-16');
   await expand.click();
   await expect(slices.locator('.benchmark-variant-label')).toHaveText('percent · 2026-10-16');
+});
+
+test('All models shows the publisher LiveBench Overall and expands V2 categories before V1 tasks', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  await search.fill('LiveBench');
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand LiveBench results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse LiveBench results', exact: true });
+  const overall = table.locator('tr[data-leaderboard-group="livebench"]:not(.leaderboard-slice)');
+  const slices = table.locator('.leaderboard-slice[data-leaderboard-group="livebench"]');
+
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(overall.locator('.benchmark-variant-label')).toHaveText('Overall · V2 · 2026-09-02');
+  const href = await overall.locator('.benchmark-detail-link').getAttribute('href');
+  expect(href?.split('?')[0].split('/').at(-1)).toBe('livebench_v2_20260902_overall');
+  await expect(slices).toHaveCount(0);
+
+  await expand.click();
+  const pages = table.getByRole('navigation', { name: 'LiveBench result pages' });
+  await expect(pages).toContainText('1–24 of 30');
+  await expect(slices.locator('.benchmark-variant-label').filter({ hasText: /^V2 · / })).toHaveCount(7);
+  await expect(slices.nth(6).locator('.benchmark-variant-label')).toHaveText('V2 · 2026-09-02');
+  await expect(slices.nth(7).locator('.benchmark-variant-label')).toHaveText('V1 · 2026-06-25');
+  await pages.getByRole('button', { name: 'Next LiveBench results' }).click();
+  await expect(pages).toContainText('25–30 of 30');
+  await expect(slices).toHaveCount(6);
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+
+  await search.fill('LiveBench V2 · coding');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  await expect(slices).toHaveCount(1);
+  await expect(slices.locator('.benchmark-detail-link')).toHaveText(/coding/i);
 });
 
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {

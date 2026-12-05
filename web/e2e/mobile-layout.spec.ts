@@ -593,16 +593,19 @@ test('All models puts comparable benchmarks first on each model page without hid
   await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
   const secondPageLead = await comparable.first().textContent() ?? '';
   await expect(benchmarks.first()).toHaveText(secondPageLead);
+  const secondPageRows = await benchmarks.allTextContents();
 
   const currentModelPage = await modelPages.locator('span').filter({ hasText: /^Models / }).textContent();
   await order.click();
   await page.getByRole('option', { name: 'Catalog order' }).click();
   await expect(order).toHaveText('Catalog order');
   await expect(modelPages).toContainText(currentModelPage ?? '');
-  await expect(benchmarks.first()).not.toHaveText(secondPageLead);
+  await expect.poll(() => benchmarks.allTextContents()).not.toEqual(secondPageRows);
+  const catalogOrderedRows = await benchmarks.allTextContents();
+  expect(catalogOrderedRows).not.toEqual(openingRows);
   await page.reload();
   await expect(order).toHaveText('Catalog order');
-  await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
+  await expect.poll(() => benchmarks.allTextContents()).toEqual(catalogOrderedRows);
 });
 
 test('All models groups Text Arena under its latest overall result', async ({ page }) => {

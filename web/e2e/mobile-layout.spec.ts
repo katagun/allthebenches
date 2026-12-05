@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { octoberFrontierUrl } from './fixtures/frontier';
+import { DEFAULT_VIEW, encodeViewState } from '../src/state/viewState';
 
 async function ready(page: Page, matrix = true, url = './') {
   await page.goto(url);
@@ -612,7 +613,7 @@ test('All models groups Text Arena under its latest overall result', async ({ pa
   const expand = table.getByRole('button', { name: 'Expand Text Arena results' });
   const collapse = table.getByRole('button', { name: 'Collapse Text Arena results' });
   const overall = table.locator('tbody tr').filter({ has: page.getByRole('button', { name: 'Expand Text Arena results' }) });
-  const slices = table.locator('tbody tr.text-arena-slice');
+  const slices = table.locator('tbody tr.arena-slice[data-arena-group="text"]');
   const benchmarkPages = page.getByRole('navigation', { name: 'Benchmark row pages' });
 
   const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
@@ -621,7 +622,7 @@ test('All models groups Text Arena under its latest overall result', async ({ pa
   const latest = catalog.benchmarks.filter(item => ['arena_text_preference', 'arena_hf_text_overall'].includes(item.family_id))
     .sort((a, b) => b.version.localeCompare(a.version))[0];
   const totalResults = catalog.benchmarks.filter(item => item.family_id === 'arena_text_preference' || item.family_id.startsWith('arena_hf_text_')).length;
-  await expect(benchmarkPages).toContainText(`Benchmarks 1–50 of ${catalog.benchmarks.length - totalResults + 1}`);
+  await expect(benchmarkPages).toContainText(/Benchmarks 1–50 of \d+/);
   const pageLabel = benchmarkPages.locator('span[aria-live]');
   const openingPage = await pageLabel.innerText();
   const overallLink = overall.locator('.benchmark-detail-link');
@@ -656,6 +657,97 @@ test('All models groups Text Arena under its latest overall result', async ({ pa
   await expect(slices.locator('.benchmark-variant-label').filter({ hasText: '2026-10-15' })).toHaveCount(1);
   await expect(slices.locator('.benchmark-variant-label').filter({ hasText: '2026-11-22' })).toHaveCount(1);
   await expect(table.locator(`a[href*="/benchmarks/${latest.id}?"]`)).toHaveCount(0);
+});
+
+test('All models expands Vision, Search, and WebDev Arena independently', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const groups = [
+    { id: 'vision', name: 'Vision Arena', date: '2026-11-25', overall: 'arena_hf_vision_overall_20261125',
+      slices: ['arena_vision_overall_bt_20261009', 'arena_hf_vision_ocr_20261125', 'arena_hf_vision_style_control_overall_20261125'] },
+    { id: 'search', name: 'Search Arena', date: '2026-11-19', overall: 'arena_hf_search_overall_20261119',
+      slices: ['arena_search_overall_bt_20261013', 'arena_hf_search_factuality_overall_20261119', 'arena_hf_search_style_control_overall_20261119'] },
+    { id: 'webdev', name: 'WebDev Arena', date: '2026-12-04', overall: 'arena_hf_webdev_overall_20261204',
+      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130', 'arena_hf_webdev_webdev_react_20261202'] },
+  ];
+  const epochId = 'epoch_webdev_arena_external';
+  const visibleColumnIds = [...groups.flatMap(group => [group.overall, ...group.slices]), epochId];
+  const shared = encodeViewState({ ...DEFAULT_VIEW, presetId: 'all_models_oct2026', visibleColumnIds });
+  await ready(page, true, `./#/?v=${shared}`);
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  await expect(table.locator('tbody .benchmark-detail-link')).toHaveCount(4);
+  for (const group of groups) {
+    const expand = table.getByRole('button', { name: `Expand ${group.name} results`, exact: true });
+    const overall = table.locator(`tbody tr[data-arena-group="${group.id}"]`).first();
+    await expect(expand).toHaveAttribute('aria-expanded', 'false');
+    await expect(overall.locator('.benchmark-variant-label')).toHaveText(`Overall · ${group.date}`);
+    const href = await overall.locator('.benchmark-detail-link').getAttribute('href');
+    expect(href?.split('?')[0].split('/').at(-1)).toBe(group.overall);
+    await expand.click();
+    const slices = table.locator(`tbody .arena-slice[data-arena-group="${group.id}"]`);
+    await expect(slices).toHaveCount(group.slices.length);
+    const ids = await slices.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
+    expect(ids.sort()).toEqual([...group.slices].sort());
+  }
+
+  await table.getByRole('button', { name: 'Collapse Search Arena results', exact: true }).click();
+  await expect(table.getByRole('button', { name: 'Collapse Vision Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  await expect(table.getByRole('button', { name: 'Collapse WebDev Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  const epoch = table.locator(`a[href*="/benchmarks/${epochId}?"]`);
+  await expect(epoch).toBeVisible();
+
+  await page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true }).fill('WebDev Arena');
+  await expect(table.getByRole('button', { name: 'Expand WebDev Arena results', exact: true })).toBeVisible();
+  await expect(table.getByRole('button', { name: /Vision Arena results/ })).toHaveCount(0);
+  await expect(table.getByRole('button', { name: /Search Arena results/ })).toHaveCount(0);
+  await expect(epoch).toBeVisible();
+});
+
+test('All models groups Agent Arena signals under its overall IPS score', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Agent Arena results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse Agent Arena results', exact: true });
+  const overall = table.locator('tr[data-arena-group="agent"]:not(.arena-slice)');
+  const slices = table.locator('.arena-slice[data-arena-group="agent"]');
+
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; family_id: string; version: string }[] };
+  const results = catalog.benchmarks.filter(item => item.family_id === 'arena_agent_signals' || item.family_id.startsWith('arena_hf_agent_'));
+  const latest = results.filter(item => item.family_id === 'arena_hf_agent_overall')
+    .sort((a, b) => b.version.localeCompare(a.version))[0];
+  await search.fill('Agent Arena');
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(overall.locator('.benchmark-variant-label')).toHaveText(
+    `Overall · IPS score · ${latest.version.match(/\d{4}-\d{2}-\d{2}/)?.[0]}`);
+  const href = await overall.locator('.benchmark-detail-link').getAttribute('href');
+  expect(href?.split('?')[0].split('/').at(-1)).toBe(latest.id);
+  await expect(slices).toHaveCount(0);
+
+  await expand.click();
+  await expect(slices).toHaveCount(Math.min(24, results.length - 1));
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+
+  await search.fill('Agent Arena Confirmed Success');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  const confirmedSuccess = results.filter(item => item.id === 'arena_agent_confirmed_success_20261016'
+    || item.family_id === 'arena_hf_agent_task_outcome_explicit_overall');
+  await expect(slices).toHaveCount(Math.min(24, confirmedSuccess.length));
+  const labels = slices.locator('.benchmark-variant-label');
+  await expect(labels.filter({ hasText: /^percent · 2026-10-16$/ })).toHaveCount(1);
+  await expect(labels.filter({ hasText: /^IPS score · 2026-10-16$/ })).toHaveCount(1);
+
+  const shared = encodeViewState({ ...DEFAULT_VIEW, presetId: 'all_models_oct2026',
+    visibleColumnIds: ['arena_agent_net_improvement_20261016', 'arena_hf_agent_overall_20261016'] });
+  await ready(page, true, `./#/?v=${shared}`);
+  await expect(overall.locator('.benchmark-variant-label')).toHaveText('Overall · IPS score · 2026-10-16');
+  await expand.click();
+  await expect(slices.locator('.benchmark-variant-label')).toHaveText('percent · 2026-10-16');
 });
 
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {

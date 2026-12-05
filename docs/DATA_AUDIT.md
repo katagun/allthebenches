@@ -110,3 +110,7 @@ The reviewed Text Overall snapshot adds eight Arena ratings for seven releases u
 ## Arena November 19 to December 3 review
 
 The pinned collection adds 2,559 observations and 120 dated benchmark variants. All models includes the new variants and the two reviewed Arena configurations. Bradley–Terry ratings, signed Agent Arena IPS estimates, and their published bounds use the source scales. The 118 formatting aliases and 21 additional mappings were checked against the exact release and Arena effort. The eight previously published Text Overall scores and 19 identical October Bash Recovery Steps scores retain their existing records. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-11-19-to-12-03/)
+
+## December 4 WebDev Arena Overall review
+
+This batch adds eight ratings from the December 4 `overall` rows, using configurations with the same reported model label and effort in the reviewed December 2 snapshot. The December 4 benchmark and series preserve Arena’s original rating points, published bounds, vote counts, and ranks. All models includes the December 4 snapshot in its WebDev Arena group alongside the earlier snapshots. The other 738 candidates remain in the Arena proposal for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

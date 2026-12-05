@@ -106,3 +106,7 @@ Frontier now starts from the December preset. It places the 12 releases with rev
 ## November 22 Arena Text review
 
 The reviewed Text Overall snapshot adds eight Arena ratings for seven releases using existing exact model and effort mappings. The November partition has a revision-specific source and its own dated benchmark and series. All models includes the new variant. The source's rating points, published bounds, vote counts, and ranks are preserved. The 142 conflicts in the original Arena proposal remain staged for review. [Review records and source captures](../data/expansion/source-snapshots/arena/2026-11-22-text-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## Arena November 19 to December 3 review
+
+The pinned collection adds 2,559 observations and 120 dated benchmark variants. All models includes the new variants and the two reviewed Arena configurations. Bradley–Terry ratings, signed Agent Arena IPS estimates, and their published bounds use the source scales. The 118 formatting aliases and 21 additional mappings were checked against the exact release and Arena effort. The eight previously published Text Overall scores and 19 identical October Bash Recovery Steps scores retain their existing records. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-11-19-to-12-03/)

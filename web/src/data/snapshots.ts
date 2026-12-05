@@ -2,7 +2,62 @@ import type { CatalogSnapshot, DetailsSnapshot, ManifestSnapshot, MarketSnapshot
 export type ObservationIndex = Pick<Observation, 'id' | 'configuration_id' | 'benchmark_id' | 'series_id' | 'review_state' | 'reporting_relationship' | 'setup' | 'value' | 'unit'>;
 export type AppData = { catalog: CatalogSnapshot; results: Omit<ResultsSnapshot, 'observations'> & { observations: ObservationIndex[] }; details: Omit<DetailsSnapshot, 'observations'> & { observations: ObservationIndex[] }; market: MarketSnapshot; manifest: ManifestSnapshot };
 export type FullAppData = Omit<AppData, 'details' | 'results'> & { details: DetailsSnapshot; results: ResultsSnapshot };
-type ComparisonPayload = Pick<AppData, 'catalog' | 'market' | 'manifest'> & { cells: ResultsSnapshot['cells']; observations: ObservationIndex[]; series: DetailsSnapshot['series']; evidence_file: string };
+type DisplayCell = ResultsSnapshot['cells'][number];
+type ComparisonMetadata = Pick<AppData, 'catalog' | 'market' | 'manifest'> & {
+  series: DetailsSnapshot['series'];
+  evidence_file: string;
+};
+type LegacyComparison = ComparisonMetadata & { format?: undefined; cells: DisplayCell[]; observations: ObservationIndex[] };
+type IndexedObservation = [
+  id: string, configuration: number, benchmark: number, series: number | null,
+  reviewState: ObservationIndex['review_state'] | null, relationship: ObservationIndex['reporting_relationship'],
+  setup: number, value: number, unit: number,
+];
+type IndexedCell = number | [
+  configuration: number, benchmark: number, series: number | null, state: 'agreed' | 'disputed',
+  value: number | null, unit: number | null, observations: number[],
+];
+type IndexedComparison = ComparisonMetadata & {
+  format: 1; cells: IndexedCell[]; observations: IndexedObservation[];
+  setups: NonNullable<ObservationIndex['setup']>[]; units: string[];
+};
+type ComparisonPayload = LegacyComparison | IndexedComparison;
+
+function decodeComparison(payload: ComparisonPayload): LegacyComparison {
+  // The previous object format can still be served by a browser or CDN cache.
+  if (payload.format === undefined) return payload;
+  if (payload.format !== 1) throw new Error('Unsupported comparison snapshot. Reload the page.');
+  const { catalog, series, setups, units } = payload;
+  function references(configuration: number, benchmark: number, evaluation: number | null) {
+    return {
+      configuration_id: catalog.configurations[configuration].id,
+      benchmark_id: catalog.benchmarks[benchmark].id,
+      series_id: evaluation === null ? null : series[evaluation].id,
+    };
+  }
+  const observations: ObservationIndex[] = payload.observations.map(
+    ([id, configuration, benchmark, evaluation, reviewState, relationship, setup, value, unit]) => ({
+      id, ...references(configuration, benchmark, evaluation), review_state: reviewState ?? undefined,
+      reporting_relationship: relationship, setup: setups[setup], value, unit: units[unit],
+    }),
+  );
+  const cells: DisplayCell[] = payload.cells.map(cell => {
+    if (typeof cell === 'number') {
+      const { id, configuration_id, benchmark_id, series_id, value, unit } = observations[cell];
+      return {
+        configuration_id, benchmark_id, series_id: series_id ?? null, state: 'selected', value, unit,
+        observation_ids: [id],
+      };
+    }
+    const [configuration, benchmark, evaluation, state, value, unit, reports] = cell;
+    return {
+      ...references(configuration, benchmark, evaluation), state, value, unit: unit === null ? null : units[unit],
+      observation_ids: reports.map(report => observations[report].id),
+    };
+  });
+  return { catalog, series, cells, observations, market: payload.market, manifest: payload.manifest, evidence_file: payload.evidence_file };
+}
+
 const pending = new Map<string, Promise<AppData>>();
 const fullPending = new WeakMap<AppData, Promise<FullAppData>>();
 const evidenceUrls = new WeakMap<AppData, string>();
@@ -16,7 +71,8 @@ export function loadSnapshots(base = import.meta.env.BASE_URL): Promise<AppData>
   const root = `${base.endsWith('/') ? base : `${base}/`}data/`;
   const cached = pending.get(root);
   if (cached) return cached;
-  const request = readJson<ComparisonPayload>(`${root}comparison.json`).then(payload => {
+  const request = readJson<ComparisonPayload>(`${root}comparison.json`).then(encoded => {
+    const payload = decodeComparison(encoded);
     const schema_version = payload.manifest.schema_version;
     const data: AppData = { catalog: payload.catalog, market: payload.market, manifest: payload.manifest,
       results: { schema_version, cells: payload.cells, observations: payload.observations.filter(record => record.review_state === 'reviewed') },

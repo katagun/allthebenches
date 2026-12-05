@@ -80,3 +80,7 @@ Search for Vals to find the full group. A search or filter can narrow the group 
 The Artificial Analysis group opens on Intelligence Index v4.3.2. Expansion shows the catalog benchmarks credited to Artificial Analysis, including co-owned evaluations and the earlier v4.3 index. Each result keeps its own protocol, score, and evidence. The separately branded Artificial Analysis Cyber Index result has its own top-level benchmark row.
 
 Search for Artificial Analysis to find the group, or search for an individual benchmark to narrow the expanded results. The Accuracy, Hallucination rate, and Index rows for AA-Omniscience retain their metric labels.
+
+## ARC Prize in All models
+
+The ARC Prize group opens on the latest eligible Standard result, currently ARC-AGI-3. Expand it to see the Provider Adapter and harness-unspecified results for ARC-AGI-3, followed by ARC-AGI-2 and ARC-AGI-1. Each row keeps its own score, metric, harness and evidence. The imported Epoch ARC-AGI variants remain in the Epoch AI group. [ARC Prize verified leaderboard](https://arcprize.org/leaderboard)

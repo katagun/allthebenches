@@ -935,6 +935,38 @@ test('All models starts with the Epoch Capabilities Index and expands its archiv
   await expect(slices).toHaveCount(0);
 });
 
+for (const width of [390, 2314]) {
+  test(`${width}px All models groups ARC Prize under the latest Standard result`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1267 });
+    await ready(page);
+    await control(page, 'All models');
+    if (width === 390) await options(page);
+    const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+    await search.fill('ARC Prize');
+    const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+    const open = table.getByRole('button', { name: 'Expand ARC Prize results', exact: true });
+    const close = table.getByRole('button', { name: 'Collapse ARC Prize results', exact: true });
+    const overall = table.locator('tr[data-leaderboard-group="arc-prize"]:not(.leaderboard-slice)');
+    const slices = table.locator('.leaderboard-slice[data-leaderboard-group="arc-prize"] .benchmark-detail-link');
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+    await expect(overall.getByRole('link', { name: 'ARC-AGI-3 · Standard', exact: true })).toHaveAttribute('href', /\/benchmarks\/arc_agi_3_standard\?/);
+    await expect(slices).toHaveCount(0);
+
+    await open.click();
+    await expect(close).toHaveAttribute('aria-expanded', 'true');
+    await expect(slices).toHaveCount(4);
+    const paths = await slices.evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
+    expect(paths.slice(0, 2).sort()).toEqual(['arc_agi_3_provider_adapter', 'arc_agi_3_unspecified']);
+    expect(paths.slice(2)).toEqual(['arc_agi_2_semi_private', 'arc_agi_1_semi_private']);
+    await close.click();
+    await expect(slices).toHaveCount(0);
+
+    await search.fill('ARC-AGI');
+    await expect(table.locator('tr[data-leaderboard-group="epoch-ai"] a[href*="/benchmarks/epoch_arc_agi_2_external?"]')).toBeVisible();
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+  });
+}
+
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
   await ready(page, true, octoberFrontierUrl);

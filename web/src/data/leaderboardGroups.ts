@@ -35,6 +35,11 @@ const leaderboards = [
     id: 'epoch-ai', name: 'Epoch AI', overallId: epochCapabilitiesIndexId, prefix: undefined,
     memberFamily: /^epoch_/, overallFamily: undefined, newestSlicesFirst: false,
   },
+  {
+    id: 'arc-prize', name: 'ARC Prize', overallId: undefined, prefix: undefined,
+    memberFamily: /^arc_agi_\d+$/, overallFamily: undefined, overallVariant: /^arc_agi_(?:\d+_standard|[12]_semi_private)$/,
+    newestSlicesFirst: true, newestFirst: newestArcGenerationFirst,
+  },
 ] as const;
 
 type Leaderboard = (typeof leaderboards)[number];
@@ -63,6 +68,11 @@ function newestSnapshotFirst(a: BenchmarkVariant, b: BenchmarkVariant) {
   return (leaderboardSnapshot(b) ?? '').localeCompare(leaderboardSnapshot(a) ?? '');
 }
 
+function newestArcGenerationFirst(a: BenchmarkVariant, b: BenchmarkVariant) {
+  const generation = (benchmark: BenchmarkVariant) => Number(benchmark.family_id.slice('arc_agi_'.length));
+  return generation(b) - generation(a);
+}
+
 /** Keep the benchmark order and use each leaderboard's latest eligible overall as its group's anchor. */
 export function groupLeaderboardResults(benchmarks: BenchmarkVariant[]): (BenchmarkVariant | LeaderboardGroup)[] {
   const members = new Map<Leaderboard, BenchmarkVariant[]>();
@@ -78,10 +88,12 @@ export function groupLeaderboardResults(benchmarks: BenchmarkVariant[]): (Benchm
   const groupedIds = new Set<string>();
   for (const [leaderboard, variants] of members) {
     const isOverallFamily = (benchmark: BenchmarkVariant) => leaderboard.overallFamily?.test(benchmark.family_id) ?? false;
-    const overall = variants.filter(benchmark => benchmark.id === leaderboard.overallId || isOverallFamily(benchmark))
-      .sort((a, b) => newestSnapshotFirst(a, b) || Number(isOverallFamily(b)) - Number(isOverallFamily(a))).at(0);
+    const newestFirst = 'newestFirst' in leaderboard ? leaderboard.newestFirst : newestSnapshotFirst;
+    const overall = variants.filter(benchmark => benchmark.id === leaderboard.overallId || isOverallFamily(benchmark)
+      || ('overallVariant' in leaderboard && leaderboard.overallVariant.test(benchmark.id)))
+      .sort((a, b) => newestFirst(a, b) || Number(isOverallFamily(b)) - Number(isOverallFamily(a))).at(0);
     const slices = variants.filter(benchmark => benchmark !== overall);
-    if (leaderboard.newestSlicesFirst) slices.sort(newestSnapshotFirst);
+    if (leaderboard.newestSlicesFirst) slices.sort(newestFirst);
     if (!slices.length) continue;
 
     // A slice-only search or filter can use a heading where the first matching slice would have appeared.

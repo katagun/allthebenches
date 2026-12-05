@@ -47994,6 +47994,17 @@
       "value": 69.9
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_gemini4_argon_high",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_bb_gemini4_argon_high"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 84.1
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "bb_gemini4_argon_high",
       "observation_ids": [
@@ -48707,6 +48718,17 @@
       "state": "selected",
       "unit": "%",
       "value": 11.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_mistral_large4_high",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_bb_mistral_large4_high"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 47.7
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -52570,6 +52592,17 @@
       "value": 80.8
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_fable51_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_claude_fable51_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 88.0
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "claude_fable51_max",
       "observation_ids": [
@@ -53646,6 +53679,17 @@
       "state": "selected",
       "unit": "%",
       "value": 85.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus55_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_claude_opus55_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 86.5
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -56484,6 +56528,17 @@
       "state": "selected",
       "unit": "%",
       "value": 62.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus5_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_claude_opus5_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 82.1
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -69034,6 +69089,17 @@
       "value": 48.5
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt56_sol_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_gpt56_sol_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 76.3
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "gpt56_sol_max",
       "observation_ids": [
@@ -72068,6 +72134,17 @@
       "state": "selected",
       "unit": "%",
       "value": 73.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt61_sol_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_gpt61_sol_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 85.4
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -76094,6 +76171,17 @@
       "state": "selected",
       "unit": "%",
       "value": 82.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt6_astra_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_gpt6_astra_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 86.1
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -81541,6 +81629,17 @@
       "value": 50.1
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "grok47_xhigh",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_grok47_xhigh"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.1
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "grok47_xhigh",
       "observation_ids": [
@@ -82034,6 +82133,17 @@
       "state": "selected",
       "unit": "%",
       "value": 40.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_deepseek_v4_1_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_deepseek_v4_1_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 78.0
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -82619,6 +82729,17 @@
       "value": 28.4
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_glm53_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 70.6
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "livebench_glm53_flash_max",
       "observation_ids": [
@@ -82947,6 +83068,17 @@
       "state": "selected",
       "unit": "%",
       "value": 35.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_glm53_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 60.7
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -83532,6 +83664,17 @@
       "value": 40.7
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_grok46_xhigh",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_grok46_xhigh"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.6
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "livebench_grok46_xhigh",
       "observation_ids": [
@@ -83860,6 +84003,17 @@
       "state": "selected",
       "unit": "%",
       "value": 42.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_kimi_k3_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_kimi_k3_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 63.4
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -84192,6 +84346,17 @@
       "value": 27.9
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_27b_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_qwen38_27b_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 62.7
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "livebench_qwen38_27b_max",
       "observation_ids": [
@@ -84520,6 +84685,17 @@
       "state": "selected",
       "unit": "%",
       "value": 42.3
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_max_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_qwen38_max_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 64.2
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -90055,6 +90231,17 @@
       "value": 40.4
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_spark13_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_muse_spark13_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.8
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "muse_spark13_max",
       "observation_ids": [
@@ -93309,6 +93496,17 @@
       "state": "selected",
       "unit": "%",
       "value": 53.2
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_wonder_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_muse_wonder_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 78.1
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -425002,6 +425200,456 @@
       },
       "unit": "Arena rating points",
       "value": 1659.6744945134697
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_gemini4_argon_high",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_bb_gemini4_argon_high",
+      "locator": "Publisher leaderboard Overall for source row model=gemini-4-argon; displayed 84.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "high",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gemini-4-argon"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 84.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_mistral_large4_high",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_bb_mistral_large4_high",
+      "locator": "Publisher leaderboard Overall for source row model=mistral-large-4; displayed 47.7; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "high",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "mistral-large-4"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 47.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_fable51_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_claude_fable51_max",
+      "locator": "Publisher leaderboard Overall for source row model=claude-fable-5.1; displayed 88.0; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "claude-fable-5.1"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 88.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus55_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_claude_opus55_max",
+      "locator": "Publisher leaderboard Overall for source row model=claude-opus-5.5; displayed 86.5; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "claude-opus-5.5"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 86.5
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus5_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_claude_opus5_max",
+      "locator": "Publisher leaderboard Overall for source row model=claude-opus-5; displayed 82.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "claude-opus-5"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 82.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt56_sol_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_gpt56_sol_max",
+      "locator": "Publisher leaderboard Overall for source row model=gpt-5.6-sol; displayed 76.3; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gpt-5.6-sol"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 76.3
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt61_sol_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_gpt61_sol_max",
+      "locator": "Publisher leaderboard Overall for source row model=gpt-6.1-sol; displayed 85.4; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gpt-6.1-sol"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 85.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt6_astra_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_gpt6_astra_max",
+      "locator": "Publisher leaderboard Overall for source row model=gpt-6-astra; displayed 86.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gpt-6-astra"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 86.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "grok47_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_grok47_xhigh",
+      "locator": "Publisher leaderboard Overall for source row model=grok-4.7; displayed 74.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "grok-4.7"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_deepseek_v4_1_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_deepseek_v4_1_flash_max",
+      "locator": "Publisher leaderboard Overall for source row model=deepseek-v4.1-flash; displayed 78.0; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "deepseek-v4.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_glm53_flash_max",
+      "locator": "Publisher leaderboard Overall for source row model=glm-5.3-flash; displayed 70.6; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "glm-5.3-flash"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 70.6
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_glm53_max",
+      "locator": "Publisher leaderboard Overall for source row model=glm-5.3; displayed 60.7; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "glm-5.3"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 60.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_grok46_xhigh",
+      "locator": "Publisher leaderboard Overall for source row model=grok-4.6; displayed 74.6; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.6
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_kimi_k3_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_kimi_k3_max",
+      "locator": "Publisher leaderboard Overall for source row model=kimi-k3; displayed 63.4; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "kimi-k3"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 63.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_27b_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_qwen38_27b_max",
+      "locator": "Publisher leaderboard Overall for source row model=qwen3.8-27b; displayed 62.7; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "qwen3.8-27b"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 62.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_max_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_qwen38_max_max",
+      "locator": "Publisher leaderboard Overall for source row model=qwen3.8-max; displayed 64.2; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "qwen3.8-max"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 64.2
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_spark13_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_muse_spark13_max",
+      "locator": "Publisher leaderboard Overall for source row model=muse-spark-1.3; displayed 74.8; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "muse-spark-1.3"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_wonder_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_muse_wonder_max",
+      "locator": "Publisher leaderboard Overall for source row model=muse-wonder-1.0; displayed 78.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "muse-wonder-1.0"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.1
     }
   ],
   "schema_version": "1.0.0"

@@ -13622,6 +13622,25 @@
       "unit": "Arena rating points",
       "upper_bound": null,
       "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
+    },
+    {
+      "category": "reasoning",
+      "direction": "higher",
+      "documentation_url": "https://livebench.ai/#/methodology",
+      "family_id": "livebench_v2_overall",
+      "id": "livebench_v2_20260902_overall",
+      "lower_bound": 0.0,
+      "metric_name": "Publisher overall score",
+      "modality": "text, tools",
+      "name": "LiveBench V2 · Overall",
+      "owner": "LiveBench",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": "Publisher leaderboard Overall, using the default equal-weight mean across the seven scored suites.",
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "LiveBench V2 2026-09-02"
     }
   ],
   "configurations": [
@@ -19492,6 +19511,7 @@
         "livebench_v1_20260625_typescript",
         "livebench_v1_20260625_typos",
         "livebench_v1_20260625_zebra_puzzle",
+        "livebench_v2_20260902_overall",
         "livebench_v2_20260902_browser",
         "livebench_v2_20260902_coding",
         "livebench_v2_20260902_data_analysis",
@@ -176509,6 +176529,259 @@
       "series_id": "arena_hf_webdev_overall_20261204_hf_webdev_64c90b10290e",
       "state": "ineligible",
       "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "distinct_lab_count": 10,
+      "distinct_model_count": 18,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 88.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_claude_fable51_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 82.1,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_claude_opus5_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus55_max"
+          ],
+          "conservative_value": 86.5,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_claude_opus55_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v4_1_flash_max"
+          ],
+          "conservative_value": 78.0,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_1_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_livebench_deepseek_v4_1_flash_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 84.1,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_bb_gemini4_argon_high"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_glm53_max"
+          ],
+          "conservative_value": 60.7,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_livebench_glm53_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_glm53_flash_max"
+          ],
+          "conservative_value": 70.6,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_livebench_glm53_flash_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt56_sol_max"
+          ],
+          "conservative_value": 76.3,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_gpt56_sol_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 85.4,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_gpt61_sol_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 86.1,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_gpt6_astra_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_grok46_xhigh"
+          ],
+          "conservative_value": 74.6,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_livebench_grok46_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 74.1,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_grok47_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k3_max"
+          ],
+          "conservative_value": 63.4,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_livebench_kimi_k3_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_mistral_large4_high"
+          ],
+          "conservative_value": 47.7,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_bb_mistral_large4_high"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max"
+          ],
+          "conservative_value": 74.8,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_muse_spark13_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 78.1,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_muse_wonder_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_qwen38_27b_max"
+          ],
+          "conservative_value": 62.7,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_livebench_qwen38_27b_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_qwen38_max_max"
+          ],
+          "conservative_value": 64.2,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_livebench_v2_20260902_overall_livebench_qwen38_max_max"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "not_saturated",
+      "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     }
   ],

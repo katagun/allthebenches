@@ -62,3 +62,9 @@ The Agent Arena group opens on the overall IPS score. Its expanded rows include 
 Document Arena opens on the November 30 overall rating. Expand it to find the September 13 overall and the Style Control result from each snapshot.
 
 The comparable and empty-row rules apply to each result before grouping. If a search or filter leaves only slices, the group can disclose the matching results without an overall score. Group names are searchable, including WebDev Arena, whose source variants use “Code Arena WebDev.” The benchmark pager counts top-level entries, and the results caption counts selected benchmark variants.
+
+## LiveBench in All models
+
+The collapsed LiveBench entry displays the publisher’s Overall for the V2 release keyed September 2 and displayed October 14. Expanding it shows the seven V2 categories before the 23 dated V1 tasks. Each result retains its published score and evidence. A category-only search opens the group on the matching rows.
+
+The archived October leaderboard computed Overall in the browser. We replayed the captured publisher frontend and copied its displayed values for 18 exact configurations with all seven categories already reviewed. Every displayed value matched an independent check of the original CSV at the publisher’s one-decimal precision. The overall comparison series includes only those complete scores under the publisher’s default equal weighting. The relocated LiveBench CSV has revised values, so the matching archived table and frontend form the evidence for this release. [LiveBench leaderboard](https://livebench.ai/) · [Verification receipts](../data/expansion/source-snapshots/livebench/2026-10-14-overall/overall-replay.json)

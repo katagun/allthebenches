@@ -1,4 +1,4 @@
-import { benchmarkLeaderboardName } from './leaderboardGroups';
+import { benchmarkLeaderboardName, epochCapabilitiesIndexId } from './leaderboardGroups';
 import { eligiblePrices, marketPriceEvidence, priceAtMost, priceFiltersActive } from './prices';
 import type { AppData, ObservationIndex } from './snapshots';
 import type { BenchmarkVariant, Configuration, DisplayCell, Lab, ModelRelease, Observation, PriceObservation, ServingRoute, UsageObservation } from '../generated/dataset';
@@ -9,6 +9,7 @@ export type ComparisonCell = DisplayCell | (Omit<DisplayCell, 'state'> & {
 });
 export type DisplayRow = { id: string; configuration: Configuration; model: ModelRelease; lab: Lab; labs: Lab[]; expanded: boolean; observations: Map<string, ComparisonCell>; prices: PriceObservation[]; routes: ServingRoute[]; usage: UsageObservation[]; reviewedCount: number };
 const list = <T,>(v: T[] | undefined): T[] => v ?? [];
+const epochIndexConfigurationId = (modelId: string) => `epoch_eci_aggregate_${modelId}`;
 const isComparable = (status?: string | null) => status === 'comparable';
 const number = (x: unknown) => { const parsed = typeof x === 'number' ? x : typeof x === 'string' && x.trim() !== '' ? Number(x) : NaN; return Number.isFinite(parsed) ? parsed : null; };
 type ParameterField = 'total_parameters' | 'active_parameters';
@@ -409,7 +410,16 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
       output.push(reporting);
       continue;
     }
-    output.push(primary);
+    // Show Epoch's release-level fit once in a collapsed model column. Expanded
+    // columns, Compare, and reasoning-mode filters keep their exact setups.
+    const showEpochIndex = allModelPreset && view.orientation === 'benchmarks-rows'
+      && !expandedIds.has(modelId) && !view.filters.reasoningModes.length;
+    const epochIndex = showEpochIndex
+      ? matchedOptions.find(row => row.id === epochIndexConfigurationId(modelId))?.observations.get(epochCapabilitiesIndexId)
+      : undefined;
+    output.push(epochIndex && !primary.observations.has(epochCapabilitiesIndexId)
+      ? { ...primary, observations: new Map(primary.observations).set(epochCapabilitiesIndexId, epochIndex) }
+      : primary);
     if (expandedIds.has(modelId)) output.push(...matchedOptions.filter(row => row.id !== primary.id));
   }
   return output;
@@ -459,7 +469,9 @@ export function comparableScoreSeries(data: AppData, row: DisplayRow, benchmarkI
   const indexes = selectorIndexes(data);
   const cell = cellForSaturation(data, row.observations.get(benchmarkId), saturationStates);
   const report = cell?.observation_ids.length === 1 ? indexes.observationsById.get(cell.observation_ids[0]) : undefined;
-  if (report?.review_state !== 'reviewed' || report.configuration_id !== row.configuration.id || report.benchmark_id !== benchmarkId
+  const validConfiguration = report?.configuration_id === row.configuration.id
+    || (benchmarkId === epochCapabilitiesIndexId && report?.configuration_id === epochIndexConfigurationId(row.model.id));
+  if (report?.review_state !== 'reviewed' || !validConfiguration || report.benchmark_id !== benchmarkId
     || !report.series_id || report.series_id !== cell?.series_id) return undefined;
   const series = indexes.seriesById.get(report.series_id);
   return series?.benchmark_id === benchmarkId && isComparable(series.comparability_status) ? series : undefined;

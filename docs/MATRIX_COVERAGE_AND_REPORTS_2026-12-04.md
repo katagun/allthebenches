@@ -74,3 +74,9 @@ The archived October leaderboard computed Overall in the browser. We replayed th
 The Vals group opens on the existing Vals Index v2.2 row. Expansion shows the other catalog variants in the Vals benchmark families, including the earlier as-reported Vals Index. The benchmarks retain their own versions, scores, and evidence. Group membership follows the catalog families, so the disclosure can include results from other versions and evaluation setups.
 
 Search for Vals to find the full group. A search or filter can narrow the group to matching individual benchmarks.
+
+## Artificial Analysis in All models
+
+The Artificial Analysis group opens on Intelligence Index v4.3.2. Expansion shows the catalog benchmarks credited to Artificial Analysis, including co-owned evaluations and the earlier v4.3 index. Each result keeps its own protocol, score, and evidence. The separately branded Artificial Analysis Cyber Index result has its own top-level benchmark row.
+
+Search for Artificial Analysis to find the group, or search for an individual benchmark to narrow the expanded results. The Accuracy, Hallucination rate, and Index rows for AA-Omniscience retain their metric labels.

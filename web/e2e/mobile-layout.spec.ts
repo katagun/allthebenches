@@ -832,6 +832,48 @@ test('All models keeps Vals Index v2.2 as the collapsed Vals row', async ({ page
   await expect(slices.getByRole('link', { name: 'Vals Finance Agent v2', exact: true })).toBeVisible();
 });
 
+test('All models groups Artificial Analysis under its Intelligence Index', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  await search.fill('Artificial Analysis');
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Artificial Analysis results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse Artificial Analysis results', exact: true });
+  const overall = table.locator('tr[data-leaderboard-group="artificial-analysis"]:not(.leaderboard-slice)');
+  const slices = table.locator('.leaderboard-slice[data-leaderboard-group="artificial-analysis"]');
+  const link = overall.getByRole('link', { name: 'Artificial Analysis Intelligence Index v4.3.2', exact: true });
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(link).toBeVisible();
+  expect((await link.getAttribute('href'))?.split('?')[0].split('/').at(-1)).toBe('aa_intelligence_index_v432');
+  await expect(slices).toHaveCount(0);
+
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; owner?: string }[] };
+  const expected = catalog.benchmarks.filter(item => item.owner?.split(' / ').includes('Artificial Analysis') && item.id !== 'aa_intelligence_index_v432');
+  await expand.click();
+  const pages = table.getByRole('navigation', { name: 'Artificial Analysis result pages' });
+  const ids: string[] = [];
+  for (let offset = 0; offset < expected.length; offset += 24) {
+    await expect(pages).toContainText(`${offset + 1}–${Math.min(offset + 24, expected.length)} of ${expected.length}`);
+    const hrefs = await slices.locator('.benchmark-detail-link').evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''));
+    ids.push(...hrefs.map(href => href.split('?')[0].split('/').at(-1) ?? ''));
+    if (offset + 24 < expected.length) await pages.getByRole('button', { name: 'Next Artificial Analysis results' }).click();
+  }
+  expect(ids.sort()).toEqual(expected.map(item => item.id).sort());
+  await expect(table.locator('tr:not([data-leaderboard-group]) a[href*="/benchmarks/mistral_cybergym_e2e?"]')).toBeVisible();
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+
+  await search.fill('AA-Omniscience');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  await expect(slices).toHaveCount(3);
+  expect((await slices.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
+});
+
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
   await ready(page, true, octoberFrontierUrl);

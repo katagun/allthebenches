@@ -52,7 +52,8 @@ export type ValidationContext = { knownPresetIds?: ReadonlySet<string>; knownCat
 export type ParseResult = { ok: true; value: ViewState; unresolved: string[] } | { ok: false; reason: string };
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const str = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length <= 300;
-const strings = (v: unknown): v is string[] => Array.isArray(v) && v.length <= 1024 && v.every(str);
+const MAX_ID_COUNT = 1024;
+const strings = (v: unknown): v is string[] => Array.isArray(v) && v.length <= MAX_ID_COUNT && v.every(str);
 const nullableNumber = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Number.isFinite(v));
 const bool = (v: unknown): v is boolean => typeof v === 'boolean';
 
@@ -98,22 +99,67 @@ export function parseViewState(raw: unknown, ctx: ValidationContext = {}): Parse
   checkIds('benchmark', [...cleanFilters.benchmarkIds, ...cleanFilters.scoreConditions.map(x => x.benchmarkId)], ctx.knownBenchmarkIds);
   return { ok: true, value, unresolved };
 }
-// b1 identifies the UTF-8 base64url transport; the JSON has its own schema version.
+// Both formats are UTF-8 base64url. b2 also shares adjacent ID prefixes.
 const URL_PREFIX = 'b1.';
+const COMPACT_URL_PREFIX = 'b2.';
 const MAX_STATE_BYTES = 32768;
+const MAX_EXPANDED_STATE_BYTES = 65536;
+type EncodedId = string | [prefixLength: number, suffix: string];
+
+function encodeIds(ids: string[]): EncodedId[] {
+  let prior = '';
+  return ids.map(id => {
+    let length = 0;
+    while (length < id.length && id[length] === prior[length]) length += 1;
+    const packed: EncodedId = length > 6 ? [length, id.slice(length)] : id;
+    prior = id;
+    return packed;
+  });
+}
+
+function decodeIds(encoded: unknown): string[] {
+  if (!Array.isArray(encoded) || encoded.length > MAX_ID_COUNT) throw new Error('Invalid shared IDs');
+  let prior = '';
+  return encoded.map(item => {
+    let id = item;
+    if (Array.isArray(item)) {
+      const [length, suffix] = item;
+      if (item.length !== 2 || !Number.isInteger(length) || length < 1 || length > prior.length
+        || typeof suffix !== 'string' || suffix.length + length > 300) throw new Error('Invalid shared ID prefix');
+      id = prior.slice(0, length) + suffix;
+    }
+    if (!str(id)) throw new Error('Invalid shared ID');
+    prior = id;
+    return id;
+  });
+}
+
 export function encodeViewState(view: ViewState): string {
-  const bytes = new TextEncoder().encode(JSON.stringify(view));
+  const encoder = new TextEncoder();
+  let bytes = encoder.encode(JSON.stringify(view));
+  let prefix = URL_PREFIX;
+  if (bytes.length > MAX_STATE_BYTES) {
+    if (bytes.length > MAX_EXPANDED_STATE_BYTES) throw new Error('Shared view is too large');
+    bytes = encoder.encode(JSON.stringify({
+      ...view,
+      visibleColumnIds: encodeIds(view.visibleColumnIds),
+      selectedConfigurationIds: encodeIds(view.selectedConfigurationIds),
+    }));
+    prefix = COMPACT_URL_PREFIX;
+  }
   if (bytes.length > MAX_STATE_BYTES) throw new Error('Shared view is too large');
   let binary = '';
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return URL_PREFIX + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return prefix + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 export function decodeViewState(encoded: string, ctx?: ValidationContext): ParseResult {
   try {
+    const compact = encoded.startsWith(COMPACT_URL_PREFIX);
+    const prefix = compact ? COMPACT_URL_PREFIX : URL_PREFIX;
     let json: string;
-    if (encoded.startsWith(URL_PREFIX)) {
-      if (encoded.length > URL_PREFIX.length + Math.ceil(MAX_STATE_BYTES * 4 / 3)) return { ok: false, reason: 'Shared view is too large' };
-      const payload = encoded.slice(URL_PREFIX.length);
+    if (encoded.startsWith(prefix)) {
+      if (encoded.length > prefix.length + Math.ceil(MAX_STATE_BYTES * 4 / 3)) return { ok: false, reason: 'Shared view is too large' };
+      const payload = encoded.slice(prefix.length);
       if (!/^[A-Za-z0-9_-]+$/.test(payload) || payload.length % 4 === 1) throw new Error('Invalid base64url');
       const binary = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
       if (binary.length > MAX_STATE_BYTES) return { ok: false, reason: 'Shared view is too large' };
@@ -123,7 +169,16 @@ export function decodeViewState(encoded: string, ctx?: ValidationContext): Parse
       if (encoded.length > MAX_STATE_BYTES || new TextEncoder().encode(encoded).length > MAX_STATE_BYTES) return { ok: false, reason: 'Shared view is too large' };
       json = encoded;
     }
-    return parseViewState(JSON.parse(json), ctx);
+    const parsed: unknown = JSON.parse(json);
+    if (!compact) return parseViewState(parsed, ctx);
+    if (!object(parsed)) throw new Error('Invalid compact view');
+    const expanded = {
+      ...parsed,
+      visibleColumnIds: decodeIds(parsed.visibleColumnIds),
+      selectedConfigurationIds: decodeIds(parsed.selectedConfigurationIds),
+    };
+    if (new TextEncoder().encode(JSON.stringify(expanded)).length > MAX_EXPANDED_STATE_BYTES) return { ok: false, reason: 'Shared view is too large' };
+    return parseViewState(expanded, ctx);
   } catch { return { ok: false, reason: 'Malformed shared view' }; }
 }
 export function storageKey(baseUrl: string): string { const path = new URL(baseUrl, location.origin).pathname.replace(/\/+$/, '') || '/'; return `allthebenches:${path}/:saved-view`; }

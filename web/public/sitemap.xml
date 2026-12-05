@@ -51,6 +51,7 @@
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_agent_bash_reliability_no_prereq_overall_20261014/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_agent_bash_reliability_overall_20261016/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_agent_bash_reliability_overall_20261203/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/arena_hf_agent_bash_reliability_overall_20261204/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_agent_overall_20261016/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_agent_overall_20261203/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_agent_overall_20261204/</loc></url>
@@ -367,6 +368,7 @@
   <url><loc>https://allthebenches.com/benchmarks/epoch_bool_q_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_btf3_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_cad_eval_external/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/epoch_capabilities_index_20261205/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_chess_puzzles/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_critpt_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_cursorbench_external/</loc></url>

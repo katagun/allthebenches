@@ -599,6 +599,7 @@
     "arena_hf_text_overall_20261122",
     "arena_hf_agent_overall_20261204",
     "arena_hf_agent_overall_20261203",
+    "arena_hf_agent_bash_reliability_overall_20261204",
     "arena_hf_agent_bash_reliability_overall_20261203",
     "arena_hf_agent_praise_complaint_overall_20261203",
     "arena_hf_agent_steerability_overall_20261203",
@@ -719,7 +720,8 @@
     "arena_hf_webdev_webdev_20261202",
     "arena_hf_webdev_webdev_html_20261204",
     "arena_hf_webdev_webdev_html_20261202",
-    "arena_hf_webdev_webdev_react_20261202"
+    "arena_hf_webdev_webdev_react_20261202",
+    "epoch_capabilities_index_20261205"
   ],
   "id": "all_models_oct2026",
   "model_configuration_ids": [
@@ -1093,7 +1095,24 @@
     "glm54_unscored",
     "tml_d24_varloop_research_unscored",
     "arena_hf_gpt61_sol_medium",
-    "arena_hf_muse_wonder_full_max"
+    "arena_hf_muse_wonder_full_max",
+    "epoch_eci_aggregate_claude_fable52",
+    "epoch_eci_aggregate_gemini4_neon",
+    "epoch_eci_aggregate_gemini4_carbon",
+    "epoch_eci_aggregate_gpt6_astra",
+    "epoch_eci_aggregate_gpt61_sol",
+    "epoch_eci_aggregate_claude_opus55",
+    "epoch_eci_aggregate_gemini4_hydrogen",
+    "epoch_eci_aggregate_gemini4_argon",
+    "epoch_eci_aggregate_claude_opus5",
+    "epoch_eci_aggregate_muse_wonder",
+    "epoch_eci_aggregate_kimi_k31_pro",
+    "epoch_eci_aggregate_deepseek_v41_flash_1017",
+    "epoch_eci_aggregate_muse_spark13",
+    "epoch_eci_aggregate_glm53",
+    "epoch_eci_aggregate_grok47",
+    "epoch_eci_aggregate_inkling2_mini",
+    "epoch_eci_aggregate_deepseek_r1"
   ],
   "name": "All models",
   "reason": "All curated models and benchmark variants, including unscored releases when explicitly requested.",

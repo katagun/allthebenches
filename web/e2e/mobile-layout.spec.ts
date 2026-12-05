@@ -593,16 +593,19 @@ test('All models puts comparable benchmarks first on each model page without hid
   await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
   const secondPageLead = await comparable.first().textContent() ?? '';
   await expect(benchmarks.first()).toHaveText(secondPageLead);
+  const secondPageRows = await benchmarks.allTextContents();
 
   const currentModelPage = await modelPages.locator('span').filter({ hasText: /^Models / }).textContent();
   await order.click();
   await page.getByRole('option', { name: 'Catalog order' }).click();
   await expect(order).toHaveText('Catalog order');
   await expect(modelPages).toContainText(currentModelPage ?? '');
-  await expect(benchmarks.first()).not.toHaveText(secondPageLead);
+  await expect.poll(() => benchmarks.allTextContents()).not.toEqual(secondPageRows);
+  const catalogOrderedRows = await benchmarks.allTextContents();
+  expect(catalogOrderedRows).not.toEqual(openingRows);
   await page.reload();
   await expect(order).toHaveText('Catalog order');
-  await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
+  await expect.poll(() => benchmarks.allTextContents()).toEqual(catalogOrderedRows);
 });
 
 test('All models groups Text Arena under its latest overall result', async ({ page }) => {
@@ -742,6 +745,15 @@ test('All models groups Agent Arena signals under its overall IPS score', async 
   await collapse.click();
   await expect(slices).toHaveCount(0);
 
+  await search.fill('Agent Arena Bash Reliability');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  for (const date of ['2026-12-03', '2026-12-04']) {
+    const id = `arena_hf_agent_bash_reliability_overall_${date.replaceAll('-', '')}`;
+    const bash = slices.filter({ has: page.locator(`a[href*="/benchmarks/${id}?"]`) });
+    await expect(bash.locator('.benchmark-variant-label')).toHaveText(`IPS score · ${date}`);
+  }
+
   await search.fill('Agent Arena Confirmed Success');
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await expect(overall).toHaveCount(0);
@@ -880,6 +892,80 @@ test('All models groups Artificial Analysis under its Intelligence Index', async
   await expect(slices).toHaveCount(3);
   expect((await slices.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
 });
+
+test('All models starts with the Epoch Capabilities Index and expands its archive benchmarks', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Epoch AI results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse Epoch AI results', exact: true });
+  const overall = table.locator('tr[data-leaderboard-group="epoch-ai"]:not(.leaderboard-slice)');
+  const slices = table.locator('.leaderboard-slice[data-leaderboard-group="epoch-ai"]');
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(overall.getByRole('link', { name: /Epoch Capabilities Index.*Model-level score/ })).toBeVisible();
+  await expect(slices).toHaveCount(0);
+
+  const fableScore = overall.getByRole('button', { name: /Claude Fable 5.2, Epoch Capabilities Index: 172.87 index points/ });
+  await expect(fableScore).toHaveAttribute('data-heat', 'true');
+  await fableScore.click();
+  const evidence = page.getByRole('dialog');
+  await expect(evidence.getByText('Epoch model aggregate', { exact: false }).first()).toBeVisible();
+  await expect(evidence.getByRole('link', { name: /Capabilities Index score download/ })).toHaveAttribute('href', 'https://epoch.ai/data/eci_scores.csv');
+  await page.keyboard.press('Escape');
+
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  await search.fill('Epoch AI');
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expand.click();
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; family_id: string }[] };
+  const expected = catalog.benchmarks.filter(item => item.family_id.startsWith('epoch_') && item.id !== 'epoch_capabilities_index_20261205');
+  const pages = table.getByRole('navigation', { name: 'Epoch AI result pages' });
+  const ids: string[] = [];
+  for (let offset = 0; offset < expected.length; offset += 24) {
+    await expect(pages).toContainText(`${offset + 1}–${Math.min(offset + 24, expected.length)} of ${expected.length}`);
+    const hrefs = await slices.locator('.benchmark-detail-link').evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''));
+    ids.push(...hrefs.map(href => href.split('?')[0].split('/').at(-1) ?? ''));
+    if (offset + 24 < expected.length) await pages.getByRole('button', { name: 'Next Epoch AI results' }).click();
+  }
+  expect(ids.sort()).toEqual(expected.map(item => item.id).sort());
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+});
+
+for (const width of [390, 2314]) {
+  test(`${width}px All models groups ARC Prize under the latest Standard result`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1267 });
+    await ready(page);
+    await control(page, 'All models');
+    if (width === 390) await options(page);
+    const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+    await search.fill('ARC Prize');
+    const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+    const open = table.getByRole('button', { name: 'Expand ARC Prize results', exact: true });
+    const close = table.getByRole('button', { name: 'Collapse ARC Prize results', exact: true });
+    const overall = table.locator('tr[data-leaderboard-group="arc-prize"]:not(.leaderboard-slice)');
+    const slices = table.locator('.leaderboard-slice[data-leaderboard-group="arc-prize"] .benchmark-detail-link');
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+    await expect(overall.getByRole('link', { name: 'ARC-AGI-3 · Standard', exact: true })).toHaveAttribute('href', /\/benchmarks\/arc_agi_3_standard\?/);
+    await expect(slices).toHaveCount(0);
+
+    await open.click();
+    await expect(close).toHaveAttribute('aria-expanded', 'true');
+    await expect(slices).toHaveCount(4);
+    const paths = await slices.evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
+    expect(paths.slice(0, 2).sort()).toEqual(['arc_agi_3_provider_adapter', 'arc_agi_3_unspecified']);
+    expect(paths.slice(2)).toEqual(['arc_agi_2_semi_private', 'arc_agi_1_semi_private']);
+    await close.click();
+    await expect(slices).toHaveCount(0);
+
+    await search.fill('ARC-AGI');
+    await expect(table.locator('tr[data-leaderboard-group="epoch-ai"] a[href*="/benchmarks/epoch_arc_agi_2_external?"]')).toBeVisible();
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+  });
+}
 
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });

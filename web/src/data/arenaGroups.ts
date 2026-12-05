@@ -6,6 +6,7 @@ const leaderboards = [
   { id: 'search', name: 'Search Arena', originalOverallId: 'arena_search_overall_bt_20261013', prefix: /^Search Arena (?:· )?/ },
   { id: 'webdev', name: 'WebDev Arena', originalOverallId: 'arena_webdev_overall_bt_20261016', prefix: /^Code Arena:? WebDev (?:· )?/ },
   { id: 'agent', name: 'Agent Arena', originalOverallId: 'arena_agent_net_improvement_20261016', legacyFamily: 'arena_agent_signals', prefix: /^Agent Arena / },
+  { id: 'document', name: 'Document Arena', originalOverallId: undefined, prefix: /^Document Arena (?:· )?/ },
 ] as const;
 
 type ArenaLeaderboard = (typeof leaderboards)[number];

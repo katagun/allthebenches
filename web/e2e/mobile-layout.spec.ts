@@ -659,7 +659,7 @@ test('All models groups Text Arena under its latest overall result', async ({ pa
   await expect(table.locator(`a[href*="/benchmarks/${latest.id}?"]`)).toHaveCount(0);
 });
 
-test('All models expands Vision, Search, and WebDev Arena independently', async ({ page }) => {
+test('All models expands Vision, Search, WebDev, and Document Arena independently', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   const groups = [
     { id: 'vision', name: 'Vision Arena', date: '2026-11-25', overall: 'arena_hf_vision_overall_20261125',
@@ -668,13 +668,15 @@ test('All models expands Vision, Search, and WebDev Arena independently', async 
       slices: ['arena_search_overall_bt_20261013', 'arena_hf_search_factuality_overall_20261119', 'arena_hf_search_style_control_overall_20261119'] },
     { id: 'webdev', name: 'WebDev Arena', date: '2026-12-04', overall: 'arena_hf_webdev_overall_20261204',
       slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130', 'arena_hf_webdev_webdev_react_20261202'] },
+    { id: 'document', name: 'Document Arena', date: '2026-11-30', overall: 'arena_hf_document_overall_20261130',
+      slices: ['arena_hf_document_overall_20260913', 'arena_hf_document_style_control_overall_20260913', 'arena_hf_document_style_control_overall_20261130'] },
   ];
   const epochId = 'epoch_webdev_arena_external';
   const visibleColumnIds = [...groups.flatMap(group => [group.overall, ...group.slices]), epochId];
   const shared = encodeViewState({ ...DEFAULT_VIEW, presetId: 'all_models_oct2026', visibleColumnIds });
   await ready(page, true, `./#/?v=${shared}`);
   const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
-  await expect(table.locator('tbody .benchmark-detail-link')).toHaveCount(4);
+  await expect(table.locator('tbody .benchmark-detail-link')).toHaveCount(groups.length + 1);
   for (const group of groups) {
     const expand = table.getByRole('button', { name: `Expand ${group.name} results`, exact: true });
     const overall = table.locator(`tbody tr[data-arena-group="${group.id}"]`).first();
@@ -692,6 +694,7 @@ test('All models expands Vision, Search, and WebDev Arena independently', async 
   await table.getByRole('button', { name: 'Collapse Search Arena results', exact: true }).click();
   await expect(table.getByRole('button', { name: 'Collapse Vision Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
   await expect(table.getByRole('button', { name: 'Collapse WebDev Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  await expect(table.getByRole('button', { name: 'Collapse Document Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
   const epoch = table.locator(`a[href*="/benchmarks/${epochId}?"]`);
   await expect(epoch).toBeVisible();
 

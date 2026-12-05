@@ -27,6 +27,11 @@ export function ArenaGroupRows({ group, expanded, onExpand, configurationCount, 
   const safePage = Math.min(page, lastPage);
   const start = safePage * RESULTS_PER_PAGE;
   const end = Math.min(start + RESULTS_PER_PAGE, slices.length);
+  function variantLabel(benchmark: BenchmarkVariant, isOverall = false) {
+    return [isOverall && 'Overall', leaderboard.id === 'agent' && benchmark.unit, arenaSnapshot(benchmark)]
+      .filter(Boolean).join(' · ') || undefined;
+  }
+
   const disclosure = <Button
     className="arena-disclosure" variant="ghost" size="icon" aria-expanded={expanded}
     aria-label={`${expanded ? 'Collapse' : 'Expand'} ${leaderboard.name} results`}
@@ -37,7 +42,7 @@ export function ArenaGroupRows({ group, expanded, onExpand, configurationCount, 
   return <>
     {overall ? renderBenchmark(overall, {
       groupId: leaderboard.id, label: leaderboard.name,
-      variantLabel: ['Overall', arenaSnapshot(overall)].filter(Boolean).join(' · '), disclosure,
+      variantLabel: variantLabel(overall, true), disclosure,
     }) : <TableRow>
       <TableCell className="sticky-model-cell"><div className="arena-heading">{disclosure}<span>{leaderboard.name}</span></div></TableCell>
       <TableCell colSpan={configurationCount}/>
@@ -56,7 +61,7 @@ export function ArenaGroupRows({ group, expanded, onExpand, configurationCount, 
         <TableCell colSpan={configurationCount}/>
       </TableRow>}
       {slices.slice(start, end).map(benchmark => renderBenchmark(benchmark, {
-        groupId: leaderboard.id, label: benchmark.name.replace(leaderboard.prefix, ''), variantLabel: arenaSnapshot(benchmark),
+        groupId: leaderboard.id, label: benchmark.name.replace(leaderboard.prefix, ''), variantLabel: variantLabel(benchmark),
       }))}
     </>}
   </>;

@@ -5,6 +5,7 @@ const leaderboards = [
   { id: 'vision', name: 'Vision Arena', originalOverallId: 'arena_vision_overall_bt_20261009', prefix: /^Vision Arena (?:· )?/ },
   { id: 'search', name: 'Search Arena', originalOverallId: 'arena_search_overall_bt_20261013', prefix: /^Search Arena (?:· )?/ },
   { id: 'webdev', name: 'WebDev Arena', originalOverallId: 'arena_webdev_overall_bt_20261016', prefix: /^Code Arena:? WebDev (?:· )?/ },
+  { id: 'agent', name: 'Agent Arena', originalOverallId: 'arena_agent_net_improvement_20261016', legacyFamily: 'arena_agent_signals', prefix: /^Agent Arena / },
 ] as const;
 
 type ArenaLeaderboard = (typeof leaderboards)[number];
@@ -16,7 +17,8 @@ export type ArenaGroup = {
 
 function leaderboardForBenchmark(benchmark: BenchmarkVariant) {
   return leaderboards.find(leaderboard => benchmark.id === leaderboard.originalOverallId
-    || benchmark.family_id.startsWith(`arena_hf_${leaderboard.id}_`));
+    || benchmark.family_id.startsWith(`arena_hf_${leaderboard.id}_`)
+    || ('legacyFamily' in leaderboard && benchmark.family_id === leaderboard.legacyFamily));
 }
 
 export function arenaLeaderboardName(benchmark: BenchmarkVariant) {
@@ -41,9 +43,10 @@ export function groupArenaResults(benchmarks: BenchmarkVariant[]): (BenchmarkVar
   const anchors = new Map<string, ArenaGroup>();
   const groupedIds = new Set<string>();
   for (const [leaderboard, variants] of members) {
-    const overall = variants.filter(benchmark => benchmark.id === leaderboard.originalOverallId
-      || benchmark.family_id === `arena_hf_${leaderboard.id}_overall`)
-      .sort((a, b) => (arenaSnapshot(b) ?? '').localeCompare(arenaSnapshot(a) ?? '')).at(0);
+    const overallFamily = `arena_hf_${leaderboard.id}_overall`;
+    const overall = variants.filter(benchmark => benchmark.id === leaderboard.originalOverallId || benchmark.family_id === overallFamily)
+      .sort((a, b) => (arenaSnapshot(b) ?? '').localeCompare(arenaSnapshot(a) ?? '')
+        || Number(b.family_id === overallFamily) - Number(a.family_id === overallFamily)).at(0);
     const slices = variants.filter(benchmark => benchmark !== overall);
     if (!slices.length) continue;
 

@@ -2,6 +2,6 @@
 
 Candidate observations: 746.
 
-Entity changes: {'new': 902, 'unchanged': 109, 'conflict': 136}.
+Entity changes: {'new': 1015, 'unchanged': 0, 'conflict': 0}.
 
 This PR stages evidence and candidates only. Merging it does not publish scores. Review report.json for coverage and conflicts, then explicitly promote an approved fragment. Never resolve conflicts by silently overwriting existing observations.

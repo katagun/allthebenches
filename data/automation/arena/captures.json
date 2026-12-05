@@ -2,8 +2,8 @@
   "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset": {
     "bytes": 25862,
     "content_type": "application/json; charset=utf-8",
-    "retrieved_at": "2026-12-05T07:24:42.702989+00:00",
-    "sha256": "adec8ccd17b75a84f801d64cd9d52b964c8e34c6cd9c409d81e7f2fc4325f736",
+    "retrieved_at": "2026-12-05T14:11:35.034984+00:00",
+    "sha256": "0df9502034686f4b68dd3307baa1c06d9bccec7a406eb50997b4af4665589c12",
     "url": "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset"
   },
   "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/0ebb411abf001fa30ad48fc7e49c5cd5891d5f8a?recursive=true&expand=false": {

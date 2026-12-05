@@ -666,8 +666,8 @@ test('All models expands Vision, Search, and WebDev Arena independently', async 
       slices: ['arena_vision_overall_bt_20261009', 'arena_hf_vision_ocr_20261125', 'arena_hf_vision_style_control_overall_20261125'] },
     { id: 'search', name: 'Search Arena', date: '2026-11-19', overall: 'arena_hf_search_overall_20261119',
       slices: ['arena_search_overall_bt_20261013', 'arena_hf_search_factuality_overall_20261119', 'arena_hf_search_style_control_overall_20261119'] },
-    { id: 'webdev', name: 'WebDev Arena', date: '2026-12-02', overall: 'arena_hf_webdev_overall_20261202',
-      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_image_to_webdev_20261130', 'arena_hf_webdev_webdev_react_20261202'] },
+    { id: 'webdev', name: 'WebDev Arena', date: '2026-12-04', overall: 'arena_hf_webdev_overall_20261204',
+      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130', 'arena_hf_webdev_webdev_react_20261202'] },
   ];
   const epochId = 'epoch_webdev_arena_external';
   const visibleColumnIds = [...groups.flatMap(group => [group.overall, ...group.slices]), epochId];

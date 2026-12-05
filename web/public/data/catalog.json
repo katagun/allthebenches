@@ -13603,6 +13603,25 @@
       "unit": "Arena rating points",
       "upper_bound": null,
       "version": "Leaderboard published 2026-12-02; pinned source revision c1520cf"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_webdev_overall",
+      "id": "arena_hf_webdev_overall_20261204",
+      "lower_bound": null,
+      "metric_name": "Arena rating (Bradley–Terry)",
+      "modality": "text, tools",
+      "name": "Code Arena WebDev · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "Arena rating points",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
     }
   ],
   "configurations": [
@@ -19705,6 +19724,7 @@
         "arena_hf_vision_style_control_homework_20261125",
         "arena_hf_vision_style_control_humor_20261125",
         "arena_hf_vision_style_control_ocr_20261125",
+        "arena_hf_webdev_overall_20261204",
         "arena_hf_webdev_overall_20261202",
         "arena_hf_webdev_image_to_webdev_20261130",
         "arena_hf_webdev_webdev_20261202",
@@ -176362,6 +176382,131 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "arena_hf_webdev_webdev_react_20261202_hf_webdev",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_webdev_overall_20261204",
+      "distinct_lab_count": 5,
+      "distinct_model_count": 8,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 1742.0267423991072,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_claude_fable51_max_arena_hf_webdev_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 1691.5927042066087,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_claude_opus5_max_arena_hf_webdev_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus55_max"
+          ],
+          "conservative_value": 1817.940342849074,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_claude_opus55_max_arena_hf_webdev_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 1680.7665188130677,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_bb_gemini4_argon_high_arena_hf_webdev_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 1747.0169066231879,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_gpt61_sol_max_arena_hf_webdev_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 1763.2349642269974,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_gpt6_astra_max_arena_hf_webdev_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 1659.6744945134697,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_arena_hf_kimi_k3_max_arena_hf_webdev_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 1723.5051111474654,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_webdev_64c90b10290e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_webdev_overall_20261204_hf_webdev_64c90b10290e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"

@@ -53,8 +53,10 @@ In All models with benchmarks in rows, **Comparable scores first** sorts the sel
 
 ## Arena leaderboards in All models
 
-The All models benchmark matrix shows a collapsed entry for each of Text Arena, Vision Arena, Search Arena, and WebDev Arena. Each group ranks by its latest eligible overall variant. The default overalls in the catalog are November 22 for Text Arena, November 25 for Vision Arena, November 19 for Search Arena, and December 2 for WebDev Arena.
+The All models benchmark matrix shows a collapsed entry for each of Text Arena, Vision Arena, Search Arena, WebDev Arena, and Agent Arena. Each group ranks by its latest eligible overall variant. The default overalls in the catalog are November 22 for Text Arena, November 25 for Vision Arena, November 19 for Search Arena, December 2 for WebDev Arena, and December 3 for Agent Arena.
 
 Open a leaderboard to browse its earlier overall results and individual slices, with their snapshot dates, scores, and evidence links. Each group expands and pages independently. A group renders up to 24 results at a time without changing the main benchmark page. The standalone Epoch WebDev Arena archive remains a separate benchmark because it reports a separately sourced archive metric.
+
+The Agent Arena group opens on the overall IPS score. Its expanded rows include the archived percentage signals and the dated IPS signals. Rows show the published unit alongside the snapshot date so reports with the same signal name remain distinct. If both overall metrics share the latest eligible date, the IPS score leads.
 
 The comparable and empty-row rules apply to each result before grouping. If a search or filter leaves only slices, the group can disclose the matching results without an overall score. Group names are searchable, including WebDev Arena, whose source variants use “Code Arena WebDev.” The benchmark pager counts top-level entries, and the results caption counts selected benchmark variants.

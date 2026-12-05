@@ -702,6 +702,54 @@ test('All models expands Vision, Search, and WebDev Arena independently', async 
   await expect(epoch).toBeVisible();
 });
 
+test('All models groups Agent Arena signals under its overall IPS score', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Agent Arena results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse Agent Arena results', exact: true });
+  const overall = table.locator('tr[data-arena-group="agent"]:not(.arena-slice)');
+  const slices = table.locator('.arena-slice[data-arena-group="agent"]');
+
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; family_id: string; version: string }[] };
+  const results = catalog.benchmarks.filter(item => item.family_id === 'arena_agent_signals' || item.family_id.startsWith('arena_hf_agent_'));
+  const latest = results.filter(item => item.family_id === 'arena_hf_agent_overall')
+    .sort((a, b) => b.version.localeCompare(a.version))[0];
+  await search.fill('Agent Arena');
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(overall.locator('.benchmark-variant-label')).toHaveText(
+    `Overall · IPS score · ${latest.version.match(/\d{4}-\d{2}-\d{2}/)?.[0]}`);
+  const href = await overall.locator('.benchmark-detail-link').getAttribute('href');
+  expect(href?.split('?')[0].split('/').at(-1)).toBe(latest.id);
+  await expect(slices).toHaveCount(0);
+
+  await expand.click();
+  await expect(slices).toHaveCount(Math.min(24, results.length - 1));
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+
+  await search.fill('Agent Arena Confirmed Success');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  const confirmedSuccess = results.filter(item => item.id === 'arena_agent_confirmed_success_20261016'
+    || item.family_id === 'arena_hf_agent_task_outcome_explicit_overall');
+  await expect(slices).toHaveCount(Math.min(24, confirmedSuccess.length));
+  const labels = slices.locator('.benchmark-variant-label');
+  await expect(labels.filter({ hasText: /^percent · 2026-10-16$/ })).toHaveCount(1);
+  await expect(labels.filter({ hasText: /^IPS score · 2026-10-16$/ })).toHaveCount(1);
+
+  const shared = encodeViewState({ ...DEFAULT_VIEW, presetId: 'all_models_oct2026',
+    visibleColumnIds: ['arena_agent_net_improvement_20261016', 'arena_hf_agent_overall_20261016'] });
+  await ready(page, true, `./#/?v=${shared}`);
+  await expect(overall.locator('.benchmark-variant-label')).toHaveText('Overall · IPS score · 2026-10-16');
+  await expand.click();
+  await expect(slices.locator('.benchmark-variant-label')).toHaveText('percent · 2026-10-16');
+});
+
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
   await ready(page, true, octoberFrontierUrl);

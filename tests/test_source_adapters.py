@@ -12,9 +12,11 @@ class Archive:
         self.work = root
         self.fixtures = fixtures
         self.urls = []
+        self.captures = {}
 
     def fetch(self, url):
         self.urls.append(url)
+        self.captures[url] = {"retrieved_at": "partition-capture-time"}
         raw = self.fixtures[url]
         path = self.work / hashlib.sha256(raw).hexdigest()
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -45,9 +47,11 @@ def test_arena_uses_resolved_immutable_revision(tmp_path, monkeypatch):
         assert revision == "a" * 40
         assert retrieved_at == "capture-time"
         assert files["text"].read_bytes() == raw
-        return {"sources": []}, {"revision": revision}
+        assert manifest[0]["retrieved_at"] == "partition-capture-time"
+        return {"sources": [{"retrieved_at": manifest[0]["retrieved_at"]}]}, {"revision": revision}
     monkeypatch.setattr(arena, "build", build)
-    _, coverage = adapters.collect_and_parse("arena", archive, "capture-time", {})
+    fragment, coverage = adapters.collect_and_parse("arena", archive, "capture-time", {})
+    assert fragment["sources"] == [{"retrieved_at": "partition-capture-time"}]
     assert coverage["revision"] == revision
     assert len(archive.urls) == 3
 

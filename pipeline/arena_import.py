@@ -7,6 +7,7 @@ repository revision. It needs PyArrow only when reading/downloading the snapshot
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import hashlib
 import json
 import re
@@ -177,12 +178,117 @@ def resolve_source_model(raw_name: str, model_lookup: dict[str, str]) -> tuple[s
     return base, effort, model_id, evidence
 
 
+HF_PROTOCOL = "Official Arena leaderboard-dataset latest partition at {};"
+PINNED_SOURCE = re.compile(re.escape(REPO_URL) + r"/blob/([0-9a-f]{40})/(.+)")
+
+
+def snapshot_source(sources: dict[str, dict], partition: str, entry: dict, revision: str,
+                    retrieved_at: str, columns: list[str]) -> tuple[dict, str, set[str]]:
+    """Reuse verified bytes within a partition, including across repository revisions."""
+    path = entry["path"]
+    digest = entry["sha256"]
+    identical = []
+    for source in sources.values():
+        pinned = PINNED_SOURCE.fullmatch(source.get("url") or "")
+        if not pinned or pinned[2].split("/", 1)[0] != partition:
+            continue
+        if pinned[1] == revision and source.get("content_sha256") != digest:
+            raise ValueError(f"Arena immutable partition has a different checksum at {revision}/{path}")
+        if source.get("content_sha256") == digest:
+            identical.append((source, pinned[1]))
+    if identical:
+        # Prefer the exact pinned revision when the catalog already has more than one copy.
+        source, source_revision = next((pair for pair in identical if pair[1] == revision), identical[0])
+        return source, source_revision, {pin for _, pin in identical}
+
+    prefix = f"arena_hf_{partition}_"
+    source_id = prefix + revision[:12]
+    if source_id in sources:
+        source_id = prefix + revision
+    if source_id in sources:
+        raise ValueError(f"Arena source ID is already assigned: {source_id}")
+    return {
+        "id": source_id, "url": f"{REPO_URL}/blob/{revision}/{path}",
+        "title": f"Arena {partition.replace('_', ' ').title()} latest leaderboard partition",
+        "publisher": "Arena (lmarena-ai)", "original_evaluator": "Arena",
+        "retrieved_at": entry.get("retrieved_at", retrieved_at),
+        "version": f"latest split at {revision}; row-level leaderboard dates retained",
+        "content_sha256": digest, "license": "CC BY 4.0", "attribution": "Arena / lmarena-ai; CC BY 4.0",
+        "method": "Deterministic import of the official Hugging Face latest Parquet partition pinned to an immutable commit.",
+        "locator": f"{path}; fields {', '.join(columns)}",
+    }, revision, {revision}
+
+
+def snapshot_series(series: list[dict], benchmark_id: str, partition: str, date: str,
+                    source_revision: str, identical_revisions: set[str]) -> dict:
+    matching = [
+        (row, revision)
+        for row in series
+        if row.get("evaluator") == "Arena" and (row.get("protocol_version") or "").startswith(f"{partition}, published {date},")
+        for revision in sorted(identical_revisions)
+        if (row.get("protocol") or "").startswith(HF_PROTOCOL.format(revision))
+    ]
+    if matching:
+        return next((row for row, revision in matching if revision == source_revision), matching[0][0])
+    series_ids = {row["id"] for row in series}
+    prefix = f"{benchmark_id}_hf_{partition}_"
+    series_id = prefix + source_revision[:12]
+    if series_id in series_ids:
+        series_id = prefix + source_revision
+    if series_id in series_ids:
+        raise ValueError(f"Arena series ID is already assigned: {series_id}")
+    return {
+        "id": series_id, "benchmark_id": benchmark_id, "evaluator": "Arena",
+        "protocol": HF_PROTOCOL.format(source_revision) + " source metric and interval retained.",
+        "protocol_version": f"{partition}, published {date}, HF revision {source_revision[:7]}",
+        "comparability_status": "comparable",
+        "comparability": "Comparable only within this Arena subset, category, metric, and pinned source snapshot.",
+    }
+
+
+def compare_prior(prior: dict, record: dict, unit: str) -> dict:
+    """Recognize copied scores using the published value, bounds and vote/session counts."""
+    value = record["source_value"]
+    same_value = prior["unit"] == unit and prior["value"] == value
+    interval = prior.get("uncertainty") or {}
+    half_width = interval.get("half_width")
+    lower = interval.get("lower_bound")
+    upper = interval.get("upper_bound")
+    if lower is None and upper is None and half_width is not None:
+        lower, upper = prior["value"] - float(half_width), prior["value"] + float(half_width)
+    interval_match = (lower, upper) == (record["source_lower_bound"], record["source_upper_bound"])
+    prior_setup = prior.get("setup") or {}
+    if record["source_metric_field"] == "rating":
+        votes = prior_setup.get("votes")
+        count = prior_setup.get("source_count") if votes is None else votes
+        count_match = count == record["source_count"]
+    else:
+        sessions = prior_setup.get("sessions")
+        session_count = prior_setup.get("session_count") if sessions is None else sessions
+        count_match = session_count == record["session_count"] and prior_setup.get("source_count") == record["source_count"]
+    setup_match = all(
+        prior_setup.get(key) is None or record.get(key) is None or prior_setup[key] == record[key]
+        for key in ("category", "source_metric_field", "rank", "source_variance")
+    )
+    identical = same_value and interval_match and count_match and setup_match
+    return {
+        "status": "duplicate_identical" if identical else "preserved_alternate_source_snapshot",
+        "existing_observation_id": prior["id"],
+        "same_value": same_value, "source_value": value, "source_unit": unit,
+        "existing_value": prior["value"], "existing_unit": prior["unit"], "interval_match": interval_match,
+        "count_match": count_match, "setup_match": setup_match,
+        "note": None if identical else "The source values, intervals, counts, or setup differ for this dated evaluation.",
+    }
+
+
 def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, revision: str = REVISION,
           retrieved_at: str = RETRIEVED_AT) -> tuple[dict, dict]:
     try:
         import pyarrow.parquet as pq
     except ImportError as exc:
         raise RuntimeError("PyArrow required: uv run --with pyarrow python pipeline/arena_import.py") from exc
+    if not re.fullmatch(r"[0-9a-f]{40}", revision):
+        raise ValueError("Arena revision must be an immutable commit SHA")
     model_lookup, _ = indexes(dataset)
     source_configs = source_configuration_index(dataset, "Arena")
     configurations = {c["id"]: c for c in dataset["configurations"]}
@@ -193,13 +299,13 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
         "partitions": [], "denominators": {"source_records": 0, "scored_records": 0},
         "counts": {}, "unresolved_aliases": [], "unresolved_configurations": [], "decisions": [],
         "identity_policy": "Only exact canonical names/aliases after removing an explicit trailing effort label are mapped; unresolved labels remain queued.",
-        "snapshot_reuse_policy": "Existing snapshot-specific benchmark IDs are reused only when partition, overall category, and exact expected leaderboard publication date all match.",
+        "snapshot_reuse_policy": "Reuse a source for the same partition and bytes, and a series only for the same dated variant and byte-identical source.",
         "metric_policy": {"rating": "Arena Bradley–Terry rating; higher is better.",
             "agent_ips": "Retain signed IPS estimate and bounds on source scale; higher is favorable net improvement, including raw behaviors whose untransformed rate is lower-is-better. Agent IPS benchmarks remain distinct from manually captured percentage signals.",
             "agent_methodology_url": "https://arena.ai/blog/agent-arena-methodology/",
             "agent_interval": "Source card defines score_ci_lower/upper as 95% confidence bounds.",
             "rating_interval": "Retain rating_lower/upper as source bounds; confidence level is unstated and left null."},
-        "duplicate_policy": "Exact existing records with matching value, bounds, and count are deduplicated; same-date rating records with any mismatch are preserved in an HF-pinned separate series. Agent IPS observations are not conflated with percentage-style signal cards."}
+        "duplicate_policy": "Exact published values, units, bounds, counts, and available setup fields identify repeated scores. Changed snapshots retain separate HF-pinned series, and Agent IPS remains distinct from percentage-style signals."}
     coverage["explicit_source_aliases"] = [
         {"normalized_source_label": label, "model_id": model_id, "effort": effort, "identity_basis": basis}
         for label, (model_id, effort, basis) in sorted(EXPLICIT_SOURCE_ALIASES.items())]
@@ -209,7 +315,20 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
         {"source_label": "Qwen3.8-Max-0902", "reason": "The captured source label carries a dated model refresh tag; retained as unresolved because the catalog has only the undated release and no exact same-version entry."},
     ]
     existing_benchmarks = {b["id"]: b for b in dataset["benchmarks"]}
-    existing_obs = dataset["observations"]
+    sources = {row["id"]: row for row in dataset.get("sources", [])}
+    series_by_benchmark = defaultdict(list)
+    for row in dataset.get("series", []):
+        series_by_benchmark[row["benchmark_id"]].append(row)
+    prior_scores = defaultdict(list)
+    for row in dataset["observations"]:
+        if row.get("evaluator") == "Arena" and row.get("review_state") == "reviewed" and row.get("reported_at"):
+            prior_scores[row["configuration_id"], row["benchmark_id"], row["reported_at"][:10]].append(row)
+    mappings = {row["id"]: row for row in dataset.get("external_mappings", [])}
+    mapped_labels = defaultdict(list)
+    for row in mappings.values():
+        mapped_labels[row["source_id"], row["external_id"]].append(row)
+    staged_sources = set()
+    benchmark_series = {}
 
     for partition, parquet_path in sorted(files.items()):
         table = pq.read_table(parquet_path)
@@ -222,16 +341,13 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
         lower_field = "rating_lower" if rating_kind else "score_ci_lower"
         upper_field = "rating_upper" if rating_kind else "score_ci_upper"
         count_field = "vote_count" if rating_kind else "observation_count"
-        source_id = f"arena_hf_{partition}_20261018"
         source_entry = next(entry for entry in file_manifest if entry["path"].split("/", 1)[0] == partition)
-        fragment["sources"].append({"id": source_id, "url": f"{REPO_URL}/blob/{revision}/{source_entry['path']}",
-            "title": f"Arena {partition.replace('_', ' ').title()} latest leaderboard partition", "publisher": "Arena (lmarena-ai)",
-            "original_evaluator": "Arena", "retrieved_at": retrieved_at,
-            "version": f"latest split at {revision}; row-level leaderboard dates retained",
-            "content_sha256": source_entry["sha256"], "license": "CC BY 4.0", "attribution": "Arena / lmarena-ai; CC BY 4.0",
-            "method": "Deterministic import of the official Hugging Face latest Parquet partition pinned to an immutable commit.",
-            "locator": f"{partition}/latest-00000-of-00001.parquet; fields {', '.join(rows[0].keys())}"})
+        source, source_revision, identical_revisions = snapshot_source(
+            sources, partition, source_entry, revision, retrieved_at, list(rows[0]),
+        )
+        source_id = source["id"]
         coverage["partitions"].append({"partition": partition, "path": source_entry["path"], "sha256": source_entry["sha256"],
+            "source_id": source_id, "source_reused": source_id in sources,
             "source_records": len(rows), "scored_records": sum(r.get(score_field) is not None for r in rows),
             "publish_dates": sorted({r.get("leaderboard_publish_date") for r in rows if r.get("leaderboard_publish_date")}),
             "categories": sorted({r.get("category") for r in rows if r.get("category")})})
@@ -244,7 +360,8 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
                       "leaderboard_publish_date": row.get("leaderboard_publish_date"), "source_metric_field": score_field,
                       "source_value": row.get(score_field), "source_lower_bound": row.get(lower_field),
                       "source_upper_bound": row.get(upper_field), "source_count": row.get(count_field),
-                      "session_count": row.get("session_count"), "rank": row.get("rank")}
+                      "session_count": row.get("session_count"), "rank": row.get("rank"),
+                      "source_variance": row.get("variance")}
             value = row.get(score_field)
             if value is None:
                 coverage["decisions"].append({**record, "status": "no_score", "reason": "source score is null"})
@@ -274,83 +391,44 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
             benchmark_id = category_name(partition, row.get("category") or "overall", date)
             agent_ips = partition.startswith("agent")
             stored_value = float(value)
-            # Reuse existing reviewed Arena definitions when the metric and snapshot are the same.
+            unit = "Arena rating points" if rating_kind else "IPS score"
+            previous = prior_scores[config_id, benchmark_id, date]
+            # Look across all published reports so an earlier alternate cannot mask a matching row.
+            same_source = sorted(previous, key=lambda item: (item["source_id"] != source_id, item["id"]))
+            decisions = [compare_prior(prior, record, unit) for prior in same_source]
+            duplicate = next((item for item in decisions if item["status"] == "duplicate_identical"), None)
+            if duplicate:
+                coverage["decisions"].append({**record, **duplicate})
+                continue
+            prior_decision = next(iter(decisions), None)
+
             benchmark = existing_benchmarks.get(benchmark_id)
             if benchmark is None:
                 name = BASE_CONFIG.get(partition, f"Arena {partition.replace('_', ' ').title()}")
-                category = "agent" if partition.startswith("agent") else partition.replace("_", " ")
-                unit = "Arena rating points" if rating_kind else "IPS score"
+                category = "agent" if agent_ips else partition.replace("_", " ")
                 metric_name = "Arena rating (Bradley–Terry)" if rating_kind else "IPS estimate" if agent_ips else "IPS score"
-                lower = None
-                upper = None
-                # Preserve raw score scales and do not infer a bounded scale from a column name.
-                if rating_kind:
-                    lower = None
                 benchmark = {"id": benchmark_id, "family_id": f"arena_hf_{partition}_{norm(row.get('category') or 'overall').replace(' ', '_')}",
-                    "name": f"{name} · {row.get('category') or 'Overall'}", "version": f"Leaderboard published {date}; pinned source revision {revision[:7]}",
-                    "category": category, "modality": "text, tools" if partition.startswith("agent") or partition == "webdev" else "text",
-                    "metric_name": metric_name, "unit": unit,
-                    # Agent dataset columns are signed IPS treatment effects, not raw
-                    # rates: positive improvement is favorable even for lower-is-better
-                    # underlying behaviors such as tool hallucinations.
-                    "direction": "higher",
+                    "name": f"{name} · {row.get('category') or 'Overall'}", "version": f"Leaderboard published {date}; pinned source revision {source_revision[:7]}",
+                    "category": category, "modality": "text, tools" if agent_ips or partition == "webdev" else "text",
+                    "metric_name": metric_name, "unit": unit, "direction": "higher",
                     "owner": "Arena", "documentation_url": "https://arena.ai/leaderboard"}
-                if lower is not None: benchmark["lower_bound"] = lower
-                if upper is not None: benchmark["upper_bound"] = upper
-                if benchmark_id not in {x["id"] for x in fragment["benchmarks"]}:
-                    fragment["benchmarks"].append(benchmark)
-            else:
-                pass
-            # This series identifies the immutable HF snapshot independently from the live page capture.
-            series_id = benchmark_id + f"_hf_{partition}"
-            if series_id not in {x["id"] for x in fragment["series"]}:
-                fragment["series"].append({"id": series_id, "benchmark_id": benchmark_id, "evaluator": "Arena",
-                    "protocol": f"Official Arena leaderboard-dataset latest partition at {revision}; source metric and interval retained.",
-                    "protocol_version": f"{partition}, published {date}, HF revision {revision[:7]}",
-                    "comparability_status": "comparable",
-                    "comparability": "Comparable only within this Arena subset, category, metric, and pinned source snapshot."})
-            # Existing manually captured page rows cover these same dated leaderboard runs.
-            # Agent Arena's HF IPS estimand is a distinct metric from the site's
-            # percentage-style signal cards, so it never aliases their benchmark.
-            matching_prior = [o for o in existing_obs if o["configuration_id"] == config_id
-                              and o["benchmark_id"] == benchmark_id
-                              and str(o.get("reported_at") or "").startswith(date)]
-            prior = next((o for o in matching_prior if o["source_id"] == source_id),
-                         next(iter(matching_prior), None))
-            preserved_prior = False
-            prior_decision = None
-            if prior:
-                same_value = float(prior["value"]) == stored_value
-                existing_interval = prior.get("uncertainty") or {}
-                existing_half = existing_interval.get("half_width")
-                existing_lower = existing_interval.get("lower_bound")
-                existing_upper = existing_interval.get("upper_bound")
-                if existing_lower is None and existing_upper is None and existing_half is not None:
-                    existing_lower = float(prior["value"]) - float(existing_half)
-                    existing_upper = float(prior["value"]) + float(existing_half)
-                source_lower = row.get(lower_field)
-                source_upper = row.get(upper_field)
-                interval_match = existing_lower == source_lower and existing_upper == source_upper
-                count_key = "sessions" if partition.startswith("agent") else "votes"
-                prior_setup = prior.get("setup") or {}
-                existing_count = prior_setup.get(count_key)
-                if existing_count is None:
-                    existing_count = prior_setup.get("session_count" if agent_ips else "source_count")
-                source_count = row.get("session_count") if count_key == "sessions" else row.get("vote_count")
-                count_match = existing_count == source_count
-                if agent_ips:
-                    count_match = count_match and prior_setup.get("source_count") == row.get("observation_count")
-                exact_duplicate = same_value and interval_match and count_match
-                prior_decision = {"status": "duplicate_identical" if exact_duplicate else "preserved_alternate_source_snapshot", "existing_observation_id": prior["id"],
-                    "same_value": same_value, "source_value": value,
-                    "source_unit": benchmark["unit"],
-                    "existing_value": prior["value"], "existing_unit": prior["unit"],
-                    "interval_match": interval_match, "count_match": count_match,
-                    "note": None if exact_duplicate else "Same configuration, Arena subset, category, and date, but source values, intervals, counts, or source snapshot differ; retained a separate source-pinned observation and series."}
-                if exact_duplicate:
-                    coverage["decisions"].append({**record, **prior_decision})
-                    continue
-                preserved_prior = True
+                existing_benchmarks[benchmark_id] = benchmark
+                fragment["benchmarks"].append(benchmark)
+            if benchmark["unit"] != unit:
+                raise ValueError(f"Arena metric unit changed for {benchmark_id}")
+
+            if source_id not in sources and source_id not in staged_sources:
+                fragment["sources"].append(source)
+                staged_sources.add(source_id)
+            key = (benchmark_id, source_id)
+            if key not in benchmark_series:
+                existing_series = series_by_benchmark[benchmark_id]
+                evaluation = snapshot_series(existing_series, benchmark_id, partition, date, source_revision, identical_revisions)
+                benchmark_series[key] = evaluation["id"]
+                if evaluation not in existing_series:
+                    existing_series.append(evaluation)
+                    fragment["series"].append(evaluation)
+            series_id = benchmark_series[key]
             obs_id = f"o_{benchmark_id}_{config_id}_{source_id}"
             lo, hi = row.get(lower_field), row.get(upper_field)
             stored_lo, stored_hi = lo, hi
@@ -370,15 +448,27 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
                 "locator": f"{partition} latest row {raw_name!r}, category={row.get('category')!r}, published {date}; {score_field}={value}",
                 "evaluator": "Arena", "reporting_relationship": "evaluator_measurement", "reported_at": date + "T00:00:00Z",
                 "uncertainty": uncertainty, "setup": setup, "review_state": "candidate"})
-            mapping_id = f"arena_{partition}_{re.sub(r'[^a-z0-9]+', '_', raw_name.lower()).strip('_')}"
-            if mapping_id not in {x["id"] for x in fragment["external_mappings"]}:
-                fragment["external_mappings"].append({"id": mapping_id, "source_id": source_id, "external_id": raw_name,
-                    "internal_model_id": model_id, "status": "reviewed", "evidence": f"{identity_evidence} Exact effort={effort}."})
-            if preserved_prior:
-                prior_decision["observation_id"] = obs_id
-            coverage["decisions"].append({**record, **(prior_decision or {}),
-                "status": "preserved_alternate_source_snapshot" if preserved_prior else "candidate_import",
-                "observation_id": obs_id})
+            mapped = mapped_labels[source_id, raw_name]
+            if mapped:
+                if any(item["internal_model_id"] != model_id or item["status"] != "reviewed" for item in mapped):
+                    raise ValueError(f"Arena mapping requires review: {source_id} label {raw_name!r}")
+            else:
+                slug = re.sub(r"[^a-z0-9]+", "_", raw_name.lower()).strip("_")
+                suffix = source_id.removeprefix(f"arena_hf_{partition}_")
+                mapping_id = f"arena_{partition}_{slug}_{suffix}"
+                if mapping_id in mappings:
+                    label_hash = hashlib.sha256(raw_name.encode()).hexdigest()[:12]
+                    mapping_id = f"{mapping_id}_{label_hash}"
+                if mapping_id in mappings:
+                    raise ValueError(f"Arena mapping ID is already assigned: {mapping_id}")
+                mapping = {"id": mapping_id, "source_id": source_id, "external_id": raw_name,
+                           "internal_model_id": model_id, "status": "reviewed",
+                           "evidence": f"{identity_evidence} Exact effort={effort}."}
+                mappings[mapping_id] = mapping
+                mapped.append(mapping)
+                fragment["external_mappings"].append(mapping)
+            coverage["decisions"].append({**record, "status": "candidate_import", **(prior_decision or {}),
+                                          "observation_id": obs_id})
     all_decisions = coverage["decisions"]
     status_counts: dict[str, dict[str, int]] = {}
     for decision in all_decisions:
@@ -406,7 +496,8 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
         "duplicate_identical", "preserved_alternate_source_snapshot", "unresolved_configuration", "excluded_missing_publish_date", "no_score"}]
     counts = {status: sum(part.get(status, 0) for part in status_counts.values()) for status in
               {status for part in status_counts.values() for status in part}}
-    fragment["configurations"] = list(created_configs.values())
+    used_configurations = {row["configuration_id"] for row in fragment["observations"]}
+    fragment["configurations"] = [row for row in created_configs.values() if row["id"] in used_configurations]
     coverage["unresolved_configurations"] = []
     coverage["counts"] = {**counts, "candidate_observations": len(fragment["observations"]),
         "benchmarks": len(fragment["benchmarks"]), "series": len(fragment["series"]),

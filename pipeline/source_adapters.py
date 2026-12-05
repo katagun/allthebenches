@@ -203,7 +203,8 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
             raise ValueError("Arena manifest contains no reviewed latest partitions")
         files = {}
         for entry in entries:
-            path = archive.fetch(f"{arena.REPO_URL}/resolve/{revision}/" + entry["path"])
+            url = f"{arena.REPO_URL}/resolve/{revision}/" + entry["path"]
+            path = archive.fetch(url)
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             expected = (entry.get("lfs") or {}).get("oid")
             if expected and expected != digest:
@@ -213,11 +214,10 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
                 raise ValueError(f"Ambiguous Arena partition: {partition}")
             files[partition] = path
             entry["sha256"] = digest
+            entry["retrieved_at"] = archive.captures[url]["retrieved_at"]
         fragment, coverage = arena.build(dataset, files, entries, revision=revision, retrieved_at=retrieved_at)
         coverage["retrieved_at"] = retrieved_at
         coverage["scope"] = "Current HF revision resolved once and archived at immutable SHA; new metrics remain review candidates."
-        for item in fragment["sources"]:
-            item["retrieved_at"] = retrieved_at
         return fragment, coverage
     if source == "livebench":
         from pipeline import livebench_import as lb

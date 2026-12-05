@@ -386,6 +386,8 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
   for (const row of candidates) { const group = byModel.get(row.model.id); if (group) group.push(row); else byModel.set(row.model.id, [row]); }
   const output: DisplayRow[] = [];
   if (view.compare) return candidates.filter(row => view.selectedConfigurationIds.includes(row.configuration.id));
+  const showEpochIndex = allModelPreset && view.orientation === 'benchmarks-rows'
+    && !view.filters.reasoningModes.length && selectedBenchmarks.includes(epochCapabilitiesIndexId);
   const reportCount = (row: DisplayRow) => scopeEvidence ? evidenceBenchmarks.reduce((count, id) =>
     count + (cellForSaturation(data, row.observations.get(id), view.filters.saturationStates)?.observation_ids.length ?? 0), 0)
     : row.reviewedCount;
@@ -412,9 +414,7 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
     }
     // Show Epoch's release-level fit once in a collapsed model column. Expanded
     // columns, Compare, and reasoning-mode filters keep their exact setups.
-    const showEpochIndex = allModelPreset && view.orientation === 'benchmarks-rows'
-      && !expandedIds.has(modelId) && !view.filters.reasoningModes.length;
-    const epochIndex = showEpochIndex
+    const epochIndex = showEpochIndex && !expandedIds.has(modelId)
       ? matchedOptions.find(row => row.id === epochIndexConfigurationId(modelId))?.observations.get(epochCapabilitiesIndexId)
       : undefined;
     output.push(epochIndex && !primary.observations.has(epochCapabilitiesIndexId)

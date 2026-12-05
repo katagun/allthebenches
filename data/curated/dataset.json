@@ -11577,6 +11577,19 @@
       "owner": "Arena",
       "unit": "Arena rating points",
       "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_agent_overall",
+      "id": "arena_hf_agent_overall_20261204",
+      "metric_name": "IPS estimate",
+      "modality": "text, tools",
+      "name": "Agent Arena Overall IPS Score · Overall",
+      "owner": "Arena",
+      "unit": "IPS score",
+      "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
     }
   ],
   "configurations": [
@@ -18750,6 +18763,70 @@
       "id": "arena_webdev_kimi_k3_max_64c90b10290e",
       "internal_model_id": "kimi_k3",
       "source_id": "arena_hf_webdev_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
+      "external_id": "Claude Opus 5.5 (Max)",
+      "id": "arena_agent_claude_opus_5_5_max_64c90b10290e",
+      "internal_model_id": "claude_opus55",
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
+      "external_id": "GPT-6 Astra (Max)",
+      "id": "arena_agent_gpt_6_astra_max_64c90b10290e",
+      "internal_model_id": "gpt6_astra",
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
+      "external_id": "Claude Fable 5.1 (Max)",
+      "id": "arena_agent_claude_fable_5_1_max_64c90b10290e",
+      "internal_model_id": "claude_fable51",
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
+      "external_id": "GPT-6.1 Sol (Max)",
+      "id": "arena_agent_gpt_6_1_sol_max_64c90b10290e",
+      "internal_model_id": "gpt61_sol",
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=high.",
+      "external_id": "Gemini 4 Argon (High)",
+      "id": "arena_agent_gemini_4_argon_high_64c90b10290e",
+      "internal_model_id": "gemini4_argon",
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
+      "external_id": "Muse Wonder Full (Max)",
+      "id": "arena_agent_muse_wonder_full_max_64c90b10290e",
+      "internal_model_id": "muse_wonder_full",
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=xhigh.",
+      "external_id": "Grok 4.6 (xHigh)",
+      "id": "arena_agent_grok_4_6_xhigh_64c90b10290e",
+      "internal_model_id": "grok46",
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "status": "reviewed"
+    },
+    {
+      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
+      "external_id": "GLM-5.3 (Max)",
+      "id": "arena_agent_glm_5_3_max_64c90b10290e",
+      "internal_model_id": "glm53",
+      "source_id": "arena_hf_agent_64c90b10290e",
       "status": "reviewed"
     }
   ],
@@ -329656,6 +329733,302 @@
       },
       "unit": "Arena rating points",
       "value": 1659.6744945134697
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "claude_opus55_max",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_claude_opus55_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Claude Opus 5.5 (Max)', category='overall', published 2026-12-04; score=0.24706354337665887",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 2,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 10003.0,
+        "source_count": 382516.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.2197217791951321,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.2744053075581856,
+        "source_value": 0.24706354337665887,
+        "upstream_model_id": "Claude Opus 5.5 (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.2197217791951321,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.2744053075581856
+      },
+      "unit": "IPS score",
+      "value": 0.24706354337665887
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "gpt6_astra_max",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_gpt6_astra_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'GPT-6 Astra (Max)', category='overall', published 2026-12-04; score=0.18115366252407622",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "openai",
+        "rank": 5,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 11837.0,
+        "source_count": 130341.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.1540686608668027,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.20823866418134973,
+        "source_value": 0.18115366252407622,
+        "upstream_model_id": "GPT-6 Astra (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.1540686608668027,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.20823866418134973
+      },
+      "unit": "IPS score",
+      "value": 0.18115366252407622
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "claude_fable51_max",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_claude_fable51_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Claude Fable 5.1 (Max)', category='overall', published 2026-12-04; score=0.17168434779825725",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 8,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 11685.0,
+        "source_count": 233137.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.14375701410592123,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.19961168149059327,
+        "source_value": 0.17168434779825725,
+        "upstream_model_id": "Claude Fable 5.1 (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.14375701410592123,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.19961168149059327
+      },
+      "unit": "IPS score",
+      "value": 0.17168434779825725
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "gpt61_sol_max",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_gpt61_sol_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'GPT-6.1 Sol (Max)', category='overall', published 2026-12-04; score=0.13722735386840845",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "openai",
+        "rank": 10,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 24789.0,
+        "source_count": 460591.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.12154981769602552,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.15290489004079139,
+        "source_value": 0.13722735386840845,
+        "upstream_model_id": "GPT-6.1 Sol (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.12154981769602552,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.15290489004079139
+      },
+      "unit": "IPS score",
+      "value": 0.13722735386840845
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "bb_gemini4_argon_high",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Gemini 4 Argon (High)', category='overall', published 2026-12-04; score=0.13082218994611527",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "google",
+        "rank": 13,
+        "reasoning_effort": "high",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 40498.0,
+        "source_count": 841476.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.11796155408574623,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.14368282580648434,
+        "source_value": 0.13082218994611527,
+        "upstream_model_id": "Gemini 4 Argon (High)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.11796155408574623,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.14368282580648434
+      },
+      "unit": "IPS score",
+      "value": 0.13082218994611527
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Muse Wonder Full (Max)', category='overall', published 2026-12-04; score=0.09904197603186328",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "meta",
+        "rank": 16,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 24579.0,
+        "source_count": 771853.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.08707315387505314,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.11101079818867342,
+        "source_value": 0.09904197603186328,
+        "upstream_model_id": "Muse Wonder Full (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.08707315387505314,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.11101079818867342
+      },
+      "unit": "IPS score",
+      "value": 0.09904197603186328
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_grok46_xhigh",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_arena_hf_grok46_xhigh_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Grok 4.6 (xHigh)', category='overall', published 2026-12-04; score=-0.00021114654429669924",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "xai",
+        "rank": 37,
+        "reasoning_effort": "xhigh",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 21370.0,
+        "source_count": 250033.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": -0.018829134071845808,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.018406840983252407,
+        "source_value": -0.00021114654429669924,
+        "upstream_model_id": "Grok 4.6 (xHigh)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": -0.018829134071845808,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.018406840983252407
+      },
+      "unit": "IPS score",
+      "value": -0.00021114654429669924
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_glm53_max",
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_arena_hf_glm53_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'GLM-5.3 (Max)', category='overall', published 2026-12-04; score=-0.0044796745922129",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "MIT",
+        "organization": "zai",
+        "rank": 41,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 65018.0,
+        "source_count": 1178918.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": -0.016494504826231878,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.007535155641806079,
+        "source_value": -0.0044796745922129,
+        "upstream_model_id": "GLM-5.3 (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": -0.016494504826231878,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.007535155641806079
+      },
+      "unit": "IPS score",
+      "value": -0.0044796745922129
     }
   ],
   "presets": [
@@ -330455,6 +330828,7 @@
         "vals_index_v22",
         "terminal_bench_41_adjusted",
         "arena_hf_text_overall_20261122",
+        "arena_hf_agent_overall_20261204",
         "arena_hf_agent_overall_20261203",
         "arena_hf_agent_bash_reliability_overall_20261203",
         "arena_hf_agent_praise_complaint_overall_20261203",
@@ -372952,6 +373326,15 @@
       "id": "arena_hf_webdev_overall_20261204_hf_webdev_64c90b10290e",
       "protocol": "Official Arena leaderboard-dataset latest partition at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; source metric and interval retained.",
       "protocol_version": "webdev, published 2026-12-04, HF revision 64c90b1"
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "comparability": "Comparable only within this Arena subset, category, metric, and pinned source snapshot.",
+      "comparability_status": "comparable",
+      "evaluator": "Arena",
+      "id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "protocol": "Official Arena leaderboard-dataset latest partition at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; source metric and interval retained.",
+      "protocol_version": "agent, published 2026-12-04, HF revision 64c90b1"
     }
   ],
   "sources": [
@@ -377369,6 +377752,20 @@
       "retrieved_at": "2026-12-05T07:24:45.964233+00:00",
       "title": "Arena Webdev latest leaderboard partition",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/webdev/latest-00000-of-00001.parquet",
+      "version": "latest split at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; row-level leaderboard dates retained"
+    },
+    {
+      "attribution": "Arena / lmarena-ai; CC BY 4.0",
+      "content_sha256": "46ceaed4cf9269f8242cf8bd67ce9dd3bc9cb39a08477d927f1a56bb553adf8e",
+      "id": "arena_hf_agent_64c90b10290e",
+      "license": "CC BY 4.0",
+      "locator": "agent/latest-00000-of-00001.parquet; fields model_name, organization, license, score, score_ci_lower, score_ci_upper, observation_count, session_count, rank, category, leaderboard_publish_date, cost_per_task_p50, output_tokens_per_task_p50",
+      "method": "Deterministic import of the official Hugging Face latest Parquet partition pinned to an immutable commit.",
+      "original_evaluator": "Arena",
+      "publisher": "Arena (lmarena-ai)",
+      "retrieved_at": "2026-12-05T07:24:42.970407+00:00",
+      "title": "Arena Agent latest leaderboard partition",
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent/latest-00000-of-00001.parquet",
       "version": "latest split at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; row-level leaderboard dates retained"
     }
   ],

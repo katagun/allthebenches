@@ -1,0 +1,129 @@
+{
+  "candidate_observations": 8,
+  "candidate_sha256": "0d24ac959f7e2ba93b7cd88b3ab58335ecb603e8d7e4f9a350e212fec13a83e2",
+  "candidates_left_in_proposal": 730,
+  "captures_manifest_sha256": "54997e51fa08e6a8d8721006d83bf41636aafb6735fea20321ed5efe7360bb8d",
+  "catalog_base_commit": "e1a357b4ecfc3f6ed66974d032b33333471db1bf",
+  "conflicts": [],
+  "dataset_sha256": "f8828c90311cf2196bf3aa281d3d67b3158c0d28fdc3187109001d2959319fa0",
+  "detailed_rows": [
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_claude_opus55_max_arena_hf_agent_64c90b10290e",
+      "configuration_id": "claude_opus55_max",
+      "external_mapping_id": "arena_agent_claude_opus_5_5_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 1,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_claude_opus55_max_arena_hf_agent_c1520cf6165c",
+      "rank": 2,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5.5 (Max)",
+      "source_parquet_row_index_zero_based": 1
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_gpt6_astra_max_arena_hf_agent_64c90b10290e",
+      "configuration_id": "gpt6_astra_max",
+      "external_mapping_id": "arena_agent_gpt_6_astra_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 4,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_gpt6_astra_max_arena_hf_agent_c1520cf6165c",
+      "rank": 5,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6 Astra (Max)",
+      "source_parquet_row_index_zero_based": 4
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_claude_fable51_max_arena_hf_agent_64c90b10290e",
+      "configuration_id": "claude_fable51_max",
+      "external_mapping_id": "arena_agent_claude_fable_5_1_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 7,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_claude_fable51_max_arena_hf_agent_c1520cf6165c",
+      "rank": 8,
+      "reasoning_effort": "max",
+      "source_label": "Claude Fable 5.1 (Max)",
+      "source_parquet_row_index_zero_based": 7
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_gpt61_sol_max_arena_hf_agent_64c90b10290e",
+      "configuration_id": "gpt61_sol_max",
+      "external_mapping_id": "arena_agent_gpt_6_1_sol_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 10,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_gpt61_sol_max_arena_hf_agent_c1520cf6165c",
+      "rank": 10,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6.1 Sol (Max)",
+      "source_parquet_row_index_zero_based": 9
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_64c90b10290e",
+      "configuration_id": "bb_gemini4_argon_high",
+      "external_mapping_id": "arena_agent_gemini_4_argon_high_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 12,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_bb_gemini4_argon_high_arena_hf_agent_c1520cf6165c",
+      "rank": 13,
+      "reasoning_effort": "high",
+      "source_label": "Gemini 4 Argon (High)",
+      "source_parquet_row_index_zero_based": 12
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_64c90b10290e",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "external_mapping_id": "arena_agent_muse_wonder_full_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 15,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_arena_hf_muse_wonder_full_max_arena_hf_agent_c1520cf6165c",
+      "rank": 16,
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)",
+      "source_parquet_row_index_zero_based": 15
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_arena_hf_grok46_xhigh_arena_hf_agent_64c90b10290e",
+      "configuration_id": "arena_hf_grok46_xhigh",
+      "external_mapping_id": "arena_agent_grok_4_6_xhigh_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 38,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_arena_hf_grok46_xhigh_arena_hf_agent_c1520cf6165c",
+      "rank": 37,
+      "reasoning_effort": "xhigh",
+      "source_label": "Grok 4.6 (xHigh)",
+      "source_parquet_row_index_zero_based": 36
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_overall_20261204_arena_hf_glm53_max_arena_hf_agent_64c90b10290e",
+      "configuration_id": "arena_hf_glm53_max",
+      "external_mapping_id": "arena_agent_glm_5_3_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 41,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_overall_20261203_arena_hf_glm53_max_arena_hf_agent_c1520cf6165c",
+      "rank": 41,
+      "reasoning_effort": "max",
+      "source_label": "GLM-5.3 (Max)",
+      "source_parquet_row_index_zero_based": 40
+    }
+  ],
+  "entities": {
+    "conflict": 0,
+    "new": 19,
+    "unchanged": 0
+  },
+  "prior_capture_manifest": {
+    "path": "../2026-11-19-to-12-03/captures.json",
+    "sha256": "d706110f7ae8f6403277044a98beb766e2e921fdfd0816c80d8600ce1c68baad"
+  },
+  "prior_identity_parquet_sha256": "41e29e2c9f2f77ce6e8b2292c14de12c6c596a692657dfb7b145a4e3b009dea3",
+  "prior_identity_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/c1520cf6165cc53004f972f7907790bb8d0d832e/agent/latest-00000-of-00001.parquet",
+  "prior_identity_revision": "c1520cf6165cc53004f972f7907790bb8d0d832e",
+  "proposal_candidate_sha256": "57e86581c6ba3d41e296cf3e09f0c8a93c8aefad667432384e6704123a4a7671",
+  "proposal_candidates_reviewed_for_selection": 738,
+  "proposal_head": "f41c1ea34ad1d8bab09a4e3ee668441ef06254d0",
+  "proposal_pr": "https://github.com/katagun/allthebenches/pull/47",
+  "publication": "review_required",
+  "selection": "Six highest-ranked positive December 4 Overall IPS ratings for distinct releases and the two highest-ranked negative ratings, each with the same exact explicit configuration in the reviewed December 3 snapshot.",
+  "shared_evidence": {
+    "captures": {
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset": "0df9502034686f4b68dd3307baa1c06d9bccec7a406eb50997b4af4665589c12",
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/64c90b10290ee75663109b4d4e5cecea5b1c0fed?recursive=true&expand=false": "5d5c34cc5d6a7e012bf887317e338d287c7f938e50c52d2d21a73a702bf823a5",
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/README.md": "57b6b80a70b18ed8da36e10d66b31405b726be84daf680ae779c704bfd22c0d5"
+    },
+    "manifest": "../2026-12-04-webdev-overall/captures.json",
+    "manifest_sha256": "195635b97847922d2e6bb5d7486597569bc74ba5f982d0ce42547c5e44a68d85"
+  },
+  "source_parquet_sha256": "46ceaed4cf9269f8242cf8bd67ce9dd3bc9cb39a08477d927f1a56bb553adf8e",
+  "source_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent/latest-00000-of-00001.parquet",
+  "upstream_revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed"
+}

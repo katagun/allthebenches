@@ -114,3 +114,7 @@ The pinned collection adds 2,559 observations and 120 dated benchmark variants. 
 ## December 4 WebDev Arena Overall review
 
 This batch adds eight ratings from the December 4 `overall` rows, using configurations with the same reported model label and effort in the reviewed December 2 snapshot. The December 4 benchmark and series preserve Arena’s original rating points, published bounds, vote counts, and ranks. All models includes the December 4 snapshot in its WebDev Arena group alongside the earlier snapshots. The other 738 candidates remain in the Arena proposal for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Overall IPS review
+
+The reviewed batch adds six positive and two negative IPS scores from the December 4 Overall partition. All eight use the same explicit Arena model label, effort, and catalog configuration as the reviewed December 3 snapshot. The dated benchmark and series preserve the signed score, published 95% bounds, observation and session counts, and rank. All models includes the December 4 snapshot in the Agent Arena group. The other 730 candidates stay in the Arena proposal for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

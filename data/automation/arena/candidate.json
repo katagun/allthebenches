@@ -4,19 +4,6 @@
       "category": "agent",
       "direction": "higher",
       "documentation_url": "https://arena.ai/leaderboard",
-      "family_id": "arena_hf_agent_bash_reliability_overall",
-      "id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "metric_name": "IPS estimate",
-      "modality": "text, tools",
-      "name": "Agent Arena Bash Reliability · overall",
-      "owner": "Arena",
-      "unit": "IPS score",
-      "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
-    },
-    {
-      "category": "agent",
-      "direction": "higher",
-      "documentation_url": "https://arena.ai/leaderboard",
       "family_id": "arena_hf_agent_praise_complaint_overall",
       "id": "arena_hf_agent_praise_complaint_overall_20261204",
       "metric_name": "IPS estimate",
@@ -360,14 +347,6 @@
     },
     {
       "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
-      "external_id": "Claude Opus 5.5 (Max)",
-      "id": "arena_agent_bash_reliability_claude_opus_5_5_max_64c90b10290e",
-      "internal_model_id": "claude_opus55",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
       "external_id": "Claude Fable 5.2 (Max)",
       "id": "arena_agent_bash_reliability_claude_fable_5_2_max_64c90b10290e",
       "internal_model_id": "claude_fable52",
@@ -379,46 +358,6 @@
       "external_id": "Claude Opus 5.5 (High)",
       "id": "arena_agent_bash_reliability_claude_opus_5_5_high_64c90b10290e",
       "internal_model_id": "claude_opus55",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=xhigh.",
-      "external_id": "GPT-5.6 Sol (xHigh)",
-      "id": "arena_agent_bash_reliability_gpt_5_6_sol_xhigh_64c90b10290e",
-      "internal_model_id": "gpt56_sol",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
-      "external_id": "Claude Fable 5.1 (Max)",
-      "id": "arena_agent_bash_reliability_claude_fable_5_1_max_64c90b10290e",
-      "internal_model_id": "claude_fable51",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=xhigh.",
-      "external_id": "Grok 4.6 (xHigh)",
-      "id": "arena_agent_bash_reliability_grok_4_6_xhigh_64c90b10290e",
-      "internal_model_id": "grok46",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
-      "external_id": "Claude Opus 5 (Max)",
-      "id": "arena_agent_bash_reliability_claude_opus_5_max_64c90b10290e",
-      "internal_model_id": "claude_opus5",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=xhigh.",
-      "external_id": "Grok 4.7 (xHigh)",
-      "id": "arena_agent_bash_reliability_grok_4_7_xhigh_64c90b10290e",
-      "internal_model_id": "grok47",
       "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
       "status": "reviewed"
     },
@@ -499,22 +438,6 @@
       "external_id": "Inkling 2 Mini",
       "id": "arena_agent_bash_reliability_inkling_2_mini_64c90b10290e",
       "internal_model_id": "inkling2_mini",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact 20260813 model-date tag matches canonical V4 Pro 0813; OpenRouter catalog audit distinguishes this release. Exact effort=high.",
-      "external_id": "DeepSeek-V4-Pro (High, 20260813)",
-      "id": "arena_agent_bash_reliability_deepseek_v4_pro_high_20260813_64c90b10290e",
-      "internal_model_id": "deepseek_v4_pro_0813",
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "status": "reviewed"
-    },
-    {
-      "evidence": "Exact canonical model name/alias after removing explicit trailing effort label. Exact effort=max.",
-      "external_id": "Kimi K3 (Max)",
-      "id": "arena_agent_bash_reliability_kimi_k3_max_64c90b10290e",
-      "internal_model_id": "kimi_k3",
       "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
       "status": "reviewed"
     },
@@ -2762,43 +2685,6 @@
     },
     {
       "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "claude_opus55_max",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_claude_opus55_max_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'Claude Opus 5.5 (Max)', category='overall', published 2026-12-04; score=0.1322892311556848",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "Proprietary",
-        "organization": "anthropic",
-        "rank": 2,
-        "reasoning_effort": "max",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 3646.0,
-        "source_count": 327158,
-        "source_count_name": "observation_count",
-        "source_lower_bound": 0.12809662681612607,
-        "source_metric_field": "score",
-        "source_upper_bound": 0.13648183549524354,
-        "source_value": 0.1322892311556848,
-        "upstream_model_id": "Claude Opus 5.5 (Max)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": 0.12809662681612607,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": 0.13648183549524354
-      },
-      "unit": "IPS score",
-      "value": 0.1322892311556848
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
       "configuration_id": "arena_hf_claude_fable52_max",
       "evaluator": "Arena",
       "id": "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_claude_fable52_max_arena_hf_agent_bash_reliability_64c90b10290e",
@@ -2870,191 +2756,6 @@
       },
       "unit": "IPS score",
       "value": 0.10361592947520215
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "arena_hf_gpt56_sol_xhigh",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_gpt56_sol_xhigh_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'GPT-5.6 Sol (xHigh)', category='overall', published 2026-12-04; score=0.0963926564395965",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "Proprietary",
-        "organization": "openai",
-        "rank": 8,
-        "reasoning_effort": "xhigh",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 3527.0,
-        "source_count": 261094,
-        "source_count_name": "observation_count",
-        "source_lower_bound": 0.08993682148525452,
-        "source_metric_field": "score",
-        "source_upper_bound": 0.1028484913939385,
-        "source_value": 0.0963926564395965,
-        "upstream_model_id": "GPT-5.6 Sol (xHigh)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": 0.08993682148525452,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": 0.1028484913939385
-      },
-      "unit": "IPS score",
-      "value": 0.0963926564395965
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "claude_fable51_max",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_claude_fable51_max_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'Claude Fable 5.1 (Max)', category='overall', published 2026-12-04; score=0.08907082843099434",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "Proprietary",
-        "organization": "anthropic",
-        "rank": 10,
-        "reasoning_effort": "max",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 1325.0,
-        "source_count": 141923,
-        "source_count_name": "observation_count",
-        "source_lower_bound": 0.08072944242457862,
-        "source_metric_field": "score",
-        "source_upper_bound": 0.09741221443741006,
-        "source_value": 0.08907082843099434,
-        "upstream_model_id": "Claude Fable 5.1 (Max)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": 0.08072944242457862,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": 0.09741221443741006
-      },
-      "unit": "IPS score",
-      "value": 0.08907082843099434
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "arena_hf_grok46_xhigh",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_grok46_xhigh_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'Grok 4.6 (xHigh)', category='overall', published 2026-12-04; score=0.08816244413377988",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "Proprietary",
-        "organization": "xai",
-        "rank": 12,
-        "reasoning_effort": "xhigh",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 1903.0,
-        "source_count": 86504,
-        "source_count_name": "observation_count",
-        "source_lower_bound": 0.07778453983318245,
-        "source_metric_field": "score",
-        "source_upper_bound": 0.09854034843437731,
-        "source_value": 0.08816244413377988,
-        "upstream_model_id": "Grok 4.6 (xHigh)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": 0.07778453983318245,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": 0.09854034843437731
-      },
-      "unit": "IPS score",
-      "value": 0.08816244413377988
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "claude_opus5_max",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_claude_opus5_max_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'Claude Opus 5 (Max)', category='overall', published 2026-12-04; score=0.08077087809149552",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "Proprietary",
-        "organization": "anthropic",
-        "rank": 14,
-        "reasoning_effort": "max",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 3619.0,
-        "source_count": 289561,
-        "source_count_name": "observation_count",
-        "source_lower_bound": 0.07476225855763603,
-        "source_metric_field": "score",
-        "source_upper_bound": 0.08677949762535501,
-        "source_value": 0.08077087809149552,
-        "upstream_model_id": "Claude Opus 5 (Max)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": 0.07476225855763603,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": 0.08677949762535501
-      },
-      "unit": "IPS score",
-      "value": 0.08077087809149552
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "grok47_xhigh",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_grok47_xhigh_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'Grok 4.7 (xHigh)', category='overall', published 2026-12-04; score=0.07709177722451149",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "Proprietary",
-        "organization": "xai",
-        "rank": 17,
-        "reasoning_effort": "xhigh",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 4651.0,
-        "source_count": 279935,
-        "source_count_name": "observation_count",
-        "source_lower_bound": 0.07057327392931073,
-        "source_metric_field": "score",
-        "source_upper_bound": 0.08361028051971225,
-        "source_value": 0.07709177722451149,
-        "upstream_model_id": "Grok 4.7 (xHigh)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": 0.07057327392931073,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": 0.08361028051971225
-      },
-      "unit": "IPS score",
-      "value": 0.07709177722451149
     },
     {
       "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
@@ -3425,80 +3126,6 @@
       },
       "unit": "IPS score",
       "value": 0.002222361402930584
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "arena_hf_deepseek_v4_pro_0813_high",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_deepseek_v4_pro_0813_high_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'DeepSeek-V4-Pro (High, 20260813)', category='overall', published 2026-12-04; score=-0.0027765174162167894",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "MIT",
-        "organization": "deepseek",
-        "rank": 44,
-        "reasoning_effort": "high",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 1546.0,
-        "source_count": 83169,
-        "source_count_name": "observation_count",
-        "source_lower_bound": -0.016040957002020337,
-        "source_metric_field": "score",
-        "source_upper_bound": 0.01048792216958676,
-        "source_value": -0.0027765174162167894,
-        "upstream_model_id": "DeepSeek-V4-Pro (High, 20260813)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": -0.016040957002020337,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": 0.01048792216958676
-      },
-      "unit": "IPS score",
-      "value": -0.0027765174162167894
-    },
-    {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "configuration_id": "arena_hf_kimi_k3_max",
-      "evaluator": "Arena",
-      "id": "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_kimi_k3_max_arena_hf_agent_bash_reliability_64c90b10290e",
-      "locator": "agent_bash_reliability latest row 'Kimi K3 (Max)', category='overall', published 2026-12-04; score=-0.045744198731300784",
-      "reported_at": "2026-12-04T00:00:00Z",
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "setup": {
-        "category": "overall",
-        "license": "Kimi K3 license",
-        "organization": "moonshot",
-        "rank": 54,
-        "reasoning_effort": "max",
-        "score_interpretation": "signed IPS estimate retained on the source scale",
-        "session_count": 12469.0,
-        "source_count": 719812,
-        "source_count_name": "observation_count",
-        "source_lower_bound": -0.05287296635461058,
-        "source_metric_field": "score",
-        "source_upper_bound": -0.03861543110799099,
-        "source_value": -0.045744198731300784,
-        "upstream_model_id": "Kimi K3 (Max)"
-      },
-      "source_id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "uncertainty": {
-        "confidence_level": 95,
-        "kind": "published confidence interval",
-        "lower_bound": -0.05287296635461058,
-        "note": "The Arena dataset card defines these as 95% confidence bounds.",
-        "upper_bound": -0.03861543110799099
-      },
-      "unit": "IPS score",
-      "value": -0.045744198731300784
     },
     {
       "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
@@ -28589,15 +28216,6 @@
   ],
   "series": [
     {
-      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
-      "comparability": "Comparable only within this Arena subset, category, metric, and pinned source snapshot.",
-      "comparability_status": "comparable",
-      "evaluator": "Arena",
-      "id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
-      "protocol": "Official Arena leaderboard-dataset latest partition at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; source metric and interval retained.",
-      "protocol_version": "agent_bash_reliability, published 2026-12-04, HF revision 64c90b1"
-    },
-    {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
       "comparability": "Comparable only within this Arena subset, category, metric, and pinned source snapshot.",
       "comparability_status": "comparable",
@@ -28653,20 +28271,6 @@
     }
   ],
   "sources": [
-    {
-      "attribution": "Arena / lmarena-ai; CC BY 4.0",
-      "content_sha256": "2e3bee1c78cdcf0c57195ca7981a48c0835d73fda6de51881daa5bb408a726b7",
-      "id": "arena_hf_agent_bash_reliability_64c90b10290e",
-      "license": "CC BY 4.0",
-      "locator": "agent_bash_reliability/latest-00000-of-00001.parquet; fields model_name, organization, license, score, score_ci_lower, score_ci_upper, observation_count, session_count, rank, category, leaderboard_publish_date",
-      "method": "Deterministic import of the official Hugging Face latest Parquet partition pinned to an immutable commit.",
-      "original_evaluator": "Arena",
-      "publisher": "Arena (lmarena-ai)",
-      "retrieved_at": "2026-12-05T07:24:43.248736+00:00",
-      "title": "Arena Agent Bash Reliability latest leaderboard partition",
-      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent_bash_reliability/latest-00000-of-00001.parquet",
-      "version": "latest split at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; row-level leaderboard dates retained"
-    },
     {
       "attribution": "Arena / lmarena-ai; CC BY 4.0",
       "content_sha256": "0c5a3ca50150ebc4e0285c179fc2b855fdeffabd5aa556a2676d38bbde286b29",

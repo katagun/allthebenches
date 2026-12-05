@@ -1,0 +1,1291 @@
+{
+  "candidate_observations": 2559,
+  "candidate_sha256": "fd0ad19f00f05e7c8b0b55697f0e6efcc09bc056645ba49351df9a52e10ce596",
+  "captures_manifest_sha256": "d706110f7ae8f6403277044a98beb766e2e921fdfd0816c80d8600ce1c68baad",
+  "catalog_head": "a3ccb20bbea49c3f8eb6e44794974174dbc835e9",
+  "conflicts": [],
+  "dataset_card": {
+    "path": "raw/7c6a4b29000985726db9da2376f64d4c0e862d12a4bfc0b99ed2f0cd32f45fcd.gz",
+    "sha256": "7c6a4b29000985726db9da2376f64d4c0e862d12a4bfc0b99ed2f0cd32f45fcd",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/raw/c1520cf6165cc53004f972f7907790bb8d0d832e/README.md"
+  },
+  "dataset_sha256": "4ca87fc20d70dbb5dbc43c7585cb500b8ec2e6b746409588fe7c5b1e8beac826",
+  "entities": {
+    "conflict": 0,
+    "new": 2964,
+    "unchanged": 154
+  },
+  "evidence_sha256": "95c6ffd733437cd08587b92241dffff754e90c112b47bc7b4d9f9b157a1d7188",
+  "explicit_effort_identity_notes": {
+    "DeepSeek-V4-Pro (High, 20260813)": "High and the 20260813 release identity are explicit in the Arena label.",
+    "Qwen3.8-Max": "Max is part of the exact release name. Arena does not report effort."
+  },
+  "full_capture_manifest_sha256": "9c267669ad5379ed30c3bd49143b0883237cce4fb197e44f0846927d9fb54b48",
+  "mapping_actions": [
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_claude_opus_5_5_high",
+      "proposed_id": "arena_agent_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_agent_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_gpt_6_1_sol_medium",
+      "proposed_id": "arena_agent_gpt_6_1_sol_medium_c1520cf6165c",
+      "source_id": "arena_hf_agent_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_muse_wonder_full_max",
+      "proposed_id": "arena_agent_muse_wonder_full_max_c1520cf6165c",
+      "source_id": "arena_hf_agent_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_bash_reliability_claude_opus_5_5_high",
+      "proposed_id": "arena_agent_bash_reliability_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_agent_bash_reliability_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_bash_reliability_muse_wonder_full_max",
+      "proposed_id": "arena_agent_bash_reliability_muse_wonder_full_max_c1520cf6165c",
+      "source_id": "arena_hf_agent_bash_reliability_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_bash_reliability_gpt_6_1_sol_medium",
+      "proposed_id": "arena_agent_bash_reliability_gpt_6_1_sol_medium_c1520cf6165c",
+      "source_id": "arena_hf_agent_bash_reliability_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_praise_complaint_claude_opus_5_5_high",
+      "proposed_id": "arena_agent_praise_complaint_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_agent_praise_complaint_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_praise_complaint_gpt_6_1_sol_medium",
+      "proposed_id": "arena_agent_praise_complaint_gpt_6_1_sol_medium_c1520cf6165c",
+      "source_id": "arena_hf_agent_praise_complaint_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_praise_complaint_muse_wonder_full_max",
+      "proposed_id": "arena_agent_praise_complaint_muse_wonder_full_max_c1520cf6165c",
+      "source_id": "arena_hf_agent_praise_complaint_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_steerability_claude_opus_5_5_high",
+      "proposed_id": "arena_agent_steerability_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_agent_steerability_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_steerability_gpt_6_1_sol_medium",
+      "proposed_id": "arena_agent_steerability_gpt_6_1_sol_medium_c1520cf6165c",
+      "source_id": "arena_hf_agent_steerability_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_steerability_muse_wonder_full_max",
+      "proposed_id": "arena_agent_steerability_muse_wonder_full_max_c1520cf6165c",
+      "source_id": "arena_hf_agent_steerability_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_task_outcome_explicit_claude_opus_5_5_high",
+      "proposed_id": "arena_agent_task_outcome_explicit_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_agent_task_outcome_explicit_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_task_outcome_explicit_muse_wonder_full_max",
+      "proposed_id": "arena_agent_task_outcome_explicit_muse_wonder_full_max_c1520cf6165c",
+      "source_id": "arena_hf_agent_task_outcome_explicit_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_task_outcome_explicit_gpt_6_1_sol_medium",
+      "proposed_id": "arena_agent_task_outcome_explicit_gpt_6_1_sol_medium_c1520cf6165c",
+      "source_id": "arena_hf_agent_task_outcome_explicit_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_tool_hallucination_gpt_6_1_sol_medium",
+      "proposed_id": "arena_agent_tool_hallucination_gpt_6_1_sol_medium_c1520cf6165c",
+      "source_id": "arena_hf_agent_tool_hallucination_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_tool_hallucination_claude_opus_5_5_high",
+      "proposed_id": "arena_agent_tool_hallucination_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_agent_tool_hallucination_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_agent_tool_hallucination_muse_wonder_full_max",
+      "proposed_id": "arena_agent_tool_hallucination_muse_wonder_full_max_c1520cf6165c",
+      "source_id": "arena_hf_agent_tool_hallucination_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_claude_fable_5_1_max",
+      "proposed_id": "arena_document_claude_fable_5_1_max_c1520cf6165c",
+      "source_id": "arena_hf_document_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_claude_opus_5_high",
+      "proposed_id": "arena_document_claude_opus_5_high_c1520cf6165c",
+      "source_id": "arena_hf_document_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_document_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_document_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_muse_spark_1_3_max",
+      "proposed_id": "arena_document_muse_spark_1_3_max_c1520cf6165c",
+      "source_id": "arena_hf_document_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_gpt_6_astra_max",
+      "proposed_id": "arena_document_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_document_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_grok_4_6_high",
+      "proposed_id": "arena_document_grok_4_6_high_c1520cf6165c",
+      "source_id": "arena_hf_document_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_style_control_claude_fable_5_1_max",
+      "proposed_id": "arena_document_style_control_claude_fable_5_1_max_c1520cf6165c",
+      "source_id": "arena_hf_document_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_style_control_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_document_style_control_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_document_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_style_control_claude_opus_5_high",
+      "proposed_id": "arena_document_style_control_claude_opus_5_high_c1520cf6165c",
+      "source_id": "arena_hf_document_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_style_control_gpt_6_astra_max",
+      "proposed_id": "arena_document_style_control_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_document_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_style_control_muse_spark_1_3_max",
+      "proposed_id": "arena_document_style_control_muse_spark_1_3_max_c1520cf6165c",
+      "source_id": "arena_hf_document_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_document_style_control_grok_4_6_high",
+      "proposed_id": "arena_document_style_control_grok_4_6_high_c1520cf6165c",
+      "source_id": "arena_hf_document_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_qwen3_8_max",
+      "proposed_id": "arena_search_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_search_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_search_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_search_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_claude_opus_5_high",
+      "proposed_id": "arena_search_claude_opus_5_high_c1520cf6165c",
+      "source_id": "arena_hf_search_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_claude_fable_5_1_high",
+      "proposed_id": "arena_search_claude_fable_5_1_high_c1520cf6165c",
+      "source_id": "arena_hf_search_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_gpt_6_astra_max",
+      "proposed_id": "arena_search_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_search_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_gpt_6_1_sol_max",
+      "proposed_id": "arena_search_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_search_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_claude_opus_5_5_medium",
+      "proposed_id": "arena_search_claude_opus_5_5_medium_c1520cf6165c",
+      "source_id": "arena_hf_search_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_factuality_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_search_factuality_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_search_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_factuality_qwen3_8_max",
+      "proposed_id": "arena_search_factuality_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_search_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_factuality_gpt_6_astra_max",
+      "proposed_id": "arena_search_factuality_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_search_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_factuality_gpt_6_1_sol_max",
+      "proposed_id": "arena_search_factuality_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_search_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_factuality_claude_opus_5_high",
+      "proposed_id": "arena_search_factuality_claude_opus_5_high_c1520cf6165c",
+      "source_id": "arena_hf_search_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_factuality_claude_fable_5_1_high",
+      "proposed_id": "arena_search_factuality_claude_fable_5_1_high_c1520cf6165c",
+      "source_id": "arena_hf_search_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_factuality_claude_opus_5_5_medium",
+      "proposed_id": "arena_search_factuality_claude_opus_5_5_medium_c1520cf6165c",
+      "source_id": "arena_hf_search_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_style_control_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_search_style_control_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_search_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_style_control_gpt_6_1_sol_max",
+      "proposed_id": "arena_search_style_control_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_search_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_style_control_gpt_6_astra_max",
+      "proposed_id": "arena_search_style_control_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_search_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_style_control_claude_fable_5_1_high",
+      "proposed_id": "arena_search_style_control_claude_fable_5_1_high_c1520cf6165c",
+      "source_id": "arena_hf_search_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_style_control_qwen3_8_max",
+      "proposed_id": "arena_search_style_control_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_search_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_style_control_claude_opus_5_5_medium",
+      "proposed_id": "arena_search_style_control_claude_opus_5_5_medium_c1520cf6165c",
+      "source_id": "arena_hf_search_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_search_style_control_claude_opus_5_high",
+      "proposed_id": "arena_search_style_control_claude_opus_5_high_c1520cf6165c",
+      "source_id": "arena_hf_search_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_qwen3_8_max",
+      "proposed_id": "arena_text_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_glm_5_3_max",
+      "proposed_id": "arena_text_glm_5_3_max_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_glm_5_3_flash",
+      "proposed_id": "arena_text_glm_5_3_flash_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_text_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_gpt_6_1_sol_max",
+      "proposed_id": "arena_text_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_deepseek_v4_pro_high_20260813",
+      "proposed_id": "arena_text_deepseek_v4_pro_high_20260813_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_gpt_6_astra_max",
+      "proposed_id": "arena_text_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_qwen3_8_27b",
+      "proposed_id": "arena_text_qwen3_8_27b_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_grok_4_6_high",
+      "proposed_id": "arena_text_grok_4_6_high_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_mistral_large_4",
+      "proposed_id": "arena_text_mistral_large_4_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_grok_4_7_xhigh",
+      "proposed_id": "arena_text_grok_4_7_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_deepseek_r1",
+      "proposed_id": "arena_text_deepseek_r1_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_qwen3_30b_a3b",
+      "proposed_id": "arena_text_qwen3_30b_a3b_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_claude_3_5_sonnet_20240620",
+      "proposed_id": "arena_text_claude_3_5_sonnet_20240620_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_qwen2_5_72b_instruct",
+      "proposed_id": "arena_text_qwen2_5_72b_instruct_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_claude_3_opus_20240229",
+      "proposed_id": "arena_text_claude_3_opus_20240229_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_llama_3_1_70b_instruct",
+      "proposed_id": "arena_text_llama_3_1_70b_instruct_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_claude_3_sonnet_20240229",
+      "proposed_id": "arena_text_claude_3_sonnet_20240229_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_claude_3_haiku_20240307",
+      "proposed_id": "arena_text_claude_3_haiku_20240307_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_llama_3_1_8b_instruct",
+      "proposed_id": "arena_text_llama_3_1_8b_instruct_c1520cf6165c",
+      "source_id": "arena_hf_text_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_text_factuality_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_qwen3_8_max",
+      "proposed_id": "arena_text_factuality_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_gpt_6_1_sol_max",
+      "proposed_id": "arena_text_factuality_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_gpt_6_astra_max",
+      "proposed_id": "arena_text_factuality_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_glm_5_3_max",
+      "proposed_id": "arena_text_factuality_glm_5_3_max_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_glm_5_3_flash",
+      "proposed_id": "arena_text_factuality_glm_5_3_flash_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_deepseek_v4_pro_high_20260813",
+      "proposed_id": "arena_text_factuality_deepseek_v4_pro_high_20260813_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_grok_4_6_high",
+      "proposed_id": "arena_text_factuality_grok_4_6_high_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_grok_4_7_xhigh",
+      "proposed_id": "arena_text_factuality_grok_4_7_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_qwen3_8_27b",
+      "proposed_id": "arena_text_factuality_qwen3_8_27b_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_factuality_mistral_large_4",
+      "proposed_id": "arena_text_factuality_mistral_large_4_c1520cf6165c",
+      "source_id": "arena_hf_text_factuality_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_text_style_control_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_qwen3_8_max",
+      "proposed_id": "arena_text_style_control_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_gpt_6_1_sol_max",
+      "proposed_id": "arena_text_style_control_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_glm_5_3_max",
+      "proposed_id": "arena_text_style_control_glm_5_3_max_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_glm_5_3_flash",
+      "proposed_id": "arena_text_style_control_glm_5_3_flash_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_gpt_6_astra_max",
+      "proposed_id": "arena_text_style_control_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_deepseek_v4_pro_high_20260813",
+      "proposed_id": "arena_text_style_control_deepseek_v4_pro_high_20260813_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_grok_4_6_high",
+      "proposed_id": "arena_text_style_control_grok_4_6_high_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_grok_4_7_xhigh",
+      "proposed_id": "arena_text_style_control_grok_4_7_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_qwen3_8_27b",
+      "proposed_id": "arena_text_style_control_qwen3_8_27b_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_mistral_large_4",
+      "proposed_id": "arena_text_style_control_mistral_large_4_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_deepseek_r1",
+      "proposed_id": "arena_text_style_control_deepseek_r1_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_claude_3_5_sonnet_20240620",
+      "proposed_id": "arena_text_style_control_claude_3_5_sonnet_20240620_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_qwen3_30b_a3b",
+      "proposed_id": "arena_text_style_control_qwen3_30b_a3b_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_claude_3_opus_20240229",
+      "proposed_id": "arena_text_style_control_claude_3_opus_20240229_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_qwen2_5_72b_instruct",
+      "proposed_id": "arena_text_style_control_qwen2_5_72b_instruct_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_llama_3_1_70b_instruct",
+      "proposed_id": "arena_text_style_control_llama_3_1_70b_instruct_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_claude_3_sonnet_20240229",
+      "proposed_id": "arena_text_style_control_claude_3_sonnet_20240229_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_claude_3_haiku_20240307",
+      "proposed_id": "arena_text_style_control_claude_3_haiku_20240307_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_text_style_control_llama_3_1_8b_instruct",
+      "proposed_id": "arena_text_style_control_llama_3_1_8b_instruct_c1520cf6165c",
+      "source_id": "arena_hf_text_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_claude_fable_5_1_max",
+      "proposed_id": "arena_vision_claude_fable_5_1_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_claude_opus_5_5_high",
+      "proposed_id": "arena_vision_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_claude_opus_5_high",
+      "proposed_id": "arena_vision_claude_opus_5_high_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_qwen3_8_max",
+      "proposed_id": "arena_vision_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_muse_spark_1_3_max",
+      "proposed_id": "arena_vision_muse_spark_1_3_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_muse_spark_1_3_xhigh",
+      "proposed_id": "arena_vision_muse_spark_1_3_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_glm_5_3_flash",
+      "proposed_id": "arena_vision_glm_5_3_flash_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_gpt_6_1_sol_max",
+      "proposed_id": "arena_vision_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_vision_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_gpt_6_astra_max",
+      "proposed_id": "arena_vision_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_qwen3_8_27b",
+      "proposed_id": "arena_vision_qwen3_8_27b_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_grok_4_6_high",
+      "proposed_id": "arena_vision_grok_4_6_high_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_vision_mistral_large_4",
+      "proposed_id": "arena_vision_mistral_large_4_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_grok_4_7_xhigh",
+      "proposed_id": "arena_vision_grok_4_7_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_claude_3_5_sonnet_20240620",
+      "proposed_id": "arena_vision_claude_3_5_sonnet_20240620_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_claude_3_opus_20240229",
+      "proposed_id": "arena_vision_claude_3_opus_20240229_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_claude_3_sonnet_20240229",
+      "proposed_id": "arena_vision_claude_3_sonnet_20240229_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_claude_3_haiku_20240307",
+      "proposed_id": "arena_vision_claude_3_haiku_20240307_c1520cf6165c",
+      "source_id": "arena_hf_vision_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_qwen3_8_max",
+      "proposed_id": "arena_vision_style_control_qwen3_8_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_claude_opus_5_5_high",
+      "proposed_id": "arena_vision_style_control_claude_opus_5_5_high_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_muse_spark_1_3_xhigh",
+      "proposed_id": "arena_vision_style_control_muse_spark_1_3_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_gpt_6_1_sol_max",
+      "proposed_id": "arena_vision_style_control_gpt_6_1_sol_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_claude_fable_5_1_max",
+      "proposed_id": "arena_vision_style_control_claude_fable_5_1_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_gpt_5_6_sol_xhigh",
+      "proposed_id": "arena_vision_style_control_gpt_5_6_sol_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_muse_spark_1_3_max",
+      "proposed_id": "arena_vision_style_control_muse_spark_1_3_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_claude_opus_5_high",
+      "proposed_id": "arena_vision_style_control_claude_opus_5_high_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_gpt_6_astra_max",
+      "proposed_id": "arena_vision_style_control_gpt_6_astra_max_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_glm_5_3_flash",
+      "proposed_id": "arena_vision_style_control_glm_5_3_flash_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_grok_4_6_high",
+      "proposed_id": "arena_vision_style_control_grok_4_6_high_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_grok_4_7_xhigh",
+      "proposed_id": "arena_vision_style_control_grok_4_7_xhigh_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_qwen3_8_27b",
+      "proposed_id": "arena_vision_style_control_qwen3_8_27b_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_vision_style_control_mistral_large_4",
+      "proposed_id": "arena_vision_style_control_mistral_large_4_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_claude_3_5_sonnet_20240620",
+      "proposed_id": "arena_vision_style_control_claude_3_5_sonnet_20240620_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_claude_3_opus_20240229",
+      "proposed_id": "arena_vision_style_control_claude_3_opus_20240229_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_claude_3_sonnet_20240229",
+      "proposed_id": "arena_vision_style_control_claude_3_sonnet_20240229_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "formatting alias of the existing historical mapping",
+      "original_id": "arena_vision_style_control_claude_3_haiku_20240307",
+      "proposed_id": "arena_vision_style_control_claude_3_haiku_20240307_c1520cf6165c",
+      "source_id": "arena_hf_vision_style_control_c1520cf6165c"
+    },
+    {
+      "kind": "new source mapping",
+      "original_id": "arena_webdev_muse_wonder_full_max",
+      "proposed_id": "arena_webdev_muse_wonder_full_max_c1520cf6165c",
+      "source_id": "arena_hf_webdev_c1520cf6165c"
+    }
+  ],
+  "mapping_and_observation_decisions_pending_review": false,
+  "novel_mappings_review": [
+    {
+      "configuration_ids": [
+        "arena_hf_claude_opus55_high"
+      ],
+      "id": "arena_agent_claude_opus_5_5_high_c1520cf6165c",
+      "organization": "anthropic",
+      "primary_release_source": "https://www.anthropic.com/claude-opus-5-5",
+      "reasoning_effort": "high",
+      "source_label": "Claude Opus 5.5 (High)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_gpt61_sol_medium"
+      ],
+      "id": "arena_agent_gpt_6_1_sol_medium_c1520cf6165c",
+      "organization": "openai",
+      "primary_release_source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "reasoning_effort": "medium",
+      "source_label": "GPT-6.1 Sol (Medium)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_muse_wonder_full_max"
+      ],
+      "id": "arena_agent_muse_wonder_full_max_c1520cf6165c",
+      "organization": "meta",
+      "primary_release_source": "https://research.meta.ai/static/muse-wonder-model-card",
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_claude_opus55_high"
+      ],
+      "id": "arena_agent_bash_reliability_claude_opus_5_5_high_c1520cf6165c",
+      "organization": "anthropic",
+      "primary_release_source": "https://www.anthropic.com/claude-opus-5-5",
+      "reasoning_effort": "high",
+      "source_label": "Claude Opus 5.5 (High)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_muse_wonder_full_max"
+      ],
+      "id": "arena_agent_bash_reliability_muse_wonder_full_max_c1520cf6165c",
+      "organization": "meta",
+      "primary_release_source": "https://research.meta.ai/static/muse-wonder-model-card",
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_gpt61_sol_medium"
+      ],
+      "id": "arena_agent_bash_reliability_gpt_6_1_sol_medium_c1520cf6165c",
+      "organization": "openai",
+      "primary_release_source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "reasoning_effort": "medium",
+      "source_label": "GPT-6.1 Sol (Medium)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_claude_opus55_high"
+      ],
+      "id": "arena_agent_praise_complaint_claude_opus_5_5_high_c1520cf6165c",
+      "organization": "anthropic",
+      "primary_release_source": "https://www.anthropic.com/claude-opus-5-5",
+      "reasoning_effort": "high",
+      "source_label": "Claude Opus 5.5 (High)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_gpt61_sol_medium"
+      ],
+      "id": "arena_agent_praise_complaint_gpt_6_1_sol_medium_c1520cf6165c",
+      "organization": "openai",
+      "primary_release_source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "reasoning_effort": "medium",
+      "source_label": "GPT-6.1 Sol (Medium)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_muse_wonder_full_max"
+      ],
+      "id": "arena_agent_praise_complaint_muse_wonder_full_max_c1520cf6165c",
+      "organization": "meta",
+      "primary_release_source": "https://research.meta.ai/static/muse-wonder-model-card",
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_claude_opus55_high"
+      ],
+      "id": "arena_agent_steerability_claude_opus_5_5_high_c1520cf6165c",
+      "organization": "anthropic",
+      "primary_release_source": "https://www.anthropic.com/claude-opus-5-5",
+      "reasoning_effort": "high",
+      "source_label": "Claude Opus 5.5 (High)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_gpt61_sol_medium"
+      ],
+      "id": "arena_agent_steerability_gpt_6_1_sol_medium_c1520cf6165c",
+      "organization": "openai",
+      "primary_release_source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "reasoning_effort": "medium",
+      "source_label": "GPT-6.1 Sol (Medium)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_muse_wonder_full_max"
+      ],
+      "id": "arena_agent_steerability_muse_wonder_full_max_c1520cf6165c",
+      "organization": "meta",
+      "primary_release_source": "https://research.meta.ai/static/muse-wonder-model-card",
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_claude_opus55_high"
+      ],
+      "id": "arena_agent_task_outcome_explicit_claude_opus_5_5_high_c1520cf6165c",
+      "organization": "anthropic",
+      "primary_release_source": "https://www.anthropic.com/claude-opus-5-5",
+      "reasoning_effort": "high",
+      "source_label": "Claude Opus 5.5 (High)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_muse_wonder_full_max"
+      ],
+      "id": "arena_agent_task_outcome_explicit_muse_wonder_full_max_c1520cf6165c",
+      "organization": "meta",
+      "primary_release_source": "https://research.meta.ai/static/muse-wonder-model-card",
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_gpt61_sol_medium"
+      ],
+      "id": "arena_agent_task_outcome_explicit_gpt_6_1_sol_medium_c1520cf6165c",
+      "organization": "openai",
+      "primary_release_source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "reasoning_effort": "medium",
+      "source_label": "GPT-6.1 Sol (Medium)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_gpt61_sol_medium"
+      ],
+      "id": "arena_agent_tool_hallucination_gpt_6_1_sol_medium_c1520cf6165c",
+      "organization": "openai",
+      "primary_release_source": "https://openai.com/index/introducing-gpt-6-1-sol/",
+      "reasoning_effort": "medium",
+      "source_label": "GPT-6.1 Sol (Medium)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_claude_opus55_high"
+      ],
+      "id": "arena_agent_tool_hallucination_claude_opus_5_5_high_c1520cf6165c",
+      "organization": "anthropic",
+      "primary_release_source": "https://www.anthropic.com/claude-opus-5-5",
+      "reasoning_effort": "high",
+      "source_label": "Claude Opus 5.5 (High)"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_muse_wonder_full_max"
+      ],
+      "id": "arena_agent_tool_hallucination_muse_wonder_full_max_c1520cf6165c",
+      "organization": "meta",
+      "primary_release_source": "https://research.meta.ai/static/muse-wonder-model-card",
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)"
+    },
+    {
+      "configuration_ids": [
+        "mistral_large4_unknown"
+      ],
+      "id": "arena_vision_mistral_large_4_c1520cf6165c",
+      "organization": "mistral",
+      "primary_release_source": "https://mistral.ai/news/mistral-large-4/",
+      "reasoning_effort": "unknown",
+      "source_label": "Mistral Large 4"
+    },
+    {
+      "configuration_ids": [
+        "mistral_large4_unknown"
+      ],
+      "id": "arena_vision_style_control_mistral_large_4_c1520cf6165c",
+      "organization": "mistral",
+      "primary_release_source": "https://mistral.ai/news/mistral-large-4/",
+      "reasoning_effort": "unknown",
+      "source_label": "Mistral Large 4"
+    },
+    {
+      "configuration_ids": [
+        "arena_hf_muse_wonder_full_max"
+      ],
+      "id": "arena_webdev_muse_wonder_full_max_c1520cf6165c",
+      "organization": "meta",
+      "primary_release_source": "https://research.meta.ai/static/muse-wonder-model-card",
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)"
+    }
+  ],
+  "proposal_head": "0e4127ccefa254de1b372076d4679b4454c3a900",
+  "publication": "review_required",
+  "reviewed_alias_mapping_count": 118,
+  "reviewed_unit_counts": {
+    "Arena rating points": 2434,
+    "IPS score": 125
+  },
+  "source": "arena",
+  "source_actions": [
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_agent_c1520cf6165c",
+      "sha256": "41e29e2c9f2f77ce6e8b2292c14de12c6c596a692657dfb7b145a4e3b009dea3",
+      "staged_source_id": "arena_hf_agent_20261018"
+    },
+    {
+      "action": "reuse existing source for identical bytes",
+      "revision_source_id": "arena_hf_agent_bash_recovery_steps_20261018",
+      "sha256": "07fa4c2c648f685e4f8bf93a54b34fff4cbdacfc12c2d34f77abd9cde3c0191d",
+      "staged_source_id": "arena_hf_agent_bash_recovery_steps_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_agent_bash_reliability_c1520cf6165c",
+      "sha256": "8551b45e3300940b88fc7915a655bc315df5109ecb3bd1547a697455fd192f31",
+      "staged_source_id": "arena_hf_agent_bash_reliability_20261018"
+    },
+    {
+      "action": "assign revision ID to previously unused candidate source",
+      "revision_source_id": "arena_hf_agent_capability_c1520cf6165c",
+      "sha256": "dd7d45ff31e7a3ad35dbd9644eac69c337afc62352a63dfe770e73205c7bfcbe",
+      "staged_source_id": "arena_hf_agent_capability_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_agent_praise_complaint_c1520cf6165c",
+      "sha256": "1ebc576ea2431ce05001d792114dbbc8c1d13a917ed440919e97eac02739184f",
+      "staged_source_id": "arena_hf_agent_praise_complaint_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_agent_steerability_c1520cf6165c",
+      "sha256": "88bb0ffcb4c9077709aafda5958b06c07d0f930d820dcffc1dcf9351ba28bb64",
+      "staged_source_id": "arena_hf_agent_steerability_20261018"
+    },
+    {
+      "action": "assign revision ID to previously unused candidate source",
+      "revision_source_id": "arena_hf_agent_task_outcome_c1520cf6165c",
+      "sha256": "3b6f581d9d67f1dfb66ea774d87e9ad9ccacedbaca2030d30afc75aac983c3aa",
+      "staged_source_id": "arena_hf_agent_task_outcome_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "sha256": "88e73a7881cecd2fce5b25384767dbcdc438c17f35475fe37fa6c03ef8307fb6",
+      "staged_source_id": "arena_hf_agent_task_outcome_explicit_20261018"
+    },
+    {
+      "action": "assign revision ID to previously unused candidate source",
+      "revision_source_id": "arena_hf_agent_tool_efficiency_c1520cf6165c",
+      "sha256": "3bd19986d2f2eb48e2d21d0910fcdaef68e8db05bd88825349e40b65f809f3a7",
+      "staged_source_id": "arena_hf_agent_tool_efficiency_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_agent_tool_hallucination_c1520cf6165c",
+      "sha256": "340e94935b1d7fdbb62812fea04d120bb06683f4f7d4379b8042e7c8dbca6eb6",
+      "staged_source_id": "arena_hf_agent_tool_hallucination_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_document_c1520cf6165c",
+      "sha256": "86067ddb6c76a32456960e1178a54e8a1ae9b1aa28369ed5145cdd4b1684b56b",
+      "staged_source_id": "arena_hf_document_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_document_style_control_c1520cf6165c",
+      "sha256": "7f3a77fcd25e34fd011109687246b5ef80969873ce510dd6ac2ed8d1e9b20c1e",
+      "staged_source_id": "arena_hf_document_style_control_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_image_edit_c1520cf6165c",
+      "sha256": "4a09cc918e0940683fca64109d1aab9d82b0a1a08e1fc317bf30a72f5075ad52",
+      "staged_source_id": "arena_hf_image_edit_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_image_to_video_c1520cf6165c",
+      "sha256": "1ea752a175c53713e087edfec5b2281f32c2e9f4d10830600b421a1a1cf9dc75",
+      "staged_source_id": "arena_hf_image_to_video_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_search_c1520cf6165c",
+      "sha256": "ac461ad8389aa7664fe191778238f30f0cc174bd25a8cdffbb77b410265964b9",
+      "staged_source_id": "arena_hf_search_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_search_factuality_c1520cf6165c",
+      "sha256": "236fb54f1208024e6ea8b5d2e8eeea38b8c973233fecfaf7c7904ba7905018a2",
+      "staged_source_id": "arena_hf_search_factuality_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_search_style_control_c1520cf6165c",
+      "sha256": "a87188d53538f20c5b70efc07a39e635f2837e7818ac43606253547ed8cf6bbd",
+      "staged_source_id": "arena_hf_search_style_control_20261018"
+    },
+    {
+      "action": "reuse existing revision-specific source",
+      "revision_source_id": "arena_hf_text_c1520cf6165c",
+      "sha256": "2d9e2e5c4b9a3a1530d980d6a7cd867fe2409a984eacada50976d5d4b1b59dc6",
+      "staged_source_id": "arena_hf_text_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_text_factuality_c1520cf6165c",
+      "sha256": "adf7d0ee8a593f34ce07f4d57db71536cbdf6b331fd51d49284b1a0fb6a60274",
+      "staged_source_id": "arena_hf_text_factuality_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_text_style_control_c1520cf6165c",
+      "sha256": "0c9f3493c24ed4b486cb09d67c0b2abf1b5c64ee36597a898d61fa2c10c8f06b",
+      "staged_source_id": "arena_hf_text_style_control_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_text_to_image_c1520cf6165c",
+      "sha256": "7606e3baa5a41b35fde7528270e46b9c2c1de3d1157accb0b8eedee535dda005",
+      "staged_source_id": "arena_hf_text_to_image_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_text_to_video_c1520cf6165c",
+      "sha256": "c6c145762605a96ed5e7b9dcabb4f90f871e92f9cc8a234d30f53ad8fb3f60c5",
+      "staged_source_id": "arena_hf_text_to_video_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_video_edit_c1520cf6165c",
+      "sha256": "56bae591ea450f831f4cf0c413ee8941b28eb4f49bdd5c954d8d18c975672c85",
+      "staged_source_id": "arena_hf_video_edit_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_vision_c1520cf6165c",
+      "sha256": "156e7af3f9c4a71b440f7f126c447a8660dd1e11cd6f45f1c8d18e05cff867ef",
+      "staged_source_id": "arena_hf_vision_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_vision_style_control_c1520cf6165c",
+      "sha256": "4b990189d7b565d2a8e52430247cc133988ace89fb65a02c222fd99e796e9efe",
+      "staged_source_id": "arena_hf_vision_style_control_20261018"
+    },
+    {
+      "action": "create revision-specific source",
+      "revision_source_id": "arena_hf_webdev_c1520cf6165c",
+      "sha256": "541ddb55bee0ea407a32c0b5eaf238c3767c45fb7b195b68ef35cbc5c0929f1e",
+      "staged_source_id": "arena_hf_webdev_20261018"
+    }
+  ],
+  "staged_candidate_sha256": "0a2af13ec1c448f0b5fcbed3d11f73cc0c3445af63e2c6f040aa2f8c7d26c437",
+  "verification": {
+    "already_reviewed_observations": [
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_bb_gemini4_argon_high_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_bb_gemini4_argon_high_arena_hf_text_20261018"
+      },
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus55_high_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus55_high_arena_hf_text_20261018"
+      },
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_claude_fable51_max_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_claude_fable51_max_arena_hf_text_20261018"
+      },
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_claude_opus5_max_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_claude_opus5_max_arena_hf_text_20261018"
+      },
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_muse_wonder_max_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_muse_wonder_max_arena_hf_text_20261018"
+      },
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus5_high_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_arena_hf_claude_opus5_high_arena_hf_text_20261018"
+      },
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_muse_spark13_max_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_muse_spark13_max_arena_hf_text_20261018"
+      },
+      {
+        "already_reviewed_id": "o_arena_hf_text_overall_20261122_arena_hf_kimi_k3_max_arena_hf_text_c1520cf6165c",
+        "original_id": "o_arena_hf_text_overall_20261122_arena_hf_kimi_k3_max_arena_hf_text_20261018"
+      }
+    ],
+    "new_source_ids_without_candidate_observations_or_mappings": [
+      "arena_hf_agent_capability_c1520cf6165c",
+      "arena_hf_agent_task_outcome_c1520cf6165c",
+      "arena_hf_agent_tool_efficiency_c1520cf6165c",
+      "arena_hf_image_edit_c1520cf6165c",
+      "arena_hf_image_to_video_c1520cf6165c",
+      "arena_hf_text_to_image_c1520cf6165c",
+      "arena_hf_text_to_video_c1520cf6165c",
+      "arena_hf_video_edit_c1520cf6165c"
+    ],
+    "original_conflicts": 142,
+    "original_observations_matched_to_archive": 2567,
+    "removed_redundant_series_ids": [
+      "arena_hf_agent_bash_recovery_steps_overall_20261008_hf_agent_bash_recovery_steps"
+    ]
+  }
+}

@@ -9,14 +9,6 @@ def write_runtime_snapshot(output: Path, payloads: dict, manifest: dict) -> None
         return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':')).encode()
 
     details = payloads['details.json']
-    # Keep every setup key and unknown marker: filtering semantics must match full evidence.
-    def summary(observation):
-        fields = ('id', 'configuration_id', 'benchmark_id', 'series_id', 'review_state', 'reporting_relationship', 'value', 'unit')
-        record = {key: observation[key] for key in fields if key in observation}
-        record['setup'] = {key: value if value is None or isinstance(value, str) and value in ('unknown', 'not reported', 'not stated') else True
-                           for key, value in observation.get('setup', {}).items()}
-        return record
-
     # Performance is used only on model detail pages, which already load evidence.
     evidence = compact({**details, "route_performance": payloads["market.json"]["performance"]})
     filename = f"evidence-{hashlib.sha256(evidence).hexdigest()[:16]}.json"
@@ -27,8 +19,48 @@ def write_runtime_snapshot(output: Path, payloads: dict, manifest: dict) -> None
     catalog = dict(payloads['catalog.json'])
     # Per-model saturation evidence is archival; the UI uses the assessment summary.
     catalog['saturation'] = [{**assessment, 'evidence': []} for assessment in catalog['saturation']]
-    runtime = {'catalog': catalog, 'cells': payloads['results.json']['cells'],
-               'observations': [summary(record) for record in details['observations']],
-               'series': details['series'], 'market': {**payloads['market.json'], 'performance': []},
-               'manifest': manifest, 'evidence_file': filename}
+    def positions(records):
+        return {record['id']: index for index, record in enumerate(records)}
+
+    configurations = positions(catalog['configurations'])
+    benchmarks = positions(catalog['benchmarks'])
+    series = positions(details['series'])
+    observation_positions = positions(details['observations'])
+    units = {}
+    setups = {}
+
+    def references(record):
+        series_id = record.get('series_id')
+        return (configurations[record['configuration_id']], benchmarks[record['benchmark_id']],
+                series[series_id] if series_id is not None else None)
+
+    def unit_position(unit):
+        return units.setdefault(unit, len(units)) if unit is not None else None
+
+    observations = []
+    for record in details['observations']:
+        # Keep every key and unknown marker for completeness and evidence filtering.
+        setup = compact({
+            key: value if value is None or isinstance(value, str) and value in ('unknown', 'not reported', 'not stated')
+            else True for key, value in record.get('setup', {}).items()
+        })
+        observations.append([
+            record['id'], *references(record), record.get('review_state'), record['reporting_relationship'],
+            setups.setdefault(setup, len(setups)), record['value'], unit_position(record['unit']),
+        ])
+    cells = []
+    for cell in payloads['results.json']['cells']:
+        reports = [observation_positions[observation_id] for observation_id in cell['observation_ids']]
+        if cell['state'] == 'selected':
+            # A single report determines every field of a selected cell.
+            report, = reports
+            cells.append(report)
+        else:
+            cells.append([*references(cell), cell['state'], cell['value'], unit_position(cell['unit']), reports])
+
+    runtime = {
+        'format': 1, 'catalog': catalog, 'cells': cells, 'observations': observations,
+        'setups': [json.loads(setup) for setup in setups], 'units': list(units), 'series': details['series'],
+        'market': {**payloads['market.json'], 'performance': []}, 'manifest': manifest, 'evidence_file': filename,
+    }
     (output / 'comparison.json').write_bytes(compact(runtime))

@@ -38,7 +38,14 @@ def test_rebuild_preserves_feeds_unless_explicitly_replaced(tmp_path):
     comparison = json.loads((tmp_path / "comparison.json").read_text())
     assert manifest["feeds"] == feeds
     assert comparison["manifest"] == manifest
-    assert comparison["observations"][0]["value"] == 10
+    assert comparison["format"] == 1
+    assert comparison["cells"] == [0]
+    report_id, configuration, benchmark, _, _, _, setup, value, unit = comparison["observations"][0]
+    assert report_id == json.loads((tmp_path / "results.json").read_text())["observations"][0]["id"]
+    assert comparison["catalog"]["configurations"][configuration]["id"] == "c"
+    assert comparison["catalog"]["benchmarks"][benchmark]["id"] == "b"
+    assert comparison["setups"][setup] == {}
+    assert value == 10 and comparison["units"][unit] == "%"
     build(sample(10), tmp_path, [])
     manifest = json.loads((tmp_path / "manifest.json").read_text())
     assert manifest["feeds"] == []
@@ -161,7 +168,7 @@ def test_saturation_unknown_without_matched_series_and_excludes_zero_width():
 def test_performance_is_preserved_in_lazy_evidence_not_comparison(tmp_path):
     from pipeline.runtime_snapshot import write_runtime_snapshot
     performance = [{"id": "performance-proof"}]
-    payloads = {"details.json": {"observations": [], "series": []}, "catalog.json": {"saturation": []},
+    payloads = {"details.json": {"observations": [], "series": []}, "catalog.json": {"saturation": [], "configurations": [], "benchmarks": []},
                 "results.json": {"cells": []}, "market.json": {"performance": performance, "prices": [{"id": "price-proof"}]}}
     write_runtime_snapshot(tmp_path, payloads, {})
     comparison = json.loads((tmp_path / 'comparison.json').read_text())

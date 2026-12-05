@@ -78,3 +78,13 @@ describe('saved views', () => {
     expect(writeSavedView(storage, 'k', DEFAULT_VIEW)).toBe(false);
   });
 });
+
+it('round-trips large ordered selections with unknown IDs and rejects invalid prefix lengths', () => {
+  const visibleColumnIds = Array.from({ length: 480 }, (_, index) => `arena_reconciled_view_with_long_shared_benchmark_prefix_and_unresolved_id_${index}`);
+  const view = { ...DEFAULT_VIEW, visibleColumnIds, selectedConfigurationIds: ['known', 'future-model'], search: '評価' };
+  const encoded = encodeViewState(view);
+  expect(encoded).toMatch(/^b2\./);
+  expect(decodeViewState(encoded)).toEqual({ ok: true, value: view, unresolved: [] });
+  const invalid = btoa(JSON.stringify({ ...DEFAULT_VIEW, visibleColumnIds: [[500, 'bad']] })).replace(/=+$/, '');
+  expect(decodeViewState(`b2.${invalid}`).ok).toBe(false);
+});

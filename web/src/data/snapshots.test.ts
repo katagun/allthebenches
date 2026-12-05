@@ -50,13 +50,29 @@ it('compact data preserves every preset and evidence-sensitive filter result', a
   }
 });
 
-it('includes exact published report values and units before downloading evidence', () => {
-  const records = new Map(comparison.observations.map((record: { id: string; value: number; unit: string }) => [record.id, record]));
+it('reconstructs every display cell and the exact report values before downloading evidence', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => response(comparison)));
+  const startup = await loadSnapshots('/values/');
+  expect(startup.results.cells).toEqual(results.cells);
+  const records = new Map(startup.details.observations.map(record => [record.id, record]));
+  expect(records.size).toBe(details.observations.length);
   for (const report of details.observations) {
-    expect(records.get(report.id)).toMatchObject({ value: report.value, unit: report.unit });
+    expect(records.get(report.id)).toMatchObject({
+      benchmark_id: report.benchmark_id, configuration_id: report.configuration_id,
+      series_id: report.series_id, review_state: report.review_state, reporting_relationship: report.reporting_relationship,
+      value: report.value, unit: report.unit,
+    });
   }
 });
 
+it('reads the previous comparison format during a cached rollout', async () => {
+  const legacy = { catalog, market, manifest, cells: results.cells, series: details.series,
+    observations: details.observations, evidence_file: comparison.evidence_file };
+  vi.stubGlobal('fetch', vi.fn(async () => response(legacy)));
+  const startup = await loadSnapshots('/legacy/');
+  expect(startup.results.cells).toEqual(results.cells);
+  expect(startup.details.observations).toEqual(details.observations);
+});
 
 it('loads route performance only with content-addressed evidence and keeps startup immutable', async () => {
   const fetcher = vi.fn(async (url: string) => response(url.endsWith('comparison.json') ? comparison : { ...details, route_performance: market.performance }));

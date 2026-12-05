@@ -122,3 +122,7 @@ The reviewed batch adds six positive and two negative IPS scores from the Decemb
 ## December 4 WebDev Arena HTML review
 
 Eight ratings from Arena’s December 4 HTML category retain the source’s rating points, bounds, vote counts, and ranks. Each configuration has the same Arena label and explicitly reported effort in the reviewed December 2 HTML snapshot. The HTML category gets its own dated benchmark and evaluation series. It reuses the existing immutable December 4 WebDev Parquet source. The other 722 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-html/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Bash Reliability review
+
+Eight December 4 Bash Reliability records retain the source’s signed IPS scores, 95% intervals, observation and session counts, and source ranks. Each has an exact model and effort match in the reviewed December 3 Bash Reliability snapshot. The December 4 signal has its own benchmark, evaluation series, and pinned Parquet source. The other 714 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-bash-reliability/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

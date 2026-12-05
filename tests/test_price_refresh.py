@@ -1,10 +1,11 @@
 import json
+from decimal import Decimal
 from pathlib import Path
 
 import httpx
 import pytest
 
-from pipeline.price_refresh import ALIBABA_URL, alibaba_prices, refresh, reviewed_ids
+from pipeline.price_refresh import ALIBABA_URL, alibaba_prices, refresh, retain_published_quotes, reviewed_ids
 from pipeline.reconcile import candidate_openrouter_ids
 from pipeline.feed_health import feed_health
 
@@ -107,3 +108,78 @@ def test_cold_cache_failures_preserve_curated_prices_and_observation_dates(tmp_p
     result = json.loads(path.read_text())
     assert {p['id']: p for p in result['prices']} == {p['id']: p for p in original['prices']}
     assert report['alibaba'] == 'stale'
+
+
+def test_partial_feed_refreshes_only_positive_route_evidence_and_preserves_its_original_capture(tmp_path):
+    original = json.loads((ROOT / 'data/curated/dataset.json').read_text())
+    path = tmp_path / 'dataset.json'
+    path.write_text(json.dumps(original))
+    model = 'mistralai/mistral-large-4-0'
+    route_id = f'openrouter:{model}:Mistral:mistral/zdr:default'
+
+    def collapsed(request):
+        if request.url.path.endswith(f'/models/{model}/endpoints'):
+            return httpx.Response(200, json={'data': {'id': model, 'endpoints': [{
+                'model_id': model, 'provider_name': 'Mistral', 'tag': 'mistral/zdr', 'status': 0,
+                'pricing': {'prompt': '0.0000007', 'completion': '0.0000021'},
+            }]}})
+        return httpx.Response(503)
+
+    staging = tmp_path / 'cache'
+    with httpx.Client(transport=httpx.MockTransport(collapsed)) as client:
+        report = refresh(path, staging, client)
+    assert {'model_id': model, 'status': 'partial'} in report['attempts']
+    captured = json.loads((staging / 'openrouter-endpoints.json').read_text())
+    old_baseline = captured['endpoints'][model]
+    partial = captured['partial_endpoints'][model]
+    assert len(old_baseline['data']['data']['endpoints']) == 3
+    assert partial['record_count'] == 1
+    published = json.loads(path.read_text())
+    before = {p['route_id']: p for p in original['prices']}
+    after = {p['route_id']: p for p in published['prices']}
+    assert after.keys() == before.keys()
+    assert {k: v for k, v in after.items() if k != route_id} == {
+        k: v for k, v in before.items() if k != route_id
+    }
+    quote = after[route_id]
+    assert Decimal(quote['input_price']) == Decimal('0.7')
+    assert Decimal(quote['output_price']) == Decimal('2.1')
+    assert quote['observed_at'] == partial['retrieved_at']
+    sources = {s['id']: s for s in published['sources']}
+    historical_source = next(s for s in original['sources'] if s['id'] == before[route_id]['source_id'])
+    assert sources[historical_source['id']] == historical_source
+    assert quote['source_id'] != historical_source['id']
+    assert sources[quote['source_id']]['content_sha256'] == partial['sha256']
+    feed = next(f for f in feed_health(staging) if f.get('url') == partial['url'])
+    assert feed['status'] == 'partial' and feed['as_of'] == quote['observed_at']
+
+    # A later outage starts from the committed catalog and reuses the captured date.
+    path.write_text(json.dumps(original))
+    with httpx.Client(transport=httpx.MockTransport(lambda request: httpx.Response(503))) as client:
+        report = refresh(path, staging, client)
+    replay = json.loads(path.read_text())
+    assert replay['prices'] == published['prices']
+    assert {'model_id': model, 'status': 'stale'} in report['attempts']
+
+
+def test_recover_previous_published_quotes_only_for_exact_identity_without_false_capture_hash():
+
+    base_source = {'id': 'original', 'url': 'https://example.test/prices', 'retrieved_at': '2026-10-01T00:00:00Z'}
+    feed = base_source | {'retrieved_at': '2026-12-04T12:00:00Z', 'content_sha256': 'unrelated-newer-capture'}
+    price = {'id': 'quote', 'route_id': 'old-route', 'source_id': base_source['id'],
+             'observed_at': '2026-10-01T00:00:00Z', 'currency': 'USD', 'price_unit': 'USD per 1M tokens',
+             'quote_scope': 'provider quote', 'input_price': '1'}
+    newer = price | {'observed_at': '2026-12-03T12:00:00Z', 'input_price': '2'}
+    stale = price | {'observed_at': '2026-09-01T00:00:00Z'}
+    separate_route = price | {'id': 'other', 'route_id': 'different'}
+    current = {'prices': [price, separate_route], 'sources': [base_source]}
+    restored = {'prices': [stale], 'last_known_prices': [newer, newer | {'id': 'other', 'route_id': 'unreviewed'}],
+                'sources': [feed]}
+    assert retain_published_quotes(current, restored) == 1
+    kept, untouched = current['prices']
+    assert untouched == separate_route
+    assert kept['observed_at'] == newer['observed_at'] and kept['input_price'] == '2'
+    sources = {source['id']: source for source in current['sources']}
+    assert sources['original'] == base_source
+    assert sources[kept['source_id']]['url'] == base_source['url']
+    assert sources[kept['source_id']]['content_sha256'] is None

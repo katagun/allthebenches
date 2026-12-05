@@ -72,6 +72,11 @@ test('published market and comparison prices agree', async ({ request }) => {
   const market = await marketResponse.json();
   const comparison = await comparisonResponse.json();
   expect(comparison.market.prices).toEqual(market.prices);
+  expect(comparison.market.last_known_prices).toEqual(market.last_known_prices);
+  if (market.last_known_prices) {
+    const active = new Set(market.prices.map((quote: { id: string }) => quote.id));
+    for (const quote of market.last_known_prices) expect(active.has(quote.id)).toBe(false);
+  }
   const quotes = new Map<string, { observed_at: string }>(market.prices.map((p: { route_id: string; observed_at: string }) => [p.route_id, p]));
   const alibaba = comparison.manifest.feeds.find((f: { source_id: string }) => f.source_id === 'alibaba');
   if (alibaba?.status === 'ok') {

@@ -177,3 +177,19 @@ def test_performance_is_preserved_in_lazy_evidence_not_comparison(tmp_path):
     evidence = json.loads((tmp_path / comparison['evidence_file']).read_text())
     assert evidence['route_performance'] == performance
     assert payloads['market.json']['performance'] == performance
+
+
+def test_price_publication_preserves_expired_quotes_as_last_known(tmp_path):
+    from datetime import datetime, timezone
+
+    dataset = sample()
+    raw = dataset.model_dump(mode='json')
+    quote = raw['prices'][0]
+    raw['prices'].append(quote | {'id': 'recent', 'observed_at': '2026-10-18T23:59:59Z'})
+    clock = datetime(2026, 10, 19, tzinfo=timezone.utc)
+    build(Dataset.model_validate(raw), tmp_path, price_as_of=clock)
+    market = json.loads((tmp_path / 'market.json').read_text())
+    assert [p['id'] for p in market['prices']] == ['recent']
+    assert market['last_known_prices'] == [quote]
+    comparison = json.loads((tmp_path / 'comparison.json').read_text())
+    assert comparison['market']['last_known_prices'] == [quote]

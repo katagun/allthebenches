@@ -36,6 +36,14 @@ def _as_datetime(value: str | datetime | date | None) -> datetime | None:
     return result.astimezone(timezone.utc)
 
 
+def price_quote_expired(observed_at: datetime, as_of: datetime) -> bool:
+    """Use the same 48-hour boundary as the comparison UI."""
+    observed = _as_datetime(observed_at)
+    moment = _as_datetime(as_of)
+    assert observed is not None and moment is not None
+    return moment - observed >= PRICE_MAX_AGE
+
+
 def build_report(raw: dict[str, Any], as_of: datetime) -> dict[str, Any]:
     """Analyze a dataset-shaped object; ``as_of`` makes checks deterministic."""
     now = _as_datetime(as_of)
@@ -73,7 +81,7 @@ def build_report(raw: dict[str, Any], as_of: datetime) -> dict[str, Any]:
         nonlocal stale_count, future_count
         age = now - timestamp if timestamp else None
         future = age is not None and age < -FUTURE_TOLERANCE
-        stale = age is None or age > max_age
+        stale = age is None or age > max_age or (kind == "price" and age == max_age)
         stale_count += stale
         future_count += future
         if stale:
@@ -92,6 +100,15 @@ def build_report(raw: dict[str, Any], as_of: datetime) -> dict[str, Any]:
         item = current_record("price", row, _as_datetime(row.get("observed_at")), PRICE_MAX_AGE)
         item["route_id"] = row.get("route_id")
         prices.append(item)
+
+    last_known_prices = []
+    for row in raw.get("last_known_prices", []):
+        provenance("last_known_price", row, "observed_at")
+        observed = _as_datetime(row.get("observed_at"))
+        if observed is None or not price_quote_expired(observed, now):
+            issues.append({"record_type": "last_known_price", "record_id": row["id"],
+                           "reason": "last-known quote must have an observation at least 48 hours old"})
+        last_known_prices.append({"id": row["id"], "route_id": row.get("route_id"), "observed_at": row.get("observed_at")})
 
     usage = []
     for row in usage_rows:
@@ -123,6 +140,7 @@ def build_report(raw: dict[str, Any], as_of: datetime) -> dict[str, Any]:
         "policy": {"price_max_age_hours": 48, "usage_max_age_hours": 48,
                    "performance_max_age_minutes": 30, "future_tolerance_minutes": 5},
         "mutable_data": {"prices": prices, "usage": usage, "performance": performance},
+        "last_known_prices": last_known_prices,
         "issues": issues,
         "missing_provenance": missing_provenance,
         "historical_benchmark_sources": history,
@@ -130,6 +148,21 @@ def build_report(raw: dict[str, Any], as_of: datetime) -> dict[str, Any]:
         "future_count": future_count,
         "missing_provenance_count": len(missing_provenance),
     }
+
+
+def published_prices(market: dict, sources: list) -> dict:
+    prices = market["prices"]
+    last_known = market.get("last_known_prices", [])
+    if not isinstance(prices, list) or not prices or not isinstance(last_known, list) or not isinstance(sources, list):
+        raise ValueError("Published snapshot has no current price records or an invalid price archive or source list")
+    ids = [row["id"] for row in prices + last_known]
+    if len(set(ids)) != len(ids):
+        raise ValueError("Published price observations must appear exactly once")
+    return {"prices": prices, "last_known_prices": last_known, "sources": sources}
+
+
+def check_published_prices(market: dict, sources: list, as_of: datetime) -> dict:
+    return build_report(published_prices(market, sources), as_of)
 
 
 def load_deployed_prices(client: httpx.Client, data_url: str) -> tuple[dict, str]:
@@ -156,11 +189,7 @@ def load_deployed_prices(client: httpx.Client, data_url: str) -> tuple[dict, str
                         or hashlib.sha256(response.content).hexdigest() != expected["sha256"]):
                     raise ValueError(f"Deployed {filename} does not match manifest {snapshot_id}")
                 payloads[filename] = response.json()
-            prices = payloads["market.json"]["prices"]
-            sources = payloads["details.json"]["sources"]
-            if not isinstance(prices, list) or not prices or not isinstance(sources, list):
-                raise ValueError("Deployed snapshot has no price rows or valid source list")
-            return {"prices": prices, "sources": sources}, snapshot_id
+            return published_prices(payloads["market.json"], payloads["details.json"]["sources"]), snapshot_id
         except (httpx.HTTPError, ValueError, TypeError, KeyError):
             if attempt == 1:
                 raise
@@ -195,12 +224,13 @@ def main(argv: list[str] | None = None) -> int:
         prices = report["mutable_data"]["prices"]
         current = sum(not item["stale"] and not item["future"] for item in prices)
         report["deployed_snapshot"] = {"id": snapshot_id, "data_url": args.deployed_data_url,
-                                       "price_count": len(prices), "current_price_count": current}
+                                       "price_count": len(prices), "current_price_count": current,
+                                       "last_known_price_count": len(report["last_known_prices"])}
         print(f"Deployed snapshot {snapshot_id}: {current}/{len(prices)} published price records within the freshness window")
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Freshness report: {args.report}; stale mutable records={report['stale_count']}; future timestamps={report['future_count']}; missing provenance={report['missing_provenance_count']}")
-    return 1 if report["stale_count"] or report["future_count"] or report["missing_provenance_count"] else 0
+    return 1 if report["issues"] or report["missing_provenance_count"] else 0
 
 
 if __name__ == "__main__":

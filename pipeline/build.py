@@ -1,11 +1,13 @@
 """Deterministic validation, schema export, and static snapshot publication."""
 from __future__ import annotations
 
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
 from typing import Any
 
+from .freshness import price_quote_expired
 from .schema import Dataset
 
 
@@ -61,7 +63,7 @@ def typescript_declarations() -> str:
         "export type CatalogSnapshot = { schema_version: string; data_version: string; generated_at: string | null; labs: Lab[]; models: ModelRelease[]; configurations: Configuration[]; benchmarks: BenchmarkVariant[]; presets: Preset[]; coverage_gaps: CoverageGap[]; metadata_claims: MetadataClaim[]; missing_cells: MissingCell[]; saturation: SaturationAssessment[] };",
         "export type ResultsSnapshot = { schema_version: string; observations: Observation[]; cells: DisplayCell[] };",
         "export type DetailsSnapshot = { schema_version: string; sources: Source[]; series: EvaluationSeries[]; observations: Observation[]; external_mappings: ExternalMapping[]; metadata_claims: MetadataClaim[] };",
-        "export type MarketSnapshot = { schema_version: string; routes: ServingRoute[]; prices: PriceObservation[]; performance: RoutePerformance[]; usage: UsageObservation[] };",
+        "export type MarketSnapshot = { schema_version: string; routes: ServingRoute[]; prices: PriceObservation[]; last_known_prices?: PriceObservation[]; performance: RoutePerformance[]; usage: UsageObservation[] };",
         "export type ManifestSnapshot = { schema_version: string; data_version: string; snapshot_id: string; generated_at: string | null; files: Record<string, { sha256: string; bytes: number }>; coverage: { models: number; benchmarked_models: number; observations: number; display_cells: number; benchmarks: number }; feeds: Array<{ source_id: string; status: string; as_of?: string | null; attempted_at?: string | null; url?: string | null; record_count?: number | null; error?: unknown }>; };",
     ])
     return "\n\n".join(declarations) + "\n"
@@ -163,7 +165,8 @@ def assess_saturation(dataset: Dataset) -> list[dict[str, Any]]:
     return result
 
 
-def build(dataset: Dataset, output: Path, feeds: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+def build(dataset: Dataset, output: Path, feeds: list[dict[str, Any]] | None = None,
+          *, price_as_of: datetime | None = None) -> dict[str, Any]:
     # Rebuilding curated data must not discard collection-time metadata merely
     # because ignored staging files are absent (for example in a fresh checkout).
     # An explicit list, including [], deliberately replaces the recorded feeds.
@@ -184,6 +187,12 @@ def build(dataset: Dataset, output: Path, feeds: list[dict[str, Any]] | None = N
                "external_mappings": dataset.external_mappings, "metadata_claims": dataset.metadata_claims}
     market = {"schema_version": dataset.schema_version, "routes": dataset.routes,
               "prices": dataset.prices, "performance": dataset.performance, "usage": dataset.usage}
+    if price_as_of is not None:
+        current, last_known = [], []
+        for quote in dataset.prices:
+            collection = last_known if price_quote_expired(quote.observed_at, price_as_of) else current
+            collection.append(quote)
+        market["prices"], market["last_known_prices"] = current, last_known
     payloads = {"catalog.json": catalog, "results.json": results, "details.json": details, "market.json": market}
     encoded = {name: canonical_json(payload) for name, payload in payloads.items()}
     files = {}

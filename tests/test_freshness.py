@@ -128,3 +128,36 @@ def test_deployed_prices_fail_if_provenance_snapshot_hash_never_matches():
     with httpx.Client(transport=httpx.MockTransport(respond)) as client:
         with pytest.raises(ValueError, match="Deployed details.json does not match manifest"):
             load_deployed_prices(client, "https://example.test/data/")
+
+
+@pytest.mark.parametrize('active, archive, expected', [
+    ('2026-10-17T11:00:00Z', '2026-10-15T12:00:00Z', 0),
+    ('2026-10-15T12:00:00Z', '2026-10-15T11:59:00Z', 1),
+    ('2026-10-17T11:00:00Z', '2026-10-17T11:00:00Z', 1),
+])
+def test_deployed_archive_keeps_expired_quotes_and_still_rejects_stale_active_prices(
+    tmp_path, monkeypatch, active, archive, expected
+):
+    raw = _raw(active)
+    raw['performance'] = []
+    raw['last_known_prices'] = [raw['prices'][0] | {'id': 'historical', 'observed_at': archive}]
+    files = _deployed_files(raw)
+    market = json.loads(files['market.json'])
+    files['market.json'] = json.dumps(market | {'last_known_prices': raw['last_known_prices']}).encode()
+    manifest = json.loads(files['manifest.json'])
+    manifest['files']['market.json'] = {
+        'bytes': len(files['market.json']), 'sha256': hashlib.sha256(files['market.json']).hexdigest(),
+    }
+    files['manifest.json'] = json.dumps(manifest).encode()
+
+    def respond(request):
+        return httpx.Response(200, content=files[request.url.path.rsplit('/', 1)[-1]])
+
+    client = httpx.Client(transport=httpx.MockTransport(respond))
+    monkeypatch.setattr('pipeline.freshness.httpx.Client', lambda **_: client)
+    output = tmp_path / 'report.json'
+    assert main(['--deployed-data-url', 'https://example.test/data/', '--report', str(output),
+                 '--as-of', AS_OF.isoformat()]) == expected
+    report = json.loads(output.read_text())
+    assert report['deployed_snapshot']['last_known_price_count'] == 1
+    assert report['last_known_prices'][0]['observed_at'] == archive

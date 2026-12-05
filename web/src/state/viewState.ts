@@ -15,6 +15,7 @@ export type ViewState = {
   includeUnbenchmarked: boolean;
   hideEmptyPageRows: boolean;
   requireComparablePageScores: boolean;
+  benchmarkRowOrder?: 'comparable-first' | 'view-order';
   orientation: 'models-rows' | 'benchmarks-rows';
   portraitBenchmarkId: string | null;
   filters: {
@@ -62,6 +63,8 @@ export function parseViewState(raw: unknown, ctx: ValidationContext = {}): Parse
   if (!object(raw) || raw.version !== VIEW_VERSION) return { ok: false, reason: 'Unsupported or invalid view version' };
   if (raw.orientation !== undefined && raw.orientation !== 'models-rows' && raw.orientation !== 'benchmarks-rows') return { ok: false, reason: 'Invalid orientation' };
   if (raw.requireComparablePageScores !== undefined && !bool(raw.requireComparablePageScores)) return { ok: false, reason: 'Invalid comparable scores option' };
+  const benchmarkRowOrder = raw.benchmarkRowOrder;
+  if (benchmarkRowOrder !== undefined && benchmarkRowOrder !== 'comparable-first' && benchmarkRowOrder !== 'view-order') return { ok: false, reason: 'Invalid benchmark row order' };
   if (raw.portraitBenchmarkId !== undefined && raw.portraitBenchmarkId !== null && !str(raw.portraitBenchmarkId)) return { ok: false, reason: 'Invalid portrait benchmark' };
   const f = raw.filters;
   if (!object(f) || !str(raw.presetId) || !(raw.categoryId === null || str(raw.categoryId)) || typeof raw.search !== 'string' || raw.search.length > 500 || !strings(raw.visibleColumnIds) || !strings(raw.selectedConfigurationIds) || !bool(raw.compare) || !bool(raw.includeUnbenchmarked) || (raw.hideEmptyPageRows !== undefined && !bool(raw.hideEmptyPageRows))) return { ok: false, reason: 'Invalid view fields' };
@@ -89,6 +92,7 @@ export function parseViewState(raw: unknown, ctx: ValidationContext = {}): Parse
   };
   const value: ViewState = { version: VIEW_VERSION, presetId: raw.presetId, categoryId: raw.categoryId as string | null, search: raw.search, visibleColumnIds: [...raw.visibleColumnIds as string[]], sort: sort === null ? null : { id: (sort as {id:string}).id, direction: (sort as {direction:SortDirection}).direction }, selectedConfigurationIds: [...raw.selectedConfigurationIds as string[]], compare: raw.compare, includeUnbenchmarked: raw.includeUnbenchmarked, hideEmptyPageRows: raw.hideEmptyPageRows === true,
     requireComparablePageScores: raw.requireComparablePageScores === true,
+    ...(benchmarkRowOrder !== undefined && { benchmarkRowOrder }),
     orientation: raw.orientation === 'models-rows' ? 'models-rows' : 'benchmarks-rows', portraitBenchmarkId: typeof raw.portraitBenchmarkId === 'string' ? raw.portraitBenchmarkId : null, filters: cleanFilters };
   const unresolved: string[] = [];
   const checkIds = (name: string, ids: string[], known?: ReadonlySet<string>) => { if (known) for (const id of ids) if (!known.has(id)) unresolved.push(`${name}: ${id}`); };

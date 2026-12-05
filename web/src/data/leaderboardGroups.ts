@@ -24,6 +24,11 @@ const leaderboards = [
     id: 'vals', name: 'Vals', overallId: 'vals_index_v22', prefix: undefined,
     memberFamily: /^vals(?:_|$)/, overallFamily: undefined, newestSlicesFirst: false,
   },
+  {
+    id: 'artificial-analysis', name: 'Artificial Analysis', overallId: 'aa_intelligence_index_v432', prefix: undefined,
+    memberFamily: undefined, memberOwner: /(?:^| \/ )Artificial Analysis(?: \/ |$)/,
+    overallFamily: undefined, newestSlicesFirst: false,
+  },
 ] as const;
 
 type Leaderboard = (typeof leaderboards)[number];
@@ -35,7 +40,8 @@ export type LeaderboardGroup = {
 
 function leaderboardForBenchmark(benchmark: BenchmarkVariant) {
   return leaderboards.find(leaderboard => benchmark.id === leaderboard.overallId
-    || leaderboard.memberFamily.test(benchmark.family_id)
+    || leaderboard.memberFamily?.test(benchmark.family_id)
+    || ('memberOwner' in leaderboard && leaderboard.memberOwner.test(benchmark.owner ?? ''))
     || ('legacyFamily' in leaderboard && benchmark.family_id === leaderboard.legacyFamily));
 }
 

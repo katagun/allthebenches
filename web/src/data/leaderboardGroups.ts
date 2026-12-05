@@ -1,12 +1,12 @@
 import type { BenchmarkVariant } from '../generated/dataset';
 
 const arenaLeaderboards = [
-  { id: 'text', name: 'Text Arena', originalOverallId: 'arena_text_overall_bt_20261015', prefix: /^(?:Text Arena (?:· )?|Arena Text (?=Factuality))/ },
-  { id: 'vision', name: 'Vision Arena', originalOverallId: 'arena_vision_overall_bt_20261009', prefix: /^Vision Arena (?:· )?/ },
-  { id: 'search', name: 'Search Arena', originalOverallId: 'arena_search_overall_bt_20261013', prefix: /^Search Arena (?:· )?/ },
-  { id: 'webdev', name: 'WebDev Arena', originalOverallId: 'arena_webdev_overall_bt_20261016', prefix: /^Code Arena:? WebDev (?:· )?/ },
-  { id: 'agent', name: 'Agent Arena', originalOverallId: 'arena_agent_net_improvement_20261016', legacyFamily: 'arena_agent_signals', prefix: /^Agent Arena / },
-  { id: 'document', name: 'Document Arena', originalOverallId: undefined, prefix: /^Document Arena (?:· )?/ },
+  { id: 'text', name: 'Text Arena', overallId: 'arena_text_overall_bt_20261015', prefix: /^(?:Text Arena (?:· )?|Arena Text (?=Factuality))/ },
+  { id: 'vision', name: 'Vision Arena', overallId: 'arena_vision_overall_bt_20261009', prefix: /^Vision Arena (?:· )?/ },
+  { id: 'search', name: 'Search Arena', overallId: 'arena_search_overall_bt_20261013', prefix: /^Search Arena (?:· )?/ },
+  { id: 'webdev', name: 'WebDev Arena', overallId: 'arena_webdev_overall_bt_20261016', prefix: /^Code Arena:? WebDev (?:· )?/ },
+  { id: 'agent', name: 'Agent Arena', overallId: 'arena_agent_net_improvement_20261016', legacyFamily: 'arena_agent_signals', prefix: /^Agent Arena / },
+  { id: 'document', name: 'Document Arena', overallId: undefined, prefix: /^Document Arena (?:· )?/ },
 ] as const;
 
 const leaderboards = [
@@ -17,8 +17,12 @@ const leaderboards = [
     newestSlicesFirst: false,
   })),
   {
-    id: 'livebench', name: 'LiveBench', originalOverallId: undefined, prefix: /^LiveBench V\d+ · /,
+    id: 'livebench', name: 'LiveBench', overallId: undefined, prefix: /^LiveBench V\d+ · /,
     memberFamily: /^livebench_v\d+_/, overallFamily: /^livebench_v\d+_overall$/, newestSlicesFirst: true,
+  },
+  {
+    id: 'vals', name: 'Vals', overallId: 'vals_index_v22', prefix: undefined,
+    memberFamily: /^vals(?:_|$)/, overallFamily: undefined, newestSlicesFirst: false,
   },
 ] as const;
 
@@ -30,7 +34,7 @@ export type LeaderboardGroup = {
 };
 
 function leaderboardForBenchmark(benchmark: BenchmarkVariant) {
-  return leaderboards.find(leaderboard => benchmark.id === leaderboard.originalOverallId
+  return leaderboards.find(leaderboard => benchmark.id === leaderboard.overallId
     || leaderboard.memberFamily.test(benchmark.family_id)
     || ('legacyFamily' in leaderboard && benchmark.family_id === leaderboard.legacyFamily));
 }
@@ -61,8 +65,8 @@ export function groupLeaderboardResults(benchmarks: BenchmarkVariant[]): (Benchm
   const anchors = new Map<string, LeaderboardGroup>();
   const groupedIds = new Set<string>();
   for (const [leaderboard, variants] of members) {
-    const isOverallFamily = (benchmark: BenchmarkVariant) => leaderboard.overallFamily.test(benchmark.family_id);
-    const overall = variants.filter(benchmark => benchmark.id === leaderboard.originalOverallId || isOverallFamily(benchmark))
+    const isOverallFamily = (benchmark: BenchmarkVariant) => leaderboard.overallFamily?.test(benchmark.family_id) ?? false;
+    const overall = variants.filter(benchmark => benchmark.id === leaderboard.overallId || isOverallFamily(benchmark))
       .sort((a, b) => newestSnapshotFirst(a, b) || Number(isOverallFamily(b)) - Number(isOverallFamily(a))).at(0);
     const slices = variants.filter(benchmark => benchmark !== overall);
     if (leaderboard.newestSlicesFirst) slices.sort(newestSnapshotFirst);

@@ -9,7 +9,7 @@ const RESULTS_PER_PAGE = 24;
 
 export type LeaderboardRowDisplay = {
   groupId: LeaderboardGroup['leaderboard']['id'];
-  label: string;
+  label?: string;
   variantLabel?: string;
   disclosure?: ReactNode;
 };
@@ -23,6 +23,7 @@ export function LeaderboardGroupRows({ group, expanded, onExpand, configurationC
 }) {
   const [page, setPage] = useState(0);
   const { leaderboard, overall, slices } = group;
+  const keepBenchmarkHeading = leaderboard.id === 'vals';
   const lastPage = Math.ceil(slices.length / RESULTS_PER_PAGE) - 1;
   const safePage = Math.min(page, lastPage);
   const start = safePage * RESULTS_PER_PAGE;
@@ -42,8 +43,8 @@ export function LeaderboardGroupRows({ group, expanded, onExpand, configurationC
 
   return <>
     {overall ? renderBenchmark(overall, {
-      groupId: leaderboard.id, label: leaderboard.name,
-      variantLabel: variantLabel(overall, true), disclosure,
+      groupId: leaderboard.id, label: keepBenchmarkHeading ? undefined : leaderboard.name,
+      variantLabel: keepBenchmarkHeading ? undefined : variantLabel(overall, true), disclosure,
     }) : <TableRow>
       <TableCell className="sticky-model-cell"><div className="leaderboard-heading">{disclosure}<span>{leaderboard.name}</span></div></TableCell>
       <TableCell colSpan={configurationCount}/>
@@ -62,7 +63,8 @@ export function LeaderboardGroupRows({ group, expanded, onExpand, configurationC
         <TableCell colSpan={configurationCount}/>
       </TableRow>}
       {slices.slice(start, end).map(benchmark => renderBenchmark(benchmark, {
-        groupId: leaderboard.id, label: benchmark.name.replace(leaderboard.prefix, ''), variantLabel: variantLabel(benchmark),
+        groupId: leaderboard.id, label: leaderboard.prefix && benchmark.name.replace(leaderboard.prefix, ''),
+        variantLabel: variantLabel(benchmark),
       }))}
     </>}
   </>;

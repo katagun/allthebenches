@@ -68,3 +68,9 @@ The comparable and empty-row rules apply to each result before grouping. If a se
 The collapsed LiveBench entry displays the publisher’s Overall for the V2 release keyed September 2 and displayed October 14. Expanding it shows the seven V2 categories before the 23 dated V1 tasks. Each result retains its published score and evidence. A category-only search opens the group on the matching rows.
 
 The archived October leaderboard computed Overall in the browser. We replayed the captured publisher frontend and copied its displayed values for 18 exact configurations with all seven categories already reviewed. Every displayed value matched an independent check of the original CSV at the publisher’s one-decimal precision. The overall comparison series includes only those complete scores under the publisher’s default equal weighting. The relocated LiveBench CSV has revised values, so the matching archived table and frontend form the evidence for this release. [LiveBench leaderboard](https://livebench.ai/) · [Verification receipts](../data/expansion/source-snapshots/livebench/2026-10-14-overall/overall-replay.json)
+
+## Vals in All models
+
+The Vals group opens on the existing Vals Index v2.2 row. Expansion shows the other catalog variants in the Vals benchmark families, including the earlier as-reported Vals Index. The benchmarks retain their own versions, scores, and evidence. Group membership follows the catalog families, so the disclosure can include results from other versions and evaluation setups.
+
+Search for Vals to find the full group. A search or filter can narrow the group to matching individual benchmarks.

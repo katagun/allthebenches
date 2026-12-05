@@ -23,6 +23,17 @@ const leaderboards = [
     memberFamily: /^livebench_v\d+_/, overallFamily: /^livebench_v\d+_overall$/, newestSlicesFirst: true,
   },
   {
+    id: 'terminal-bench', name: 'Terminal-Bench', overallId: 'terminal_bench_4', prefix: undefined,
+    memberFamily: /^(?:terminal|terminal_bench|terminal_bench_\d+|terminal_bench_hard|vals_terminal_bench_science)$/,
+    overallFamily: undefined, newestSlicesFirst: true, newestFirst: newestTerminalBenchVersionFirst,
+    variantSources: {
+      terminal_bench_21: 'Z.ai report',
+      spark_terminalbench_21: 'Meta evaluation',
+      aa_terminal_hard: 'Artificial Analysis',
+      vals_terminal_bench_science_unversioned_as_reported: 'Vals AI',
+    } as Readonly<Record<string, string>>,
+  },
+  {
     id: 'vals', name: 'Vals', overallId: 'vals_index_v22', prefix: undefined,
     memberFamily: /^vals(?:_|$)/, overallFamily: undefined, newestSlicesFirst: false,
   },
@@ -49,15 +60,16 @@ export type LeaderboardGroup = {
   slices: BenchmarkVariant[];
 };
 
-function leaderboardForBenchmark(benchmark: BenchmarkVariant) {
-  return leaderboards.find(leaderboard => benchmark.id === leaderboard.overallId
+function belongsToLeaderboard(benchmark: BenchmarkVariant, leaderboard: Leaderboard) {
+  return benchmark.id === leaderboard.overallId
     || leaderboard.memberFamily?.test(benchmark.family_id)
     || ('memberOwner' in leaderboard && leaderboard.memberOwner.test(benchmark.owner ?? ''))
-    || ('legacyFamily' in leaderboard && benchmark.family_id === leaderboard.legacyFamily));
+    || ('legacyFamily' in leaderboard && benchmark.family_id === leaderboard.legacyFamily);
 }
 
-export function benchmarkLeaderboardName(benchmark: BenchmarkVariant) {
-  return leaderboardForBenchmark(benchmark)?.name;
+/** Publisher searches can still find a result assigned to a more specific benchmark group. */
+export function benchmarkLeaderboardNames(benchmark: BenchmarkVariant) {
+  return leaderboards.filter(leaderboard => belongsToLeaderboard(benchmark, leaderboard)).map(leaderboard => leaderboard.name);
 }
 
 export function leaderboardSnapshot(benchmark: BenchmarkVariant): string | undefined {
@@ -73,11 +85,17 @@ function newestArcGenerationFirst(a: BenchmarkVariant, b: BenchmarkVariant) {
   return generation(b) - generation(a);
 }
 
-/** Keep the benchmark order and use each leaderboard's latest eligible overall as its group's anchor. */
+function newestTerminalBenchVersionFirst(a: BenchmarkVariant, b: BenchmarkVariant) {
+  const version = (benchmark: BenchmarkVariant) => Number(benchmark.version) || 0;
+  return version(b) - version(a);
+}
+
+/** Keep the benchmark order and use each group's designated result as its anchor. */
 export function groupLeaderboardResults(benchmarks: BenchmarkVariant[]): (BenchmarkVariant | LeaderboardGroup)[] {
   const members = new Map<Leaderboard, BenchmarkVariant[]>();
   for (const benchmark of benchmarks) {
-    const leaderboard = leaderboardForBenchmark(benchmark);
+    // A benchmark-family group takes priority over a publisher group.
+    const leaderboard = leaderboards.find(group => belongsToLeaderboard(benchmark, group));
     if (!leaderboard) continue;
     const group = members.get(leaderboard);
     if (group) group.push(benchmark);

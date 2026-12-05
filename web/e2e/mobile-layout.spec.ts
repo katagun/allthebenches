@@ -823,13 +823,15 @@ test('All models keeps Vals Index v2.2 as the collapsed Vals row', async ({ page
   const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
   expect(response.ok()).toBeTruthy();
   const catalog = await response.json() as { benchmarks: { id: string; family_id: string }[] };
-  const expected = catalog.benchmarks.filter(item => /^vals(?:_|$)/.test(item.family_id) && item.id !== 'vals_index_v22');
+  const expected = catalog.benchmarks.filter(item => /^vals(?:_|$)/.test(item.family_id)
+    && !['vals_index_v22', 'vals_terminal_bench_science_unversioned_as_reported'].includes(item.id));
   const link = table.getByRole('link', { name: 'Vals Index v2.2', exact: true });
   await expect(link).toBeVisible();
   await expect(expand).toHaveAttribute('aria-expanded', 'false');
   await expect(slices).toHaveCount(0);
 
   await search.fill('Vals');
+  await expect(table.locator('tr[data-leaderboard-group="terminal-bench"] a[href*="/benchmarks/vals_terminal_bench_science_unversioned_as_reported?"]')).toBeVisible();
   const href = await overall.getByRole('link', { name: 'Vals Index v2.2', exact: true }).getAttribute('href');
   expect(href?.split('?')[0].split('/').at(-1)).toBe('vals_index_v22');
   await expand.click();
@@ -871,7 +873,8 @@ test('All models groups Artificial Analysis under its Intelligence Index', async
   const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
   expect(response.ok()).toBeTruthy();
   const catalog = await response.json() as { benchmarks: { id: string; owner?: string }[] };
-  const expected = catalog.benchmarks.filter(item => item.owner?.split(' / ').includes('Artificial Analysis') && item.id !== 'aa_intelligence_index_v432');
+  const expected = catalog.benchmarks.filter(item => item.owner?.split(' / ').includes('Artificial Analysis')
+    && !['aa_intelligence_index_v432', 'aa_terminal_hard'].includes(item.id));
   await expand.click();
   const pages = table.getByRole('navigation', { name: 'Artificial Analysis result pages' });
   const ids: string[] = [];
@@ -882,6 +885,7 @@ test('All models groups Artificial Analysis under its Intelligence Index', async
     if (offset + 24 < expected.length) await pages.getByRole('button', { name: 'Next Artificial Analysis results' }).click();
   }
   expect(ids.sort()).toEqual(expected.map(item => item.id).sort());
+  await expect(table.locator('tr[data-leaderboard-group="terminal-bench"] a[href*="/benchmarks/aa_terminal_hard?"]')).toBeVisible();
   await expect(table.locator('tr:not([data-leaderboard-group]) a[href*="/benchmarks/mistral_cybergym_e2e?"]')).toBeVisible();
   await collapse.click();
   await expect(slices).toHaveCount(0);
@@ -964,6 +968,41 @@ for (const width of [390, 2314]) {
     await search.fill('ARC-AGI');
     await expect(table.locator('tr[data-leaderboard-group="epoch-ai"] a[href*="/benchmarks/epoch_arc_agi_2_external?"]')).toBeVisible();
     await expect(open).toHaveAttribute('aria-expanded', 'false');
+  });
+}
+
+for (const width of [390, 2314]) {
+  test(`${width}px All models groups Terminal-Bench under version 4.0`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1267 });
+    await ready(page);
+    await control(page, 'All models');
+    if (width === 390) await options(page);
+    const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+    await search.fill('Terminal-Bench');
+    const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+    const open = table.getByRole('button', { name: 'Expand Terminal-Bench results', exact: true });
+    const close = table.getByRole('button', { name: 'Collapse Terminal-Bench results', exact: true });
+    const overall = table.locator('tr[data-leaderboard-group="terminal-bench"]:not(.leaderboard-slice)');
+    const slices = table.locator('.leaderboard-slice[data-leaderboard-group="terminal-bench"] .benchmark-detail-link');
+
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+    await expect(overall.getByRole('link', { name: 'Terminal-Bench 4.0', exact: true })).toHaveAttribute('href', /\/benchmarks\/terminal_bench_4\?/);
+    await expect(slices).toHaveCount(0);
+    await open.click();
+    await expect(close).toHaveAttribute('aria-expanded', 'true');
+    await expect(slices).toHaveCount(6);
+    const paths = await slices.evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
+    expect(paths[0]).toBe('terminal_bench_41_adjusted');
+    expect(paths.slice(1, 3).sort()).toEqual(['spark_terminalbench_21', 'terminal_bench_21']);
+    expect(paths.slice(3).sort()).toEqual(['aa_terminal_hard', 'terminal_science_01', 'vals_terminal_bench_science_unversioned_as_reported']);
+    await expect(table.getByRole('link', { name: /Terminal-Bench 2\.1.*Meta evaluation/ })).toBeVisible();
+    await expect(table.getByRole('link', { name: /Terminal-Bench 2\.1.*Z\.ai report/ })).toBeVisible();
+
+    await close.click();
+    await expect(slices).toHaveCount(0);
+    await search.fill('Terminal-Bench 4.1');
+    await expect(overall).toHaveCount(0);
+    await expect(slices).toHaveText(['Terminal-Bench 4.1']);
   });
 }
 

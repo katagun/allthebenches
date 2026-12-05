@@ -84,3 +84,7 @@ Search for Artificial Analysis to find the group, or search for an individual be
 ## ARC Prize in All models
 
 The ARC Prize group opens on the latest eligible Standard result, currently ARC-AGI-3. Expand it to see the Provider Adapter and harness-unspecified results for ARC-AGI-3, followed by ARC-AGI-2 and ARC-AGI-1. Each row keeps its own score, metric, harness and evidence. The imported Epoch ARC-AGI variants remain in the Epoch AI group. [ARC Prize verified leaderboard](https://arcprize.org/leaderboard)
+
+## Terminal-Bench in All models
+
+Terminal-Bench 4.0 is the collapsed result. Expansion shows the 4.1 regrade, both 2.1 reports, Science 0.1, and the separately evaluated Hard and Science variants. The two 2.1 rows identify Z.ai and Meta as their sources. Hard and the Vals Science report appear once under Terminal-Bench and remain discoverable through their publisher searches. Each row uses its original version, scores, and evaluation series. [Terminal-Bench 4.1 release](https://www.tbench.ai/news/terminal-bench-4-1) · [Artificial Analysis Hard evaluation](https://artificialanalysis.ai/evaluations/terminalbench-hard) · [Vals Science evaluation](https://www.vals.ai/benchmarks/terminal-bench-science)

@@ -51,8 +51,10 @@ All models chooses a primary configuration per release across the selected bench
 
 In All models with benchmarks in rows, **Comparable scores first** sorts the selected benchmarks before benchmark pagination. Rows rank by the largest reviewed comparable series on the visible model page. The exact numeric score count breaks ties, and equal rows retain their original order. Moving to another model page recomputes the order and returns to the first benchmark page. **Catalog order** restores the original ordering and can be shared or saved. The **2+ comparable scores** filter remains opt-in.
 
-## Text Arena in All models
+## Arena leaderboards in All models
 
-The All models benchmark matrix shows one collapsed Text Arena entry, ranked by the latest eligible overall variant. In the December 4 catalog, that is the November 22 overall result. Earlier overall results and the language, task, factuality, and style-control variants are available inside the disclosure, with their snapshot dates, individual scores, and evidence links. The two dated versions remain separate results. Expanding the group pages through 24 results at a time without changing the main benchmark page.
+The All models benchmark matrix shows a collapsed entry for each of Text Arena, Vision Arena, Search Arena, and WebDev Arena. Each group ranks by its latest eligible overall variant. The default overalls in the catalog are November 22 for Text Arena, November 25 for Vision Arena, November 19 for Search Arena, and December 2 for WebDev Arena.
 
-The comparable and empty-row rules apply to each result before grouping. If a search or filter leaves only slices, the Text Arena heading can disclose those matching results without an overall score. The benchmark pager counts top-level entries, and the results caption counts selected benchmark variants.
+Open a leaderboard to browse its earlier overall results and individual slices, with their snapshot dates, scores, and evidence links. Each group expands and pages independently. A group renders up to 24 results at a time without changing the main benchmark page. The standalone Epoch WebDev Arena archive remains a separate benchmark because it reports a separately sourced archive metric.
+
+The comparable and empty-row rules apply to each result before grouping. If a search or filter leaves only slices, the group can disclose the matching results without an overall score. Group names are searchable, including WebDev Arena, whose source variants use “Code Arena WebDev.” The benchmark pager counts top-level entries, and the results caption counts selected benchmark variants.

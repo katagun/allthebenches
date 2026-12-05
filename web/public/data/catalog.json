@@ -13736,6 +13736,139 @@
       "unit": "Arena rating points",
       "upper_bound": null,
       "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "family_id": "swe_bench",
+      "id": "swe_bench_pro_v2_full",
+      "lower_bound": 0.0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Pro V2",
+      "owner": "Scale Labs / Reflection",
+      "scorer_version": null,
+      "split": null,
+      "subset": "Public Full",
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "2"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2",
+      "family_id": "swe_bench",
+      "id": "swe_bench_pro_v2_hard",
+      "lower_bound": 0.0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Pro V2",
+      "owner": "Scale Labs / Reflection",
+      "scorer_version": null,
+      "split": null,
+      "subset": "Public Hard",
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "2"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://labs.scale.com/leaderboard/swe_bench_pro",
+      "family_id": "swe_bench",
+      "id": "swe_bench_pro_v1_public",
+      "lower_bound": 0.0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Pro",
+      "owner": "Scale Labs",
+      "scorer_version": null,
+      "split": null,
+      "subset": "Original public split",
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "1"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://www.swebench.com/",
+      "family_id": "swe_bench",
+      "id": "swe_bench_full_official",
+      "lower_bound": 0.0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Full",
+      "owner": "SWE-bench team",
+      "scorer_version": null,
+      "split": null,
+      "subset": "Official board · SWE-agent",
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "unversioned-as-reported"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://www.swebench.com/",
+      "family_id": "swe_bench",
+      "id": "swe_bench_verified_official",
+      "lower_bound": 0.0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Verified",
+      "owner": "SWE-bench team",
+      "scorer_version": null,
+      "split": null,
+      "subset": "Official board · SWE-agent",
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "unversioned-as-reported"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://www.swebench.com/",
+      "family_id": "swe_bench",
+      "id": "swe_bench_lite_official",
+      "lower_bound": 0.0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Lite",
+      "owner": "SWE-bench team",
+      "scorer_version": null,
+      "split": null,
+      "subset": "Official board · SWE-agent",
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "unversioned-as-reported"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md",
+      "family_id": "swe_bench",
+      "id": "swe_bench_multimodal_qwen_dev",
+      "lower_bound": 0.0,
+      "metric_name": "resolved tasks",
+      "modality": "vision",
+      "name": "SWE-bench Multimodal",
+      "owner": "SWE-bench team / Qwen",
+      "scorer_version": null,
+      "split": null,
+      "subset": "Modified public dev · Qwen report",
+      "task": null,
+      "unit": "%",
+      "upper_bound": 100.0,
+      "version": "unversioned-as-reported"
     }
   ],
   "configurations": [
@@ -16842,6 +16975,126 @@
       "precision": null,
       "reasoning_budget_tokens": null,
       "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "swe_bench_scale_v2_claude_opus5",
+      "mode": "enabled",
+      "model_id": "claude_opus5",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
+    },
+    {
+      "id": "swe_bench_scale_v2_gemini4_argon",
+      "mode": "enabled",
+      "model_id": "gemini4_argon",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "high"
+    },
+    {
+      "id": "swe_bench_scale_v2_claude_fable51",
+      "mode": "enabled",
+      "model_id": "claude_fable51",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "high"
+    },
+    {
+      "id": "swe_bench_scale_v2_kimi_k3",
+      "mode": "enabled",
+      "model_id": "kimi_k3",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
+    },
+    {
+      "id": "swe_bench_scale_v2_inkling2_small",
+      "mode": "enabled",
+      "model_id": "inkling2_small",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
+    },
+    {
+      "id": "swe_bench_scale_v2_gpt6_astra",
+      "mode": "enabled",
+      "model_id": "gpt6_astra",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "high"
+    },
+    {
+      "id": "swe_bench_scale_v2_muse_wonder",
+      "mode": "enabled",
+      "model_id": "muse_wonder",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
+    },
+    {
+      "id": "swe_bench_scale_v2_minimax_m31_flash",
+      "mode": "enabled",
+      "model_id": "minimax_m31_flash",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
+    },
+    {
+      "id": "swe_bench_scale_v2_gpt61_sol",
+      "mode": "enabled",
+      "model_id": "gpt61_sol",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
+    },
+    {
+      "id": "swe_bench_scale_v2_glm53",
+      "mode": "enabled",
+      "model_id": "glm53",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
+    },
+    {
+      "id": "swe_bench_scale_v2_gpt56_sol",
+      "mode": "enabled",
+      "model_id": "gpt56_sol",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
+    },
+    {
+      "id": "swe_bench_scale_v1_llama31_405b_instruct",
+      "mode": "unknown",
+      "model_id": "llama31_405b_instruct",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_official_swe_agent_gpt4o",
+      "mode": "unknown",
+      "model_id": "gpt4o",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_official_swe_agent_claude3_opus",
+      "mode": "unknown",
+      "model_id": "claude3_opus",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_qwen_vision_report_qwen38_27b",
+      "mode": "unknown",
+      "model_id": "qwen38_27b",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
     }
   ],
   "coverage_gaps": [
@@ -19985,7 +20238,14 @@
         "arena_hf_webdev_webdev_html_20261202",
         "arena_hf_webdev_webdev_react_20261204",
         "arena_hf_webdev_webdev_react_20261202",
-        "epoch_capabilities_index_20261205"
+        "epoch_capabilities_index_20261205",
+        "swe_bench_pro_v2_full",
+        "swe_bench_pro_v2_hard",
+        "swe_bench_pro_v1_public",
+        "swe_bench_full_official",
+        "swe_bench_verified_official",
+        "swe_bench_lite_official",
+        "swe_bench_multimodal_qwen_dev"
       ],
       "id": "all_models_oct2026",
       "model_configuration_ids": [
@@ -20376,7 +20636,22 @@
         "epoch_eci_aggregate_glm53",
         "epoch_eci_aggregate_grok47",
         "epoch_eci_aggregate_inkling2_mini",
-        "epoch_eci_aggregate_deepseek_r1"
+        "epoch_eci_aggregate_deepseek_r1",
+        "swe_bench_scale_v2_claude_opus5",
+        "swe_bench_scale_v2_gemini4_argon",
+        "swe_bench_scale_v2_claude_fable51",
+        "swe_bench_scale_v2_kimi_k3",
+        "swe_bench_scale_v2_inkling2_small",
+        "swe_bench_scale_v2_gpt6_astra",
+        "swe_bench_scale_v2_muse_wonder",
+        "swe_bench_scale_v2_minimax_m31_flash",
+        "swe_bench_scale_v2_gpt61_sol",
+        "swe_bench_scale_v2_glm53",
+        "swe_bench_scale_v2_gpt56_sol",
+        "swe_bench_scale_v1_llama31_405b_instruct",
+        "swe_bench_official_swe_agent_gpt4o",
+        "swe_bench_official_swe_agent_claude3_opus",
+        "swe_bench_qwen_vision_report_qwen38_27b"
       ],
       "name": "All models",
       "reason": "All curated models and benchmark variants, including unscored releases when explicitly requested.",
@@ -177777,6 +178052,622 @@
       "series_id": "arena_hf_webdev_webdev_react_20261204_hf_webdev_64c90b10290e",
       "state": "ineligible",
       "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v2_full",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 2,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_claude_fable51"
+          ],
+          "conservative_value": 99.1,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_claude_fable51"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_claude_opus5"
+          ],
+          "conservative_value": 99.4,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_claude_opus5"
+          ]
+        }
+      ],
+      "high_lab_count": 1,
+      "high_lab_ids": [
+        "anthropic"
+      ],
+      "ineligible_reasons": [],
+      "models_at_threshold": [
+        "claude_fable51",
+        "claude_opus5"
+      ],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_pro_v2_full_claude_code",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v2_full",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 2,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_gpt56_sol"
+          ],
+          "conservative_value": 95.5,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_gpt56_sol"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_gpt6_astra"
+          ],
+          "conservative_value": 96.9,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_gpt6_astra"
+          ]
+        }
+      ],
+      "high_lab_count": 1,
+      "high_lab_ids": [
+        "openai"
+      ],
+      "ineligible_reasons": [],
+      "models_at_threshold": [
+        "gpt56_sol",
+        "gpt6_astra"
+      ],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_pro_v2_full_codex",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v2_full",
+      "distinct_lab_count": 7,
+      "distinct_model_count": 7,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_gemini4_argon"
+          ],
+          "conservative_value": 99.22,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_gemini4_argon"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_glm53"
+          ],
+          "conservative_value": 95.6,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_glm53"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_gpt61_sol"
+          ],
+          "conservative_value": 96.11,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_gpt61_sol"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_inkling2_small"
+          ],
+          "conservative_value": 97.66,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_inkling2_small"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_kimi_k3"
+          ],
+          "conservative_value": 97.7,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_kimi_k3"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_minimax_m31_flash"
+          ],
+          "conservative_value": 96.57,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_minimax_m31_flash"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_muse_wonder"
+          ],
+          "conservative_value": 96.73,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "swe_bench_pro_v2_full_swe_bench_scale_v2_muse_wonder"
+          ]
+        }
+      ],
+      "high_lab_count": 7,
+      "high_lab_ids": [
+        "google_deepmind",
+        "meta",
+        "minimax",
+        "moonshot",
+        "openai",
+        "thinking_machines",
+        "zai"
+      ],
+      "ineligible_reasons": [],
+      "models_at_threshold": [
+        "gemini4_argon",
+        "glm53",
+        "gpt61_sol",
+        "inkling2_small",
+        "kimi_k3",
+        "minimax_m31_flash",
+        "muse_wonder"
+      ],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_pro_v2_full_mini_swe_agent",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v2_hard",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 2,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_claude_fable51"
+          ],
+          "conservative_value": 92.2,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_claude_fable51"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_claude_opus5"
+          ],
+          "conservative_value": 98.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_claude_opus5"
+          ]
+        }
+      ],
+      "high_lab_count": 1,
+      "high_lab_ids": [
+        "anthropic"
+      ],
+      "ineligible_reasons": [],
+      "models_at_threshold": [
+        "claude_opus5"
+      ],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_pro_v2_hard_claude_code",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v2_hard",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 2,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_gpt56_sol"
+          ],
+          "conservative_value": 82.4,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_gpt56_sol"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_gpt6_astra"
+          ],
+          "conservative_value": 90.2,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_gpt6_astra"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_pro_v2_hard_codex",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v2_hard",
+      "distinct_lab_count": 6,
+      "distinct_model_count": 6,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_gemini4_argon"
+          ],
+          "conservative_value": 92.16,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_gemini4_argon"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_glm53"
+          ],
+          "conservative_value": 84.3,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_glm53"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_inkling2_small"
+          ],
+          "conservative_value": 86.27,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_inkling2_small"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_kimi_k3"
+          ],
+          "conservative_value": 88.2,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_kimi_k3"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_minimax_m31_flash"
+          ],
+          "conservative_value": 84.31,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_minimax_m31_flash"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v2_muse_wonder"
+          ],
+          "conservative_value": 90.2,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "swe_bench_pro_v2_hard_swe_bench_scale_v2_muse_wonder"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_pro_v2_hard_mini_swe_agent",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_public",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_scale_v1_llama31_405b_instruct"
+          ],
+          "conservative_value": 11.18,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "llama31_405b_instruct",
+          "observation_ids": [
+            "swe_bench_pro_v1_public_swe_bench_scale_v1_llama31_405b_instruct"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_pro_v1_public_swe_agent",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_full_official",
+      "distinct_lab_count": 2,
+      "distinct_model_count": 2,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_official_swe_agent_claude3_opus"
+          ],
+          "conservative_value": 10.51,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude3_opus",
+          "observation_ids": [
+            "swe_bench_full_official_swe_bench_official_swe_agent_claude3_opus"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_official_swe_agent_gpt4o"
+          ],
+          "conservative_value": 11.99,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt4o",
+          "observation_ids": [
+            "swe_bench_full_official_swe_bench_official_swe_agent_gpt4o"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_full_official_swe_agent",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_verified_official",
+      "distinct_lab_count": 2,
+      "distinct_model_count": 2,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_official_swe_agent_claude3_opus"
+          ],
+          "conservative_value": 15.8,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude3_opus",
+          "observation_ids": [
+            "swe_bench_verified_official_swe_bench_official_swe_agent_claude3_opus"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_official_swe_agent_gpt4o"
+          ],
+          "conservative_value": 23.2,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt4o",
+          "observation_ids": [
+            "swe_bench_verified_official_swe_bench_official_swe_agent_gpt4o"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_verified_official_swe_agent",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_lite_official",
+      "distinct_lab_count": 2,
+      "distinct_model_count": 2,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_official_swe_agent_claude3_opus"
+          ],
+          "conservative_value": 11.67,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude3_opus",
+          "observation_ids": [
+            "swe_bench_lite_official_swe_bench_official_swe_agent_claude3_opus"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_official_swe_agent_gpt4o"
+          ],
+          "conservative_value": 18.33,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt4o",
+          "observation_ids": [
+            "swe_bench_lite_official_swe_bench_official_swe_agent_gpt4o"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_lite_official_swe_agent",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "swe_bench_multimodal_qwen_dev",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "swe_bench_qwen_vision_report_qwen38_27b"
+          ],
+          "conservative_value": 38.6,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "swe_bench_multimodal_qwen_dev_swe_bench_qwen_vision_report_qwen38_27b"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "swe_bench_multimodal_qwen_dev_claude_code",
+      "state": "unknown",
+      "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     }
   ],

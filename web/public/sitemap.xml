@@ -678,6 +678,13 @@
   <url><loc>https://allthebenches.com/benchmarks/spark_sweatlas_codebase_qna/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/spark_terminalbench_21/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/sudo_l7_surge/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_full_official/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_lite_official/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_multimodal_qwen_dev/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v1_public/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v2_full/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v2_hard/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_verified_official/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/terminal_bench_21/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/terminal_bench_4/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/terminal_bench_41_adjusted/</loc></url>

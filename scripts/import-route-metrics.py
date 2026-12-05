@@ -158,7 +158,7 @@ def _percentile_rows(route: dict[str, Any], metric: str, raw: Any, workload: str
     return rows
 
 
-def import_route_metrics(dataset_path: Path, staging_path: Path) -> dict[str, int]:
+def import_route_metrics(dataset_path: Path, staging_path: Path, *, pin_sources: bool = False) -> dict[str, int]:
     raw_dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     dataset = Dataset.model_validate(raw_dataset)
     dataset_json = raw_dataset
@@ -200,14 +200,31 @@ def import_route_metrics(dataset_path: Path, staging_path: Path) -> dict[str, in
                 unmatched += 1
                 continue
             prior = prices.get(target_id)
-            if prior and datetime.fromisoformat(prior["observed_at"].replace("Z", "+00:00")) > datetime.fromisoformat(retrieved_at.replace("Z", "+00:00")):
-                continue
+            if prior:
+                prior_at = datetime.fromisoformat(prior["observed_at"])
+                capture_at = datetime.fromisoformat(retrieved_at)
+                if prior_at > capture_at or (pin_sources and prior_at == capture_at):
+                    continue
             refreshed_route_ids.add(target_id)
-            source_record = next((source for source in dataset_json_sources if source.get("id") == source_id), None)
-            if source_record:
+            source_record = sources[source_id]
+            content_sha256 = envelope.get("sha256")
+            if pin_sources:
+                # The endpoint-feed source can be shared by current and retained quotes.
+                # Keep the original and attach refreshed rows to the actual capture.
+                if isinstance(content_sha256, str):
+                    captured_at = datetime.fromisoformat(retrieved_at).isoformat()
+                    capture_id = hashlib.sha256(f"{captured_at}:{content_sha256}".encode()).hexdigest()[:16]
+                    captured_source_id = f"{source_id}_{capture_id}"
+                    if captured_source_id not in sources:
+                        captured = {**source_record, "id": captured_source_id, "retrieved_at": retrieved_at,
+                                    "content_sha256": content_sha256}
+                        sources[captured_source_id] = captured
+                        dataset_json_sources.append(captured)
+                    source_id = captured_source_id
+            else:
                 source_record["retrieved_at"] = retrieved_at
-                if isinstance(envelope.get("sha256"), str):
-                    source_record["content_sha256"] = envelope["sha256"]
+                if isinstance(content_sha256, str):
+                    source_record["content_sha256"] = content_sha256
             quote = _price_record(route, endpoint, retrieved_at, source_id, prices.get(target_id))
             if quote:
                 prices[target_id] = quote
@@ -227,7 +244,9 @@ def import_route_metrics(dataset_path: Path, staging_path: Path) -> dict[str, in
     dataset_json["prices"] = sorted(price_map.values(), key=lambda item: item["id"])
     perf_map = {item["id"]: item for item in performance
                 if not (item["route_id"] in refreshed_route_ids
-                        and item["source_id"] == _source_id(routes[item["route_id"]], sources))}
+                        and (item["source_id"] == _source_id(routes[item["route_id"]], sources)
+                             or (pin_sources and sources[item["source_id"]]["url"]
+                                 == sources[_source_id(routes[item["route_id"]], sources)]["url"])))}
     for item in performance:
         if item["id"] in fresh_ids:
             perf_map[item["id"]] = item

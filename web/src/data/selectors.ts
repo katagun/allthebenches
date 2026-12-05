@@ -1,4 +1,4 @@
-import { eligiblePrices, priceAtMost, priceFiltersActive } from './prices';
+import { eligiblePrices, marketPriceEvidence, priceAtMost, priceFiltersActive } from './prices';
 import type { AppData, ObservationIndex } from './snapshots';
 import type { Configuration, DisplayCell, Lab, ModelRelease, Observation, PriceObservation, ServingRoute, UsageObservation } from '../generated/dataset';
 import type { ViewState } from '../state/viewState';
@@ -153,7 +153,7 @@ function selectorIndexes(data: AppData): SelectorIndexes {
     const group = usageByUpstreamRoute.get(usage.upstream_route_id);
     if (group) group.push(usage); else usageByUpstreamRoute.set(usage.upstream_route_id, [usage]);
   }
-  for (const [index, price] of list(market.prices).entries()) {
+  for (const [index, price] of marketPriceEvidence(market).entries()) {
     indexes.priceOrder.set(price.id, index);
     if (price.route_id == null) continue;
     const group = indexes.pricesByRoute.get(price.route_id);

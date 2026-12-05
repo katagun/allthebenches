@@ -23,6 +23,10 @@ SOURCES = {
 }
 
 
+class FeedCollapse(ValueError):
+    """A valid response contains too few rows to accept as a complete feed."""
+
+
 def validate_payload(url: str, body: Any, previous: Any = None) -> int:
     """Reject errors, identity mismatches, empty and implausibly collapsed feeds.
 
@@ -63,7 +67,7 @@ def validate_payload(url: str, body: Any, previous: Any = None) -> int:
         except ValueError:
             old_count = 0
         if len(rows) * 2 < old_count:
-            raise ValueError(f"suspicious feed collapse: {len(rows)} records, previously {old_count}")
+            raise FeedCollapse(f"suspicious feed collapse: {len(rows)} records, previously {old_count}")
     return len(rows)
 
 
@@ -133,7 +137,8 @@ def mapping_queue_rows(source: str, envelope: dict[str, Any]) -> list[dict[str, 
     return queue
 
 
-def collect_openrouter_endpoints(model_ids: list[str], staging: Path, client: httpx.Client | None = None) -> dict[str, Any]:
+def collect_openrouter_endpoints(model_ids: list[str], staging: Path, client: httpx.Client | None = None,
+                                 *, retain_partial: bool = False) -> dict[str, Any]:
     """Fetch endpoint-level routes for explicitly reviewed OpenRouter model IDs."""
     if not model_ids:
         raise ValueError("no reviewed endpoint IDs supplied")
@@ -146,31 +151,44 @@ def collect_openrouter_endpoints(model_ids: list[str], staging: Path, client: ht
     path = staging / "openrouter-endpoints.json"
     previous = json.loads(path.read_text()) if path.exists() else {"endpoints": {}}
     endpoints = previous.get("endpoints", {})
+    partial_endpoints = previous.get("partial_endpoints", {}) if retain_partial else {}
     results = []
     try:
         for model_id in sorted(set(model_ids)):
             url = f"https://openrouter.ai/api/v1/models/{model_id}/endpoints"
+            attempted = datetime.now(timezone.utc).isoformat()
+            old = endpoints.get(model_id, {})
+            capture = None
             try:
                 response = client.get(url)
-                body, count = response_payload(response, url, endpoints.get(model_id, {}).get("data"))
+                body, count = response_payload(response, url)
                 raw = response.content
-                endpoints[model_id] = {"status":"ok", "url":str(response.url),
-                                       "retrieved_at":datetime.now(timezone.utc).isoformat(),
-                                       "sha256":hashlib.sha256(raw).hexdigest(), "data":body, "record_count":count,
-                                       "body_base64":base64.b64encode(raw).decode("ascii")}
-                results.append({"model_id":model_id, "status":"ok"})
+                capture = {"status": "ok", "url": str(response.url), "retrieved_at": datetime.now(timezone.utc).isoformat(),
+                           "attempted_at": attempted, "sha256": hashlib.sha256(raw).hexdigest(), "data": body,
+                           "record_count": count, "body_base64": base64.b64encode(raw).decode("ascii")}
+                validate_payload(url, body, old.get("data"))
+                endpoints[model_id] = capture
+                partial_endpoints.pop(model_id, None)
+                status = "ok"
             except (httpx.HTTPError, ValueError) as exc:
-                old = endpoints.get(model_id)
-                if old and old.get("data"):
-                    old.update({"status":"stale", "refresh_error":str(exc) if isinstance(exc, ValueError) else type(exc).__name__})
+                error = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
+                if old.get("data"):
+                    endpoints[model_id] = {**old, "status": "stale", "refresh_error": error}
                 else:
-                    endpoints[model_id] = {"status":"error", "url":url,
-                                           "error":str(exc) if isinstance(exc, ValueError) else type(exc).__name__}
-                results.append({"model_id":model_id, "status":endpoints[model_id]["status"]})
-            endpoints[model_id]["attempted_at"] = datetime.now(timezone.utc).isoformat()
+                    endpoints[model_id] = {"status": "error", "url": url, "error": error}
+                status = endpoints[model_id]["status"]
+                if retain_partial and capture is not None and isinstance(exc, FeedCollapse):
+                    # Verified rows are positive evidence for their exact identities only.
+                    # Retain the complete baseline and infer no route removals.
+                    partial_endpoints[model_id] = capture
+                    status = "partial"
+            endpoints[model_id]["attempted_at"] = attempted
+            results.append({"model_id": model_id, "status": status})
         envelope = {"source":"openrouter-endpoints", "attempted_at":datetime.now(timezone.utc).isoformat(),
                     "status":"ok" if all(r["status"] == "ok" for r in results) else "partial",
                     "endpoints":endpoints, "attempts":results}
+        if retain_partial:
+            envelope["partial_endpoints"] = partial_endpoints
         path.write_text(json.dumps(envelope, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
         return envelope
     finally:

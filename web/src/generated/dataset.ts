@@ -46,6 +46,6 @@ export type ResultsSnapshot = { schema_version: string; observations: Observatio
 
 export type DetailsSnapshot = { schema_version: string; sources: Source[]; series: EvaluationSeries[]; observations: Observation[]; external_mappings: ExternalMapping[]; metadata_claims: MetadataClaim[] };
 
-export type MarketSnapshot = { schema_version: string; routes: ServingRoute[]; prices: PriceObservation[]; performance: RoutePerformance[]; usage: UsageObservation[] };
+export type MarketSnapshot = { schema_version: string; routes: ServingRoute[]; prices: PriceObservation[]; last_known_prices?: PriceObservation[]; performance: RoutePerformance[]; usage: UsageObservation[] };
 
 export type ManifestSnapshot = { schema_version: string; data_version: string; snapshot_id: string; generated_at: string | null; files: Record<string, { sha256: string; bytes: number }>; coverage: { models: number; benchmarked_models: number; observations: number; display_cells: number; benchmarks: number }; feeds: Array<{ source_id: string; status: string; as_of?: string | null; attempted_at?: string | null; url?: string | null; record_count?: number | null; error?: unknown }>; };

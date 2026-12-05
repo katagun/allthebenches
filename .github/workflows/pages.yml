@@ -74,7 +74,7 @@ jobs:
           key: published-prices-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: published-prices-
       - name: Refresh reviewed route prices and build publication data
-        run: uv run python -m pipeline.price_refresh --output web/public/data
+        run: uv run python -m pipeline.price_refresh --output web/public/data --previous-data-url https://allthebenches.com/data/
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       - uses: actions/cache/save@v4

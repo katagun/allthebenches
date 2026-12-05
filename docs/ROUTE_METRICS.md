@@ -21,3 +21,11 @@ python scripts/import-route-metrics.py --dataset data/curated/dataset.json --sta
 The operation is idempotent for the same staging snapshot: current metric rows replace the previous OpenRouter endpoint rows for exactly matched routes, and price records are upserted by their existing route-scoped IDs. The importer updates matching source retrieval timestamps and hashes from the staged snapshot. Review the resulting source and dataset diff before publication.
 
 The reviewed public response snapshot for this import is `data/expansion/openrouter-endpoints-2026-10-18.json`; pass it with `--staging` to reproduce the import offline. Unmatched endpoints are counted and require identity review before publication.
+
+## Current and last-known deployment quotes
+
+The deployed market snapshot keeps quotes under 48 hours old in `prices` and expired quotes in `last_known_prices`. Archived quotes retain their observed time, amount, and source. They remain visible in model evidence and through the historical price opt-in. The freshness check validates the age and provenance of current quotes and verifies that archived quotes are genuinely expired.
+
+The deployment refresh matches exact model, provider, tag, and service tier identities. An accepted response can omit previously reviewed routes. Those quotes keep their original dates. For an identity-validated response that drops below half the prior count, the collector retains the complete baseline and refreshes only the exact reviewed endpoints returned with usable prices. The feed reports this as partial.
+
+Each deployment verifies the previous published snapshot and recovers newer exact-route quotes before partitioning by age. This preserves the latest known observation when a route disappears from successive feeds. Fresh OpenRouter observations point to their own captured source hash. Legacy quotes retain the listing URL if the previously shared source metadata belongs to a different observation date.

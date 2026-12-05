@@ -13698,6 +13698,25 @@
       "unit": "index points",
       "upper_bound": null,
       "version": "2026-12-05"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_agent_bash_reliability_overall",
+      "id": "arena_hf_agent_bash_reliability_overall_20261204",
+      "lower_bound": null,
+      "metric_name": "IPS estimate",
+      "modality": "text, tools",
+      "name": "Agent Arena Bash Reliability · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "IPS score",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
     }
   ],
   "configurations": [
@@ -19824,6 +19843,7 @@
         "arena_hf_text_overall_20261122",
         "arena_hf_agent_overall_20261204",
         "arena_hf_agent_overall_20261203",
+        "arena_hf_agent_bash_reliability_overall_20261204",
         "arena_hf_agent_bash_reliability_overall_20261203",
         "arena_hf_agent_praise_complaint_overall_20261203",
         "arena_hf_agent_steerability_overall_20261203",
@@ -177485,6 +177505,131 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261204",
+      "distinct_lab_count": 5,
+      "distinct_model_count": 8,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 0.08907082843099434,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_claude_fable51_max_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 0.08077087809149552,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_claude_opus5_max_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus55_max"
+          ],
+          "conservative_value": 0.1322892311556848,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_claude_opus55_max_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": -0.0027765174162167894,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_deepseek_v4_pro_0813_high_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt56_sol_xhigh"
+          ],
+          "conservative_value": 0.0963926564395965,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_gpt56_sol_xhigh_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_grok46_xhigh"
+          ],
+          "conservative_value": 0.08816244413377988,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_grok46_xhigh_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 0.07709177722451149,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_grok47_xhigh_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": -0.045744198731300784,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261204_arena_hf_kimi_k3_max_arena_hf_agent_bash_reliability_64c90b10290e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_agent_bash_reliability_overall_20261204_hf_agent_bash_reliability_64c90b10290e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"

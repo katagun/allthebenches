@@ -745,6 +745,15 @@ test('All models groups Agent Arena signals under its overall IPS score', async 
   await collapse.click();
   await expect(slices).toHaveCount(0);
 
+  await search.fill('Agent Arena Bash Reliability');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  for (const date of ['2026-12-03', '2026-12-04']) {
+    const id = `arena_hf_agent_bash_reliability_overall_${date.replaceAll('-', '')}`;
+    const bash = slices.filter({ has: page.locator(`a[href*="/benchmarks/${id}?"]`) });
+    await expect(bash.locator('.benchmark-variant-label')).toHaveText(`IPS score · ${date}`);
+  }
+
   await search.fill('Agent Arena Confirmed Success');
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await expect(overall).toHaveCount(0);

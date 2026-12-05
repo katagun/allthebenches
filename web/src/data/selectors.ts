@@ -1,6 +1,7 @@
+import { arenaLeaderboardName } from './arenaGroups';
 import { eligiblePrices, marketPriceEvidence, priceAtMost, priceFiltersActive } from './prices';
 import type { AppData, ObservationIndex } from './snapshots';
-import type { Configuration, DisplayCell, Lab, ModelRelease, Observation, PriceObservation, ServingRoute, UsageObservation } from '../generated/dataset';
+import type { BenchmarkVariant, Configuration, DisplayCell, Lab, ModelRelease, Observation, PriceObservation, ServingRoute, UsageObservation } from '../generated/dataset';
 import type { ViewState } from '../state/viewState';
 export type ComparisonCell = DisplayCell | (Omit<DisplayCell, 'state'> & {
   state: 'multiple_series';
@@ -243,6 +244,11 @@ export type OutsideViewSearch = {
   suggestedPreset: { id: string; name: string; matchedBenchmarkIds: string[] } | null;
 };
 
+function benchmarkMatchesSearch(benchmark: BenchmarkVariant, query: string) {
+  return [benchmark.name, benchmark.version, benchmark.metric_name, benchmark.subset, arenaLeaderboardName(benchmark)]
+    .filter(Boolean).join(' ').toLowerCase().includes(query);
+}
+
 /** Benchmarks matching the query across the whole catalog but hidden by the current view. */
 export function benchmarkMatchesOutsideView(data: AppData, view: ViewState, limit = 5): OutsideViewSearch {
   const empty: OutsideViewSearch = { totalCount: 0, matches: [], suggestedPreset: null };
@@ -254,7 +260,7 @@ export function benchmarkMatchesOutsideView(data: AppData, view: ViewState, limi
     !visibleIds.has(item.id)
     && (view.categoryId === null || item.category === view.categoryId)
     && (!view.filters.saturationStates.length || data.catalog.saturation.some(state => state.benchmark_id === item.id && view.filters.saturationStates.includes(state.state)))
-    && `${item.name} ${item.version ?? ''} ${item.metric_name} ${item.subset ?? ''}`.toLowerCase().includes(query));
+    && benchmarkMatchesSearch(item, query));
   if (!matches.length) return empty;
   const limited = matches.slice(0, Math.max(0, limit));
   const withPresets: OutsideViewBenchmarkMatch[] = limited.map(item => ({
@@ -284,7 +290,7 @@ export function benchmarkSearchForView(data: AppData, view: ViewState) {
     && (view.categoryId === null || item.category === view.categoryId)
     && (!view.filters.saturationStates.length || data.catalog.saturation.some(state => state.benchmark_id === item.id && view.filters.saturationStates.includes(state.state))));
   const query = view.search.trim().toLowerCase();
-  const matches = query ? benchmarks.filter(item => `${item.name} ${item.version ?? ''} ${item.metric_name} ${item.subset ?? ''}`.toLowerCase().includes(query)) : [];
+  const matches = query ? benchmarks.filter(item => benchmarkMatchesSearch(item, query)) : [];
   return { benchmarks: matches.length ? matches : benchmarks, matchesBenchmark: matches.length > 0 };
 }
 

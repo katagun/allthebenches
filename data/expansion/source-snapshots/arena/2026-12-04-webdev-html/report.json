@@ -1,0 +1,138 @@
+{
+  "candidate_observations": 8,
+  "candidate_sha256": "76f3f81ada6af127351e0cf4bce5e5f18c61dbb3846cf12d83d92c7cba06d63c",
+  "candidates_left_in_proposal": 722,
+  "catalog_base_commit": "5a7be098d6432265641892856cb0fbe20cf86122",
+  "conflicts": [],
+  "dataset_sha256": "5319f8804e67e2c0c445c40504b3586a59c32791e71d2c94ef687ac12a87f31b",
+  "detailed_rows": [
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_gpt61_sol_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "gpt61_sol_max",
+      "external_mapping_id": "arena_webdev_gpt_6_1_sol_max_64c90b10290e",
+      "external_mapping_reused": true,
+      "prior_parquet_row_index_zero_based": 399,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_gpt61_sol_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 3,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6.1 Sol (Max)",
+      "source_parquet_row_index_zero_based": 403
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_gpt6_astra_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "gpt6_astra_max",
+      "external_mapping_id": "arena_webdev_gpt_6_astra_max_64c90b10290e",
+      "external_mapping_reused": true,
+      "prior_parquet_row_index_zero_based": 400,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_gpt6_astra_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 4,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6 Astra (Max)",
+      "source_parquet_row_index_zero_based": 404
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_claude_opus55_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "claude_opus55_max",
+      "external_mapping_id": "arena_webdev_claude_opus_5_5_max_64c90b10290e",
+      "external_mapping_reused": true,
+      "prior_parquet_row_index_zero_based": 401,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_claude_opus55_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 5,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5.5 (Max)",
+      "source_parquet_row_index_zero_based": 405
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_arena_hf_muse_wonder_full_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "external_mapping_id": "arena_webdev_muse_wonder_full_max_64c90b10290e",
+      "external_mapping_reused": true,
+      "prior_parquet_row_index_zero_based": 408,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_arena_hf_muse_wonder_full_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 12,
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)",
+      "source_parquet_row_index_zero_based": 412
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_bb_gemini4_argon_high_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "bb_gemini4_argon_high",
+      "external_mapping_id": "arena_webdev_gemini_4_argon_high_64c90b10290e",
+      "external_mapping_reused": true,
+      "prior_parquet_row_index_zero_based": 411,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_bb_gemini4_argon_high_arena_hf_webdev_c1520cf6165c",
+      "rank": 15,
+      "reasoning_effort": "high",
+      "source_label": "Gemini 4 Argon (High)",
+      "source_parquet_row_index_zero_based": 415
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_claude_fable51_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "claude_fable51_max",
+      "external_mapping_id": "arena_webdev_claude_fable_5_1_max_64c90b10290e",
+      "external_mapping_reused": true,
+      "prior_parquet_row_index_zero_based": 413,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_claude_fable51_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 17,
+      "reasoning_effort": "max",
+      "source_label": "Claude Fable 5.1 (Max)",
+      "source_parquet_row_index_zero_based": 417
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_claude_opus5_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "claude_opus5_max",
+      "external_mapping_id": "arena_webdev_claude_opus_5_max_64c90b10290e",
+      "external_mapping_reused": true,
+      "prior_parquet_row_index_zero_based": 415,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_claude_opus5_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 19,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5 (Max)",
+      "source_parquet_row_index_zero_based": 419
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_webdev_html_20261204_muse_spark13_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "muse_spark13_max",
+      "external_mapping_id": "arena_webdev_muse_spark_1_3_max_64c90b10290e",
+      "external_mapping_reused": false,
+      "prior_parquet_row_index_zero_based": 420,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_webdev_html_20261202_muse_spark13_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 23,
+      "reasoning_effort": "max",
+      "source_label": "Muse Spark 1.3 (Max)",
+      "source_parquet_row_index_zero_based": 423
+    }
+  ],
+  "entities": {
+    "conflict": 0,
+    "new": 11,
+    "unchanged": 0
+  },
+  "prior_capture_manifest": {
+    "path": "../2026-11-19-to-12-03/captures.json",
+    "sha256": "d706110f7ae8f6403277044a98beb766e2e921fdfd0816c80d8600ce1c68baad"
+  },
+  "prior_identity_parquet_sha256": "541ddb55bee0ea407a32c0b5eaf238c3767c45fb7b195b68ef35cbc5c0929f1e",
+  "prior_identity_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/c1520cf6165cc53004f972f7907790bb8d0d832e/webdev/latest-00000-of-00001.parquet",
+  "prior_identity_revision": "c1520cf6165cc53004f972f7907790bb8d0d832e",
+  "proposal_candidate_sha256": "ad0029cb6cf5976249dcfefd9d7b07a0dcb5478027c59f333cba79a606684ffe",
+  "proposal_candidates_reviewed_for_selection": 730,
+  "proposal_head": "f85ce89cc3d1a396c378cf0596d37d9044f6cf16",
+  "proposal_pr": "https://github.com/katagun/allthebenches/pull/47",
+  "publication": "review_required",
+  "reused_source_id": "arena_hf_webdev_64c90b10290e",
+  "selection": "Eight highest-ranked December 4 WebDev HTML ratings with the same exact Arena label, explicitly reported effort and catalog configuration in the reviewed December 2 WebDev HTML snapshot.",
+  "shared_evidence": {
+    "captures": {
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset": "0df9502034686f4b68dd3307baa1c06d9bccec7a406eb50997b4af4665589c12",
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/64c90b10290ee75663109b4d4e5cecea5b1c0fed?recursive=true&expand=false": "5d5c34cc5d6a7e012bf887317e338d287c7f938e50c52d2d21a73a702bf823a5",
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/README.md": "57b6b80a70b18ed8da36e10d66b31405b726be84daf680ae779c704bfd22c0d5",
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/webdev/latest-00000-of-00001.parquet": "9e47ea750a4a93a9141f2ef449ec47cd5a50ae6772b55b833cf9f14c8c0a1e65"
+    },
+    "manifest": "../2026-12-04-webdev-overall/captures.json",
+    "manifest_sha256": "195635b97847922d2e6bb5d7486597569bc74ba5f982d0ce42547c5e44a68d85"
+  },
+  "source_parquet_sha256": "9e47ea750a4a93a9141f2ef449ec47cd5a50ae6772b55b833cf9f14c8c0a1e65",
+  "source_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/webdev/latest-00000-of-00001.parquet",
+  "upstream_revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed"
+}

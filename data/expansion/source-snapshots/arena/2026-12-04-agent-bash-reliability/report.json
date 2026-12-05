@@ -3,9 +3,9 @@
   "candidate_sha256": "efc87e000c557da944f3a5e7129642d95b6fa132947a30b3208fc07612ab074a",
   "candidates_left_in_proposal": 714,
   "captures_manifest_sha256": "bcc2aba0c61ea31e83b506fc71546aed2e56da6d88c8068962e582215f07a796",
-  "catalog_base_commit": "ffc1f4fa59066e82b43d0c8904cfb78770f9dfea",
+  "catalog_base_commit": "7b875f324e1eb7a62cd5e19a135be2c010445772",
   "conflicts": [],
-  "dataset_sha256": "1e7cd278e0bc21009989f9b63c5cabebd93c4585ea34f8def4091bf7bca75629",
+  "dataset_sha256": "ebe6f4a2ec9e5a46e0367cb516d5b5bdcf50638f5e0047cfa670ae3732f5ef54",
   "detailed_rows": [
     {
       "candidate_observation_id": "o_arena_hf_agent_bash_reliability_overall_20261204_claude_opus55_max_arena_hf_agent_bash_reliability_64c90b10290e",

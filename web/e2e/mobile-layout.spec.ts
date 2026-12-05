@@ -593,16 +593,19 @@ test('All models puts comparable benchmarks first on each model page without hid
   await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
   const secondPageLead = await comparable.first().textContent() ?? '';
   await expect(benchmarks.first()).toHaveText(secondPageLead);
+  const secondPageRows = await benchmarks.allTextContents();
 
   const currentModelPage = await modelPages.locator('span').filter({ hasText: /^Models / }).textContent();
   await order.click();
   await page.getByRole('option', { name: 'Catalog order' }).click();
   await expect(order).toHaveText('Catalog order');
   await expect(modelPages).toContainText(currentModelPage ?? '');
-  await expect(benchmarks.first()).not.toHaveText(secondPageLead);
+  await expect.poll(() => benchmarks.allTextContents()).not.toEqual(secondPageRows);
+  const catalogOrderedRows = await benchmarks.allTextContents();
+  expect(catalogOrderedRows).not.toEqual(openingRows);
   await page.reload();
   await expect(order).toHaveText('Catalog order');
-  await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
+  await expect.poll(() => benchmarks.allTextContents()).toEqual(catalogOrderedRows);
 });
 
 test('All models groups Text Arena under its latest overall result', async ({ page }) => {
@@ -888,6 +891,48 @@ test('All models groups Artificial Analysis under its Intelligence Index', async
   await expect(overall).toHaveCount(0);
   await expect(slices).toHaveCount(3);
   expect((await slices.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
+});
+
+test('All models starts with the Epoch Capabilities Index and expands its archive benchmarks', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Epoch AI results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse Epoch AI results', exact: true });
+  const overall = table.locator('tr[data-leaderboard-group="epoch-ai"]:not(.leaderboard-slice)');
+  const slices = table.locator('.leaderboard-slice[data-leaderboard-group="epoch-ai"]');
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(overall.getByRole('link', { name: /Epoch Capabilities Index.*Model-level score/ })).toBeVisible();
+  await expect(slices).toHaveCount(0);
+
+  const fableScore = overall.getByRole('button', { name: /Claude Fable 5.2, Epoch Capabilities Index: 172.87 index points/ });
+  await expect(fableScore).toHaveAttribute('data-heat', 'true');
+  await fableScore.click();
+  const evidence = page.getByRole('dialog');
+  await expect(evidence.getByText('Epoch model aggregate', { exact: false }).first()).toBeVisible();
+  await expect(evidence.getByRole('link', { name: /Capabilities Index score download/ })).toHaveAttribute('href', 'https://epoch.ai/data/eci_scores.csv');
+  await page.keyboard.press('Escape');
+
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  await search.fill('Epoch AI');
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expand.click();
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; family_id: string }[] };
+  const expected = catalog.benchmarks.filter(item => item.family_id.startsWith('epoch_') && item.id !== 'epoch_capabilities_index_20261205');
+  const pages = table.getByRole('navigation', { name: 'Epoch AI result pages' });
+  const ids: string[] = [];
+  for (let offset = 0; offset < expected.length; offset += 24) {
+    await expect(pages).toContainText(`${offset + 1}–${Math.min(offset + 24, expected.length)} of ${expected.length}`);
+    const hrefs = await slices.locator('.benchmark-detail-link').evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''));
+    ids.push(...hrefs.map(href => href.split('?')[0].split('/').at(-1) ?? ''));
+    if (offset + 24 < expected.length) await pages.getByRole('button', { name: 'Next Epoch AI results' }).click();
+  }
+  expect(ids.sort()).toEqual(expected.map(item => item.id).sort());
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
 });
 
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {

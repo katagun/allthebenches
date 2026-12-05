@@ -1,4 +1,4 @@
-import { benchmarkLeaderboardName, epochCapabilitiesIndexId } from './leaderboardGroups';
+import { benchmarkLeaderboardNames, epochCapabilitiesIndexId } from './leaderboardGroups';
 import { eligiblePrices, marketPriceEvidence, priceAtMost, priceFiltersActive } from './prices';
 import type { AppData, ObservationIndex } from './snapshots';
 import type { BenchmarkVariant, Configuration, DisplayCell, Lab, ModelRelease, Observation, PriceObservation, ServingRoute, UsageObservation } from '../generated/dataset';
@@ -246,7 +246,7 @@ export type OutsideViewSearch = {
 };
 
 function benchmarkMatchesSearch(benchmark: BenchmarkVariant, query: string) {
-  return [benchmark.name, benchmark.version, benchmark.metric_name, benchmark.subset, benchmarkLeaderboardName(benchmark)]
+  return [benchmark.name, benchmark.version, benchmark.metric_name, benchmark.subset, ...benchmarkLeaderboardNames(benchmark)]
     .filter(Boolean).join(' ').toLowerCase().includes(query);
 }
 

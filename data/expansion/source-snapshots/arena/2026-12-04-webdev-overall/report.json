@@ -1,0 +1,116 @@
+{
+  "candidate_observations": 8,
+  "candidate_sha256": "77fd252da1e3058e4b6a41a979fcfcc2a7a45bbd665fc1cd3be0d2e84881131f",
+  "candidates_left_in_proposal": 738,
+  "captures_manifest_sha256": "195635b97847922d2e6bb5d7486597569bc74ba5f982d0ce42547c5e44a68d85",
+  "catalog_base_commit": "4531c57b68222eb32ace088cc88bb8db0807d06f",
+  "conflicts": [],
+  "dataset_sha256": "19fda649385faae35ef31f33476181af63b9af2603a15491a9d5877ff0c852dc",
+  "detailed_rows": [
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_claude_opus55_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "claude_opus55_max",
+      "external_mapping_id": "arena_webdev_claude_opus_5_5_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 0,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_claude_opus55_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 1,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5.5 (Max)",
+      "source_parquet_row_index_zero_based": 0
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_gpt6_astra_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "gpt6_astra_max",
+      "external_mapping_id": "arena_webdev_gpt_6_astra_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 4,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_gpt6_astra_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 5,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6 Astra (Max)",
+      "source_parquet_row_index_zero_based": 4
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_gpt61_sol_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "gpt61_sol_max",
+      "external_mapping_id": "arena_webdev_gpt_6_1_sol_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 9,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_gpt61_sol_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 10,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6.1 Sol (Max)",
+      "source_parquet_row_index_zero_based": 9
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_claude_fable51_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "claude_fable51_max",
+      "external_mapping_id": "arena_webdev_claude_fable_5_1_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 10,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_claude_fable51_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 11,
+      "reasoning_effort": "max",
+      "source_label": "Claude Fable 5.1 (Max)",
+      "source_parquet_row_index_zero_based": 10
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "external_mapping_id": "arena_webdev_muse_wonder_full_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 11,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_arena_hf_muse_wonder_full_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 12,
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)",
+      "source_parquet_row_index_zero_based": 11
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_claude_opus5_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "claude_opus5_max",
+      "external_mapping_id": "arena_webdev_claude_opus_5_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 14,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_claude_opus5_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 15,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5 (Max)",
+      "source_parquet_row_index_zero_based": 14
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_bb_gemini4_argon_high_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "bb_gemini4_argon_high",
+      "external_mapping_id": "arena_webdev_gemini_4_argon_high_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 17,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_bb_gemini4_argon_high_arena_hf_webdev_c1520cf6165c",
+      "rank": 18,
+      "reasoning_effort": "high",
+      "source_label": "Gemini 4 Argon (High)",
+      "source_parquet_row_index_zero_based": 17
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_webdev_overall_20261204_arena_hf_kimi_k3_max_arena_hf_webdev_64c90b10290e",
+      "configuration_id": "arena_hf_kimi_k3_max",
+      "external_mapping_id": "arena_webdev_kimi_k3_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 23,
+      "prior_reviewed_observation_id": "o_arena_hf_webdev_overall_20261202_arena_hf_kimi_k3_max_arena_hf_webdev_c1520cf6165c",
+      "rank": 24,
+      "reasoning_effort": "max",
+      "source_label": "Kimi K3 (Max)",
+      "source_parquet_row_index_zero_based": 23
+    }
+  ],
+  "entities": {
+    "conflict": 0,
+    "new": 19,
+    "unchanged": 0
+  },
+  "prior_identity_parquet_sha256": "541ddb55bee0ea407a32c0b5eaf238c3767c45fb7b195b68ef35cbc5c0929f1e",
+  "prior_identity_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/c1520cf6165cc53004f972f7907790bb8d0d832e/webdev/latest-00000-of-00001.parquet",
+  "prior_identity_revision": "c1520cf6165cc53004f972f7907790bb8d0d832e",
+  "proposal_candidate_sha256": "58891c966187c68902dc26fa2222aef6330cc48f216225e6d56aaec07f5889f4",
+  "proposal_candidates_reviewed_for_selection": 746,
+  "proposal_head": "c4da841e9ab9e63b9b4cc58a55812c699ca30ac7",
+  "proposal_pr": "https://github.com/katagun/allthebenches/pull/47",
+  "publication": "review_required",
+  "selection": "Eight highest-ranked December 4 WebDev Overall candidates with explicit effort and the same exact Arena label, effort and configuration in the reviewed December 2 WebDev Overall snapshot.",
+  "source_parquet_sha256": "9e47ea750a4a93a9141f2ef449ec47cd5a50ae6772b55b833cf9f14c8c0a1e65",
+  "source_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/webdev/latest-00000-of-00001.parquet",
+  "upstream_revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed"
+}

@@ -557,6 +557,53 @@ test('benchmark coverage and comparable-series winners follow the visible model 
     .locator('.benchmark-coverage')).toHaveText('1 of 15 scored');
 });
 
+test('All models puts comparable benchmarks first on each model page without hiding other rows', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const order = page.getByRole('combobox', { name: 'Benchmark row order' });
+  const filter = page.getByRole('checkbox', { name: '2+ comparable scores', exact: true });
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const benchmarks = table.locator('tbody .benchmark-detail-link');
+  const comparable = table.locator('tbody tr:has([data-best]) .benchmark-detail-link');
+  const modelPages = page.getByRole('navigation', { name: 'Model column pages' });
+  const benchmarkPages = page.getByRole('navigation', { name: 'Benchmark row pages' });
+
+  await expect(order).toHaveText('Comparable scores first');
+  await expect(filter).not.toBeChecked();
+  await expect(benchmarks).toHaveCount(50);
+  const openingRows = await benchmarks.allTextContents();
+  await filter.check();
+  await expect(benchmarkPages).toContainText(/hidden/);
+  const matchingRows = await benchmarks.allTextContents();
+  expect(matchingRows.length).toBeGreaterThan(0);
+  expect(matchingRows.length).toBeLessThan(openingRows.length);
+  expect(openingRows.slice(0, matchingRows.length)).toEqual(matchingRows);
+  await filter.uncheck();
+
+  await benchmarkPages.getByRole('button', { name: 'Next benchmarks' }).click();
+  await expect(benchmarkPages).toContainText('Benchmarks 51–100');
+  const scroll = page.locator('.transposed-scroll');
+  await scroll.evaluate(element => { element.scrollTop = 500; });
+  await expect.poll(() => scroll.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  await modelPages.getByRole('button', { name: 'Next models' }).click();
+  await expect(benchmarkPages).toContainText('Benchmarks 1–50');
+  await expect.poll(() => scroll.evaluate(element => element.scrollTop)).toBe(0);
+  await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
+  const secondPageLead = await comparable.first().textContent() ?? '';
+  await expect(benchmarks.first()).toHaveText(secondPageLead);
+
+  const currentModelPage = await modelPages.locator('span').filter({ hasText: /^Models / }).textContent();
+  await order.click();
+  await page.getByRole('option', { name: 'Catalog order' }).click();
+  await expect(order).toHaveText('Catalog order');
+  await expect(modelPages).toContainText(currentModelPage ?? '');
+  await expect(benchmarks.first()).not.toHaveText(secondPageLead);
+  await page.reload();
+  await expect(order).toHaveText('Catalog order');
+  await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
+});
+
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
   await ready(page, true, octoberFrontierUrl);

@@ -42,3 +42,11 @@ Show scored configurations over displayed configurations beside each benchmark n
 ## Comparable scores filter
 
 The **2+ comparable scores** checkbox keeps benchmark rows with at least one comparable series containing two eligible scores on the current model page. It uses the same per-series counts as the heatmap and winner styling. Changing model pages recomputes the matching rows while the checkbox preserves the current model page. The setting is included in shared and saved views and defaults to off for older links.
+
+## All models opening order
+
+On snapshot `45fd94cc050ceb35`, Chromium at 2303 × 1267 opened All models on the 13 newest configurations. Of the first 50 of 716 benchmark rows, 48 had one numeric score and two had zero. A separate check against the public comparison snapshot found one qualifying row for that model page. Vals Index v2.2 had nine exact scores in one reviewed comparable series and sat at row 313. The second model page had 270 qualifying rows.
+
+All models chooses a primary configuration per release across the selected benchmarks and sorts releases newest first. Its original benchmark order measured distinct model releases with a numeric cell anywhere in the catalog, including configurations outside the current page. It ranked the well-covered Text Arena slices high even though the visible configurations shared almost no exact Text Arena coverage. The table used that order before paginating benchmark rows.
+
+In All models with benchmarks in rows, **Comparable scores first** sorts the selected benchmarks before benchmark pagination. Rows rank by the largest reviewed comparable series on the visible model page. The exact numeric score count breaks ties, and equal rows retain their original order. Moving to another model page recomputes the order and returns to the first benchmark page. **Catalog order** restores the original ordering and can be shared or saved. The **2+ comparable scores** filter remains opt-in.

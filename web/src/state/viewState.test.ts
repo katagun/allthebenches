@@ -55,6 +55,12 @@ describe('versioned view state', () => {
     expect(parseViewState({ ...view, requireComparablePageScores: undefined })).toMatchObject({ ok: true, value: { requireComparablePageScores: false } });
     expect(parseViewState({ ...view, requireComparablePageScores: 'true' })).toMatchObject({ ok: false });
   });
+  it('keeps explicit benchmark row order overrides and accepts views using the preset default', () => {
+    const view = { ...DEFAULT_VIEW, benchmarkRowOrder: 'view-order' as const };
+    expect(decodeViewState(encodeViewState(view))).toMatchObject({ ok: true, value: { benchmarkRowOrder: 'view-order' } });
+    expect(parseViewState(DEFAULT_VIEW)).toMatchObject({ ok: true, value: DEFAULT_VIEW });
+    expect(parseViewState({ ...view, benchmarkRowOrder: 'invalid' })).toMatchObject({ ok: false });
+  });
   it('retains restrictive IDs that disappeared from the current dataset', () => {
     const result = parseViewState({ ...structuredClone(DEFAULT_VIEW), filters: { ...DEFAULT_VIEW.filters, benchmarkIds: ['removed-benchmark'] } }, { knownBenchmarkIds: new Set() });
     expect(result.ok && result.unresolved).toContain('benchmark: removed-benchmark');

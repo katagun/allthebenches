@@ -53,7 +53,7 @@ In All models with benchmarks in rows, **Comparable scores first** sorts the sel
 
 ## Arena leaderboards in All models
 
-The All models benchmark matrix shows a collapsed entry for each of Text Arena, Vision Arena, Search Arena, WebDev Arena, Agent Arena, and Document Arena. Each group ranks by its latest eligible overall variant. The default overalls in the catalog are November 22 for Text Arena, November 25 for Vision Arena, November 19 for Search Arena, December 4 for WebDev Arena, December 3 for Agent Arena, and November 30 for Document Arena.
+The All models benchmark matrix shows a collapsed entry for each of Text Arena, Vision Arena, Search Arena, WebDev Arena, Agent Arena, and Document Arena. Each group ranks by its latest eligible overall variant. The default overalls in the catalog are November 22 for Text Arena, November 25 for Vision Arena, November 19 for Search Arena, December 4 for WebDev Arena and Agent Arena, and November 30 for Document Arena.
 
 Open a leaderboard to browse its earlier overall results and individual slices, with their snapshot dates, scores, and evidence links. Each group expands and pages independently. A group renders up to 24 results at a time without changing the main benchmark page. The standalone Epoch WebDev Arena archive remains a separate benchmark because it reports a separately sourced archive metric.
 

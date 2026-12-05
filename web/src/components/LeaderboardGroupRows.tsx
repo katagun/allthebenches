@@ -29,6 +29,8 @@ export function LeaderboardGroupRows({ group, expanded, onExpand, configurationC
   const start = safePage * RESULTS_PER_PAGE;
   const end = Math.min(start + RESULTS_PER_PAGE, slices.length);
   function variantLabel(benchmark: BenchmarkVariant, isOverall = false) {
+    const source = 'variantSources' in leaderboard ? leaderboard.variantSources[benchmark.id] : undefined;
+    if (source) return [source, benchmark.subset].filter(Boolean).join(' · ');
     const generation = leaderboard.id === 'livebench' ? benchmark.version.match(/\bV\d+\b/)?.[0] : undefined;
     return [isOverall && 'Overall', leaderboard.id === 'agent' && benchmark.unit, generation, leaderboardSnapshot(benchmark)]
       .filter(Boolean).join(' · ') || undefined;

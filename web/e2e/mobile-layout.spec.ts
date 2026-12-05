@@ -790,6 +790,48 @@ test('All models shows the publisher LiveBench Overall and expands V2 categories
   await expect(slices.locator('.benchmark-detail-link')).toHaveText(/coding/i);
 });
 
+test('All models keeps Vals Index v2.2 as the collapsed Vals row', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Vals results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse Vals results', exact: true });
+  const overall = table.locator('tr[data-leaderboard-group="vals"]:not(.leaderboard-slice)');
+  const slices = table.locator('.leaderboard-slice[data-leaderboard-group="vals"]');
+
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; family_id: string }[] };
+  const expected = catalog.benchmarks.filter(item => /^vals(?:_|$)/.test(item.family_id) && item.id !== 'vals_index_v22');
+  const link = table.getByRole('link', { name: 'Vals Index v2.2', exact: true });
+  await expect(link).toBeVisible();
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(slices).toHaveCount(0);
+
+  await search.fill('Vals');
+  const href = await overall.getByRole('link', { name: 'Vals Index v2.2', exact: true }).getAttribute('href');
+  expect(href?.split('?')[0].split('/').at(-1)).toBe('vals_index_v22');
+  await expand.click();
+  const pages = table.getByRole('navigation', { name: 'Vals result pages' });
+  const ids: string[] = [];
+  for (let offset = 0; offset < expected.length; offset += 24) {
+    await expect(pages).toContainText(`${offset + 1}–${Math.min(offset + 24, expected.length)} of ${expected.length}`);
+    const hrefs = await slices.locator('.benchmark-detail-link').evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''));
+    ids.push(...hrefs.map(href => href.split('?')[0].split('/').at(-1) ?? ''));
+    if (offset + 24 < expected.length) await pages.getByRole('button', { name: 'Next Vals results' }).click();
+  }
+  expect(ids.sort()).toEqual(expected.map(item => item.id).sort());
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+
+  await search.fill('Finance Agent');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  await expect(slices.getByRole('link', { name: 'Vals Finance Agent v2', exact: true })).toBeVisible();
+});
+
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
   await ready(page, true, octoberFrontierUrl);

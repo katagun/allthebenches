@@ -1,0 +1,542 @@
+{
+  "archives": {
+    "eci_scores.csv": {
+      "retrieved_at": "2026-12-05T21:00:02Z",
+      "sha256": "cce4d3b2a28fec971ec19fee4f910560a493436b21175869f0f1a460c34e89b8",
+      "url": "https://epoch.ai/data/eci_scores.csv"
+    },
+    "processed_data_for_eci.csv": {
+      "retrieved_at": "2026-12-05T21:00:02Z",
+      "sha256": "c501951a24cf1373300ccc978cb34cdb665228bbb8b74e420235d96e805f6a25",
+      "url": "https://epoch.ai/data/processed_data_for_eci.csv"
+    }
+  },
+  "candidate_observations": 17,
+  "candidate_sha256": "5cabc47f41837755f9dff1ed4d908acc04f10d3c5224c2f6bbdf15aad078eda3",
+  "conflicts": [],
+  "dataset_sha256": "1e7cd278e0bc21009989f9b63c5cabebd93c4585ea34f8def4091bf7bca75629",
+  "entities": {
+    "conflict": 0,
+    "new": 37,
+    "unchanged": 0
+  },
+  "publication": "review_required",
+  "publisher_snapshot": "2026-12-05",
+  "review": {
+    "identity": "Exact display name, organization and release day with model-version evidence in publisher input",
+    "included": [
+      {
+        "catalog_lab": "Anthropic",
+        "line": 2,
+        "model_id": "claude_fable52",
+        "publisher_input_versions": [
+          "claude-fable-5-2-fallback_max",
+          "claude-fable-5-2_max",
+          "claude-fable-5-2_unknown",
+          "claude-fable-5-2_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Claude Fable 5.2",
+          "Model": "Claude Fable 5.2",
+          "Model accessibility": "API access",
+          "Organization": "Anthropic",
+          "date": "2026-11-09",
+          "eci": "172.87",
+          "eci_ci_high": "176.52",
+          "eci_ci_low": "169.46",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Google DeepMind",
+        "line": 3,
+        "model_id": "gemini4_neon",
+        "publisher_input_versions": [
+          "gemini-4-neon_high",
+          "gemini-4-neon_medium",
+          "gemini-4-neon_unknown",
+          "gemini-4-neon_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Gemini 4 Neon",
+          "Model": "Gemini 4 Neon",
+          "Model accessibility": "API access",
+          "Organization": "Google DeepMind",
+          "date": "2026-11-18",
+          "eci": "171.58",
+          "eci_ci_high": "175.32",
+          "eci_ci_low": "168.27",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Google DeepMind",
+        "line": 5,
+        "model_id": "gemini4_carbon",
+        "publisher_input_versions": [
+          "gemini-4-carbon_high",
+          "gemini-4-carbon_medium",
+          "gemini-4-carbon_unknown"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Gemini 4 Carbon",
+          "Model": "Gemini 4 Carbon",
+          "Model accessibility": "API access",
+          "Organization": "Google DeepMind",
+          "date": "2026-11-10",
+          "eci": "168.89",
+          "eci_ci_high": "172.1",
+          "eci_ci_low": "166.0",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "OpenAI",
+        "line": 6,
+        "model_id": "gpt6_astra",
+        "publisher_input_versions": [
+          "gpt-6-astra_high",
+          "gpt-6-astra_max",
+          "gpt-6-astra_promax",
+          "gpt-6-astra_unknown",
+          "gpt-6-astra_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "GPT-6 Astra",
+          "Model": "GPT-6 Astra",
+          "Model accessibility": "API access",
+          "Organization": "OpenAI",
+          "date": "2026-09-03",
+          "eci": "168.87",
+          "eci_ci_high": "171.94",
+          "eci_ci_low": "166.01",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "OpenAI",
+        "line": 7,
+        "model_id": "gpt61_sol",
+        "publisher_input_versions": [
+          "gpt-6.1-sol_max",
+          "gpt-6.1-sol_medium",
+          "gpt-6.1-sol_unknown",
+          "gpt-6.1-sol_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "GPT-6.1 Sol",
+          "Model": "GPT-6.1 Sol",
+          "Model accessibility": "API access",
+          "Organization": "OpenAI",
+          "date": "2026-09-29",
+          "eci": "168.29",
+          "eci_ci_high": "171.41",
+          "eci_ci_low": "165.52",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Anthropic",
+        "line": 8,
+        "model_id": "claude_opus55",
+        "publisher_input_versions": [
+          "claude-opus-5-5-fallback_max",
+          "claude-opus-5-5_high",
+          "claude-opus-5-5_max",
+          "claude-opus-5-5_medium",
+          "claude-opus-5-5_unknown",
+          "claude-opus-5-5_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Claude Opus 5.5",
+          "Model": "Claude Opus 5.5",
+          "Model accessibility": "API access",
+          "Organization": "Anthropic",
+          "date": "2026-09-22",
+          "eci": "168.27",
+          "eci_ci_high": "171.32",
+          "eci_ci_low": "165.47",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Google DeepMind",
+        "line": 12,
+        "model_id": "gemini4_hydrogen",
+        "publisher_input_versions": [
+          "gemini-4-hydrogen_high",
+          "gemini-4-hydrogen_unknown",
+          "gemini-4-hydrogen_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Gemini 4 Hydrogen",
+          "Model": "Gemini 4 Hydrogen",
+          "Model accessibility": "API access",
+          "Organization": "Google DeepMind",
+          "date": "2026-11-12",
+          "eci": "166.29",
+          "eci_ci_high": "169.3",
+          "eci_ci_low": "163.51",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Google DeepMind",
+        "line": 13,
+        "model_id": "gemini4_argon",
+        "publisher_input_versions": [
+          "gemini-4-argon_high",
+          "gemini-4-argon_low",
+          "gemini-4-argon_medium",
+          "gemini-4-argon_unknown"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Gemini 4 Argon",
+          "Model": "Gemini 4 Argon",
+          "Model accessibility": "API access",
+          "Organization": "Google DeepMind",
+          "date": "2026-10-13",
+          "eci": "166.28",
+          "eci_ci_high": "169.09",
+          "eci_ci_low": "163.65",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Anthropic",
+        "line": 15,
+        "model_id": "claude_opus5",
+        "publisher_input_versions": [
+          "claude-opus-5_max",
+          "claude-opus-5_unknown",
+          "claude-opus-5_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Claude Opus 5",
+          "Model": "Claude Opus 5",
+          "Model accessibility": "API access",
+          "Organization": "Anthropic",
+          "date": "2026-07-24",
+          "eci": "164.41",
+          "eci_ci_high": "167.07",
+          "eci_ci_low": "161.98",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Meta",
+        "line": 20,
+        "model_id": "muse_wonder",
+        "publisher_input_versions": [
+          "muse-wonder-1.0_max",
+          "muse-wonder-1.0_unknown",
+          "muse-wonder-1.0_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Muse Wonder",
+          "Model": "Muse Wonder",
+          "Model accessibility": "API access",
+          "Organization": "Meta AI",
+          "date": "2026-10-12",
+          "eci": "161.66",
+          "eci_ci_high": "164.12",
+          "eci_ci_low": "159.46",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Moonshot AI",
+        "line": 21,
+        "model_id": "kimi_k31_pro",
+        "publisher_input_versions": [
+          "kimi-k3.1-pro-together_max",
+          "kimi-k3.1-pro_max",
+          "kimi-k3.1-pro_unknown",
+          "kimi-k3.1-pro_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Open weights",
+          "Country (of organization)": "China",
+          "Display name": "Kimi K3.1 Pro",
+          "Model": "Kimi K3.1 Pro",
+          "Model accessibility": "Open weights (restricted use)",
+          "Organization": "Moonshot",
+          "date": "2026-10-23",
+          "eci": "160.92",
+          "eci_ci_high": "163.31",
+          "eci_ci_low": "158.72",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "DeepSeek-AI",
+        "line": 28,
+        "model_id": "deepseek_v41_flash_1017",
+        "publisher_input_versions": [
+          "deepseek-v4.1-flash-1017_high",
+          "deepseek-v4.1-flash-1017_max"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Open weights",
+          "Country (of organization)": "China",
+          "Display name": "DeepSeek V4.1 Flash 1017",
+          "Model": "DeepSeek V4.1 Flash 1017",
+          "Model accessibility": "Open weights (unrestricted)",
+          "Organization": "DeepSeek",
+          "date": "2026-10-17",
+          "eci": "159.23",
+          "eci_ci_high": "161.6",
+          "eci_ci_low": "157.07",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Meta",
+        "line": 33,
+        "model_id": "muse_spark13",
+        "publisher_input_versions": [
+          "muse-spark-1.3_max",
+          "muse-spark-1.3_unknown",
+          "muse-spark-1.3_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Muse Spark 1.3",
+          "Model": "Muse Spark 1.3",
+          "Model accessibility": "API access",
+          "Organization": "Meta AI",
+          "date": "2026-09-02",
+          "eci": "158.05",
+          "eci_ci_high": "160.26",
+          "eci_ci_low": "156.02",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Z.ai / Zhipu AI",
+        "line": 39,
+        "model_id": "glm53",
+        "publisher_input_versions": [
+          "glm-5.3_max",
+          "glm-5.3_unknown"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Open weights",
+          "Country (of organization)": "China",
+          "Display name": "GLM-5.3",
+          "Model": "GLM-5.3",
+          "Model accessibility": "Open weights (restricted use)",
+          "Organization": "Z.ai (Zhipu AI)",
+          "date": "2026-08-14",
+          "eci": "156.87",
+          "eci_ci_high": "159.11",
+          "eci_ci_low": "154.75",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "xAI",
+        "line": 44,
+        "model_id": "grok47",
+        "publisher_input_versions": [
+          "grok-4.7_high",
+          "grok-4.7_unknown",
+          "grok-4.7_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Closed weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Grok 4.7",
+          "Model": "Grok 4.7",
+          "Model accessibility": "API access",
+          "Organization": "xAI",
+          "date": "2026-09-21",
+          "eci": "156.21",
+          "eci_ci_high": "158.24",
+          "eci_ci_low": "154.39",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "Thinking Machines Lab",
+        "line": 70,
+        "model_id": "inkling2_mini",
+        "publisher_input_versions": [
+          "inkling-2-mini_unknown",
+          "inkling-2-mini_xhigh"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Open weights",
+          "Country (of organization)": "United States of America",
+          "Display name": "Inkling 2 Mini",
+          "Model": "Inkling 2 Mini",
+          "Model accessibility": "Open weights (unrestricted)",
+          "Organization": "Thinking Machines",
+          "date": "2026-11-20",
+          "eci": "151.67",
+          "eci_ci_high": "153.63",
+          "eci_ci_low": "149.82",
+          "model_versions": ""
+        }
+      },
+      {
+        "catalog_lab": "DeepSeek-AI",
+        "line": 138,
+        "model_id": "deepseek_r1",
+        "publisher_input_versions": [
+          "DeepSeek-R1"
+        ],
+        "publisher_row": {
+          "Accessibility group": "Open weights",
+          "Country (of organization)": "China",
+          "Display name": "DeepSeek-R1",
+          "Model": "DeepSeek-R1",
+          "Model accessibility": "Open weights (unrestricted)",
+          "Organization": "DeepSeek",
+          "date": "2025-01-20",
+          "eci": "138.57",
+          "eci_ci_high": "140.38",
+          "eci_ci_low": "136.65",
+          "model_versions": ""
+        }
+      }
+    ],
+    "same_name_unpublished": [
+      {
+        "catalog_releases": {
+          "claude_fable51": null
+        },
+        "line": 11,
+        "name": "Claude Fable 5.1",
+        "source_release_date": "2026-09-01"
+      },
+      {
+        "catalog_releases": {
+          "gpt56_sol": null
+        },
+        "line": 18,
+        "name": "GPT-5.6 Sol",
+        "source_release_date": "2026-07-09"
+      },
+      {
+        "catalog_releases": {
+          "qwen4_max": "2026-11-16"
+        },
+        "line": 26,
+        "name": "Qwen4-Max",
+        "source_release_date": "2026-11-16"
+      },
+      {
+        "catalog_releases": {
+          "kimi_k3": "2026-07-17"
+        },
+        "line": 30,
+        "name": "Kimi K3",
+        "source_release_date": "2026-07-16"
+      },
+      {
+        "catalog_releases": {
+          "grok46": null
+        },
+        "line": 35,
+        "name": "Grok 4.6",
+        "source_release_date": "2026-08-12"
+      },
+      {
+        "catalog_releases": {
+          "deepseek_v4_1_flash": "2026-09-10"
+        },
+        "line": 40,
+        "name": "DeepSeek V4.1 Flash",
+        "source_release_date": "2026-09-09"
+      },
+      {
+        "catalog_releases": {
+          "deepseek_v4_pro_0813": null
+        },
+        "line": 47,
+        "name": "DeepSeek V4 Pro 0813",
+        "source_release_date": "2026-08-13"
+      },
+      {
+        "catalog_releases": {
+          "mistral_large4": "2026-10-06"
+        },
+        "line": 55,
+        "name": "Mistral Large 4",
+        "source_release_date": "2026-10-29"
+      },
+      {
+        "catalog_releases": {
+          "glm53_flash": "2026-08-26"
+        },
+        "line": 59,
+        "name": "GLM-5.3-Flash",
+        "source_release_date": "2026-08-20"
+      },
+      {
+        "catalog_releases": {
+          "grok3": "2025-02-19"
+        },
+        "line": 142,
+        "name": "Grok 3",
+        "source_release_date": "2025-04-09"
+      },
+      {
+        "catalog_releases": {
+          "claude3_opus": "2024-03-04"
+        },
+        "line": 181,
+        "name": "Claude 3 Opus",
+        "source_release_date": "2024-02-29"
+      },
+      {
+        "catalog_releases": {
+          "claude3_sonnet": "2024-03-04"
+        },
+        "line": 195,
+        "name": "Claude 3 Sonnet",
+        "source_release_date": "2024-02-29"
+      },
+      {
+        "catalog_releases": {
+          "claude3_haiku": "2024-03-04"
+        },
+        "line": 199,
+        "name": "Claude 3 Haiku",
+        "source_release_date": "2024-03-07"
+      },
+      {
+        "catalog_releases": {
+          "mixtral_8x7b": "2024-01-08"
+        },
+        "line": 207,
+        "name": "Mixtral 8x7B",
+        "source_release_date": "2023-12-11"
+      }
+    ],
+    "source_models": 264
+  },
+  "source": "Epoch AI"
+}

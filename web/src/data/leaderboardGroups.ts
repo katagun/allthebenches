@@ -1,5 +1,7 @@
 import type { BenchmarkVariant } from '../generated/dataset';
 
+export const epochCapabilitiesIndexId = 'epoch_capabilities_index_20261205';
+
 const arenaLeaderboards = [
   { id: 'text', name: 'Text Arena', overallId: 'arena_text_overall_bt_20261015', prefix: /^(?:Text Arena (?:· )?|Arena Text (?=Factuality))/ },
   { id: 'vision', name: 'Vision Arena', overallId: 'arena_vision_overall_bt_20261009', prefix: /^Vision Arena (?:· )?/ },
@@ -28,6 +30,10 @@ const leaderboards = [
     id: 'artificial-analysis', name: 'Artificial Analysis', overallId: 'aa_intelligence_index_v432', prefix: undefined,
     memberFamily: undefined, memberOwner: /(?:^| \/ )Artificial Analysis(?: \/ |$)/,
     overallFamily: undefined, newestSlicesFirst: false,
+  },
+  {
+    id: 'epoch-ai', name: 'Epoch AI', overallId: epochCapabilitiesIndexId, prefix: undefined,
+    memberFamily: /^epoch_/, overallFamily: undefined, newestSlicesFirst: false,
   },
 ] as const;
 

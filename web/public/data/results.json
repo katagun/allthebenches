@@ -28931,6 +28931,17 @@
       "value": -0.005133100604551572
     },
     {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_glm53_max",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_arena_hf_glm53_max_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": -0.0044796745922129
+    },
+    {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261016",
       "configuration_id": "arena_hf_glm53_max",
       "observation_ids": [
@@ -33538,6 +33549,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": -0.0026671610695035183
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_grok46_xhigh",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_arena_hf_grok46_xhigh_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": -0.00021114654429669924
     },
     {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261016",
@@ -38257,6 +38279,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.09888378129007465
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.09904197603186328
     },
     {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261203",
@@ -46080,6 +46113,17 @@
       "value": 0.1301266898139034
     },
     {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "bb_gemini4_argon_high",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.13082218994611527
+    },
+    {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261016",
       "configuration_id": "bb_gemini4_argon_high",
       "observation_ids": [
@@ -47994,6 +48038,17 @@
       "value": 69.9
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_gemini4_argon_high",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_bb_gemini4_argon_high"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 84.1
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "bb_gemini4_argon_high",
       "observation_ids": [
@@ -48707,6 +48762,17 @@
       "state": "selected",
       "unit": "%",
       "value": 11.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_mistral_large4_high",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_bb_mistral_large4_high"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 47.7
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -49752,6 +49818,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.17147184915268868
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "claude_fable51_max",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_claude_fable51_max_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.17168434779825725
     },
     {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261016",
@@ -52570,6 +52647,17 @@
       "value": 80.8
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_fable51_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_claude_fable51_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 88.0
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "claude_fable51_max",
       "observation_ids": [
@@ -53019,6 +53107,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.2500474410385211
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "claude_opus55_max",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_claude_opus55_max_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.24706354337665887
     },
     {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261016",
@@ -53646,6 +53745,17 @@
       "state": "selected",
       "unit": "%",
       "value": 85.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus55_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_claude_opus55_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 86.5
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -56484,6 +56594,17 @@
       "state": "selected",
       "unit": "%",
       "value": 62.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus5_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_claude_opus5_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 82.1
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -69034,6 +69155,17 @@
       "value": 48.5
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt56_sol_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_gpt56_sol_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 76.3
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "gpt56_sol_max",
       "observation_ids": [
@@ -69516,6 +69648,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.1376079458905463
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "gpt61_sol_max",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_gpt61_sol_max_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.13722735386840845
     },
     {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261016",
@@ -72070,6 +72213,17 @@
       "value": 73.0
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt61_sol_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_gpt61_sol_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 85.4
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "gpt61_sol_max",
       "observation_ids": [
@@ -73278,6 +73432,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.182629036514823
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "gpt6_astra_max",
+      "observation_ids": [
+        "o_arena_hf_agent_overall_20261204_gpt6_astra_max_arena_hf_agent_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.18115366252407622
     },
     {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261016",
@@ -76094,6 +76259,17 @@
       "state": "selected",
       "unit": "%",
       "value": 82.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt6_astra_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_gpt6_astra_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 86.1
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -81541,6 +81717,17 @@
       "value": 50.1
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "grok47_xhigh",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_grok47_xhigh"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.1
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "grok47_xhigh",
       "observation_ids": [
@@ -82034,6 +82221,17 @@
       "state": "selected",
       "unit": "%",
       "value": 40.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_deepseek_v4_1_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_deepseek_v4_1_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 78.0
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -82619,6 +82817,17 @@
       "value": 28.4
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_glm53_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 70.6
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "livebench_glm53_flash_max",
       "observation_ids": [
@@ -82947,6 +83156,17 @@
       "state": "selected",
       "unit": "%",
       "value": 35.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_glm53_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 60.7
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -83532,6 +83752,17 @@
       "value": 40.7
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_grok46_xhigh",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_grok46_xhigh"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.6
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "livebench_grok46_xhigh",
       "observation_ids": [
@@ -83860,6 +84091,17 @@
       "state": "selected",
       "unit": "%",
       "value": 42.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_kimi_k3_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_kimi_k3_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 63.4
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -84192,6 +84434,17 @@
       "value": 27.9
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_27b_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_qwen38_27b_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 62.7
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "livebench_qwen38_27b_max",
       "observation_ids": [
@@ -84520,6 +84773,17 @@
       "state": "selected",
       "unit": "%",
       "value": 42.3
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_max_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_livebench_qwen38_max_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 64.2
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -90055,6 +90319,17 @@
       "value": 40.4
     },
     {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_spark13_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_muse_spark13_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.8
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "muse_spark13_max",
       "observation_ids": [
@@ -93309,6 +93584,17 @@
       "state": "selected",
       "unit": "%",
       "value": 53.2
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_wonder_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_overall_muse_wonder_max"
+      ],
+      "series_id": "livebench_v2_20260902_overall_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 78.1
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
@@ -425002,6 +425288,768 @@
       },
       "unit": "Arena rating points",
       "value": 1659.6744945134697
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_gemini4_argon_high",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_bb_gemini4_argon_high",
+      "locator": "Publisher leaderboard Overall for source row model=gemini-4-argon; displayed 84.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "high",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gemini-4-argon"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 84.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "bb_mistral_large4_high",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_bb_mistral_large4_high",
+      "locator": "Publisher leaderboard Overall for source row model=mistral-large-4; displayed 47.7; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "high",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "mistral-large-4"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 47.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_fable51_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_claude_fable51_max",
+      "locator": "Publisher leaderboard Overall for source row model=claude-fable-5.1; displayed 88.0; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "claude-fable-5.1"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 88.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus55_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_claude_opus55_max",
+      "locator": "Publisher leaderboard Overall for source row model=claude-opus-5.5; displayed 86.5; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "claude-opus-5.5"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 86.5
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "claude_opus5_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_claude_opus5_max",
+      "locator": "Publisher leaderboard Overall for source row model=claude-opus-5; displayed 82.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "claude-opus-5"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 82.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt56_sol_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_gpt56_sol_max",
+      "locator": "Publisher leaderboard Overall for source row model=gpt-5.6-sol; displayed 76.3; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gpt-5.6-sol"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 76.3
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt61_sol_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_gpt61_sol_max",
+      "locator": "Publisher leaderboard Overall for source row model=gpt-6.1-sol; displayed 85.4; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gpt-6.1-sol"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 85.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "gpt6_astra_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_gpt6_astra_max",
+      "locator": "Publisher leaderboard Overall for source row model=gpt-6-astra; displayed 86.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "gpt-6-astra"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 86.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "grok47_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_grok47_xhigh",
+      "locator": "Publisher leaderboard Overall for source row model=grok-4.7; displayed 74.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "grok-4.7"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_deepseek_v4_1_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_deepseek_v4_1_flash_max",
+      "locator": "Publisher leaderboard Overall for source row model=deepseek-v4.1-flash; displayed 78.0; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "deepseek-v4.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_glm53_flash_max",
+      "locator": "Publisher leaderboard Overall for source row model=glm-5.3-flash; displayed 70.6; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "glm-5.3-flash"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 70.6
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_glm53_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_glm53_max",
+      "locator": "Publisher leaderboard Overall for source row model=glm-5.3; displayed 60.7; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "glm-5.3"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 60.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_grok46_xhigh",
+      "locator": "Publisher leaderboard Overall for source row model=grok-4.6; displayed 74.6; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.6
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_kimi_k3_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_kimi_k3_max",
+      "locator": "Publisher leaderboard Overall for source row model=kimi-k3; displayed 63.4; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "kimi-k3"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 63.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_27b_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_qwen38_27b_max",
+      "locator": "Publisher leaderboard Overall for source row model=qwen3.8-27b; displayed 62.7; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "qwen3.8-27b"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 62.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "livebench_qwen38_max_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_livebench_qwen38_max_max",
+      "locator": "Publisher leaderboard Overall for source row model=qwen3.8-max; displayed 64.2; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "qwen3.8-max"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 64.2
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_spark13_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_muse_spark13_max",
+      "locator": "Publisher leaderboard Overall for source row model=muse-spark-1.3; displayed 74.8; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "muse-spark-1.3"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_overall",
+      "configuration_id": "muse_wonder_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_overall_muse_wonder_max",
+      "locator": "Publisher leaderboard Overall for source row model=muse-wonder-1.0; displayed 78.1; seven-score match in the replay receipts.",
+      "reported_at": "2026-10-14T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_overall_series",
+      "setup": {
+        "display_date": "2026-10-14",
+        "metric_scope": "Publisher Overall with all seven suites scored",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "suite_count": 7,
+        "upstream_model_id": "muse-wonder-1.0"
+      },
+      "source_id": "livebench_v2_20260902_overall_replay",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.1
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "claude_opus55_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_claude_opus55_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Claude Opus 5.5 (Max)', category='overall', published 2026-12-04; score=0.24706354337665887",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 2,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 10003.0,
+        "source_count": 382516.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.2197217791951321,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.2744053075581856,
+        "source_value": 0.24706354337665887,
+        "upstream_model_id": "Claude Opus 5.5 (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.2197217791951321,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.2744053075581856
+      },
+      "unit": "IPS score",
+      "value": 0.24706354337665887
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "gpt6_astra_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_gpt6_astra_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'GPT-6 Astra (Max)', category='overall', published 2026-12-04; score=0.18115366252407622",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "openai",
+        "rank": 5,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 11837.0,
+        "source_count": 130341.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.1540686608668027,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.20823866418134973,
+        "source_value": 0.18115366252407622,
+        "upstream_model_id": "GPT-6 Astra (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.1540686608668027,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.20823866418134973
+      },
+      "unit": "IPS score",
+      "value": 0.18115366252407622
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "claude_fable51_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_claude_fable51_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Claude Fable 5.1 (Max)', category='overall', published 2026-12-04; score=0.17168434779825725",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 8,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 11685.0,
+        "source_count": 233137.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.14375701410592123,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.19961168149059327,
+        "source_value": 0.17168434779825725,
+        "upstream_model_id": "Claude Fable 5.1 (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.14375701410592123,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.19961168149059327
+      },
+      "unit": "IPS score",
+      "value": 0.17168434779825725
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "gpt61_sol_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_gpt61_sol_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'GPT-6.1 Sol (Max)', category='overall', published 2026-12-04; score=0.13722735386840845",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "openai",
+        "rank": 10,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 24789.0,
+        "source_count": 460591.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.12154981769602552,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.15290489004079139,
+        "source_value": 0.13722735386840845,
+        "upstream_model_id": "GPT-6.1 Sol (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.12154981769602552,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.15290489004079139
+      },
+      "unit": "IPS score",
+      "value": 0.13722735386840845
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "bb_gemini4_argon_high",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Gemini 4 Argon (High)', category='overall', published 2026-12-04; score=0.13082218994611527",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "google",
+        "rank": 13,
+        "reasoning_effort": "high",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 40498.0,
+        "source_count": 841476.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.11796155408574623,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.14368282580648434,
+        "source_value": 0.13082218994611527,
+        "upstream_model_id": "Gemini 4 Argon (High)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.11796155408574623,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.14368282580648434
+      },
+      "unit": "IPS score",
+      "value": 0.13082218994611527
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Muse Wonder Full (Max)', category='overall', published 2026-12-04; score=0.09904197603186328",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "meta",
+        "rank": 16,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 24579.0,
+        "source_count": 771853.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.08707315387505314,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.11101079818867342,
+        "source_value": 0.09904197603186328,
+        "upstream_model_id": "Muse Wonder Full (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.08707315387505314,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.11101079818867342
+      },
+      "unit": "IPS score",
+      "value": 0.09904197603186328
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_grok46_xhigh",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_arena_hf_grok46_xhigh_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'Grok 4.6 (xHigh)', category='overall', published 2026-12-04; score=-0.00021114654429669924",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "xai",
+        "rank": 37,
+        "reasoning_effort": "xhigh",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 21370.0,
+        "source_count": 250033.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": -0.018829134071845808,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.018406840983252407,
+        "source_value": -0.00021114654429669924,
+        "upstream_model_id": "Grok 4.6 (xHigh)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": -0.018829134071845808,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.018406840983252407
+      },
+      "unit": "IPS score",
+      "value": -0.00021114654429669924
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261204",
+      "configuration_id": "arena_hf_glm53_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_overall_20261204_arena_hf_glm53_max_arena_hf_agent_64c90b10290e",
+      "locator": "agent latest row 'GLM-5.3 (Max)', category='overall', published 2026-12-04; score=-0.0044796745922129",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_overall_20261204_hf_agent_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "MIT",
+        "organization": "zai",
+        "rank": 41,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 65018.0,
+        "source_count": 1178918.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": -0.016494504826231878,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.007535155641806079,
+        "source_value": -0.0044796745922129,
+        "upstream_model_id": "GLM-5.3 (Max)"
+      },
+      "source_id": "arena_hf_agent_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": -0.016494504826231878,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.007535155641806079
+      },
+      "unit": "IPS score",
+      "value": -0.0044796745922129
     }
   ],
   "schema_version": "1.0.0"

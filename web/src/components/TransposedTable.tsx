@@ -1,11 +1,11 @@
-import { ArenaGroupRows, type ArenaRowDisplay } from './ArenaGroupRows';
+import { LeaderboardGroupRows, type LeaderboardRowDisplay } from './LeaderboardGroupRows';
 import { BenchmarkHeading } from './BenchmarkHeading';
 import { useEffect, useMemo, useRef, useState, type ReactNode, type CSSProperties } from 'react';
 import type { BenchmarkVariant } from '../generated/dataset';
 import type { DisplayRow } from '../data/selectors';
 import { hasResultOnBenchmarks } from '../data/selectors';
 import { benchmarkScoreSummary, hasComparablePair, type BenchmarkScoreSummary } from '../data/heatmap';
-import { groupArenaResults, type ArenaGroup } from '../data/arenaGroups';
+import { groupLeaderboardResults, type LeaderboardGroup } from '../data/leaderboardGroups';
 import type { AppData } from '../data/snapshots';
 import { Button } from './ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './ui/table';
@@ -13,7 +13,7 @@ import { COMPACT_MODEL_WIDTH, BENCHMARK_LABEL_WIDTH } from '../data/useColumnCap
 
 type Props = {
   rows: DisplayRow[]; benchmarks: BenchmarkVariant[]; capacity: number; hideEmpty: boolean; requireComparableScores: boolean;
-  groupArenaLeaderboards: boolean; comparableScoresFirst: boolean; data: AppData; saturationStates: string[];
+  groupLeaderboards: boolean; comparableScoresFirst: boolean; data: AppData; saturationStates: string[];
   marketIds: string[]; renderModel: (id: string) => ReactNode;
   renderScore: (row: DisplayRow, benchmark: BenchmarkVariant, summary: BenchmarkScoreSummary) => ReactNode;
   renderMarket: (id: string, metric: string) => ReactNode;
@@ -21,10 +21,10 @@ type Props = {
   onSort: (benchmark: BenchmarkVariant) => void;
 };
 
-export function TransposedTable({ rows, benchmarks, capacity, hideEmpty, requireComparableScores, groupArenaLeaderboards, comparableScoresFirst, data, saturationStates, marketIds, renderModel, renderScore, renderMarket, onSort, sort }: Props) {
+export function TransposedTable({ rows, benchmarks, capacity, hideEmpty, requireComparableScores, groupLeaderboards, comparableScoresFirst, data, saturationStates, marketIds, renderModel, renderScore, renderMarket, onSort, sort }: Props) {
   const [modelPage, setModelPage] = useState(0);
   const [metricPage, setMetricPage] = useState(0);
-  const [expandedArenaGroups, setExpandedArenaGroups] = useState<Partial<Record<ArenaGroup['leaderboard']['id'], boolean>>>({});
+  const [expandedLeaderboardGroups, setExpandedLeaderboardGroups] = useState<Partial<Record<LeaderboardGroup['leaderboard']['id'], boolean>>>({});
   const tableRef = useRef<HTMLTableElement>(null);
   const modelPages = Math.max(1, Math.ceil(rows.length / capacity));
   const safeModelPage = Math.min(modelPage, modelPages - 1);
@@ -51,7 +51,7 @@ export function TransposedTable({ rows, benchmarks, capacity, hideEmpty, require
     }
     return { metrics: ranked.map(({ benchmark }) => benchmark), summaries };
   }, [benchmarks, models, hideEmpty, requireComparableScores, comparableScoresFirst, data, saturationStates]);
-  const entries = useMemo(() => groupArenaLeaderboards ? groupArenaResults(metrics) : metrics, [metrics, groupArenaLeaderboards]);
+  const entries = useMemo(() => groupLeaderboards ? groupLeaderboardResults(metrics) : metrics, [metrics, groupLeaderboards]);
   useEffect(() => { setMetricPage(0); }, [requireComparableScores, comparableScoresFirst]);
   const metricPages = Math.max(1, Math.ceil(entries.length / 50));
   const safeMetricPage = Math.min(metricPage, metricPages - 1);
@@ -62,16 +62,16 @@ export function TransposedTable({ rows, benchmarks, capacity, hideEmpty, require
   const shownEntries = entries.slice(safeMetricPage * 50, (safeMetricPage + 1) * 50);
   const benchmarkPageLabel = `Benchmarks ${entries.length ? safeMetricPage * 50 + 1 : 0}–${Math.min((safeMetricPage + 1) * 50, entries.length)} of ${entries.length}`;
   const hiddenLabel = requireComparableScores ? ` · ${benchmarks.length - metrics.length} hidden` : hideEmpty ? ` · ${benchmarks.length - metrics.length} empty hidden` : '';
-  function renderBenchmark(benchmark: BenchmarkVariant, arena?: ArenaRowDisplay) {
+  function renderBenchmark(benchmark: BenchmarkVariant, display?: LeaderboardRowDisplay) {
     const summary = summaries.get(benchmark.id) ?? benchmarkScoreSummary(data, models, benchmark.id, saturationStates);
     const heading = <BenchmarkHeading
       benchmark={benchmark} scored={summary.scored} configurationCount={models.length}
       direction={sort?.id === benchmark.id ? sort.direction : false} onSort={() => onSort(benchmark)}
-      label={arena?.label} variantLabel={arena?.variantLabel}
+      label={display?.label} variantLabel={display?.variantLabel}
     />;
-    return <TableRow key={benchmark.id} className={arena && !arena.disclosure ? 'arena-slice' : undefined} data-arena-group={arena?.groupId}>
+    return <TableRow key={benchmark.id} className={display && !display.disclosure ? 'leaderboard-slice' : undefined} data-leaderboard-group={display?.groupId}>
       <TableCell className="sticky-model-cell">
-        {arena?.disclosure ? <div className="arena-heading">{arena.disclosure}{heading}</div> : heading}
+        {display?.disclosure ? <div className="leaderboard-heading">{display.disclosure}{heading}</div> : heading}
       </TableCell>
       {models.map(row => <TableCell key={row.id}>{renderScore(row, benchmark, summary)}</TableCell>)}
     </TableRow>;
@@ -87,9 +87,9 @@ export function TransposedTable({ rows, benchmarks, capacity, hideEmpty, require
       <TableBody>{shownEntries.map(entry => {
         if (!('leaderboard' in entry)) return renderBenchmark(entry);
         const { id } = entry.leaderboard;
-        return <ArenaGroupRows key={`arena-${id}-${safeModelPage}-${requireComparableScores}-${comparableScoresFirst}`}
-          group={entry} expanded={expandedArenaGroups[id] ?? !entry.overall}
-          onExpand={expanded => setExpandedArenaGroups(previous => ({ ...previous, [id]: expanded }))}
+        return <LeaderboardGroupRows key={`leaderboard-${id}-${safeModelPage}-${requireComparableScores}-${comparableScoresFirst}`}
+          group={entry} expanded={expandedLeaderboardGroups[id] ?? !entry.overall}
+          onExpand={expanded => setExpandedLeaderboardGroups(previous => ({ ...previous, [id]: expanded }))}
           configurationCount={models.length} renderBenchmark={renderBenchmark}/>;
       })}{marketIds.map(id => <TableRow key={id}><TableCell className="sticky-model-cell">{id === 'price' ? 'API price ranges by route' : 'OpenRouter public token volume'}</TableCell>{models.map(row => <TableCell key={row.id}>{renderMarket(row.id, id)}</TableCell>)}</TableRow>)}</TableBody>
     </Table>

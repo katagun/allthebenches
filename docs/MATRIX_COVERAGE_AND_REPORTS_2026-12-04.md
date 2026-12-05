@@ -50,3 +50,9 @@ On snapshot `45fd94cc050ceb35`, Chromium at 2303 × 1267 opened All models on th
 All models chooses a primary configuration per release across the selected benchmarks and sorts releases newest first. Its original benchmark order measured distinct model releases with a numeric cell anywhere in the catalog, including configurations outside the current page. It ranked the well-covered Text Arena slices high even though the visible configurations shared almost no exact Text Arena coverage. The table used that order before paginating benchmark rows.
 
 In All models with benchmarks in rows, **Comparable scores first** sorts the selected benchmarks before benchmark pagination. Rows rank by the largest reviewed comparable series on the visible model page. The exact numeric score count breaks ties, and equal rows retain their original order. Moving to another model page recomputes the order and returns to the first benchmark page. **Catalog order** restores the original ordering and can be shared or saved. The **2+ comparable scores** filter remains opt-in.
+
+## Text Arena in All models
+
+The All models benchmark matrix shows one collapsed Text Arena entry, ranked by the latest eligible overall variant. In the December 4 catalog, that is the November 22 overall result. Earlier overall results and the language, task, factuality, and style-control variants are available inside the disclosure, with their snapshot dates, individual scores, and evidence links. The two dated versions remain separate results. Expanding the group pages through 24 results at a time without changing the main benchmark page.
+
+The comparable and empty-row rules apply to each result before grouping. If a search or filter leaves only slices, the Text Arena heading can disclose those matching results without an overall score. The benchmark pager counts top-level entries, and the results caption counts selected benchmark variants.

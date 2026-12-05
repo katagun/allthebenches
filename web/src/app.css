@@ -474,6 +474,13 @@
 .benchmark-heading-compact .benchmark-detail-link:hover{text-decoration:underline;text-underline-offset:3px;color:var(--primary)}
 .benchmark-variant-label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:400;color:var(--muted-foreground);margin-top:2px}
 .benchmark-coverage{display:block;color:var(--muted-foreground);font-size:10px;line-height:1.3;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.text-arena-heading{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600}
+.text-arena-heading .benchmark-heading-compact{flex:1}
+.text-arena-heading .text-arena-disclosure,.text-arena-pagination button{width:26px;height:30px;padding:0;flex:none}
+.text-arena-pagination{display:flex;align-items:center;gap:2px;color:var(--muted-foreground);font-size:10px}
+.text-arena-pagination span{white-space:normal;text-align:center;font-variant-numeric:tabular-nums}
+.text-arena-slice .benchmark-heading-compact{padding-inline-start:10px}
+.text-arena-heading .benchmark-variant-label,.text-arena-slice .benchmark-variant-label{white-space:normal}
 .catalog-toggle .benchmark-row-order{width:auto;height:28px;gap:8px;padding:0 8px;font-size:inherit;color:var(--foreground)}
 .comparable-page-filter{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;cursor:pointer}
 .benchmark-sort{display:grid;place-items:center;flex:none;width:24px;height:28px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--foreground);cursor:pointer}

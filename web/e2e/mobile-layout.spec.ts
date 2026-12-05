@@ -604,6 +604,60 @@ test('All models puts comparable benchmarks first on each model page without hid
   await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
 });
 
+test('All models groups Text Arena under its latest overall result', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Text Arena results' });
+  const collapse = table.getByRole('button', { name: 'Collapse Text Arena results' });
+  const overall = table.locator('tbody tr').filter({ has: page.getByRole('button', { name: 'Expand Text Arena results' }) });
+  const slices = table.locator('tbody tr.text-arena-slice');
+  const benchmarkPages = page.getByRole('navigation', { name: 'Benchmark row pages' });
+
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; family_id: string; version: string }[] };
+  const latest = catalog.benchmarks.filter(item => ['arena_text_preference', 'arena_hf_text_overall'].includes(item.family_id))
+    .sort((a, b) => b.version.localeCompare(a.version))[0];
+  const totalResults = catalog.benchmarks.filter(item => item.family_id === 'arena_text_preference' || item.family_id.startsWith('arena_hf_text_')).length;
+  await expect(benchmarkPages).toContainText(`Benchmarks 1–50 of ${catalog.benchmarks.length - totalResults + 1}`);
+  const pageLabel = benchmarkPages.locator('span[aria-live]');
+  const openingPage = await pageLabel.innerText();
+  const overallLink = overall.locator('.benchmark-detail-link');
+  await expect(overallLink).toBeVisible();
+  expect((await overallLink.getAttribute('href'))?.split('?')[0].split('/').at(-1)).toBe(latest.id);
+  await expect(overall.locator('.benchmark-variant-label')).toHaveText(`Overall · ${latest.version.match(/\d{4}-\d{2}-\d{2}/)?.[0]}`);
+  await expect(slices).toHaveCount(0);
+
+  await expand.focus();
+  await expand.press('Space');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  const slicePages = table.getByRole('navigation', { name: 'Text Arena result pages' });
+  await expect(slicePages).toContainText(`1–24 of ${totalResults - 1}`);
+  await expect(slices).toHaveCount(24);
+  await expect(slices.first().locator('.benchmark-variant-label')).toHaveText(/^2026-/);
+  await slicePages.getByRole('button', { name: 'Next Text Arena results' }).click();
+  await expect(slicePages).toContainText(`25–48 of ${totalResults - 1}`);
+  await expect(pageLabel).toHaveText(openingPage);
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+
+  const filter = page.getByRole('checkbox', { name: '2+ comparable scores', exact: true });
+  await page.getByRole('button', { name: 'Next models' }).click();
+  await filter.check();
+  await expand.click();
+  await expect(slices).toHaveCount(24);
+  await expect(slices.filter({ hasNot: page.locator('[data-best]') })).toHaveCount(0);
+
+  await filter.uncheck();
+  await page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true }).fill('Text Arena · Chinese');
+  await expect(collapse).toBeVisible();
+  await expect(slices.locator('.benchmark-variant-label').filter({ hasText: '2026-10-15' })).toHaveCount(1);
+  await expect(slices.locator('.benchmark-variant-label').filter({ hasText: '2026-11-22' })).toHaveCount(1);
+  await expect(table.locator(`a[href*="/benchmarks/${latest.id}?"]`)).toHaveCount(0);
+});
+
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });
   await ready(page, true, octoberFrontierUrl);

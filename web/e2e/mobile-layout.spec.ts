@@ -667,7 +667,8 @@ test('All models expands Vision, Search, WebDev, and Document Arena independentl
     { id: 'search', name: 'Search Arena', date: '2026-11-19', overall: 'arena_hf_search_overall_20261119',
       slices: ['arena_search_overall_bt_20261013', 'arena_hf_search_factuality_overall_20261119', 'arena_hf_search_style_control_overall_20261119'] },
     { id: 'webdev', name: 'WebDev Arena', date: '2026-12-04', overall: 'arena_hf_webdev_overall_20261204',
-      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130', 'arena_hf_webdev_webdev_react_20261202'] },
+      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130',
+        'arena_hf_webdev_webdev_html_20261202', 'arena_hf_webdev_webdev_html_20261204', 'arena_hf_webdev_webdev_react_20261202'] },
     { id: 'document', name: 'Document Arena', date: '2026-11-30', overall: 'arena_hf_document_overall_20261130',
       slices: ['arena_hf_document_overall_20260913', 'arena_hf_document_style_control_overall_20260913', 'arena_hf_document_style_control_overall_20261130'] },
   ];
@@ -694,6 +695,12 @@ test('All models expands Vision, Search, WebDev, and Document Arena independentl
   await table.getByRole('button', { name: 'Collapse Search Arena results', exact: true }).click();
   await expect(table.getByRole('button', { name: 'Collapse Vision Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
   await expect(table.getByRole('button', { name: 'Collapse WebDev Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  for (const [id, date] of [['arena_hf_webdev_webdev_html_20261202', '2026-12-02'],
+    ['arena_hf_webdev_webdev_html_20261204', '2026-12-04']]) {
+    const html = table.locator('.leaderboard-slice[data-leaderboard-group="webdev"]')
+      .filter({ has: page.locator(`a[href*="/benchmarks/${id}?"]`) });
+    await expect(html.locator('.benchmark-variant-label')).toHaveText(date);
+  }
   await expect(table.getByRole('button', { name: 'Collapse Document Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
   const epoch = table.locator(`a[href*="/benchmarks/${epochId}?"]`);
   await expect(epoch).toBeVisible();

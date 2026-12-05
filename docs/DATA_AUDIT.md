@@ -118,3 +118,7 @@ This batch adds eight ratings from the December 4 `overall` rows, using configur
 ## December 4 Agent Arena Overall IPS review
 
 The reviewed batch adds six positive and two negative IPS scores from the December 4 Overall partition. All eight use the same explicit Arena model label, effort, and catalog configuration as the reviewed December 3 snapshot. The dated benchmark and series preserve the signed score, published 95% bounds, observation and session counts, and rank. All models includes the December 4 snapshot in the Agent Arena group. The other 730 candidates stay in the Arena proposal for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 WebDev Arena HTML review
+
+Eight ratings from Arena’s December 4 HTML category retain the source’s rating points, bounds, vote counts, and ranks. Each configuration has the same Arena label and explicitly reported effort in the reviewed December 2 HTML snapshot. The HTML category gets its own dated benchmark and evaluation series. It reuses the existing immutable December 4 WebDev Parquet source. The other 722 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-html/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

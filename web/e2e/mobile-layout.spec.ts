@@ -667,7 +667,8 @@ test('All models expands Vision, Search, WebDev, and Document Arena independentl
     { id: 'search', name: 'Search Arena', date: '2026-11-19', overall: 'arena_hf_search_overall_20261119',
       slices: ['arena_search_overall_bt_20261013', 'arena_hf_search_factuality_overall_20261119', 'arena_hf_search_style_control_overall_20261119'] },
     { id: 'webdev', name: 'WebDev Arena', date: '2026-12-04', overall: 'arena_hf_webdev_overall_20261204',
-      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130', 'arena_hf_webdev_webdev_react_20261202'] },
+      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130',
+        'arena_hf_webdev_webdev_html_20261202', 'arena_hf_webdev_webdev_html_20261204', 'arena_hf_webdev_webdev_react_20261202'] },
     { id: 'document', name: 'Document Arena', date: '2026-11-30', overall: 'arena_hf_document_overall_20261130',
       slices: ['arena_hf_document_overall_20260913', 'arena_hf_document_style_control_overall_20260913', 'arena_hf_document_style_control_overall_20261130'] },
   ];
@@ -694,6 +695,12 @@ test('All models expands Vision, Search, WebDev, and Document Arena independentl
   await table.getByRole('button', { name: 'Collapse Search Arena results', exact: true }).click();
   await expect(table.getByRole('button', { name: 'Collapse Vision Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
   await expect(table.getByRole('button', { name: 'Collapse WebDev Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
+  for (const [id, date] of [['arena_hf_webdev_webdev_html_20261202', '2026-12-02'],
+    ['arena_hf_webdev_webdev_html_20261204', '2026-12-04']]) {
+    const html = table.locator('.leaderboard-slice[data-leaderboard-group="webdev"]')
+      .filter({ has: page.locator(`a[href*="/benchmarks/${id}?"]`) });
+    await expect(html.locator('.benchmark-variant-label')).toHaveText(date);
+  }
   await expect(table.getByRole('button', { name: 'Collapse Document Arena results', exact: true })).toHaveAttribute('aria-expanded', 'true');
   const epoch = table.locator(`a[href*="/benchmarks/${epochId}?"]`);
   await expect(epoch).toBeVisible();
@@ -830,6 +837,48 @@ test('All models keeps Vals Index v2.2 as the collapsed Vals row', async ({ page
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await expect(overall).toHaveCount(0);
   await expect(slices.getByRole('link', { name: 'Vals Finance Agent v2', exact: true })).toBeVisible();
+});
+
+test('All models groups Artificial Analysis under its Intelligence Index', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  await search.fill('Artificial Analysis');
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const expand = table.getByRole('button', { name: 'Expand Artificial Analysis results', exact: true });
+  const collapse = table.getByRole('button', { name: 'Collapse Artificial Analysis results', exact: true });
+  const overall = table.locator('tr[data-leaderboard-group="artificial-analysis"]:not(.leaderboard-slice)');
+  const slices = table.locator('.leaderboard-slice[data-leaderboard-group="artificial-analysis"]');
+  const link = overall.getByRole('link', { name: 'Artificial Analysis Intelligence Index v4.3.2', exact: true });
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(link).toBeVisible();
+  expect((await link.getAttribute('href'))?.split('?')[0].split('/').at(-1)).toBe('aa_intelligence_index_v432');
+  await expect(slices).toHaveCount(0);
+
+  const response = await page.request.get(new URL('./data/catalog.json', page.url()).href);
+  expect(response.ok()).toBeTruthy();
+  const catalog = await response.json() as { benchmarks: { id: string; owner?: string }[] };
+  const expected = catalog.benchmarks.filter(item => item.owner?.split(' / ').includes('Artificial Analysis') && item.id !== 'aa_intelligence_index_v432');
+  await expand.click();
+  const pages = table.getByRole('navigation', { name: 'Artificial Analysis result pages' });
+  const ids: string[] = [];
+  for (let offset = 0; offset < expected.length; offset += 24) {
+    await expect(pages).toContainText(`${offset + 1}–${Math.min(offset + 24, expected.length)} of ${expected.length}`);
+    const hrefs = await slices.locator('.benchmark-detail-link').evaluateAll(links => links.map(link => link.getAttribute('href') ?? ''));
+    ids.push(...hrefs.map(href => href.split('?')[0].split('/').at(-1) ?? ''));
+    if (offset + 24 < expected.length) await pages.getByRole('button', { name: 'Next Artificial Analysis results' }).click();
+  }
+  expect(ids.sort()).toEqual(expected.map(item => item.id).sort());
+  await expect(table.locator('tr:not([data-leaderboard-group]) a[href*="/benchmarks/mistral_cybergym_e2e?"]')).toBeVisible();
+  await collapse.click();
+  await expect(slices).toHaveCount(0);
+
+  await search.fill('AA-Omniscience');
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(overall).toHaveCount(0);
+  await expect(slices).toHaveCount(3);
+  expect((await slices.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
 });
 
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {

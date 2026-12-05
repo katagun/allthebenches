@@ -23,7 +23,7 @@ export function LeaderboardGroupRows({ group, expanded, onExpand, configurationC
 }) {
   const [page, setPage] = useState(0);
   const { leaderboard, overall, slices } = group;
-  const keepBenchmarkHeading = leaderboard.id === 'vals';
+  const keepBenchmarkHeading = !leaderboard.prefix;
   const lastPage = Math.ceil(slices.length / RESULTS_PER_PAGE) - 1;
   const safePage = Math.min(page, lastPage);
   const start = safePage * RESULTS_PER_PAGE;

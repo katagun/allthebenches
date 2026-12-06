@@ -1079,6 +1079,16 @@ test('All models opens independently sourced Multilingual and original Pro priva
       score: /Claude Opus 4\.6, SWE-bench Pro: 47\.1 %/, source: /original SWE-bench Pro Private leaderboard/,
       url: /labs\.scale\.com\/leaderboard\/swe_bench_pro\?tab=private/,
     },
+    {
+      search: 'Original private split', benchmark: /SWE-bench Pro.*Original private split/,
+      score: /Gemini 3 Pro Preview, SWE-bench Pro: 17\.94871795 %/, source: /archived original SWE-bench Pro Private leaderboard/,
+      url: /web\.archive\.org\/web\/20260129040419id_\/https:\/\/scale\.com\/leaderboard\/swe_bench_pro_private/,
+    },
+    {
+      search: 'Original private split', benchmark: /SWE-bench Pro.*Original private split/,
+      score: /GPT-4o \(2024-11-20\), SWE-bench Pro: 3\.62 %/, source: /archived original SWE-bench Pro Private leaderboard/,
+      url: /web\.archive\.org\/web\/20260129040419id_\/https:\/\/scale\.com\/leaderboard\/swe_bench_pro_private/,
+    },
   ]) {
     await search.fill(variant.search);
     await expect(table.getByRole('link', { name: variant.benchmark })).toBeAttached();

@@ -1,0 +1,216 @@
+{
+  "archives": {
+    "commercial-oct15": {
+      "content_sha256": "5e8d70dfd3d41547b6a73232da389bb1ba32d615d286dfd8312ba0e669ef33ed",
+      "url": "https://web.archive.org/web/20251015114934id_/https://scale.com/leaderboard/swe_bench_pro_commercial"
+    },
+    "private-jan29": {
+      "content_sha256": "efc79e1441fff3c8650639d7462c5b88f2100395244580a0be6c59c468698648",
+      "url": "https://web.archive.org/web/20260129040419id_/https://scale.com/leaderboard/swe_bench_pro_private"
+    },
+    "private-march18": {
+      "content_sha256": "0bb3d4661f60085ed82ae2591fc9fd59469643593c95a8375fd2cb6ebe6d4af4",
+      "url": "https://web.archive.org/web/20260318052124id_/https://labs.scale.com/leaderboard/swe_bench_pro_private"
+    }
+  },
+  "candidate_observations": 2,
+  "candidate_sha256": "45afafa94a9ab106f93f8520e53113b414fff60ab0e5db4ba35c05c14ff5fd73",
+  "conflicts": [],
+  "current_leaderboard_capture": "data/expansion/source-snapshots/swe-bench/2026-12-05-multilingual-private/scale-private-publisher-rows.json",
+  "dataset_sha256": "b3044bb307cbf3cf9660723bbff28169ea25a2f01199ac84479635c4045dcfe1",
+  "entities": {
+    "conflict": 0,
+    "new": 5,
+    "unchanged": 0
+  },
+  "matches": [
+    {
+      "current_primary_captured_row": {
+        "company": "openai",
+        "confidenceInterval_upper": 2.2,
+        "contaminationMessage": "",
+        "createdAt": "2025-09-19T22:04:39.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "OpenAI GPT-4o",
+        "new": false,
+        "rank": 14,
+        "score": 3.62,
+        "version": ""
+      },
+      "current_primary_source": "https://labs.scale.com/leaderboard/swe_bench_pro?tab=private",
+      "exact_model_label": "gpt-4o-2024-11-20",
+      "model_id": "gpt4o_20241120",
+      "observation_id": "swe_bench_pro_v1_private_gpt4o_20241120",
+      "private_archives": {
+        "commercial-oct15": {
+          "company": "openai",
+          "confidenceInterval_upper": 2.2,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "isNew": false,
+          "maxScore": 22.927799999999998,
+          "model": "gpt-4o-2024-11-20",
+          "new": false,
+          "rank": 4,
+          "score": 3.62,
+          "version": ""
+        },
+        "private-jan29": {
+          "company": "openai",
+          "confidenceInterval_upper": 2.2,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "gpt-4o-2024-11-20",
+          "new": false,
+          "rank": 7,
+          "score": 3.62,
+          "version": ""
+        },
+        "private-march18": {
+          "company": "openai",
+          "confidenceInterval_upper": 2.2,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "gpt-4o-2024-11-20",
+          "new": false,
+          "rank": 7,
+          "score": 3.62,
+          "version": ""
+        }
+      }
+    },
+    {
+      "current_primary_captured_row": {
+        "company": "google",
+        "confidenceInterval_upper": 4.78,
+        "contaminationMessage": "",
+        "createdAt": "2025-09-19T22:04:20.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "Gemini 3 Pro",
+        "new": false,
+        "rank": 9,
+        "score": 17.94871795,
+        "version": ""
+      },
+      "current_primary_source": "https://labs.scale.com/leaderboard/swe_bench_pro?tab=private",
+      "exact_model_label": "gemini-3-pro-preview",
+      "model_id": "gemini3_pro_preview",
+      "observation_id": "swe_bench_pro_v1_private_gemini3_pro_preview",
+      "private_archives": {
+        "private-jan29": {
+          "company": "google",
+          "confidenceInterval_upper": 4.78,
+          "contaminationMessage": "",
+          "createdAt": "2026-01-12T22:46:38.000Z",
+          "deprecated": false,
+          "isNew": true,
+          "maxScore": 29.7665095243,
+          "model": "gemini-3-pro-preview",
+          "new": true,
+          "rank": 1,
+          "score": 17.94871795,
+          "version": ""
+        },
+        "private-march18": {
+          "company": "google",
+          "confidenceInterval_upper": 4.78,
+          "contaminationMessage": "",
+          "createdAt": "2026-01-12T22:46:38.000Z",
+          "deprecated": false,
+          "isNew": true,
+          "maxScore": 29.7665095243,
+          "model": "gemini-3-pro-preview",
+          "new": true,
+          "rank": 1,
+          "score": 17.94871795,
+          "version": ""
+        }
+      }
+    }
+  ],
+  "original_dataset_sha256": "49d66a7a811aa668a0789760fd2d6b8e5e80bb088bddfafbcd33f7268bcb5c6f",
+  "provider_sources": [
+    {
+      "attribution": "OpenAI",
+      "content_sha256": "9b80c8f77ee8226ec1c55cc5a85d746ef5cd9316139da587bfd8213bebd06b32",
+      "id": "gpt4o_20241120_provider_reference",
+      "locator": "gpt-4o-2024-11-20 model identifier",
+      "method": "Official provider release or model documentation",
+      "publisher": "OpenAI",
+      "title": "OpenAI · GPT-4o (2024-11-20) model reference",
+      "url": "https://developers.openai.com/api/docs/changelog#november-2024"
+    },
+    {
+      "attribution": "Google DeepMind",
+      "content_sha256": "58d61d0989627d65cc090fa115e335317038852d051ac4887f2c00f9d7c0d3cb",
+      "id": "gemini3_pro_preview_provider_reference",
+      "locator": "gemini-3-pro-preview model identifier",
+      "method": "Official provider release or model documentation",
+      "publisher": "Google DeepMind",
+      "title": "Google DeepMind · Gemini 3 Pro Preview model reference",
+      "url": "https://aistudio.google.com/docs/models/gemini-3-pro-preview"
+    }
+  ],
+  "publication": "review_required",
+  "reconciliation": "January and March archives show exact endpoints. The current board shortens the model labels and contains different record timestamps. Only the archive timestamps are preserved on the new observations.",
+  "verified_model_records": [
+    {
+      "access_state": "available",
+      "family_id": "gpt",
+      "id": "gpt4o_20241120",
+      "lab_ids": [
+        "openai"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "GPT-4o (2024-11-20)",
+      "release_date": "2024-11-20",
+      "release_date_precision": "day",
+      "source_ids": [
+        "gpt4o_20241120_provider_reference"
+      ],
+      "upstream_ids": {
+        "openai": "gpt-4o-2024-11-20"
+      },
+      "version": "gpt-4o-2024-11-20",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "unavailable",
+      "family_id": "gemini",
+      "id": "gemini3_pro_preview",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "name": "Gemini 3 Pro Preview",
+      "release_date": "2025-11-18",
+      "release_date_precision": "day",
+      "source_ids": [
+        "gemini3_pro_preview_provider_reference"
+      ],
+      "upstream_ids": {
+        "google": "gemini-3-pro-preview"
+      },
+      "version": "gemini-3-pro-preview",
+      "weights_state": "closed"
+    }
+  ]
+}

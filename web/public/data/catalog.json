@@ -17219,6 +17219,22 @@
       "precision": null,
       "reasoning_budget_tokens": null,
       "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_pro_private_gpt4o_20241120",
+      "mode": "unknown",
+      "model_id": "gpt4o_20241120",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_pro_private_gemini3_pro_preview",
+      "mode": "unknown",
+      "model_id": "gemini3_pro_preview",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
     }
   ],
   "coverage_gaps": [
@@ -19512,6 +19528,58 @@
       },
       "version": "gpt-5.2-2025-12-11",
       "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "aliases": [],
+      "family_id": "gpt",
+      "first_seen_at": null,
+      "id": "gpt4o_20241120",
+      "lab_ids": [
+        "openai"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "GPT-4o (2024-11-20)",
+      "release_date": "2024-11-20",
+      "release_date_precision": "day",
+      "source_ids": [
+        "gpt4o_20241120_provider_reference"
+      ],
+      "upstream_ids": {
+        "openai": "gpt-4o-2024-11-20"
+      },
+      "version": "gpt-4o-2024-11-20",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "unavailable",
+      "aliases": [],
+      "family_id": "gemini",
+      "first_seen_at": null,
+      "id": "gemini3_pro_preview",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "name": "Gemini 3 Pro Preview",
+      "release_date": "2025-11-18",
+      "release_date_precision": "day",
+      "source_ids": [
+        "gemini3_pro_preview_provider_reference"
+      ],
+      "upstream_ids": {
+        "google": "gemini-3-pro-preview"
+      },
+      "version": "gemini-3-pro-preview",
+      "weights_state": "closed"
     }
   ],
   "presets": [
@@ -20860,7 +20928,9 @@
         "swe_bench_multilingual_claude_opus45",
         "swe_bench_pro_private_claude_opus45",
         "swe_bench_multilingual_gpt52",
-        "swe_bench_pro_private_gpt52"
+        "swe_bench_pro_private_gpt52",
+        "swe_bench_pro_private_gpt4o_20241120",
+        "swe_bench_pro_private_gemini3_pro_preview"
       ],
       "name": "All models",
       "reason": "All curated models and benchmark variants, including unscored releases when explicitly requested.",
@@ -179096,8 +179166,8 @@
     },
     {
       "benchmark_id": "swe_bench_pro_v1_private",
-      "distinct_lab_count": 2,
-      "distinct_model_count": 2,
+      "distinct_lab_count": 3,
+      "distinct_model_count": 4,
       "eligible": true,
       "evidence": [
         {
@@ -179111,6 +179181,32 @@
           "model_id": "claude_opus45",
           "observation_ids": [
             "swe_bench_pro_v1_private_claude_opus45"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_pro_private_gemini3_pro_preview"
+          ],
+          "conservative_value": 17.94871795,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini3_pro_preview",
+          "observation_ids": [
+            "swe_bench_pro_v1_private_gemini3_pro_preview"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "swe_bench_pro_private_gpt4o_20241120"
+          ],
+          "conservative_value": 3.62,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt4o_20241120",
+          "observation_ids": [
+            "swe_bench_pro_v1_private_gpt4o_20241120"
           ]
         },
         {

@@ -1042,11 +1042,12 @@ for (const width of [390, 2314]) {
 
     await open.click();
     await expect(close).toHaveAttribute('aria-expanded', 'true');
-    await expect(slices).toHaveCount(7);
+    await expect(slices).toHaveCount(9);
     const ids = await slices.evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
     expect(ids.sort()).toEqual([
-      'swe_bench_full_official', 'swe_bench_lite_official', 'swe_bench_multimodal_qwen_dev',
-      'swe_bench_pro_v1_public', 'swe_bench_pro_v2_hard', 'swe_bench_verified_official',
+      'swe_bench_full_official', 'swe_bench_lite_official', 'swe_bench_multilingual_official',
+      'swe_bench_multimodal_qwen_dev', 'swe_bench_pro_v1_private', 'swe_bench_pro_v1_public',
+      'swe_bench_pro_v2_hard', 'swe_bench_verified_official',
       'vals_swe_bench_verified_unversioned_as_reported',
     ]);
     await close.click();
@@ -1057,6 +1058,38 @@ for (const width of [390, 2314]) {
     await expect(slices.filter({ hasText: 'SWE-bench Verified' })).toHaveCount(2);
   });
 }
+
+test('All models opens independently sourced Multilingual and original Pro private scores', async ({ page }) => {
+  await page.setViewportSize({ width: 2314, height: 1267 });
+  await ready(page);
+  await control(page, 'All models');
+  const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+  const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+  const nextModels = page.getByRole('button', { name: 'Next models', exact: true });
+  const evidence = page.getByRole('dialog');
+
+  for (const variant of [
+    {
+      search: 'SWE-bench Multilingual', benchmark: /SWE-bench Multilingual.*Official board/,
+      score: /Claude Opus 4\.6, SWE-bench Multilingual: 72 %/, source: /official Multilingual leaderboard/,
+      url: /raw\.githubusercontent\.com\/SWE-bench\/swe-bench.github.io\/[a-f0-9]+\/data\/leaderboards\.json/,
+    },
+    {
+      search: 'Original private split', benchmark: /SWE-bench Pro.*Original private split/,
+      score: /Claude Opus 4\.6, SWE-bench Pro: 47\.1 %/, source: /original SWE-bench Pro Private leaderboard/,
+      url: /labs\.scale\.com\/leaderboard\/swe_bench_pro\?tab=private/,
+    },
+  ]) {
+    await search.fill(variant.search);
+    await expect(table.getByRole('link', { name: variant.benchmark })).toBeAttached();
+    const score = table.getByRole('button', { name: variant.score });
+    while (!await score.count() && await nextModels.isEnabled()) await nextModels.click();
+    await expect(score).not.toHaveAttribute('data-heat');
+    await score.click();
+    await expect(evidence.getByRole('link', { name: variant.source })).toHaveAttribute('href', variant.url);
+    await page.keyboard.press('Escape');
+  }
+});
 
 test('2+ comparable scores hides benchmark rows on the current model page', async ({ page }) => {
   await page.setViewportSize({ width: 2314, height: 1267 });

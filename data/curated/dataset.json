@@ -11784,6 +11784,38 @@
       "owner": "Arena",
       "unit": "IPS score",
       "version": "Leaderboard published 2026-12-04; pinned source revision 64c90b1"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://www.swebench.com/",
+      "family_id": "swe_bench",
+      "id": "swe_bench_multilingual_official",
+      "lower_bound": 0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Multilingual",
+      "owner": "SWE-bench team",
+      "subset": "Official board · mini-SWE-agent",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "unversioned-as-reported"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://labs.scale.com/leaderboard/swe_bench_pro?tab=private",
+      "family_id": "swe_bench",
+      "id": "swe_bench_pro_v1_private",
+      "lower_bound": 0,
+      "metric_name": "resolved tasks",
+      "modality": "text",
+      "name": "SWE-bench Pro",
+      "owner": "Scale Labs",
+      "subset": "Original private split",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "1"
     }
   ],
   "configurations": [
@@ -14469,6 +14501,42 @@
       "id": "swe_bench_qwen_vision_report_qwen38_27b",
       "mode": "unknown",
       "model_id": "qwen38_27b",
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_multilingual_claude_opus46",
+      "mode": "unknown",
+      "model_id": "claude_opus46",
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_pro_private_claude_opus46",
+      "mode": "enabled",
+      "model_id": "claude_opus46",
+      "reasoning_label": "thinking (effort unreported)"
+    },
+    {
+      "id": "swe_bench_multilingual_claude_opus45",
+      "mode": "unknown",
+      "model_id": "claude_opus45",
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_pro_private_claude_opus45",
+      "mode": "unknown",
+      "model_id": "claude_opus45",
+      "reasoning_label": null
+    },
+    {
+      "id": "swe_bench_multilingual_gpt52",
+      "mode": "enabled",
+      "model_id": "gpt52",
+      "reasoning_label": "high"
+    },
+    {
+      "id": "swe_bench_pro_private_gpt52",
+      "mode": "unknown",
+      "model_id": "gpt52",
       "reasoning_label": null
     }
   ],
@@ -21323,6 +21391,75 @@
         "zai_glm54_launch"
       ],
       "upstream_ids": {}
+    },
+    {
+      "id": "claude_opus46",
+      "lab_ids": [
+        "anthropic"
+      ],
+      "family_id": "claude",
+      "name": "Claude Opus 4.6",
+      "version": "claude-opus-4-6",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "release_date": "2026-02-05",
+      "release_date_precision": "day",
+      "access_state": "available",
+      "weights_state": "closed",
+      "upstream_ids": {
+        "anthropic": "claude-opus-4-6"
+      },
+      "source_ids": [
+        "claude_opus46_provider_identity"
+      ]
+    },
+    {
+      "id": "claude_opus45",
+      "lab_ids": [
+        "anthropic"
+      ],
+      "family_id": "claude",
+      "name": "Claude Opus 4.5",
+      "version": "claude-opus-4-5-20251101",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "release_date": "2025-11-24",
+      "release_date_precision": "day",
+      "access_state": "available",
+      "weights_state": "closed",
+      "upstream_ids": {
+        "anthropic": "claude-opus-4-5-20251101"
+      },
+      "source_ids": [
+        "claude_opus45_provider_identity"
+      ]
+    },
+    {
+      "id": "gpt52",
+      "lab_ids": [
+        "openai"
+      ],
+      "family_id": "gpt",
+      "name": "GPT-5.2",
+      "version": "gpt-5.2-2025-12-11",
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "release_date": "2025-12-11",
+      "release_date_precision": "day",
+      "access_state": "available",
+      "weights_state": "closed",
+      "upstream_ids": {
+        "openai": "gpt-5.2-2025-12-11"
+      },
+      "source_ids": [
+        "gpt52_provider_identity"
+      ]
     }
   ],
   "observations": [
@@ -333468,6 +333605,150 @@
       },
       "unit": "IPS score",
       "value": 0.0433780993340771
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_claude_opus46",
+      "evaluator": "SWE-bench team",
+      "id": "swe_bench_multilingual_official_claude_opus46",
+      "locator": "Multilingual > 20260213_mini-v2.0.0a0_claude-4-6-opus > resolved",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "setup": {
+        "benchmark_split": "Multilingual",
+        "harness": "mini-SWE-agent",
+        "harness_version": "2.0.0a0",
+        "model_snapshot": "claude-opus-4-6",
+        "reasoning_effort": null,
+        "source_record_date": "2026-02-13",
+        "submission_metadata": "https://raw.githubusercontent.com/SWE-bench/experiments/7b0ed87e23b20f4250b17d4f69ef7fa008f1cca0/evaluation/multilingual/20260213_mini-v2.0.0a0_claude-4-6-opus/metadata.yaml",
+        "task_count": 300
+      },
+      "source_id": "swe_bench_multilingual_scores_20261205",
+      "unit": "%",
+      "value": 72.0
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus46",
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_claude_opus46",
+      "locator": "Original Private, rank 2, claude-opus-4-6 (thinking)*",
+      "reported_at": "2026-04-08T17:07:44.000Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_mini_swe_agent",
+      "setup": {
+        "benchmark_split": "Original private split",
+        "harness": "mini-SWE-agent",
+        "reasoning_effort": null,
+        "reported_endpoint": null,
+        "source_model_label": "claude-opus-4-6 (thinking)*",
+        "verified_model_release": "Claude Opus 4.6"
+      },
+      "source_id": "swe_bench_scale_v1_private_20261205",
+      "uncertainty": {
+        "publisher_interval_upper_margin": 6.07
+      },
+      "unit": "%",
+      "value": 47.1
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_claude_opus45",
+      "evaluator": "SWE-bench team",
+      "id": "swe_bench_multilingual_official_claude_opus45",
+      "locator": "Multilingual > 20260213_mini-v2.0.0a0_claude-4-5-opus > resolved",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "setup": {
+        "benchmark_split": "Multilingual",
+        "harness": "mini-SWE-agent",
+        "harness_version": "2.0.0a0",
+        "model_snapshot": "claude-opus-4-5-20251101",
+        "reasoning_effort": null,
+        "source_record_date": "2026-02-13",
+        "submission_metadata": "https://raw.githubusercontent.com/SWE-bench/experiments/7b0ed87e23b20f4250b17d4f69ef7fa008f1cca0/evaluation/multilingual/20260213_mini-v2.0.0a0_claude-4-5-opus/metadata.yaml",
+        "task_count": 300
+      },
+      "source_id": "swe_bench_multilingual_scores_20261205",
+      "unit": "%",
+      "value": 70.7
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus45",
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_claude_opus45",
+      "locator": "Original Private, rank 8, Opus 4.5",
+      "reported_at": "2026-01-12T22:46:38.000Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "benchmark_split": "Original private split",
+        "harness": "SWE-agent",
+        "reasoning_effort": null,
+        "reported_endpoint": null,
+        "source_model_label": "Opus 4.5",
+        "verified_model_release": "Claude Opus 4.5"
+      },
+      "source_id": "swe_bench_scale_v1_private_20261205",
+      "uncertainty": {
+        "publisher_interval_upper_margin": 5.07
+      },
+      "unit": "%",
+      "value": 23.44322344
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_gpt52",
+      "evaluator": "SWE-bench team",
+      "id": "swe_bench_multilingual_official_gpt52",
+      "locator": "Multilingual > 20260213_mini-v2.0.0a0_gpt-5-2-high > resolved",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "setup": {
+        "benchmark_split": "Multilingual",
+        "harness": "mini-SWE-agent",
+        "harness_version": "2.0.0a0",
+        "model_snapshot": "gpt-5.2-2025-12-11",
+        "reasoning_effort": "high",
+        "source_record_date": "2026-02-13",
+        "submission_metadata": "https://raw.githubusercontent.com/SWE-bench/experiments/1faa91cade0562ba62b66c1c99e71f7b72d96f13/evaluation/multilingual/20260213_mini-v2.0.0a0_gpt-5-2-high/metadata.yaml",
+        "task_count": 300
+      },
+      "source_id": "swe_bench_multilingual_scores_20261205",
+      "unit": "%",
+      "value": 66.7
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt52",
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_gpt52",
+      "locator": "Original Private, rank 7, GPT 5.2",
+      "reported_at": "2026-01-12T22:45:46.000Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "benchmark_split": "Original private split",
+        "harness": "SWE-agent",
+        "reasoning_effort": null,
+        "reported_endpoint": null,
+        "source_model_label": "GPT 5.2",
+        "verified_model_release": "GPT-5.2"
+      },
+      "source_id": "swe_bench_scale_v1_private_20261205",
+      "uncertainty": {
+        "publisher_interval_upper_margin": 5.09
+      },
+      "unit": "%",
+      "value": 23.80952381
     }
   ],
   "presets": [
@@ -334401,7 +334682,9 @@
         "swe_bench_full_official",
         "swe_bench_verified_official",
         "swe_bench_lite_official",
-        "swe_bench_multimodal_qwen_dev"
+        "swe_bench_multimodal_qwen_dev",
+        "swe_bench_multilingual_official",
+        "swe_bench_pro_v1_private"
       ],
       "id": "all_models_oct2026",
       "model_configuration_ids": [
@@ -334807,7 +335090,13 @@
         "swe_bench_scale_v1_llama31_405b_instruct",
         "swe_bench_official_swe_agent_gpt4o",
         "swe_bench_official_swe_agent_claude3_opus",
-        "swe_bench_qwen_vision_report_qwen38_27b"
+        "swe_bench_qwen_vision_report_qwen38_27b",
+        "swe_bench_multilingual_claude_opus46",
+        "swe_bench_pro_private_claude_opus46",
+        "swe_bench_multilingual_claude_opus45",
+        "swe_bench_pro_private_claude_opus45",
+        "swe_bench_multilingual_gpt52",
+        "swe_bench_pro_private_gpt52"
       ],
       "name": "All models",
       "reason": "All curated models and benchmark variants, including unscored releases when explicitly requested.",
@@ -376962,6 +377251,34 @@
       "id": "arena_hf_agent_task_outcome_explicit_overall_20261204_hf_agent_task_outcome_explicit_64c90b10290e",
       "protocol": "Official Arena leaderboard-dataset latest partition at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; source metric and interval retained.",
       "protocol_version": "agent_task_outcome_explicit, published 2026-12-04, HF revision 64c90b1"
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "comparability": "Common scaffold version and task set. Per-run reasoning budgets are not established.",
+      "comparability_status": "unknown",
+      "evaluator": "SWE-bench team",
+      "id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "protocol": "Checked Multilingual leaderboard · mini-SWE-agent 2.0.0a0",
+      "protocol_version": "2.0.0a0",
+      "tools": "mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "comparability": "Scale reports two budget regimes without per-row budgets in the structured data.",
+      "comparability_status": "unknown",
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_mini_swe_agent",
+      "protocol": "Scale Labs original Pro private split · mini-SWE-agent",
+      "tools": "mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "comparability": "Scale reports two budget regimes without per-row budgets in the structured data.",
+      "comparability_status": "unknown",
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_swe_agent",
+      "protocol": "Scale Labs original Pro private split · SWE-agent",
+      "tools": "SWE-agent"
     }
   ],
   "sources": [
@@ -381496,6 +381813,60 @@
       "title": "Arena Agent Task Outcome Explicit latest leaderboard partition",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent_task_outcome_explicit/latest-00000-of-00001.parquet",
       "version": "latest split at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; row-level leaderboard dates retained"
+    },
+    {
+      "id": "claude_opus46_provider_identity",
+      "url": "https://platform.claude.com/docs/en/models/opus-4-6/overview",
+      "title": "Anthropic · Claude Opus 4.6 model reference",
+      "publisher": "Anthropic",
+      "content_sha256": "47f1ab71513ea5a83d12fd7b7802bae15ed40d51bf5756b917874672d359d4b8",
+      "locator": "claude-opus-4-6",
+      "attribution": "Anthropic",
+      "method": "Provider model and snapshot reference"
+    },
+    {
+      "id": "claude_opus45_provider_identity",
+      "url": "https://platform.claude.com/docs/en/models/opus-4-5/overview",
+      "title": "Anthropic · Claude Opus 4.5 model reference",
+      "publisher": "Anthropic",
+      "content_sha256": "cd2c38de42f9ad1699fb56d4bc089acc2e929e1b0553862dcef29392670b485b",
+      "locator": "claude-opus-4-5-20251101",
+      "attribution": "Anthropic",
+      "method": "Provider model and snapshot reference"
+    },
+    {
+      "id": "gpt52_provider_identity",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.2",
+      "title": "OpenAI · GPT-5.2 model reference",
+      "publisher": "OpenAI",
+      "content_sha256": "3574126f2877e8dfa1a940109cbed719d2eb6f1da3eefb90393c1b38b4e36ed0",
+      "locator": "gpt-5.2-2025-12-11",
+      "attribution": "OpenAI",
+      "method": "Provider model and snapshot reference"
+    },
+    {
+      "attribution": "SWE-bench team",
+      "content_sha256": "83cd949a9582f4dd68b0a07148cd86ff0eae6a05b0f2d2298a8f3717baf89d2d",
+      "id": "swe_bench_multilingual_scores_20261205",
+      "locator": "Multilingual > results, keyed by submission folder",
+      "method": "Pinned public leaderboard JSON",
+      "publisher": "SWE-bench team",
+      "retrieved_at": "2026-12-06T02:54:42Z",
+      "title": "SWE-bench official Multilingual leaderboard results",
+      "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json",
+      "version": "193160a463a435d05cf44a1fa9dc5eac832113c3"
+    },
+    {
+      "attribution": "Scale Labs",
+      "content_sha256": "f9598fbaf641d69a4e66cc7c5b945b5b0871cf57783bef2af52956d19525b331",
+      "id": "swe_bench_scale_v1_private_20261205",
+      "locator": "Original Private result array",
+      "method": "Private tab publisher entry extraction",
+      "publisher": "Scale Labs",
+      "retrieved_at": "2026-12-06T02:54:42Z",
+      "title": "Scale Labs · original SWE-bench Pro Private leaderboard",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro?tab=private",
+      "version": "December 5, 2026 capture"
     }
   ],
   "usage": [],

@@ -95137,6 +95137,39 @@
       "value": 49.55
     },
     {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_claude_opus45",
+      "observation_ids": [
+        "swe_bench_multilingual_official_claude_opus45"
+      ],
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "state": "selected",
+      "unit": "%",
+      "value": 70.7
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_claude_opus46",
+      "observation_ids": [
+        "swe_bench_multilingual_official_claude_opus46"
+      ],
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "state": "selected",
+      "unit": "%",
+      "value": 72.0
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_gpt52",
+      "observation_ids": [
+        "swe_bench_multilingual_official_gpt52"
+      ],
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "state": "selected",
+      "unit": "%",
+      "value": 66.7
+    },
+    {
       "benchmark_id": "swe_bench_full_official",
       "configuration_id": "swe_bench_official_swe_agent_claude3_opus",
       "observation_ids": [
@@ -95201,6 +95234,39 @@
       "state": "selected",
       "unit": "%",
       "value": 23.2
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus45",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_claude_opus45"
+      ],
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 23.44322344
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus46",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_claude_opus46"
+      ],
+      "series_id": "swe_bench_pro_v1_private_mini_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 47.1
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt52",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_gpt52"
+      ],
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 23.80952381
     },
     {
       "benchmark_id": "swe_bench_multimodal_qwen_dev",
@@ -429616,6 +429682,168 @@
       },
       "unit": "IPS score",
       "value": 0.0433780993340771
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_claude_opus46",
+      "evaluated_at": null,
+      "evaluator": "SWE-bench team",
+      "id": "swe_bench_multilingual_official_claude_opus46",
+      "locator": "Multilingual > 20260213_mini-v2.0.0a0_claude-4-6-opus > resolved",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "setup": {
+        "benchmark_split": "Multilingual",
+        "harness": "mini-SWE-agent",
+        "harness_version": "2.0.0a0",
+        "model_snapshot": "claude-opus-4-6",
+        "reasoning_effort": null,
+        "source_record_date": "2026-02-13",
+        "submission_metadata": "https://raw.githubusercontent.com/SWE-bench/experiments/7b0ed87e23b20f4250b17d4f69ef7fa008f1cca0/evaluation/multilingual/20260213_mini-v2.0.0a0_claude-4-6-opus/metadata.yaml",
+        "task_count": 300
+      },
+      "source_id": "swe_bench_multilingual_scores_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 72.0
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus46",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_claude_opus46",
+      "locator": "Original Private, rank 2, claude-opus-4-6 (thinking)*",
+      "reported_at": "2026-04-08T17:07:44Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_mini_swe_agent",
+      "setup": {
+        "benchmark_split": "Original private split",
+        "harness": "mini-SWE-agent",
+        "reasoning_effort": null,
+        "reported_endpoint": null,
+        "source_model_label": "claude-opus-4-6 (thinking)*",
+        "verified_model_release": "Claude Opus 4.6"
+      },
+      "source_id": "swe_bench_scale_v1_private_20261205",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 6.07
+      },
+      "unit": "%",
+      "value": 47.1
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_claude_opus45",
+      "evaluated_at": null,
+      "evaluator": "SWE-bench team",
+      "id": "swe_bench_multilingual_official_claude_opus45",
+      "locator": "Multilingual > 20260213_mini-v2.0.0a0_claude-4-5-opus > resolved",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "setup": {
+        "benchmark_split": "Multilingual",
+        "harness": "mini-SWE-agent",
+        "harness_version": "2.0.0a0",
+        "model_snapshot": "claude-opus-4-5-20251101",
+        "reasoning_effort": null,
+        "source_record_date": "2026-02-13",
+        "submission_metadata": "https://raw.githubusercontent.com/SWE-bench/experiments/7b0ed87e23b20f4250b17d4f69ef7fa008f1cca0/evaluation/multilingual/20260213_mini-v2.0.0a0_claude-4-5-opus/metadata.yaml",
+        "task_count": 300
+      },
+      "source_id": "swe_bench_multilingual_scores_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 70.7
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus45",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_claude_opus45",
+      "locator": "Original Private, rank 8, Opus 4.5",
+      "reported_at": "2026-01-12T22:46:38Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "benchmark_split": "Original private split",
+        "harness": "SWE-agent",
+        "reasoning_effort": null,
+        "reported_endpoint": null,
+        "source_model_label": "Opus 4.5",
+        "verified_model_release": "Claude Opus 4.5"
+      },
+      "source_id": "swe_bench_scale_v1_private_20261205",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 5.07
+      },
+      "unit": "%",
+      "value": 23.44322344
+    },
+    {
+      "benchmark_id": "swe_bench_multilingual_official",
+      "configuration_id": "swe_bench_multilingual_gpt52",
+      "evaluated_at": null,
+      "evaluator": "SWE-bench team",
+      "id": "swe_bench_multilingual_official_gpt52",
+      "locator": "Multilingual > 20260213_mini-v2.0.0a0_gpt-5-2-high > resolved",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_multilingual_official_mini_swe_agent_v2a0",
+      "setup": {
+        "benchmark_split": "Multilingual",
+        "harness": "mini-SWE-agent",
+        "harness_version": "2.0.0a0",
+        "model_snapshot": "gpt-5.2-2025-12-11",
+        "reasoning_effort": "high",
+        "source_record_date": "2026-02-13",
+        "submission_metadata": "https://raw.githubusercontent.com/SWE-bench/experiments/1faa91cade0562ba62b66c1c99e71f7b72d96f13/evaluation/multilingual/20260213_mini-v2.0.0a0_gpt-5-2-high/metadata.yaml",
+        "task_count": 300
+      },
+      "source_id": "swe_bench_multilingual_scores_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 66.7
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt52",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_gpt52",
+      "locator": "Original Private, rank 7, GPT 5.2",
+      "reported_at": "2026-01-12T22:45:46Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "benchmark_split": "Original private split",
+        "harness": "SWE-agent",
+        "reasoning_effort": null,
+        "reported_endpoint": null,
+        "source_model_label": "GPT 5.2",
+        "verified_model_release": "GPT-5.2"
+      },
+      "source_id": "swe_bench_scale_v1_private_20261205",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 5.09
+      },
+      "unit": "%",
+      "value": 23.80952381
     }
   ],
   "schema_version": "1.0.0"

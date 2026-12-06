@@ -51,6 +51,14 @@ in offline mode. Missing or corrupt evidence fails closed. Reports record catalo
 parser and evidence hashes. Download retries are bounded; 429 and transient server
 errors retry, permanent client errors fail, and decoded payloads are size-limited.
 
+An Arena review can pin its current batch in `data/automation/arena/scope.json`.
+The file records the archived `revision` and the exact `observation_ids` under
+review. Both scheduled collection and CI then replay that archive. The report
+keeps full-source coverage and records how many candidates fall outside the
+review scope or already match published observations. The candidate retains
+only in-scope rows and their dependencies. Remove the scope when opening the
+batch to a full refresh.
+
 ## Approval and publication
 
 Read coverage scope, unresolved identities, exclusions and entity conflicts in the

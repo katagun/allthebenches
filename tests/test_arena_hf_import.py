@@ -174,7 +174,16 @@ def test_replay_47_archive_against_the_published_catalog(tmp_path):
     report = run("arena", output, catalog, offline=True)
     new = json.loads((output / "candidate.json").read_bytes())
     assert report["conflicts"] == []
-    assert new["sources"] == new["series"] == []
+    assert new["sources"] == []
+    # Newly cataloged releases may make a previously empty archived benchmark
+    # eligible for staging. Those candidates must still reuse the archived sources.
+    def series_identity(row):
+        return row["benchmark_id"], row.get("protocol"), row.get("protocol_version")
+
+    assert {series_identity(row) for row in new["series"]}.isdisjoint(
+        series_identity(row) for row in current["series"]
+    )
+    assert {row["id"] for row in new["series"]} <= {row["series_id"] for row in new["observations"]}
     assert report["coverage"]["revision"] == "c1520cf6165cc53004f972f7907790bb8d0d832e"
     assert all(row["source_reused"] for row in report["coverage"]["partitions"])
     assert next(row for row in report["coverage"]["partitions"] if row["partition"] == "agent_bash_recovery_steps")[

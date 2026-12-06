@@ -743,10 +743,12 @@
   <url><loc>https://allthebenches.com/models/claude3_sonnet/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_fable51/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_fable52/</loc></url>
+  <url><loc>https://allthebenches.com/models/claude_opus41/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_opus45/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_opus46/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_opus5/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_opus55/</loc></url>
+  <url><loc>https://allthebenches.com/models/claude_sonnet4/</loc></url>
   <url><loc>https://allthebenches.com/models/deepseek_r1/</loc></url>
   <url><loc>https://allthebenches.com/models/deepseek_r1_distill_qwen_32b/</loc></url>
   <url><loc>https://allthebenches.com/models/deepseek_r1_distill_qwen_7b/</loc></url>
@@ -759,6 +761,7 @@
   <url><loc>https://allthebenches.com/models/gemini10_ultra/</loc></url>
   <url><loc>https://allthebenches.com/models/gemini15_flash_may/</loc></url>
   <url><loc>https://allthebenches.com/models/gemini15_pro_may/</loc></url>
+  <url><loc>https://allthebenches.com/models/gemini25_pro_preview_0605/</loc></url>
   <url><loc>https://allthebenches.com/models/gemini3_pro_preview/</loc></url>
   <url><loc>https://allthebenches.com/models/gemini4_argon/</loc></url>
   <url><loc>https://allthebenches.com/models/gemini4_carbon/</loc></url>
@@ -772,7 +775,9 @@
   <url><loc>https://allthebenches.com/models/gpt4o/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt4o_20241120/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt52/</loc></url>
+  <url><loc>https://allthebenches.com/models/gpt52_codex/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt56_sol/</loc></url>
+  <url><loc>https://allthebenches.com/models/gpt5_20250807/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt61_sol/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt6_astra/</loc></url>
   <url><loc>https://allthebenches.com/models/grok3/</loc></url>
@@ -791,6 +796,7 @@
   <url><loc>https://allthebenches.com/models/mistral_large4/</loc></url>
   <url><loc>https://allthebenches.com/models/mixtral_8x7b/</loc></url>
   <url><loc>https://allthebenches.com/models/mixtral_8x7b_instruct/</loc></url>
+  <url><loc>https://allthebenches.com/models/muse_spark11/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_spark13/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_wonder/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_wonder_full/</loc></url>

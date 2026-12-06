@@ -95325,6 +95325,17 @@
     },
     {
       "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus41",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_claude_opus41"
+      ],
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 17.75
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
       "configuration_id": "swe_bench_pro_private_claude_opus45",
       "observation_ids": [
         "swe_bench_pro_v1_private_claude_opus45"
@@ -95344,6 +95355,28 @@
       "state": "selected",
       "unit": "%",
       "value": 47.1
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_sonnet4",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_claude_sonnet4"
+      ],
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 9.06
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gemini25_pro_preview_0605",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_gemini25_pro_preview_0605"
+      ],
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 10.14
     },
     {
       "benchmark_id": "swe_bench_pro_v1_private",
@@ -95377,6 +95410,39 @@
       "state": "selected",
       "unit": "%",
       "value": 23.80952381
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt52_codex",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_gpt52_codex"
+      ],
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 27.74
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt5_20250807",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_gpt5_20250807"
+      ],
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 14.86
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_muse_spark11",
+      "observation_ids": [
+        "swe_bench_pro_v1_private_muse_spark11"
+      ],
+      "series_id": "swe_bench_pro_v1_private_mini_swe_agent",
+      "state": "selected",
+      "unit": "%",
+      "value": 51.5
     },
     {
       "benchmark_id": "swe_bench_multimodal_qwen_dev",
@@ -430322,6 +430388,171 @@
       },
       "unit": "%",
       "value": 17.94871795
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_opus41",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_claude_opus41",
+      "locator": "Archived Private Dataset, rank 1, claude-opus-4-1-20250805",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2025-09-19T22:04:20.000Z",
+        "configuration_reference": "https://arxiv.org/html/2509.16941v2#S5",
+        "current_score_label": "Claude Opus 4.1",
+        "extended_thinking": false,
+        "harness": "SWE-agent",
+        "source_model_label": "claude-opus-4-1-20250805",
+        "source_reasoning_effort": null,
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260129",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 4.51
+      },
+      "unit": "%",
+      "value": 17.75
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt5_20250807",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_gpt5_20250807",
+      "locator": "Archived Private Dataset, rank 1, gpt-5-2025-08-07",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2025-09-19T22:04:25.000Z",
+        "configuration_reference": "https://arxiv.org/html/2509.16941v2#S5",
+        "current_score_label": "OpenAI GPT-5",
+        "harness": "SWE-agent",
+        "source_model_label": "gpt-5-2025-08-07",
+        "source_reasoning_effort": "medium",
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260129",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 4.2
+      },
+      "unit": "%",
+      "value": 14.86
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gemini25_pro_preview_0605",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_gemini25_pro_preview_0605",
+      "locator": "Archived Private Dataset, rank 3, gemini-2.5-Pro-Preview-06-05",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2025-09-19T22:04:25.000Z",
+        "current_score_label": "Gemini 2.5 Pro Preview",
+        "harness": "SWE-agent",
+        "source_model_label": "gemini-2.5-Pro-Preview-06-05",
+        "source_reasoning_effort": null,
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260129",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 3.56
+      },
+      "unit": "%",
+      "value": 10.14
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_claude_sonnet4",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_claude_sonnet4",
+      "locator": "Archived Private Dataset, rank 5, claude-4-Sonnet-20250514",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2025-09-19T22:04:25.000Z",
+        "current_score_label": "Claude Sonnet 4",
+        "harness": "SWE-agent",
+        "source_model_label": "claude-4-Sonnet-20250514",
+        "source_reasoning_effort": null,
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260129",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 3.39
+      },
+      "unit": "%",
+      "value": 9.06
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt52_codex",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_gpt52_codex",
+      "locator": "Archived Private Dataset, rank 4, GPT 5.2 Codex",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2026-01-12T22:45:44.000Z",
+        "current_score_label": "GPT 5.2 Codex",
+        "harness": "SWE-agent",
+        "source_model_label": "GPT 5.2 Codex",
+        "source_reasoning_effort": null,
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260411",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 5.09
+      },
+      "unit": "%",
+      "value": 27.74
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_muse_spark11",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_muse_spark11",
+      "locator": "Archived Private Dataset, rank 1, Muse Spark 1.1*",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_mini_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2026-07-09T18:05:36.000Z",
+        "current_score_label": "Muse Spark 1.1*",
+        "harness": "mini-SWE-agent",
+        "source_model_label": "Muse Spark 1.1*",
+        "source_reasoning_effort": null,
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260814",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 5.5
+      },
+      "unit": "%",
+      "value": 51.5
     }
   ],
   "schema_version": "1.0.0"

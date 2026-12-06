@@ -34,6 +34,12 @@ const leaderboards = [
     } as Readonly<Record<string, string>>,
   },
   {
+    id: 'swe-bench', name: 'SWE-bench', overallId: 'swe_bench_pro_v2_full', prefix: undefined,
+    memberFamily: /^(?:swe_bench|vals_swe_bench_verified)$/,
+    overallFamily: undefined, newestSlicesFirst: false,
+    variantSources: { vals_swe_bench_verified_unversioned_as_reported: 'Vals AI' } as Readonly<Record<string, string>>,
+  },
+  {
     id: 'vals', name: 'Vals', overallId: 'vals_index_v22', prefix: undefined,
     memberFamily: /^vals(?:_|$)/, overallFamily: undefined, newestSlicesFirst: false,
   },

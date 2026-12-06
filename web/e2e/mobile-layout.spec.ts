@@ -831,7 +831,8 @@ test('All models keeps Vals Index v2.2 as the collapsed Vals row', async ({ page
   expect(response.ok()).toBeTruthy();
   const catalog = await response.json() as { benchmarks: { id: string; family_id: string }[] };
   const expected = catalog.benchmarks.filter(item => /^vals(?:_|$)/.test(item.family_id)
-    && !['vals_index_v22', 'vals_terminal_bench_science_unversioned_as_reported'].includes(item.id));
+    && !['vals_index_v22', 'vals_terminal_bench_science_unversioned_as_reported',
+      'vals_swe_bench_verified_unversioned_as_reported'].includes(item.id));
   const link = table.getByRole('link', { name: 'Vals Index v2.2', exact: true });
   await expect(link).toBeVisible();
   await expect(expand).toHaveAttribute('aria-expanded', 'false');
@@ -839,6 +840,7 @@ test('All models keeps Vals Index v2.2 as the collapsed Vals row', async ({ page
 
   await search.fill('Vals');
   await expect(table.locator('tr[data-leaderboard-group="terminal-bench"] a[href*="/benchmarks/vals_terminal_bench_science_unversioned_as_reported?"]')).toBeVisible();
+  await expect(table.locator('tr[data-leaderboard-group="swe-bench"] a[href*="/benchmarks/vals_swe_bench_verified_unversioned_as_reported?"]')).toBeVisible();
   const href = await overall.getByRole('link', { name: 'Vals Index v2.2', exact: true }).getAttribute('href');
   expect(href?.split('?')[0].split('/').at(-1)).toBe('vals_index_v22');
   await expand.click();
@@ -1010,6 +1012,49 @@ for (const width of [390, 2314]) {
     await search.fill('Terminal-Bench 4.1');
     await expect(overall).toHaveCount(0);
     await expect(slices).toHaveText(['Terminal-Bench 4.1']);
+  });
+}
+
+for (const width of [390, 2314]) {
+  test(`${width}px All models groups SWE-bench under Pro V2 Full`, async ({ page }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1267 });
+    await ready(page);
+    await control(page, 'All models');
+    if (width === 390) await options(page);
+    const search = page.getByRole('searchbox', { name: 'Search models, labs, or benchmarks', exact: true });
+    await search.fill('SWE-bench');
+    const table = page.getByRole('table', { name: 'Benchmark results, benchmarks in rows' });
+    const open = table.getByRole('button', { name: 'Expand SWE-bench results', exact: true });
+    const close = table.getByRole('button', { name: 'Collapse SWE-bench results', exact: true });
+    const overall = table.locator('tr[data-leaderboard-group="swe-bench"]:not(.leaderboard-slice)');
+    const slices = table.locator('.leaderboard-slice[data-leaderboard-group="swe-bench"] .benchmark-detail-link');
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+    await expect(overall.getByRole('link', { name: /SWE-bench Pro V2.*Public Full/ })).toHaveAttribute('href', /\/benchmarks\/swe_bench_pro_v2_full\?/);
+    await expect(slices).toHaveCount(0);
+
+    if (width === 2314) {
+      const inkling = overall.getByRole('button', { name: /Inkling 2 Small, SWE-bench Pro V2: 97\.66 %/ });
+      await inkling.click();
+      const evidence = page.getByRole('dialog');
+      await expect(evidence.getByRole('link', { name: /SWE-bench Pro V2 leaderboard/ })).toHaveAttribute('href', 'https://labs.scale.com/leaderboard/swe_bench_pro_public_v2');
+      await page.keyboard.press('Escape');
+    }
+
+    await open.click();
+    await expect(close).toHaveAttribute('aria-expanded', 'true');
+    await expect(slices).toHaveCount(7);
+    const ids = await slices.evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
+    expect(ids.sort()).toEqual([
+      'swe_bench_full_official', 'swe_bench_lite_official', 'swe_bench_multimodal_qwen_dev',
+      'swe_bench_pro_v1_public', 'swe_bench_pro_v2_hard', 'swe_bench_verified_official',
+      'vals_swe_bench_verified_unversioned_as_reported',
+    ]);
+    await close.click();
+    await expect(slices).toHaveCount(0);
+
+    await search.fill('SWE-bench Verified');
+    await expect(overall).toHaveCount(0);
+    await expect(slices.filter({ hasText: 'SWE-bench Verified' })).toHaveCount(2);
   });
 }
 

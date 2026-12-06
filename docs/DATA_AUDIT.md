@@ -138,3 +138,7 @@ Eight December 4 Confirmed Success values retain Arena’s signed IPS scores, pu
 ## December 4 Agent Arena Steerability review
 
 Eight December 4 Steerability values retain Arena’s signed IPS scores, published 95% confidence intervals, observation and session counts, and ranks. They cover the eight reviewed December 4 Confirmed Success configurations, with exact Arena label and effort matches in the December 3 Steerability snapshot. The December 4 Steerability benchmark has its own series and pinned Parquet source. The other 690 ratings are staged for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-steerability/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Praise vs Complaint review
+
+Eight December 4 Praise vs Complaint values retain Arena’s IPS scores, published 95% confidence intervals, observation and session counts, and ranks. They cover the same December 4 configurations as the Confirmed Success and Steerability batches, with exact model label and effort matches in the December 3 Praise vs Complaint archive. The December 4 benchmark has its own evaluation series and pinned Parquet source. The other 682 candidates stay staged for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-praise-complaint/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

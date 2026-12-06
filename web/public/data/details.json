@@ -335306,6 +335306,62 @@
       },
       "unit": "IPS score",
       "value": -0.044906756337264875
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gpt4o_20241120",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_gpt4o_20241120",
+      "locator": "Archived Private Dataset, rank 7, gpt-4o-2024-11-20",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2025-09-19T22:04:25.000Z",
+        "current_score_label": "OpenAI GPT-4o",
+        "harness": "SWE-agent",
+        "secondary_archive": "https://web.archive.org/web/20260318052124id_/https://labs.scale.com/leaderboard/swe_bench_pro_private",
+        "source_model_label": "gpt-4o-2024-11-20",
+        "source_reasoning_effort": null,
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260129",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 2.2
+      },
+      "unit": "%",
+      "value": 3.62
+    },
+    {
+      "benchmark_id": "swe_bench_pro_v1_private",
+      "configuration_id": "swe_bench_pro_private_gemini3_pro_preview",
+      "evaluated_at": null,
+      "evaluator": "Scale Labs",
+      "id": "swe_bench_pro_v1_private_gemini3_pro_preview",
+      "locator": "Archived Private Dataset, rank 1, gemini-3-pro-preview",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "swe_bench_pro_v1_private_swe_agent",
+      "setup": {
+        "archived_record_timestamp": "2026-01-12T22:46:38.000Z",
+        "current_score_label": "Gemini 3 Pro",
+        "harness": "SWE-agent",
+        "secondary_archive": "https://web.archive.org/web/20260318052124id_/https://labs.scale.com/leaderboard/swe_bench_pro_private",
+        "source_model_label": "gemini-3-pro-preview",
+        "source_reasoning_effort": null,
+        "task_subset": "Original private split"
+      },
+      "source_id": "swe_bench_scale_v1_private_archive_20260129",
+      "supersedes": [],
+      "uncertainty": {
+        "publisher_interval_upper_margin": 4.78
+      },
+      "unit": "%",
+      "value": 17.94871795
     }
   ],
   "schema_version": "1.0.0",
@@ -373403,6 +373459,54 @@
       "title": "Arena Agent Steerability latest leaderboard partition",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent_steerability/latest-00000-of-00001.parquet",
       "version": "latest split at 64c90b10290ee75663109b4d4e5cecea5b1c0fed; row-level leaderboard dates retained"
+    },
+    {
+      "attribution": "OpenAI",
+      "content_sha256": "9b80c8f77ee8226ec1c55cc5a85d746ef5cd9316139da587bfd8213bebd06b32",
+      "excerpt": null,
+      "id": "gpt4o_20241120_provider_reference",
+      "license": null,
+      "locator": "gpt-4o-2024-11-20 model identifier",
+      "method": "Official provider release or model documentation",
+      "original_evaluator": null,
+      "published_at": null,
+      "publisher": "OpenAI",
+      "retrieved_at": null,
+      "title": "OpenAI · GPT-4o (2024-11-20) model reference",
+      "url": "https://developers.openai.com/api/docs/changelog#november-2024",
+      "version": null
+    },
+    {
+      "attribution": "Google DeepMind",
+      "content_sha256": "58d61d0989627d65cc090fa115e335317038852d051ac4887f2c00f9d7c0d3cb",
+      "excerpt": null,
+      "id": "gemini3_pro_preview_provider_reference",
+      "license": null,
+      "locator": "gemini-3-pro-preview model identifier",
+      "method": "Official provider release or model documentation",
+      "original_evaluator": null,
+      "published_at": null,
+      "publisher": "Google DeepMind",
+      "retrieved_at": null,
+      "title": "Google DeepMind · Gemini 3 Pro Preview model reference",
+      "url": "https://aistudio.google.com/docs/models/gemini-3-pro-preview",
+      "version": null
+    },
+    {
+      "attribution": "Scale AI, archived by the Internet Archive",
+      "content_sha256": "efc79e1441fff3c8650639d7462c5b88f2100395244580a0be6c59c468698648",
+      "excerpt": null,
+      "id": "swe_bench_scale_v1_private_archive_20260129",
+      "license": null,
+      "locator": "Private Dataset Performance Comparison; archived model entry objects",
+      "method": "Wayback copy of the Scale publisher page",
+      "original_evaluator": null,
+      "published_at": null,
+      "publisher": "Scale AI",
+      "retrieved_at": null,
+      "title": "Scale · archived original SWE-bench Pro Private leaderboard",
+      "url": "https://web.archive.org/web/20260129040419id_/https://scale.com/leaderboard/swe_bench_pro_private",
+      "version": "January 29, 2026 Wayback capture"
     }
   ]
 }

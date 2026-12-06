@@ -130,3 +130,7 @@ Eight December 4 Bash Reliability records retain the source’s signed IPS score
 ## December 4 WebDev Arena React review
 
 Eight ratings from Arena’s December 4 React category retain the original rating points, published bounds, variance, vote counts, and ranks. Each uses the same Arena label, explicitly reported effort, and catalog configuration as the reviewed December 2 React snapshot. The new React slice has a distinct benchmark and evaluation series and reuses the pinned WebDev source and existing mappings. The other 706 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-react/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Confirmed Success review
+
+Eight December 4 Confirmed Success values retain Arena’s signed IPS scores, published 95% intervals, observation and session counts, and ranks. Each uses an exact Arena label and effort from the reviewed December 3 IPS snapshot. December 4 has its own benchmark, evaluation series, and pinned Parquet source. The historical percentage series remains separate. The other 698 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-confirmed-success/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

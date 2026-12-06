@@ -1,0 +1,129 @@
+{
+  "candidate_observations": 8,
+  "candidate_sha256": "811e57dcc7691dddedf03006def62cb427923ac01d34e7074c09b80c25f5c819",
+  "candidates_left_in_proposal": 698,
+  "captures_manifest_sha256": "d253fa73cd7e3329af965aed0590b8a3e5e0f63203abcb89fe5dcd383a932c8b",
+  "catalog_base_commit": "7877e6e26cb79c9523109e6db2583671d483becd",
+  "conflicts": [],
+  "dataset_sha256": "cd04734c3dbe3874f186fe3e71b5330349559656fc28aeb61a669d17d8c07007",
+  "detailed_rows": [
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_claude_opus55_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "claude_opus55_max",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_claude_opus_5_5_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 1,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_claude_opus55_max_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 2,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5.5 (Max)",
+      "source_parquet_row_index_zero_based": 1
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_gpt6_astra_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "gpt6_astra_max",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_gpt_6_astra_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 4,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_gpt6_astra_max_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 4,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6 Astra (Max)",
+      "source_parquet_row_index_zero_based": 3
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_claude_fable51_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "claude_fable51_max",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_claude_fable_5_1_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 7,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_claude_fable51_max_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 7,
+      "reasoning_effort": "max",
+      "source_label": "Claude Fable 5.1 (Max)",
+      "source_parquet_row_index_zero_based": 6
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "bb_gemini4_argon_high",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_gemini_4_argon_high_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 9,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_bb_gemini4_argon_high_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 10,
+      "reasoning_effort": "high",
+      "source_label": "Gemini 4 Argon (High)",
+      "source_parquet_row_index_zero_based": 9
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_muse_wonder_full_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 12,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_arena_hf_muse_wonder_full_max_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 12,
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)",
+      "source_parquet_row_index_zero_based": 11
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_gpt61_sol_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "gpt61_sol_max",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_gpt_6_1_sol_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 11,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_gpt61_sol_max_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 14,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6.1 Sol (Max)",
+      "source_parquet_row_index_zero_based": 13
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_claude_opus5_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "claude_opus5_max",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_claude_opus_5_max_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 15,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_claude_opus5_max_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 16,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5 (Max)",
+      "source_parquet_row_index_zero_based": 15
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_grok47_xhigh_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "configuration_id": "grok47_xhigh",
+      "external_mapping_id": "arena_agent_task_outcome_explicit_grok_4_7_xhigh_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 23,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261203_grok47_xhigh_arena_hf_agent_task_outcome_explicit_c1520cf6165c",
+      "rank": 24,
+      "reasoning_effort": "xhigh",
+      "source_label": "Grok 4.7 (xHigh)",
+      "source_parquet_row_index_zero_based": 23
+    }
+  ],
+  "entities": {
+    "conflict": 0,
+    "new": 19,
+    "unchanged": 0
+  },
+  "prior_capture_manifest": {
+    "path": "../2026-11-19-to-12-03/captures.json",
+    "sha256": "d706110f7ae8f6403277044a98beb766e2e921fdfd0816c80d8600ce1c68baad"
+  },
+  "prior_identity_parquet_sha256": "88e73a7881cecd2fce5b25384767dbcdc438c17f35475fe37fa6c03ef8307fb6",
+  "prior_identity_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/c1520cf6165cc53004f972f7907790bb8d0d832e/agent_task_outcome_explicit/latest-00000-of-00001.parquet",
+  "prior_identity_revision": "c1520cf6165cc53004f972f7907790bb8d0d832e",
+  "proposal_candidate_sha256": "7c7940053a99bdaf59d49b6af22f034c987d0f2eb218d0bd0a781798850a2ce9",
+  "proposal_candidates_reviewed_for_selection": 706,
+  "proposal_head": "629f90ae63474b52b299a42dddca10ab6befada2",
+  "proposal_pr": "https://github.com/katagun/allthebenches/pull/47",
+  "publication": "review_required",
+  "selection": "Highest-ranked December 4 Agent Arena Confirmed Success IPS scores for eight distinct releases, each with the same exact Arena label, explicitly reported effort and configuration in the reviewed December 3 Confirmed Success IPS snapshot.",
+  "shared_evidence": {
+    "captures": {
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset": "0df9502034686f4b68dd3307baa1c06d9bccec7a406eb50997b4af4665589c12",
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/64c90b10290ee75663109b4d4e5cecea5b1c0fed?recursive=true&expand=false": "5d5c34cc5d6a7e012bf887317e338d287c7f938e50c52d2d21a73a702bf823a5",
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/README.md": "57b6b80a70b18ed8da36e10d66b31405b726be84daf680ae779c704bfd22c0d5"
+    },
+    "manifest": "../2026-12-04-webdev-overall/captures.json",
+    "manifest_sha256": "195635b97847922d2e6bb5d7486597569bc74ba5f982d0ce42547c5e44a68d85"
+  },
+  "source_parquet_sha256": "cb8872ce8ab8b1f8a9ccd20b08137a067c5ac764d0154a515e0978f8002b016f",
+  "source_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent_task_outcome_explicit/latest-00000-of-00001.parquet",
+  "upstream_revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed"
+}

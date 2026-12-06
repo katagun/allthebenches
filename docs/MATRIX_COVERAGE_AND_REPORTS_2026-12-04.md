@@ -88,3 +88,7 @@ The ARC Prize group opens on the latest eligible Standard result, currently ARC-
 ## Terminal-Bench in All models
 
 Terminal-Bench 4.0 is the collapsed result. Expansion shows the 4.1 regrade, both 2.1 reports, Science 0.1, and the separately evaluated Hard and Science variants. The two 2.1 rows identify Z.ai and Meta as their sources. Hard and the Vals Science report appear once under Terminal-Bench and remain discoverable through their publisher searches. Each row uses its original version, scores, and evaluation series. [Terminal-Bench 4.1 release](https://www.tbench.ai/news/terminal-bench-4-1) · [Artificial Analysis Hard evaluation](https://artificialanalysis.ai/evaluations/terminalbench-hard) · [Vals Science evaluation](https://www.vals.ai/benchmarks/terminal-bench-science)
+
+## SWE-bench in All models
+
+The collapsed SWE-bench entry displays Scale Labs’ Pro V2 Public Full. Expansion shows Pro V2 Hard, the original Pro public split, Verified from the official leaderboard and from Vals, Full, Lite, and the modified public development split of Multimodal reported by Qwen. The Vals result remains discoverable by publisher search. Each result keeps its own model configuration, metric, evidence, and evaluation series. [Scale Labs Pro V2](https://labs.scale.com/leaderboard/swe_bench_pro_public_v2) · [Official SWE-bench leaderboards](https://www.swebench.com/) · [Score review](../data/expansion/source-snapshots/swe-bench/2026-12-05/)

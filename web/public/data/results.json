@@ -38358,6 +38358,17 @@
       "value": 0.13882827045441593
     },
     {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.13969742511286076
+    },
+    {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261203",
       "configuration_id": "arena_hf_muse_wonder_full_max",
       "observation_ids": [
@@ -46245,6 +46256,17 @@
       "value": 0.2578464975037854
     },
     {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "bb_gemini4_argon_high",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.25926355999748896
+    },
+    {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261016",
       "configuration_id": "bb_gemini4_argon_high",
       "observation_ids": [
@@ -50007,6 +50029,17 @@
       "value": 0.28145255131338265
     },
     {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "claude_fable51_max",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_claude_fable51_max_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.27866760916226596
+    },
+    {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261016",
       "configuration_id": "claude_fable51_max",
       "observation_ids": [
@@ -53351,6 +53384,17 @@
       "value": 0.43639187014437075
     },
     {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "claude_opus55_max",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_claude_opus55_max_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.4273148287110071
+    },
+    {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261016",
       "configuration_id": "claude_opus55_max",
       "observation_ids": [
@@ -54482,6 +54526,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.12034790397426043
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "claude_opus5_max",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_claude_opus5_max_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.12268838865949638
     },
     {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261016",
@@ -70178,6 +70233,17 @@
       "value": 0.24833395810175063
     },
     {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "gpt61_sol_max",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_gpt61_sol_max_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.25049635850505614
+    },
+    {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261016",
       "configuration_id": "gpt61_sol_max",
       "observation_ids": [
@@ -74004,6 +74070,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.30977539420611033
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "gpt6_astra_max",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_gpt6_astra_max_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.3041377732951931
     },
     {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261016",
@@ -79724,6 +79801,17 @@
       "state": "selected",
       "unit": "IPS score",
       "value": 0.009316979509429113
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "grok47_xhigh",
+      "observation_ids": [
+        "o_arena_hf_agent_praise_complaint_overall_20261204_grok47_xhigh_arena_hf_agent_praise_complaint_64c90b10290e"
+      ],
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "state": "selected",
+      "unit": "IPS score",
+      "value": 0.015246491410869978
     },
     {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261016",
@@ -430388,6 +430476,318 @@
       },
       "unit": "%",
       "value": 17.94871795
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "claude_opus55_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_claude_opus55_max_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'Claude Opus 5.5 (Max)', category='overall', published 2026-12-04; score=0.4273148287110071",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 2,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 1814.0,
+        "source_count": 2157.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.34904231571755046,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.5055873417044637,
+        "source_value": 0.4273148287110071,
+        "upstream_model_id": "Claude Opus 5.5 (Max)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.34904231571755046,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.5055873417044637
+      },
+      "unit": "IPS score",
+      "value": 0.4273148287110071
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "gpt6_astra_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_gpt6_astra_max_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'GPT-6 Astra (Max)', category='overall', published 2026-12-04; score=0.3041377732951931",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "openai",
+        "rank": 6,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 2587.0,
+        "source_count": 2820.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.226644617213491,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.3816309293768952,
+        "source_value": 0.3041377732951931,
+        "upstream_model_id": "GPT-6 Astra (Max)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.226644617213491,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.3816309293768952
+      },
+      "unit": "IPS score",
+      "value": 0.3041377732951931
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "claude_fable51_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_claude_fable51_max_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'Claude Fable 5.1 (Max)', category='overall', published 2026-12-04; score=0.27866760916226596",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 9,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 2609.0,
+        "source_count": 3489.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.1994160787621128,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.35791913956241916,
+        "source_value": 0.27866760916226596,
+        "upstream_model_id": "Claude Fable 5.1 (Max)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.1994160787621128,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.35791913956241916
+      },
+      "unit": "IPS score",
+      "value": 0.27866760916226596
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "bb_gemini4_argon_high",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'Gemini 4 Argon (High)', category='overall', published 2026-12-04; score=0.25926355999748896",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "google",
+        "rank": 10,
+        "reasoning_effort": "high",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 10331.0,
+        "source_count": 13632.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.2245286105155166,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.2939985094794613,
+        "source_value": 0.25926355999748896,
+        "upstream_model_id": "Gemini 4 Argon (High)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.2245286105155166,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.2939985094794613
+      },
+      "unit": "IPS score",
+      "value": 0.25926355999748896
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "gpt61_sol_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_gpt61_sol_max_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'GPT-6.1 Sol (Max)', category='overall', published 2026-12-04; score=0.25049635850505614",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "openai",
+        "rank": 11,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 5596.0,
+        "source_count": 6333.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.20821628821333707,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.29277642879677523,
+        "source_value": 0.25049635850505614,
+        "upstream_model_id": "GPT-6.1 Sol (Max)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.20821628821333707,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.29277642879677523
+      },
+      "unit": "IPS score",
+      "value": 0.25049635850505614
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'Muse Wonder Full (Max)', category='overall', published 2026-12-04; score=0.13969742511286076",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "meta",
+        "rank": 17,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 6681.0,
+        "source_count": 8305.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.10853218353279387,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.17086266669292766,
+        "source_value": 0.13969742511286076,
+        "upstream_model_id": "Muse Wonder Full (Max)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.10853218353279387,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.17086266669292766
+      },
+      "unit": "IPS score",
+      "value": 0.13969742511286076
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "claude_opus5_max",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_claude_opus5_max_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'Claude Opus 5 (Max)', category='overall', published 2026-12-04; score=0.12268838865949638",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "anthropic",
+        "rank": 19,
+        "reasoning_effort": "max",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 5422.0,
+        "source_count": 8578.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": 0.07505706105957731,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.17031971625941544,
+        "source_value": 0.12268838865949638,
+        "upstream_model_id": "Claude Opus 5 (Max)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": 0.07505706105957731,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.17031971625941544
+      },
+      "unit": "IPS score",
+      "value": 0.12268838865949638
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261204",
+      "configuration_id": "grok47_xhigh",
+      "evaluated_at": null,
+      "evaluator": "Arena",
+      "id": "o_arena_hf_agent_praise_complaint_overall_20261204_grok47_xhigh_arena_hf_agent_praise_complaint_64c90b10290e",
+      "locator": "agent_praise_complaint latest row 'Grok 4.7 (xHigh)', category='overall', published 2026-12-04; score=0.015246491410869978",
+      "reported_at": "2026-12-04T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261204_hf_agent_praise_complaint_64c90b10290e",
+      "setup": {
+        "category": "overall",
+        "license": "Proprietary",
+        "organization": "xai",
+        "rank": 30,
+        "reasoning_effort": "xhigh",
+        "score_interpretation": "signed IPS estimate retained on the source scale",
+        "session_count": 3649.0,
+        "source_count": 4954.0,
+        "source_count_name": "observation_count",
+        "source_lower_bound": -0.033416785911058955,
+        "source_metric_field": "score",
+        "source_upper_bound": 0.06390976873279891,
+        "source_value": 0.015246491410869978,
+        "upstream_model_id": "Grok 4.7 (xHigh)"
+      },
+      "source_id": "arena_hf_agent_praise_complaint_64c90b10290e",
+      "supersedes": [],
+      "uncertainty": {
+        "confidence_level": 95,
+        "kind": "published confidence interval",
+        "lower_bound": -0.033416785911058955,
+        "note": "The Arena dataset card defines these as 95% confidence bounds.",
+        "upper_bound": 0.06390976873279891
+      },
+      "unit": "IPS score",
+      "value": 0.015246491410869978
     },
     {
       "benchmark_id": "swe_bench_pro_v1_private",

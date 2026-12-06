@@ -1,0 +1,796 @@
+{
+  "candidate_observations": 6,
+  "candidate_sha256": "160c24adbaa25454851d290b447fd014bc505267c7c917a7047028e1f3a882dd",
+  "captures": {
+    "combined-dec2": {
+      "content_sha256": "985c307e58663bf37b03a9813f73bcc214fe61ac69eb331540e7833c2d6e4464",
+      "row_count": 14,
+      "url": "https://web.archive.org/web/20261202062533id_/https://labs.scale.com/leaderboard/swe_bench_pro"
+    },
+    "commercial-oct15": {
+      "content_sha256": "5e8d70dfd3d41547b6a73232da389bb1ba32d615d286dfd8312ba0e669ef33ed",
+      "row_count": 5,
+      "url": "https://web.archive.org/web/20251015114934id_/https://scale.com/leaderboard/swe_bench_pro_commercial"
+    },
+    "current-20261206": {
+      "content_sha256": "8fb87c81b0b3a7d6b29b31b47f86d200bcc25400f9328f2a9a22ce8832f805ab",
+      "row_count": 14,
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro?tab=private"
+    },
+    "private-20260419055205": {
+      "content_sha256": "28fa3ef9afe363e9b135af14d7c81b6a01f650654c585dd205ef175cef2a8406",
+      "row_count": 13,
+      "url": "https://web.archive.org/web/20260419055205id_/https://labs.scale.com/leaderboard/swe_bench_pro_private"
+    },
+    "private-20260814163558": {
+      "content_sha256": "9f95b3f37bbcb9e0e0df704a7f74c964fb7694654511b82fd334f6c592518e6c",
+      "row_count": 14,
+      "url": "https://web.archive.org/web/20260814163558id_/https://labs.scale.com/leaderboard/swe_bench_pro_private"
+    },
+    "private-april11": {
+      "content_sha256": "efddb0f8615963adaa1f91de9fd0242674f1a80a8d11eed30954c4a012016caa",
+      "row_count": 13,
+      "url": "https://web.archive.org/web/20260411152112id_/https://labs.scale.com/leaderboard/swe_bench_pro_private"
+    },
+    "private-jan29": {
+      "content_sha256": "efc79e1441fff3c8650639d7462c5b88f2100395244580a0be6c59c468698648",
+      "row_count": 8,
+      "url": "https://web.archive.org/web/20260129040419id_/https://scale.com/leaderboard/swe_bench_pro_private"
+    },
+    "private-march18": {
+      "content_sha256": "0bb3d4661f60085ed82ae2591fc9fd59469643593c95a8375fd2cb6ebe6d4af4",
+      "row_count": 8,
+      "url": "https://web.archive.org/web/20260318052124id_/https://labs.scale.com/leaderboard/swe_bench_pro_private"
+    }
+  },
+  "conflicts": [],
+  "dataset_sha256": "e26b24b181d85817b22579113c69e14fd3b3824642fc579b5b49483f7639f68f",
+  "entities": {
+    "conflict": 0,
+    "new": 14,
+    "unchanged": 0
+  },
+  "matches": [
+    {
+      "archived_publisher_rows": {
+        "commercial-oct15": {
+          "company": "anthropic",
+          "confidenceInterval_upper": 4.51,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:20.000Z",
+          "isNew": false,
+          "maxScore": 22.927799999999998,
+          "model": "claude-opus-4-1-20250805",
+          "new": false,
+          "rank": 1,
+          "score": 17.75,
+          "version": ""
+        },
+        "private-jan29": {
+          "company": "anthropic",
+          "confidenceInterval_upper": 4.51,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:20.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "claude-opus-4-1-20250805",
+          "new": false,
+          "rank": 1,
+          "score": 17.75,
+          "version": ""
+        },
+        "private-march18": {
+          "company": "anthropic",
+          "confidenceInterval_upper": 4.51,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:20.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "claude-opus-4-1-20250805",
+          "new": false,
+          "rank": 1,
+          "score": 17.75,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "anthropic",
+        "confidenceInterval_upper": 4.51,
+        "contaminationMessage": "",
+        "createdAt": "2025-09-19T22:04:25.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "Claude Opus 4.1",
+        "new": false,
+        "rank": 10,
+        "score": 17.75,
+        "version": ""
+      },
+      "exact_provider_identifier": "claude-opus-4-1-20250805",
+      "model_id": "claude_opus41",
+      "observation_id": "swe_bench_pro_v1_private_claude_opus41",
+      "provider_reference": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "archived_publisher_rows": {
+        "commercial-oct15": {
+          "company": "openai",
+          "confidenceInterval_upper": 4.2,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "isNew": false,
+          "maxScore": 22.927799999999998,
+          "model": "gpt-5-2025-08-07",
+          "new": false,
+          "rank": 1,
+          "score": 14.86,
+          "version": ""
+        },
+        "private-jan29": {
+          "company": "openai",
+          "confidenceInterval_upper": 4.2,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "gpt-5-2025-08-07",
+          "new": false,
+          "rank": 1,
+          "score": 14.86,
+          "version": ""
+        },
+        "private-march18": {
+          "company": "openai",
+          "confidenceInterval_upper": 4.2,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "gpt-5-2025-08-07",
+          "new": false,
+          "rank": 1,
+          "score": 14.86,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "openai",
+        "confidenceInterval_upper": 4.2,
+        "contaminationMessage": "",
+        "createdAt": "2025-09-19T22:04:25.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "OpenAI GPT-5",
+        "new": false,
+        "rank": 11,
+        "score": 14.86,
+        "version": ""
+      },
+      "exact_provider_identifier": "gpt-5-2025-08-07",
+      "model_id": "gpt5_20250807",
+      "observation_id": "swe_bench_pro_v1_private_gpt5_20250807",
+      "provider_reference": "https://developers.openai.com/api/docs/models/gpt-5#snapshots"
+    },
+    {
+      "archived_publisher_rows": {
+        "commercial-oct15": {
+          "company": "google",
+          "confidenceInterval_upper": 3.56,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "isNew": false,
+          "maxScore": 22.927799999999998,
+          "model": "gemini-2.5-Pro-Preview-06-05",
+          "new": false,
+          "rank": 1,
+          "score": 10.14,
+          "version": ""
+        },
+        "private-jan29": {
+          "company": "google",
+          "confidenceInterval_upper": 3.56,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "gemini-2.5-Pro-Preview-06-05",
+          "new": false,
+          "rank": 3,
+          "score": 10.14,
+          "version": ""
+        },
+        "private-march18": {
+          "company": "google",
+          "confidenceInterval_upper": 3.56,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "gemini-2.5-Pro-Preview-06-05",
+          "new": false,
+          "rank": 3,
+          "score": 10.14,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "google",
+        "confidenceInterval_upper": 3.56,
+        "contaminationMessage": "",
+        "createdAt": "2025-09-19T22:04:25.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "Gemini 2.5 Pro Preview",
+        "new": false,
+        "rank": 12,
+        "score": 10.14,
+        "version": ""
+      },
+      "exact_provider_identifier": "gemini-2.5-pro-preview-06-05",
+      "model_id": "gemini25_pro_preview_0605",
+      "observation_id": "swe_bench_pro_v1_private_gemini25_pro_preview_0605",
+      "provider_reference": "https://aistudio.google.com/docs/changelog#06-05-2025"
+    },
+    {
+      "archived_publisher_rows": {
+        "commercial-oct15": {
+          "company": "anthropic",
+          "confidenceInterval_upper": 3.39,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "isNew": false,
+          "maxScore": 22.927799999999998,
+          "model": "claude-4-Sonnet-20250514",
+          "new": false,
+          "rank": 2,
+          "score": 9.06,
+          "version": ""
+        },
+        "private-jan29": {
+          "company": "anthropic",
+          "confidenceInterval_upper": 3.39,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "claude-4-Sonnet-20250514",
+          "new": false,
+          "rank": 5,
+          "score": 9.06,
+          "version": ""
+        },
+        "private-march18": {
+          "company": "anthropic",
+          "confidenceInterval_upper": 3.39,
+          "contaminationMessage": "",
+          "createdAt": "2025-09-19T22:04:25.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 29.7665095243,
+          "model": "claude-4-Sonnet-20250514",
+          "new": false,
+          "rank": 5,
+          "score": 9.06,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "anthropic",
+        "confidenceInterval_upper": 3.39,
+        "contaminationMessage": "",
+        "createdAt": "2025-09-19T22:04:25.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "Claude Sonnet 4",
+        "new": false,
+        "rank": 13,
+        "score": 9.06,
+        "version": ""
+      },
+      "exact_provider_identifier": "claude-sonnet-4-20250514",
+      "model_id": "claude_sonnet4",
+      "observation_id": "swe_bench_pro_v1_private_claude_sonnet4",
+      "provider_reference": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "archived_publisher_rows": {
+        "combined-dec2": {
+          "company": "openai",
+          "confidenceInterval_upper": 5.09,
+          "contaminationMessage": "",
+          "createdAt": "2026-01-12T22:45:44.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 58.71,
+          "model": "GPT 5.2 Codex",
+          "new": false,
+          "rank": 6,
+          "score": 27.74,
+          "version": ""
+        },
+        "private-20260419055205": {
+          "company": "openai",
+          "confidenceInterval_upper": 5.09,
+          "contaminationMessage": "",
+          "createdAt": "2026-01-12T22:45:44.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 54.765100000000004,
+          "model": "GPT 5.2 Codex",
+          "new": false,
+          "rank": 4,
+          "score": 27.74,
+          "version": ""
+        },
+        "private-20260814163558": {
+          "company": "openai",
+          "confidenceInterval_upper": 5.09,
+          "contaminationMessage": "",
+          "createdAt": "2026-01-12T22:45:44.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 58.71,
+          "model": "GPT 5.2 Codex",
+          "new": false,
+          "rank": 5,
+          "score": 27.74,
+          "version": ""
+        },
+        "private-april11": {
+          "company": "openai",
+          "confidenceInterval_upper": 5.09,
+          "contaminationMessage": "",
+          "createdAt": "2026-01-12T22:45:44.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 54.765100000000004,
+          "model": "GPT 5.2 Codex",
+          "new": false,
+          "rank": 4,
+          "score": 27.74,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "openai",
+        "confidenceInterval_upper": 5.09,
+        "contaminationMessage": "",
+        "createdAt": "2026-01-12T22:45:44.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "GPT 5.2 Codex",
+        "new": false,
+        "rank": 6,
+        "score": 27.74,
+        "version": ""
+      },
+      "exact_provider_identifier": "gpt-5.2-codex",
+      "model_id": "gpt52_codex",
+      "observation_id": "swe_bench_pro_v1_private_gpt52_codex",
+      "provider_reference": "https://developers.openai.com/api/docs/models/gpt-5.2-codex#snapshots"
+    },
+    {
+      "archived_publisher_rows": {
+        "combined-dec2": {
+          "company": "meta",
+          "confidenceInterval_upper": 5.5,
+          "contaminationMessage": "",
+          "createdAt": "2026-07-09T18:05:36.000Z",
+          "deprecated": false,
+          "isNew": true,
+          "maxScore": 58.71,
+          "model": "Muse Spark 1.1*",
+          "new": true,
+          "rank": 1,
+          "score": 51.5,
+          "version": ""
+        },
+        "private-20260814163558": {
+          "company": "meta",
+          "confidenceInterval_upper": 5.5,
+          "contaminationMessage": "",
+          "createdAt": "2026-07-09T18:05:36.000Z",
+          "deprecated": false,
+          "isNew": true,
+          "maxScore": 58.71,
+          "model": "Muse Spark 1.1*",
+          "new": true,
+          "rank": 1,
+          "score": 51.5,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "meta",
+        "confidenceInterval_upper": 5.5,
+        "contaminationMessage": "",
+        "createdAt": "2026-07-09T18:05:36.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 58.71,
+        "model": "Muse Spark 1.1*",
+        "new": true,
+        "rank": 1,
+        "score": 51.5,
+        "version": ""
+      },
+      "exact_provider_identifier": "muse-spark-1.1",
+      "model_id": "muse_spark11",
+      "observation_id": "swe_bench_pro_v1_private_muse_spark11",
+      "provider_reference": "https://dev.meta.ai/docs/muse-spark#versions"
+    }
+  ],
+  "original_dataset_sha256": "ecab85cc5295186b88d6d063e2cf5fb0af45b58ee589e59f372d1bab2a6a5877",
+  "provider_sources": [
+    {
+      "attribution": "Anthropic",
+      "content_sha256": "1617cef5f5ab4dfd17c5fbacdbbec506dfe77f2798c87f5277941c4a8419ba39",
+      "id": "claude_opus41_provider_reference",
+      "locator": "claude-opus-4-1-20250805 model identifier",
+      "method": "Official provider model reference",
+      "publisher": "Anthropic",
+      "title": "Anthropic · Claude Opus 4.1 model reference",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "attribution": "OpenAI",
+      "content_sha256": "cea2ae28c4e96eca9f3d66afc0f7fc3a022a1824ae17cf03e15e0c730e115636",
+      "id": "gpt5_20250807_provider_reference",
+      "locator": "gpt-5-2025-08-07 model identifier",
+      "method": "Official provider model reference",
+      "publisher": "OpenAI",
+      "title": "OpenAI · GPT-5 (2025-08-07) model reference",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5#snapshots"
+    },
+    {
+      "attribution": "Google DeepMind",
+      "content_sha256": "9fa65aa19385aba2411755177b148f64d6273732283677c16c8a2e2707dd173c",
+      "id": "gemini25_pro_preview_0605_provider_reference",
+      "locator": "gemini-2.5-pro-preview-06-05 model identifier",
+      "method": "Official provider model reference",
+      "publisher": "Google DeepMind",
+      "title": "Google DeepMind · Gemini 2.5 Pro Preview (06-05) model reference",
+      "url": "https://aistudio.google.com/docs/changelog#06-05-2025"
+    },
+    {
+      "attribution": "Anthropic",
+      "content_sha256": "1617cef5f5ab4dfd17c5fbacdbbec506dfe77f2798c87f5277941c4a8419ba39",
+      "id": "claude_sonnet4_provider_reference",
+      "locator": "claude-sonnet-4-20250514 model identifier",
+      "method": "Official provider model reference",
+      "publisher": "Anthropic",
+      "title": "Anthropic · Claude Sonnet 4 model reference",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "attribution": "OpenAI",
+      "content_sha256": "1e6cb6dd5bb1e9a52c660646602427dc714e3b4f880fa765b51187b1b1c14359",
+      "id": "gpt52_codex_provider_reference",
+      "locator": "gpt-5.2-codex model identifier",
+      "method": "Official provider model reference",
+      "publisher": "OpenAI",
+      "title": "OpenAI · GPT-5.2-Codex model reference",
+      "url": "https://developers.openai.com/api/docs/models/gpt-5.2-codex#snapshots"
+    },
+    {
+      "attribution": "Meta",
+      "content_sha256": "ecde30a61523c03460f62874e56bb81c78c2f73b7f2e659d628672ea8f267261",
+      "id": "muse_spark11_provider_reference",
+      "locator": "muse-spark-1.1 model identifier",
+      "method": "Official provider model reference",
+      "publisher": "Meta",
+      "title": "Meta · Muse Spark 1.1 model reference",
+      "url": "https://dev.meta.ai/docs/muse-spark#versions"
+    }
+  ],
+  "publication": "review_required",
+  "unpublished": [
+    {
+      "archived_publisher_rows": {
+        "private-20260814163558": {
+          "company": "meta",
+          "confidenceInterval_upper": 6.05,
+          "contaminationMessage": "",
+          "createdAt": "2026-04-08T17:07:47.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 58.71,
+          "model": "Muse Spark*",
+          "new": false,
+          "rank": 3,
+          "score": 44.7,
+          "version": ""
+        },
+        "private-april11": {
+          "company": "meta",
+          "confidenceInterval_upper": 6.05,
+          "contaminationMessage": "",
+          "createdAt": "2026-04-08T17:07:47.000Z",
+          "deprecated": false,
+          "isNew": true,
+          "maxScore": 54.765100000000004,
+          "model": "Muse Spark*",
+          "new": true,
+          "rank": 1,
+          "score": 44.7,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "meta",
+        "confidenceInterval_upper": 6.05,
+        "contaminationMessage": "",
+        "createdAt": "2026-04-08T17:07:47.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "Muse Spark*",
+        "new": false,
+        "rank": 3,
+        "score": 44.7,
+        "version": ""
+      },
+      "provider_references": [
+        "https://ai.meta.com/blog/introducing-model-meta-superintelligence"
+      ],
+      "reason": "Original launch branding does not identify the exact checkpoint or serving ID used for this private run."
+    },
+    {
+      "archived_publisher_rows": {
+        "private-20260419055205": {
+          "company": "openai",
+          "confidenceInterval_upper": 6.03,
+          "contaminationMessage": "",
+          "createdAt": "2026-04-08T17:07:48.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 54.765100000000004,
+          "model": "gpt-5.4(xHigh)*",
+          "new": false,
+          "rank": 1,
+          "score": 43.4,
+          "version": ""
+        },
+        "private-april11": {
+          "company": "openai",
+          "confidenceInterval_upper": 6.03,
+          "contaminationMessage": "",
+          "createdAt": "2026-04-08T17:07:48.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 54.765100000000004,
+          "model": "gpt-5.4-pro (xHigh)*",
+          "new": false,
+          "rank": 1,
+          "score": 43.4,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "openai",
+        "confidenceInterval_upper": 6.03,
+        "contaminationMessage": "",
+        "createdAt": "2026-04-08T17:07:48.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "gpt-5.4(xHigh)*",
+        "new": false,
+        "rank": 4,
+        "score": 43.4,
+        "version": ""
+      },
+      "provider_references": [
+        "https://developers.openai.com/api/docs/models/gpt-5.4",
+        "https://developers.openai.com/api/docs/models/gpt-5.4-pro"
+      ],
+      "reason": "April 11 says GPT-5.4 Pro. April 19 and later say base GPT-5.4. No publisher correction establishes the checkpoint."
+    },
+    {
+      "archived_publisher_rows": {
+        "private-20260814163558": {
+          "company": "google",
+          "confidenceInterval_upper": 5.69,
+          "contaminationMessage": "",
+          "createdAt": "2026-04-08T17:07:49.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 58.71,
+          "model": "gemini-3.1-pro (thinking)*",
+          "new": false,
+          "rank": 5,
+          "score": 32.2,
+          "version": ""
+        },
+        "private-april11": {
+          "company": "google",
+          "confidenceInterval_upper": 5.69,
+          "contaminationMessage": "",
+          "createdAt": "2026-04-08T17:07:49.000Z",
+          "deprecated": false,
+          "isNew": false,
+          "maxScore": 54.765100000000004,
+          "model": "gemini-3.1-pro (thinking)*",
+          "new": false,
+          "rank": 3,
+          "score": 32.2,
+          "version": ""
+        }
+      },
+      "current_publisher_row": {
+        "company": "google",
+        "confidenceInterval_upper": 5.69,
+        "contaminationMessage": "",
+        "createdAt": "2026-04-08T17:07:49.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 58.71,
+        "model": "gemini-3.1-pro (thinking)*",
+        "new": false,
+        "rank": 5,
+        "score": 32.2,
+        "version": ""
+      },
+      "provider_references": [
+        "https://aistudio.google.com/docs/changelog#02-19-2026"
+      ],
+      "reason": "The publisher row does not distinguish the standard Preview endpoint from the custom-tools endpoint."
+    }
+  ],
+  "verified_model_records": [
+    {
+      "access_state": "unavailable",
+      "family_id": "claude",
+      "id": "claude_opus41",
+      "lab_ids": [
+        "anthropic"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Claude Opus 4.1",
+      "release_date": "2025-08-05",
+      "release_date_precision": "day",
+      "source_ids": [
+        "claude_opus41_provider_reference"
+      ],
+      "upstream_ids": {
+        "anthropic": "claude-opus-4-1-20250805"
+      },
+      "version": "claude-opus-4-1-20250805",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "family_id": "gpt",
+      "id": "gpt5_20250807",
+      "lab_ids": [
+        "openai"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "GPT-5 (2025-08-07)",
+      "release_date": "2025-08-07",
+      "release_date_precision": "day",
+      "source_ids": [
+        "gpt5_20250807_provider_reference"
+      ],
+      "upstream_ids": {
+        "openai": "gpt-5-2025-08-07"
+      },
+      "version": "gpt-5-2025-08-07",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "unavailable",
+      "family_id": "gemini",
+      "id": "gemini25_pro_preview_0605",
+      "lab_ids": [
+        "google_deepmind"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "name": "Gemini 2.5 Pro Preview (06-05)",
+      "release_date": "2025-06-05",
+      "release_date_precision": "day",
+      "source_ids": [
+        "gemini25_pro_preview_0605_provider_reference"
+      ],
+      "upstream_ids": {
+        "google": "gemini-2.5-pro-preview-06-05"
+      },
+      "version": "gemini-2.5-pro-preview-06-05",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "unavailable",
+      "family_id": "claude",
+      "id": "claude_sonnet4",
+      "lab_ids": [
+        "anthropic"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "Claude Sonnet 4",
+      "release_date": "2025-05-22",
+      "release_date_precision": "day",
+      "source_ids": [
+        "claude_sonnet4_provider_reference"
+      ],
+      "upstream_ids": {
+        "anthropic": "claude-sonnet-4-20250514"
+      },
+      "version": "claude-sonnet-4-20250514",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "unavailable",
+      "family_id": "gpt",
+      "id": "gpt52_codex",
+      "lab_ids": [
+        "openai"
+      ],
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "name": "GPT-5.2-Codex",
+      "release_date": "2025-12-18",
+      "release_date_precision": "day",
+      "source_ids": [
+        "gpt52_codex_provider_reference"
+      ],
+      "upstream_ids": {
+        "openai": "gpt-5.2-codex"
+      },
+      "version": "gpt-5.2-codex",
+      "weights_state": "closed"
+    },
+    {
+      "access_state": "available",
+      "family_id": "muse",
+      "id": "muse_spark11",
+      "lab_ids": [
+        "meta"
+      ],
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "name": "Muse Spark 1.1",
+      "release_date": "2026-07-09",
+      "release_date_precision": "day",
+      "source_ids": [
+        "muse_spark11_provider_reference"
+      ],
+      "upstream_ids": {
+        "meta": "muse-spark-1.1"
+      },
+      "version": "muse-spark-1.1",
+      "weights_state": "closed"
+    }
+  ]
+}

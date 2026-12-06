@@ -680,7 +680,9 @@
   <url><loc>https://allthebenches.com/benchmarks/sudo_l7_surge/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_full_official/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_lite_official/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_multilingual_official/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_multimodal_qwen_dev/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v1_private/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v1_public/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v2_full/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v2_hard/</loc></url>
@@ -739,6 +741,8 @@
   <url><loc>https://allthebenches.com/models/claude3_sonnet/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_fable51/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_fable52/</loc></url>
+  <url><loc>https://allthebenches.com/models/claude_opus45/</loc></url>
+  <url><loc>https://allthebenches.com/models/claude_opus46/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_opus5/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_opus55/</loc></url>
   <url><loc>https://allthebenches.com/models/deepseek_r1/</loc></url>
@@ -763,6 +767,7 @@
   <url><loc>https://allthebenches.com/models/glm54/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt4/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt4o/</loc></url>
+  <url><loc>https://allthebenches.com/models/gpt52/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt56_sol/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt61_sol/</loc></url>
   <url><loc>https://allthebenches.com/models/gpt6_astra/</loc></url>

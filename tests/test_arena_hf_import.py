@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from pipeline import arena_import
-from pipeline.automation import run
+from pipeline.automation import digest, run, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -204,3 +204,53 @@ def test_replay_47_archive_against_the_published_catalog(tmp_path):
     snapshot = [(output / name).read_bytes() for name in ("candidate.json", "report.json")]
     run("arena", output, catalog, offline=True)
     assert [(output / name).read_bytes() for name in ("candidate.json", "report.json")] == snapshot
+
+
+def test_arena_review_scope_replays_without_expanding_the_batch(tmp_path, monkeypatch):
+    pytest.importorskip("pyarrow.parquet")
+    archive = ROOT / "data/expansion/source-snapshots/arena/2026-11-19-to-12-03"
+    output = tmp_path / "arena"
+    shutil.copytree(archive / "raw", output / "raw")
+    shutil.copyfile(archive / "captures.json", output / "captures.json")
+    catalog = ROOT / "data/curated/dataset.json"
+    full_report = run("arena", output, catalog, offline=True)
+    full = json.loads((output / "candidate.json").read_bytes())
+    selected = full["observations"][0]
+    published = next(row["existing_observation_id"] for row in full_report["coverage"]["decisions"]
+                     if row["status"] == "duplicate_identical")
+    scope_path = output / "scope.json"
+    scope = {"revision": full_report["coverage"]["revision"], "observation_ids": [selected["id"], published]}
+    write_json(scope_path, scope)
+
+    def reject_download(*args):
+        pytest.fail("Scoped collection must use the archived Arena revision")
+
+    monkeypatch.setattr("pipeline.automation.Archive._download", reject_download)
+    report = run("arena", output, catalog)
+    candidate_path = output / "candidate.json"
+    scoped = json.loads(candidate_path.read_bytes())
+    assert scoped["observations"] == [selected]
+    assert {row["id"] for row in scoped["configurations"]} <= {selected["configuration_id"]}
+    assert {row["id"] for row in scoped["benchmarks"]} <= {selected["benchmark_id"]}
+    assert {row["id"] for row in scoped["series"]} <= {selected["series_id"]}
+    assert {row["id"] for row in scoped["sources"]} <= {selected["source_id"]}
+    assert {row["external_id"] for row in scoped["external_mappings"]} <= {selected["setup"]["upstream_model_id"]}
+    assert report["conflicts"] == []
+    assert report["coverage"] == full_report["coverage"]
+    assert report["review_scope"] == {
+        "revision": scope["revision"], "scope_sha256": digest(scope_path.read_bytes()),
+        "observation_ids_in_scope": 2, "already_published_in_scope": 1,
+        "candidates_outside_scope": len(full["observations"]) - 1,
+    }
+
+    snapshot = candidate_path.read_bytes()
+    assert run("arena", output, catalog, offline=True) == report
+    assert candidate_path.read_bytes() == snapshot
+
+    write_json(scope_path, scope | {"revision": "f" * 40})
+    with pytest.raises(ValueError, match="does not match the archived revision"):
+        run("arena", output, catalog)
+    write_json(scope_path, scope | {"observation_ids": [selected["id"], "missing"]})
+    with pytest.raises(ValueError, match="unreproduced observation IDs: missing"):
+        run("arena", output, catalog)
+    assert candidate_path.read_bytes() == snapshot

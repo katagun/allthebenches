@@ -765,6 +765,11 @@ test('All models groups Agent Arena signals under its overall IPS score', async 
   const labels = slices.locator('.benchmark-variant-label');
   await expect(labels.filter({ hasText: /^percent · 2026-10-16$/ })).toHaveCount(1);
   await expect(labels.filter({ hasText: /^IPS score · 2026-10-16$/ })).toHaveCount(1);
+  for (const date of ['2026-12-03', '2026-12-04']) {
+    const id = `arena_hf_agent_task_outcome_explicit_overall_${date.replaceAll('-', '')}`;
+    const result = slices.filter({ has: page.locator(`a[href*="/benchmarks/${id}?"]`) });
+    await expect(result.locator('.benchmark-variant-label')).toHaveText(`IPS score · ${date}`);
+  }
 
   const shared = encodeViewState({ ...DEFAULT_VIEW, presetId: 'all_models_oct2026',
     visibleColumnIds: ['arena_agent_net_improvement_20261016', 'arena_hf_agent_overall_20261016'] });

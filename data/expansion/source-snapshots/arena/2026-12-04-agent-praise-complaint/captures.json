@@ -1,0 +1,9 @@
+{
+  "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent_praise_complaint/latest-00000-of-00001.parquet": {
+    "bytes": 9810,
+    "content_type": "application/octet-stream",
+    "retrieved_at": "2026-12-05T07:24:43.481654+00:00",
+    "sha256": "0c5a3ca50150ebc4e0285c179fc2b855fdeffabd5aa556a2676d38bbde286b29",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent_praise_complaint/latest-00000-of-00001.parquet"
+  }
+}

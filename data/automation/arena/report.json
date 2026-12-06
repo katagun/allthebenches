@@ -1,7 +1,7 @@
 {
-  "adapter_sha256": "13a92934c66f7181c76e91e5a5f12bd974c6a8565707d10f1071d74752e768c7",
-  "candidate_observations": 698,
-  "candidate_sha256": "eeb55e96c0265a2d60ff93b86443595499dfefbb2e8b57db32807415e3bc5daa",
+  "adapter_sha256": "4d9fa7156a343ec01ab9cd1bba00efe7356718561a08dff88f0fd44c8535d8a4",
+  "candidate_observations": 690,
+  "candidate_sha256": "d3c0cb8eda435e56b101a44f017e1204927e66888a3cd0a0d456eb7fed0e149f",
   "conflicts": [],
   "contract": {
     "adapter": "arena",
@@ -10,15 +10,15 @@
   },
   "coverage": {
     "counts": {
-      "benchmarks": 3,
-      "candidate_import": 698,
-      "candidate_observations": 698,
-      "duplicate_identical": 2449,
+      "benchmarks": 4,
+      "candidate_import": 1133,
+      "candidate_observations": 1133,
+      "duplicate_identical": 2457,
       "no_score": 936,
-      "series": 4,
-      "source_specific_configurations": 14,
-      "unresolved_alias": 28527,
-      "unresolved_alias_labels": 2226,
+      "series": 5,
+      "source_specific_configurations": 18,
+      "unresolved_alias": 28084,
+      "unresolved_alias_labels": 2195,
       "unresolved_configuration_labels": 0
     },
     "decisions": [
@@ -5853,6 +5853,198 @@
         "source_value": null,
         "source_variance": null,
         "status": "no_score"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_claude_opus55_max_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": 0.18384603280610556,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "Claude Opus 5.5 (Max)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 2,
+        "same_value": true,
+        "session_count": 8092.0,
+        "setup_match": true,
+        "source_count": 48009.0,
+        "source_lower_bound": 0.16725701571135163,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": 0.2004350499008595,
+        "source_value": 0.18384603280610556,
+        "source_variance": null,
+        "status": "duplicate_identical"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_claude_fable51_max_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": 0.13626016241961308,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "Claude Fable 5.1 (Max)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 7,
+        "same_value": true,
+        "session_count": 10184.0,
+        "setup_match": true,
+        "source_count": 79842.0,
+        "source_lower_bound": 0.11745031879162598,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": 0.15507000604760018,
+        "source_value": 0.13626016241961308,
+        "source_variance": null,
+        "status": "duplicate_identical"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_gpt6_astra_max_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": 0.1310955961651673,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "GPT-6 Astra (Max)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 9,
+        "same_value": true,
+        "session_count": 10073.0,
+        "setup_match": true,
+        "source_count": 54916.0,
+        "source_lower_bound": 0.1116957052041517,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": 0.1504954871261829,
+        "source_value": 0.1310955961651673,
+        "source_variance": null,
+        "status": "duplicate_identical"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": 0.11366773110978023,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "Gemini 4 Argon (High)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 13,
+        "same_value": true,
+        "session_count": 33472.0,
+        "setup_match": true,
+        "source_count": 289195.0,
+        "source_lower_bound": 0.10305718876735256,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": 0.1242782734522079,
+        "source_value": 0.11366773110978023,
+        "source_variance": null,
+        "status": "duplicate_identical"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_gpt61_sol_max_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": 0.10286985531916826,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "GPT-6.1 Sol (Max)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 15,
+        "same_value": true,
+        "session_count": 20749.0,
+        "setup_match": true,
+        "source_count": 126672.0,
+        "source_lower_bound": 0.09004631635936836,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": 0.11569339427896816,
+        "source_value": 0.10286985531916826,
+        "source_variance": null,
+        "status": "duplicate_identical"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": 0.06604415329542962,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "Muse Wonder Full (Max)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 21,
+        "same_value": true,
+        "session_count": 20881.0,
+        "setup_match": true,
+        "source_count": 187848.0,
+        "source_lower_bound": 0.05486380381763014,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": 0.07722450277322909,
+        "source_value": 0.06604415329542962,
+        "source_variance": null,
+        "status": "duplicate_identical"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_claude_opus5_max_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": 0.022723241555582696,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "Claude Opus 5 (Max)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 30,
+        "same_value": true,
+        "session_count": 10707.0,
+        "setup_match": true,
+        "source_count": 123391.0,
+        "source_lower_bound": 0.003682008270953434,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": 0.04176447484021196,
+        "source_value": 0.022723241555582696,
+        "source_variance": null,
+        "status": "duplicate_identical"
+      },
+      {
+        "category": "overall",
+        "count_match": true,
+        "existing_observation_id": "o_arena_hf_agent_steerability_overall_20261204_grok47_xhigh_arena_hf_agent_steerability_64c90b10290e",
+        "existing_unit": "IPS score",
+        "existing_value": -0.044906756337264875,
+        "interval_match": true,
+        "leaderboard_publish_date": "2026-12-04",
+        "model_name": "Grok 4.7 (xHigh)",
+        "note": null,
+        "partition": "agent_steerability",
+        "rank": 54,
+        "same_value": true,
+        "session_count": 11335.0,
+        "setup_match": true,
+        "source_count": 104858.0,
+        "source_lower_bound": -0.06639203799878556,
+        "source_metric_field": "score",
+        "source_unit": "IPS score",
+        "source_upper_bound": -0.023421474675744198,
+        "source_value": -0.044906756337264875,
+        "source_variance": null,
+        "status": "duplicate_identical"
       },
       {
         "category": "overall",
@@ -73925,7 +74117,7 @@
         "sha256": "1fa41a257babcbf62de4bd0d2962dfac416025663b1354283729682cf3ecaba0",
         "source_id": "arena_hf_agent_steerability_64c90b10290e",
         "source_records": 78,
-        "source_reused": false
+        "source_reused": true
       },
       {
         "categories": [
@@ -74404,7 +74596,8 @@
         "unresolved_alias": 46
       },
       "agent_steerability": {
-        "candidate_import": 32,
+        "candidate_import": 24,
+        "duplicate_identical": 8,
         "unresolved_alias": 46
       },
       "agent_task_outcome": {
@@ -74424,14 +74617,14 @@
         "unresolved_alias": 40
       },
       "document": {
-        "candidate_import": 2,
+        "candidate_import": 6,
         "duplicate_identical": 6,
-        "unresolved_alias": 40
+        "unresolved_alias": 36
       },
       "document_style_control": {
-        "candidate_import": 2,
+        "candidate_import": 6,
         "duplicate_identical": 6,
-        "unresolved_alias": 40
+        "unresolved_alias": 36
       },
       "image_edit": {
         "unresolved_alias": 166
@@ -74452,19 +74645,19 @@
         "unresolved_alias": 38
       },
       "text": {
-        "candidate_import": 157,
+        "candidate_import": 273,
         "duplicate_identical": 800,
-        "unresolved_alias": 10363
+        "unresolved_alias": 10247
       },
       "text_factuality": {
-        "candidate_import": 105,
+        "candidate_import": 219,
         "duplicate_identical": 466,
-        "unresolved_alias": 3616
+        "unresolved_alias": 3502
       },
       "text_style_control": {
-        "candidate_import": 157,
+        "candidate_import": 273,
         "duplicate_identical": 800,
-        "unresolved_alias": 10363
+        "unresolved_alias": 10247
       },
       "text_to_image": {
         "unresolved_alias": 761
@@ -74476,19 +74669,19 @@
         "unresolved_alias": 12
       },
       "vision": {
-        "candidate_import": 15,
+        "candidate_import": 53,
         "duplicate_identical": 125,
-        "unresolved_alias": 1036
+        "unresolved_alias": 998
       },
       "vision_style_control": {
-        "candidate_import": 15,
+        "candidate_import": 53,
         "duplicate_identical": 125,
-        "unresolved_alias": 1036
+        "unresolved_alias": 998
       },
       "webdev": {
-        "candidate_import": 100,
+        "candidate_import": 113,
         "duplicate_identical": 37,
-        "unresolved_alias": 577
+        "unresolved_alias": 564
       }
     },
     "unresolved_aliases": [
@@ -78132,30 +78325,6 @@
         "categories": [
           "overall"
         ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "document",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "document",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "Claude Opus 4.6"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
         "normalized_base": "claude fable 5",
         "partition": "document",
         "publish_dates": [
@@ -78564,18 +78733,6 @@
         "categories": [
           "overall"
         ],
-        "normalized_base": "gpt 5 2",
-        "partition": "document",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "GPT-5.2 (High)"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
         "normalized_base": "gpt 5 1",
         "partition": "document",
         "publish_dates": [
@@ -78600,18 +78757,6 @@
         "categories": [
           "overall"
         ],
-        "normalized_base": "gpt 5 2",
-        "partition": "document",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "GPT-5.2"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
         "normalized_base": "claude fable 5",
         "partition": "document_style_control",
         "publish_dates": [
@@ -78619,30 +78764,6 @@
         ],
         "scored_records": 1,
         "source_model": "Claude Fable 5 (High)"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "document_style_control",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "document_style_control",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "Claude Opus 4.6"
       },
       {
         "categories": [
@@ -79039,30 +79160,6 @@
         ],
         "scored_records": 1,
         "source_model": "Gemini 2.5 Pro"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "document_style_control",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "GPT-5.2"
-      },
-      {
-        "categories": [
-          "overall"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "document_style_control",
-        "publish_dates": [
-          "2026-11-30"
-        ],
-        "scored_records": 1,
-        "source_model": "GPT-5.2 (High)"
       },
       {
         "categories": [
@@ -81957,46 +82054,6 @@
           "russian",
           "spanish"
         ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "text",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
         "normalized_base": "gemini 3 8 flash",
         "partition": "text",
         "publish_dates": [
@@ -82004,46 +82061,6 @@
         ],
         "scored_records": 29,
         "source_model": "Gemini 3.8 Flash (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "text",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "Claude Opus 4.6"
       },
       {
         "categories": [
@@ -86322,46 +86339,6 @@
           "russian",
           "spanish"
         ],
-        "normalized_base": "gpt 5 2",
-        "partition": "text",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "GPT-5.2 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
         "normalized_base": "gemini 3 1 flash lite preview",
         "partition": "text",
         "publish_dates": [
@@ -86637,46 +86614,6 @@
         ],
         "scored_records": 27,
         "source_model": "Qwen3-Max (2025-09-23)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "text",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "GPT-5.2"
       },
       {
         "categories": [
@@ -96603,86 +96540,6 @@
       {
         "categories": [
           "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "text_factuality",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "text_factuality",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "Claude Opus 4.6"
-      },
-      {
-        "categories": [
-          "overall",
           "coding",
           "creative_writing",
           "english",
@@ -99359,84 +99216,6 @@
         ],
         "scored_records": 16,
         "source_model": "Qwen3-Max-Preview"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "text_factuality",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "GPT-5.2"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "text_factuality",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 27,
-        "source_model": "GPT-5.2 (High)"
       },
       {
         "categories": [
@@ -102158,46 +101937,6 @@
           "russian",
           "spanish"
         ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "text_style_control",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
         "normalized_base": "claude opus 4 7",
         "partition": "text_style_control",
         "publish_dates": [
@@ -102245,46 +101984,6 @@
         ],
         "scored_records": 29,
         "source_model": "Gemini 3.8 Flash (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "text_style_control",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "Claude Opus 4.6"
       },
       {
         "categories": [
@@ -105478,46 +105177,6 @@
           "russian",
           "spanish"
         ],
-        "normalized_base": "gpt 5 2",
-        "partition": "text_style_control",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "GPT-5.2 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
         "normalized_base": "longcat flash chat exp 2602",
         "partition": "text_style_control",
         "publish_dates": [
@@ -105565,46 +105224,6 @@
         ],
         "scored_records": 29,
         "source_model": "DeepSeek-V4-Flash"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "coding",
-          "creative_writing",
-          "english",
-          "exclude_ties",
-          "expert",
-          "french",
-          "german",
-          "hard_prompts",
-          "hard_prompts_english",
-          "industry_business_and_management_and_financial_operations",
-          "industry_entertainment_and_sports_and_media",
-          "industry_legal_and_government",
-          "industry_life_and_physical_and_social_science",
-          "industry_mathematical",
-          "industry_medicine_and_healthcare",
-          "industry_software_and_it_services",
-          "industry_writing_and_literature_and_language",
-          "instruction_following",
-          "japanese",
-          "korean",
-          "longer_query",
-          "math",
-          "multi_turn",
-          "non_english",
-          "polish",
-          "russian",
-          "spanish"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "text_style_control",
-        "publish_dates": [
-          "2026-11-22"
-        ],
-        "scored_records": 29,
-        "source_model": "GPT-5.2"
       },
       {
         "categories": [
@@ -119407,26 +119026,6 @@
           "creative_writing_vision",
           "diagram",
           "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "vision",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 9,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
           "homework",
           "humor",
           "ocr"
@@ -119458,26 +119057,6 @@
         ],
         "scored_records": 9,
         "source_model": "Claude Opus 4.7 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "vision",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 9,
-        "source_model": "Claude Opus 4.6"
       },
       {
         "categories": [
@@ -120399,27 +119978,6 @@
       {
         "categories": [
           "overall",
-          "captioning",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "vision",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 10,
-        "source_model": "GPT-5.2 (High)"
-      },
-      {
-        "categories": [
-          "overall",
           "chinese",
           "creative_writing_vision",
           "diagram",
@@ -120619,27 +120177,6 @@
         ],
         "scored_records": 10,
         "source_model": "GPT-5 Chat"
-      },
-      {
-        "categories": [
-          "overall",
-          "captioning",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "vision",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 10,
-        "source_model": "GPT-5.2"
       },
       {
         "categories": [
@@ -122442,26 +121979,6 @@
           "humor",
           "ocr"
         ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "vision_style_control",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 9,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
         "normalized_base": "claude opus 4 7",
         "partition": "vision_style_control",
         "publish_dates": [
@@ -122507,26 +122024,6 @@
         ],
         "scored_records": 8,
         "source_model": "Muse Spark"
-      },
-      {
-        "categories": [
-          "overall",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "vision_style_control",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 9,
-        "source_model": "Claude Opus 4.6"
       },
       {
         "categories": [
@@ -123348,27 +122845,6 @@
       {
         "categories": [
           "overall",
-          "captioning",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "vision_style_control",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 10,
-        "source_model": "GPT-5.2 (High)"
-      },
-      {
-        "categories": [
-          "overall",
           "chinese",
           "creative_writing_vision",
           "diagram",
@@ -123566,27 +123042,6 @@
         ],
         "scored_records": 8,
         "source_model": "Gemini 2.5 Flash Preview (09-2025)"
-      },
-      {
-        "categories": [
-          "overall",
-          "captioning",
-          "chinese",
-          "creative_writing_vision",
-          "diagram",
-          "english",
-          "entity_recognition",
-          "homework",
-          "humor",
-          "ocr"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "vision_style_control",
-        "publish_dates": [
-          "2026-11-25"
-        ],
-        "scored_records": 10,
-        "source_model": "GPT-5.2"
       },
       {
         "categories": [
@@ -125947,23 +125402,6 @@
           "webdev-html",
           "webdev-react"
         ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "webdev",
-        "publish_dates": [
-          "2026-12-04",
-          "2026-11-30"
-        ],
-        "scored_records": 5,
-        "source_model": "Claude Opus 4.6 (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "image_to_webdev",
-          "webdev",
-          "webdev-html",
-          "webdev-react"
-        ],
         "normalized_base": "muse spark 1 1",
         "partition": "webdev",
         "publish_dates": [
@@ -126006,23 +125444,6 @@
         ],
         "scored_records": 5,
         "source_model": "Gemini 3.6 Flash (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "image_to_webdev",
-          "webdev",
-          "webdev-html",
-          "webdev-react"
-        ],
-        "normalized_base": "claude opus 4 6",
-        "partition": "webdev",
-        "publish_dates": [
-          "2026-12-04",
-          "2026-11-30"
-        ],
-        "scored_records": 5,
-        "source_model": "Claude Opus 4.6"
       },
       {
         "categories": [
@@ -126643,20 +126064,6 @@
         ],
         "scored_records": 4,
         "source_model": "DeepSeek-V4-Flash Preview (High)"
-      },
-      {
-        "categories": [
-          "overall",
-          "webdev",
-          "webdev-html"
-        ],
-        "normalized_base": "gpt 5 2",
-        "partition": "webdev",
-        "publish_dates": [
-          "2026-12-04"
-        ],
-        "scored_records": 3,
-        "source_model": "GPT-5.2"
       },
       {
         "categories": [
@@ -127564,16 +126971,23 @@
     ],
     "unresolved_configurations": []
   },
-  "dataset_sha256": "7618798b0182ab6d303aff5502aae3814e79895189d9fc25c212a8ce58bd77fe",
+  "dataset_sha256": "49d66a7a811aa668a0789760fd2d6b8e5e80bb088bddfafbcd33f7268bcb5c6f",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 918,
+    "new": 899,
     "unchanged": 0
   },
   "evidence_sha256": "305ff96dc447d31753860701bd9209b2cd26e2d49fdd211cb965553fb2a1a953",
   "latency_policy": "source_reported_only",
   "mapping_contract_sha256": "96170c95a488663db1eb5213bd17a76489b081979593e0d7fbaa17f41ddd1304",
   "publication": "review_required",
+  "review_scope": {
+    "already_published_in_scope": 8,
+    "candidates_outside_scope": 443,
+    "observation_ids_in_scope": 698,
+    "revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed",
+    "scope_sha256": "62a848d515d05eb19ffb900338f5e1e9585682514ec6f4543a36d149803b5202"
+  },
   "source": "arena"
 }

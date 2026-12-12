@@ -142,3 +142,7 @@ Eight December 4 Steerability values retain Arena’s signed IPS scores, publish
 ## December 4 Agent Arena Praise vs Complaint review
 
 Eight December 4 Praise vs Complaint values retain Arena’s IPS scores, published 95% confidence intervals, observation and session counts, and ranks. They cover the same December 4 configurations as the Confirmed Success and Steerability batches, with exact model label and effort matches in the December 3 Praise vs Complaint archive. The December 4 benchmark has its own evaluation series and pinned Parquet source. The other 682 candidates stay staged for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-praise-complaint/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 WebDev Arena webdev category review
+
+Eight December 4 ratings from Arena's `webdev` category retain the exact published rating points, bounds, variance, vote counts, and ranks. They cover the same configurations as the December 4 Overall and React snapshots and match exact model labels and efforts in the December 2 `webdev` archive. December 4 has a distinct evaluation series and reuses the pinned WebDev source. The other 674 observations remain staged for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-category/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

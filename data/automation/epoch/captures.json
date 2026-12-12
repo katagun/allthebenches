@@ -1,9 +1,9 @@
 {
   "https://epoch.ai/data/benchmark_data.zip": {
-    "bytes": 2356347,
+    "bytes": 2404160,
     "content_type": "application/zip",
-    "retrieved_at": "2026-10-21T12:58:50.556567+00:00",
-    "sha256": "80df12fda32545c676ebcccc8975f498e2f65d366936cdbbaf9fcd2384b27db7",
+    "retrieved_at": "2026-12-12T07:28:26.709098+00:00",
+    "sha256": "37ec3dd538c8c8e53cce06343bdb3c6c045abef3038a0687065d287eabbcbae4",
     "url": "https://epoch.ai/data/benchmark_data.zip"
   }
 }

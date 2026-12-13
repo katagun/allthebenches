@@ -2,14 +2,16 @@ import { benchmarkLeaderboardNames, epochCapabilitiesIndexId } from './leaderboa
 import { eligiblePrices, marketPriceEvidence, priceAtMost, priceFiltersActive } from './prices';
 import type { AppData, ObservationIndex } from './snapshots';
 import type { BenchmarkVariant, Configuration, DisplayCell, Lab, ModelRelease, Observation, PriceObservation, ServingRoute, UsageObservation } from '../generated/dataset';
-import type { ViewState } from '../state/viewState';
+import { CURRENT_FRONTIER_PRESET_ID, type ViewState } from '../state/viewState';
 export type ComparisonCell = DisplayCell | (Omit<DisplayCell, 'state'> & {
   state: 'multiple_series';
   seriesCells: DisplayCell[];
 });
-export type DisplayRow = { id: string; configuration: Configuration; model: ModelRelease; lab: Lab; labs: Lab[]; expanded: boolean; observations: Map<string, ComparisonCell>; prices: PriceObservation[]; routes: ServingRoute[]; usage: UsageObservation[]; reviewedCount: number };
+export type DisplayRow = { liveBenchSetup?: Configuration; valsSetup?: Configuration; id: string; configuration: Configuration; model: ModelRelease; lab: Lab; labs: Lab[]; expanded: boolean; observations: Map<string, ComparisonCell>; prices: PriceObservation[]; routes: ServingRoute[]; usage: UsageObservation[]; reviewedCount: number };
 const list = <T,>(v: T[] | undefined): T[] => v ?? [];
 const epochIndexConfigurationId = (modelId: string) => `epoch_eci_aggregate_${modelId}`;
+const pairedSeriesId = (id: string) => id === 'vals_index_v22' ? 'series_vals_index_v22_overall'
+  : id.startsWith('livebench_v2_20260902_') ? `${id}_series_20261205` : undefined;
 const isComparable = (status?: string | null) => status === 'comparable';
 const number = (x: unknown) => { const parsed = typeof x === 'number' ? x : typeof x === 'string' && x.trim() !== '' ? Number(x) : NaN; return Number.isFinite(parsed) ? parsed : null; };
 type ParameterField = 'total_parameters' | 'active_parameters';
@@ -412,14 +414,37 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
       output.push(reporting);
       continue;
     }
-    // Show Epoch's release-level fit once in a collapsed model column. Expanded
-    // columns, Compare, and reasoning-mode filters keep their exact setups.
-    const epochIndex = showEpochIndex && !expandedIds.has(modelId)
+    // Changing the most-covered setup to AA must not hide the same release's
+    // reviewed Vals or LiveBench comparisons. Only explicit publisher setups
+    // may supply missing cells, never a sibling chosen by score.
+    const collapsed = !expandedIds.has(modelId) && !view.filters.reasoningModes.length;
+    const aaPrimary = allModelPreset && primary.id.startsWith(`aa_${modelId}_`);
+    const valsId = `vals_${modelId}_overall_v22`;
+    const frontierVals = preset.id === CURRENT_FRONTIER_PRESET_ID && primary.id === valsId;
+    let displayed = primary;
+    if (collapsed && (frontierVals || aaPrimary)) {
+      const liveBench = matchedOptions.find(row => row.id === `livebench_${modelId}_max` && presetConfigIds.has(row.id));
+      const vals = aaPrimary ? matchedOptions.find(row => row.id === valsId && presetConfigIds.has(row.id)) : undefined;
+      if (liveBench || vals) {
+        const observations = new Map(primary.observations);
+        for (const id of selectedBenchmarks) {
+          if (observations.has(id)) continue;
+          const sibling = id === 'vals_index_v22' ? vals : liveBench;
+          const cell = sibling?.observations.get(id);
+          if (sibling && cell && cell.configuration_id === sibling.id
+            && cell.series_id === pairedSeriesId(id) && comparableScoreSeries(data, sibling, id, view.filters.saturationStates)) {
+            observations.set(id, cell);
+          }
+        }
+        displayed = { ...primary, observations, liveBenchSetup: liveBench?.configuration, valsSetup: vals?.configuration };
+      }
+    }
+    const epochIndex = showEpochIndex && collapsed
       ? matchedOptions.find(row => row.id === epochIndexConfigurationId(modelId))?.observations.get(epochCapabilitiesIndexId)
       : undefined;
-    output.push(epochIndex && !primary.observations.has(epochCapabilitiesIndexId)
-      ? { ...primary, observations: new Map(primary.observations).set(epochCapabilitiesIndexId, epochIndex) }
-      : primary);
+    output.push(epochIndex && !displayed.observations.has(epochCapabilitiesIndexId)
+      ? { ...displayed, observations: new Map(displayed.observations).set(epochCapabilitiesIndexId, epochIndex) }
+      : displayed);
     if (expandedIds.has(modelId)) output.push(...matchedOptions.filter(row => row.id !== primary.id));
   }
   return output;
@@ -469,7 +494,10 @@ export function comparableScoreSeries(data: AppData, row: DisplayRow, benchmarkI
   const indexes = selectorIndexes(data);
   const cell = cellForSaturation(data, row.observations.get(benchmarkId), saturationStates);
   const report = cell?.observation_ids.length === 1 ? indexes.observationsById.get(cell.observation_ids[0]) : undefined;
+  const pairedSetup = benchmarkId === 'vals_index_v22' ? row.valsSetup : row.liveBenchSetup;
   const validConfiguration = report?.configuration_id === row.configuration.id
+    || (pairedSetup?.model_id === row.model.id && cell?.configuration_id === pairedSetup.id
+      && report?.configuration_id === pairedSetup.id && report.series_id === pairedSeriesId(benchmarkId))
     || (benchmarkId === epochCapabilitiesIndexId && report?.configuration_id === epochIndexConfigurationId(row.model.id));
   if (report?.review_state !== 'reviewed' || !validConfiguration || report.benchmark_id !== benchmarkId
     || !report.series_id || report.series_id !== cell?.series_id) return undefined;

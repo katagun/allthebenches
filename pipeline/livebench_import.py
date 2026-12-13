@@ -248,7 +248,14 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                         mode = "unknown" if effort == "unknown" else "default" if effort == "default" else "disabled" if effort == "none" else "enabled"
                         created_configs[key] = {"id": cid, "model_id": model_id, "reasoning_label": None if effort == "unknown" else effort, "mode": mode}
                     config_id = created_configs[key]["id"]
-                duplicate = next((o for o in dataset["observations"] if o["configuration_id"] == config_id and o["benchmark_id"] == benchmark_id and str(o.get("reported_at") or "").startswith(display_date)), None)
+                # A dated suite can add rows after its display date. A missing row
+                # publication date must not cause a duplicate on the next capture.
+                duplicate = next((o for o in dataset["observations"]
+                    if o["configuration_id"] == config_id and o["benchmark_id"] == benchmark_id
+                    and (str(o.get("reported_at") or "").startswith(display_date)
+                         or (o["evaluator"] == "LiveBench" and not o.get("reported_at")
+                             and o.get("setup", {}).get("release_key") == release_key
+                             and o.get("setup", {}).get("upstream_model_id") == external_name))), None)
                 if duplicate and float(duplicate["value"]) == value:
                     coverage["decisions"].append({"source_row": external_name, "column": column, "release": release_key, "status": "duplicate_existing", "existing_observation_id": duplicate["id"], "same_value": float(duplicate["value"]) == value})
                     continue

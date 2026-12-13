@@ -20,8 +20,11 @@
   <url><loc>https://allthebenches.com/benchmarks/aa_mlcr_hard/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/aa_mmmu_pro/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/aa_omniscience_accuracy/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/aa_omniscience_accuracy_v11/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/aa_omniscience_hallucination/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/aa_omniscience_hallucination_v11/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/aa_omniscience_index/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/aa_omniscience_index_v11/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/aa_scicode/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/aa_tau2_telecom/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/aa_tau3_banking/</loc></url>

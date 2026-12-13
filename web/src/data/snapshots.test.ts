@@ -86,3 +86,43 @@ it('loads route performance only with content-addressed evidence and keeps start
   expect(data.market.performance).toEqual([]);
   expect(full.details).toEqual(details);
 });
+
+it('keeps LiveBench and Vals setups distinct in saved, expanded, filtered and Compare views', () => {
+  const data = { catalog, results, details, market, manifest } as unknown as AppData;
+  const view = structuredClone(DEFAULT_VIEW);
+  const model = 'kimi_k31_pro';
+  const vals = 'vals_kimi_k31_pro_overall_v22';
+  const live = 'livebench_kimi_k31_pro_max';
+  const coding = 'livebench_v2_20260902_coding';
+  const rows = (expanded = false) => rowsForView(data, view, new Set(expanded ? [model] : []))
+    .filter(row => row.model.id === model);
+  expect(rows()[0].observations.get(coding)?.configuration_id).toBe(live);
+  expect(rows()[0].observations.get('vals_index_v22')?.configuration_id).toBe(vals);
+  expect(rows(true).find(row => row.id === vals)?.observations.has(coding)).toBe(false);
+  expect(rows(true).find(row => row.id === live)?.observations.get(coding)?.value).toBe(81.8);
+  view.presetId = 'frontier_dec2026';
+  expect(rows()[0].observations.has(coding)).toBe(false);
+  view.presetId = DEFAULT_VIEW.presetId;
+  view.filters.reasoningModes = ['max'];
+  expect(rows()[0].observations.has('vals_index_v22')).toBe(false);
+  view.filters.reasoningModes = [];
+  view.compare = true;
+  view.selectedConfigurationIds = [vals];
+  expect(rows()[0].observations.has(coding)).toBe(false);
+});
+
+it('keeps the original report identities when AA has the most scores in All models', () => {
+  const data = { catalog, results, details, market, manifest } as unknown as AppData;
+  const view = { ...structuredClone(DEFAULT_VIEW), presetId: 'all_models_oct2026' };
+  const rows = (expand = false) => rowsForView(data, view, new Set(expand ? ['kimi_k31_pro'] : []));
+  const primary = rows().find(row => row.model.id === 'kimi_k31_pro')!;
+  expect(primary.id).toBe('aa_kimi_k31_pro_max');
+  expect(primary.observations.get('aa_omniscience_index_v11')?.configuration_id).toBe(primary.id);
+  expect(primary.observations.get('livebench_v2_20260902_coding')?.configuration_id).toBe('livebench_kimi_k31_pro_max');
+  expect(primary.observations.get('vals_index_v22')?.configuration_id).toBe('vals_kimi_k31_pro_overall_v22');
+  expect(primary.observations.get('epoch_capabilities_index_20261205')?.configuration_id).toBe('epoch_eci_aggregate_kimi_k31_pro');
+  const expanded = rows(true).find(row => row.id === primary.id)!;
+  expect([...expanded.observations.values()].every(cell => cell.configuration_id === primary.id)).toBe(true);
+  view.filters.reasoningModes = ['max'];
+  expect(rows().find(row => row.id === primary.id)?.observations.has('vals_index_v22')).toBe(false);
+});

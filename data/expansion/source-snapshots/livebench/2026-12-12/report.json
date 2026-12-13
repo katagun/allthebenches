@@ -1,0 +1,33 @@
+{
+  "candidate_observations": 67,
+  "candidate_sha256": "7c20bf3f32d0985422d3bc4e2e40b13eabd431075231f6ed197f4e512fe29fae",
+  "conflicts": [],
+  "dataset_sha256": "a8f0fd887d49fbba0c153c30401edfde22e24065b7b19d81e856421ce7c5c332",
+  "effort_bundle_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+  "effort_metadata": {
+    "deepseek-v4.1-flash-1017": {
+      "display_name": "DeepSeek V4.1 Flash 1017",
+      "effort": "max"
+    },
+    "kimi-k3.1-pro": {
+      "display_name": "Kimi K3.1 Pro",
+      "effort": "max"
+    },
+    "minimax-m3.1-flash": {
+      "display_name": "MiniMax M3.1 Flash",
+      "effort": "max"
+    }
+  },
+  "entities": {
+    "conflict": 0,
+    "new": 85,
+    "unchanged": 0
+  },
+  "excluded": [
+    "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_correction_0dd5c4b2e703",
+    "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_correction_8742c9dd7ee2"
+  ],
+  "publication": "review_required",
+  "upstream_candidate_sha256": "ac7e3920d577fc3f752a5db07049b3febd7601a38fce898761d903b7186490a7",
+  "upstream_commit": "de5e33650ee84853b7109b02b2eaf2f9abfbada3"
+}

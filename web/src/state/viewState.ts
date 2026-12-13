@@ -1,6 +1,6 @@
 /** Versioned, allowlisted client view state shared by URL and browser storage. */
 export const VIEW_VERSION = 1 as const;
-export const CURRENT_FRONTIER_PRESET_ID = 'frontier_dec2026';
+export const CURRENT_FRONTIER_PRESET_ID = 'frontier_20261212';
 export type SortDirection = 'asc' | 'desc';
 export type ScoreCondition = { benchmarkId: string; operator: '>=' | '<=' | '>' | '<' | '='; value: number };
 export type ViewState = {

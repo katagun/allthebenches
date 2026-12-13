@@ -1,20 +1,22 @@
+import csv
 import json
 from copy import deepcopy
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
-from pipeline.livebench_import import build
+from pipeline.livebench_import import V2_RELEASE_URLS, build
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "data/expansion/source-snapshots/livebench"
+DECEMBER = CAPTURE / "2026-12-12"
 OVERALL = CAPTURE / "2026-10-14-overall"
 
 
 def dataset_before_staged_import(dataset):
     """Remove integrated LiveBench records to make importer coverage deterministic."""
     base = deepcopy(dataset)
-    for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json"):
+    for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json", DECEMBER / "candidate.json"):
         fragment = json.loads(path.read_text())
         for table, records in fragment.items():
             ids = {item["id"] for item in records}
@@ -105,3 +107,53 @@ def test_reviewed_livebench_overall_matches_source_replay_and_complete_suites():
         }
         assert suite_values == {name: Decimal(value) for name, value in row["suite_scores"].items()}
         assert (sum(suite_values.values()) / 7).quantize(Decimal("0.1")) == Decimal(row["overall_as_displayed"])
+
+
+def test_december_livebench_exact_rows_and_replay(tmp_path):
+    dataset = json.loads((ROOT / "data/curated/dataset.json").read_text())
+    fragment = json.loads((DECEMBER / "candidate.json").read_text())
+    report = json.loads((DECEMBER / "report.json").read_text())
+    assert sha256((DECEMBER / "candidate.json").read_bytes()).hexdigest() == report["candidate_sha256"]
+    assert report["conflicts"] == []
+    assert len(fragment["observations"]) == 67
+    published = {o["id"]: o for o in dataset["observations"]}
+    configurations = {c["id"]: c for c in dataset["configurations"]}
+    names = {m["id"]: m["name"] for m in dataset["models"]}
+    sources = {s["id"]: s for s in dataset["sources"]}
+    assert not set(report["excluded"]) & published.keys()
+    for version, path, count in [
+        ("v1", CAPTURE / "table_v1_2026_06_25.csv", 46), ("v2", DECEMBER / "table.csv", 21),
+    ]:
+        rows = {r["model"]: r for r in csv.DictReader(path.read_text().splitlines())}
+        scores = [o for o in fragment["observations"] if o["benchmark_id"].startswith(f"livebench_{version}_")]
+        assert len(scores) == count
+        for score in scores:
+            assert published[score["id"]] == dict(score, review_state="reviewed")
+            assert sources[score["source_id"]]["content_sha256"] == sha256(path.read_bytes()).hexdigest()
+            key = score["setup"]["upstream_model_id"]
+            column = score["locator"].split("column=")[1].split(";")[0]
+            assert float(rows[key][column]) == score["value"]
+            config = configurations[score["configuration_id"]]
+            if version == "v2":
+                assert report["effort_metadata"][key] == {
+                    "display_name": names[config["model_id"]], "effort": config["reasoning_label"]}
+                assert score["series_id"] == score["benchmark_id"] + "_series_20261205"
+                assert score["reported_at"] is None
+            else:
+                assert (config["model_id"], config["reasoning_label"]) == {
+                    "gpt-5.2-codex": ("gpt52_codex", None), "muse-spark-1.1-xhigh": ("muse_spark11", "xhigh"),
+                }[key]
+    # Replay the reviewed identities against the same two tables. Breakdown
+    # descriptions are unnecessary for deciding whether a score is a duplicate.
+    metadata = tmp_path / "metadata.json"
+    metadata.write_text(json.dumps({"v2_models": report["effort_metadata"]}))
+    breakdown = tmp_path / "breakdown.json"
+    breakdown.write_text("{}")
+    repeated, coverage = build(
+        dataset, CAPTURE / "table_v1_2026_06_25.csv", DECEMBER / "table.csv",
+        CAPTURE / "categories_v1_2026_06_25.json", DECEMBER / "categories.json",
+        breakdown, metadata, v2_urls=V2_RELEASE_URLS,
+    )
+    ids = {o["id"] for o in fragment["observations"]}
+    assert not {o["id"] for o in repeated["observations"]} & ids
+    assert ids <= {d.get("existing_observation_id") for d in coverage["decisions"]}

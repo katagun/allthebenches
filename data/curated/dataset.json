@@ -23506,6 +23506,14 @@
       "internal_model_id": "gpt52_codex",
       "source_id": "arena_hf_webdev_59bcb8bdf6ec",
       "status": "reviewed"
+    },
+    {
+      "evidence": "LiveBench v2 row identity; exact model label/display metadata and effort xhigh.",
+      "external_id": "grok-4.6",
+      "id": "livebench_v2_grok_4_6_capture_20261205",
+      "internal_model_id": "grok46",
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "status": "reviewed"
     }
   ],
   "generated_at": "2026-12-04T16:14:58+00:00",
@@ -401390,6 +401398,190 @@
       },
       "unit": "Arena rating points",
       "value": 1328.7209107273516
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205",
+      "locator": "CSV row model=grok-4.6; column=reasoning; raw=91.2",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "unit": "%",
+      "value": 91.2
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205",
+      "locator": "CSV row model=grok-4.6; column=data_analysis; raw=75.3",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "unit": "%",
+      "value": 75.3
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "configuration_id": "aa_claude_opus55_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_baeb6964c8150b67",
+      "locator": "initialModels[claude-opus-5-5].mlcrOverall",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_baeb6964c8150b67",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "2f3c4dc9-a450-4303-8697-0237257cf08f",
+        "aa_model_name": "Claude Opus 5.5 (Max, Default Fallback)",
+        "aa_model_slug": "claude-opus-5-5",
+        "aa_release_date": "2026-09-22",
+        "aa_release_slug": "claude-opus-5-5",
+        "aa_suffix": "Max, Default Fallback",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "prior_observation_ids": [
+          "o_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_20261018"
+        ],
+        "source_field_unit": "fraction",
+        "source_field_value": 0.277777777777778
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 27.7777777777778
+    },
+    {
+      "benchmark_id": "aa_gdpval_v21",
+      "configuration_id": "aa_grok47_xhigh",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_baeb6964c8150b67",
+      "locator": "initialModels[grok-4-7].gdpval",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_baeb6964c8150b67",
+      "setup": {
+        "aa_effort_slug": "xhigh",
+        "aa_model_id": "59627802-1546-422c-9a65-65b61c022d36",
+        "aa_model_name": "Grok 4.7 (Xhigh)",
+        "aa_model_slug": "grok-4-7",
+        "aa_release_date": "2026-09-21",
+        "aa_release_slug": "grok-4-7",
+        "aa_suffix": "Xhigh",
+        "prior_observation_ids": [
+          "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_20261018"
+        ],
+        "source_field_unit": "Elo",
+        "source_field_value": 1719.17
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "Elo",
+      "value": 1719.17
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "configuration_id": "aa_grok47_xhigh",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_baeb6964c8150b67",
+      "locator": "initialModels[grok-4-7].terminalBenchScience",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_baeb6964c8150b67",
+      "setup": {
+        "aa_effort_slug": "xhigh",
+        "aa_model_id": "59627802-1546-422c-9a65-65b61c022d36",
+        "aa_model_name": "Grok 4.7 (Xhigh)",
+        "aa_model_slug": "grok-4-7",
+        "aa_release_date": "2026-09-21",
+        "aa_release_slug": "grok-4-7",
+        "aa_suffix": "Xhigh",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "prior_observation_ids": [
+          "o_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_20261018"
+        ],
+        "source_field_unit": "fraction",
+        "source_field_value": 0.114285714285714
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 11.4285714285714
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "configuration_id": "aa_grok47_xhigh",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_baeb6964c8150b67",
+      "locator": "initialModels[grok-4-7].mlcrOverall",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_baeb6964c8150b67",
+      "setup": {
+        "aa_effort_slug": "xhigh",
+        "aa_model_id": "59627802-1546-422c-9a65-65b61c022d36",
+        "aa_model_name": "Grok 4.7 (Xhigh)",
+        "aa_model_slug": "grok-4-7",
+        "aa_release_date": "2026-09-21",
+        "aa_release_slug": "grok-4-7",
+        "aa_suffix": "Xhigh",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "prior_observation_ids": [
+          "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_20261018"
+        ],
+        "source_field_unit": "fraction",
+        "source_field_value": 0.2
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 20.0
     }
   ],
   "presets": [
@@ -446455,6 +446647,62 @@
       "id": "arena_hf_webdev_webdev_react_20261210_hf_webdev_59bcb8bdf6ec",
       "protocol": "Official Arena leaderboard-dataset latest partition at 59bcb8bdf6ece76553766e8d78e5008db9c636e9; source metric and interval retained.",
       "protocol_version": "webdev, published 2026-12-10, HF revision 59bcb8b"
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_baeb6964c8150b67",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_gdpval_v21",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_baeb6964c8150b67",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "2.1",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_baeb6964c8150b67",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "0.1",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_baeb6964c8150b67",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
     }
   ],
   "sources": [
@@ -449969,7 +450217,7 @@
     },
     {
       "id": "livebench_v2_20260902",
-      "url": "https://livebench.ai/table_2026_09_02.csv",
+      "url": "https://github.com/katagun/allthebenches/blob/98f20e729cc005b2ce1a9faf97af2492fd4a1590/data/expansion/source-snapshots/livebench/table_2026_09_02.csv",
       "title": "LiveBench V2 dated score table (2026-10-14)",
       "publisher": "LiveBench",
       "original_evaluator": "LiveBench",
@@ -449980,7 +450228,7 @@
       "license": "Apache-2.0",
       "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
       "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
-      "locator": "CSV header and all model rows; categories from https://livebench.ai/categories_2026_09_02.json"
+      "locator": "Archived CSV with all model rows. Original table at https://livebench.ai/table_2026_09_02.csv (no longer available)."
     },
     {
       "id": "openai_gpt4o_launch",
@@ -451299,6 +451547,22 @@
       "title": "Arena Webdev latest leaderboard partition",
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/blob/59bcb8bdf6ece76553766e8d78e5008db9c636e9/webdev/latest-00000-of-00001.parquet",
       "version": "latest split at 59bcb8bdf6ece76553766e8d78e5008db9c636e9; row-level leaderboard dates retained"
+    },
+    {
+      "attribution": "Artificial Analysis; source page and documented API reference linked in the AA coverage audit.",
+      "content_sha256": "baeb6964c8150b670dcbb47383d52e96f04cb40791480d17e44cc882e3e980fb",
+      "excerpt": null,
+      "id": "aa_chart_baeb6964c8150b67",
+      "license": null,
+      "locator": "Public initialModels array; field-level locators on observations.",
+      "method": "Extracted public model records from the page's Next.js flight payload. This representation is not a stable API contract.",
+      "original_evaluator": "Artificial Analysis",
+      "published_at": null,
+      "publisher": "Artificial Analysis",
+      "retrieved_at": "2026-12-13T07:28:43.774573+00:00",
+      "title": "Artificial Analysis public model-page chart data",
+      "url": "https://artificialanalysis.ai/models/mistral-large-4",
+      "version": "Public initialModels capture"
     }
   ],
   "usage": [],

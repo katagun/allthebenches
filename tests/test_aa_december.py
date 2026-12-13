@@ -10,6 +10,7 @@ from pipeline.automation import assess
 from pipeline.merge_expansions import merge_fragments
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data/expansion/source-snapshots/aa/2026-12-12"
+ALTERNATE_REVIEW = SNAPSHOT.with_name("2026-12-13-alternate-reports")
 
 
 def test_december_aa_review_matches_pinned_chart_rows():
@@ -72,6 +73,18 @@ def test_chart_replay_leaves_only_the_unresolved_rows(monkeypatch):
     rows = json.loads((SNAPSHOT / "initialModels.json").read_text())
     report = json.loads((SNAPSHOT / "report.json").read_text())
     chart = b'AA-Omniscience v1.1 ' + json.dumps(rows).encode()
+    approved = json.loads((ALTERNATE_REVIEW / "candidate.json").read_text())
+    published = {obs["id"]: obs for obs in aa._CANONICAL["observations"]}
+    for obs in approved["observations"]:
+        assert published[obs["id"]] == dict(obs, review_state="reviewed")
+    replayed = aa.build_fragment(rows, chart, "2026-12-13T00:00:00Z", model_array="initialModels")
+    assert len(replayed["observations"]) == len(report["held"]) - len(approved["observations"])
+    assert not any("prior_observation_ids" in obs["setup"] for obs in replayed["observations"])
+
+    # Replay the earlier catalog state to exercise staging before the four reports were reviewed.
+    for obs in approved["observations"]:
+        del published[obs["id"]]
+    monkeypatch.setattr(aa, "_CANONICAL", dict(aa._CANONICAL, observations=list(published.values())))
     proposal = aa.build_fragment(rows, chart, "2026-12-12T07:28:35Z", model_array="initialModels")
     assert len(proposal["observations"]) == len(report["held"])
     digest = sha256(chart).hexdigest()[:16]

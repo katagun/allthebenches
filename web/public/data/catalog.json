@@ -17302,6 +17302,46 @@
       "precision": null,
       "reasoning_budget_tokens": null,
       "reasoning_label": null
+    },
+    {
+      "id": "livebench_gpt52_codex_unknown",
+      "mode": "unknown",
+      "model_id": "gpt52_codex",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
+    },
+    {
+      "id": "livebench_muse_spark11_xhigh",
+      "mode": "enabled",
+      "model_id": "muse_spark11",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
+    },
+    {
+      "id": "livebench_deepseek_v41_flash_1017_max",
+      "mode": "enabled",
+      "model_id": "deepseek_v41_flash_1017",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
+    },
+    {
+      "id": "livebench_minimax_m31_flash_max",
+      "mode": "enabled",
+      "model_id": "minimax_m31_flash",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
+    },
+    {
+      "id": "livebench_kimi_k31_pro_max",
+      "mode": "enabled",
+      "model_id": "kimi_k31_pro",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
     }
   ],
   "coverage_gaps": [
@@ -20004,6 +20044,122 @@
     },
     {
       "benchmark_ids": [
+        "vals_index_v22",
+        "livebench_v2_20260902_long_horizon",
+        "livebench_v2_20260902_reasoning",
+        "livebench_v2_20260902_coding",
+        "livebench_v2_20260902_browser",
+        "livebench_v2_20260902_data_analysis",
+        "livebench_v2_20260902_research",
+        "livebench_v2_20260902_design_layout",
+        "vals_index_reported",
+        "automationbench_reported",
+        "vals_finance_agent_v2",
+        "harvey_legal_agent_reported",
+        "deepswe_v11",
+        "frontierswe_v2",
+        "vibe_code_bench_reported",
+        "terminal_bench_4",
+        "terminal_bench_41_adjusted",
+        "posttrainbench_v11",
+        "terminal_science_01",
+        "labbench_2",
+        "riemannbench_reported",
+        "graphwalks_up_to_128k_bfs_f1",
+        "graphwalks_256k_to_1m_bfs_f1",
+        "agents_last_exam_binary",
+        "osworld_20_offline_partial",
+        "chartography_reported",
+        "lvbench_reported",
+        "cwe_bench_v1",
+        "gdp_pdf_surge",
+        "meta_cyberbench_asr",
+        "mistral_b3",
+        "terminal_bench_21",
+        "toolathlon_verified",
+        "automationbench_v106",
+        "agents_last_exam_cli",
+        "arc_agi_1_semi_private",
+        "arc_agi_2_semi_private",
+        "arc_agi_3_standard",
+        "arc_agi_3_provider_adapter",
+        "arc_agi_3_unspecified"
+      ],
+      "id": "frontier_20261212",
+      "model_configuration_ids": [
+        "vals_claude_fable52_overall_v22",
+        "vals_gemini4_carbon_overall_v22",
+        "vals_gemini4_hydrogen_overall_v22",
+        "vals_gemini4_neon_overall_v22",
+        "vals_amazon_ergo_overall_v22",
+        "vals_inkling2_small_overall_v22",
+        "vals_inkling2_mini_overall_v22",
+        "vals_deepseek_v41_flash_1017_overall_v22",
+        "vals_kimi_k31_pro_overall_v22",
+        "vals_minimax_m31_flash_overall_v22",
+        "vals_minimax_m4_overall_v22",
+        "vals_qwen4_max_overall_v22",
+        "gpt6_astra_google_reported",
+        "claude_opus55_google_reported",
+        "claude_fable51_google_reported",
+        "gemini4_argon_max",
+        "muse_wonder_full_max",
+        "grok47_xhigh",
+        "mistral_large4_unknown",
+        "gpt61_sol_max",
+        "muse_spark13_max",
+        "muse_wonder_max",
+        "glm53_zai_reported",
+        "kimi_k3_zai_reported",
+        "deepseek_v4_pro_0813_zai_reported",
+        "qwen38_max_zai_reported",
+        "gpt61_sol_arc_xhigh",
+        "gpt61_sol_arc_high",
+        "gpt61_sol_arc_medium",
+        "gpt61_sol_low",
+        "gpt6_astra_max",
+        "gpt6_astra_arc_xhigh",
+        "gpt6_astra_high",
+        "gpt6_astra_arc_medium",
+        "bb_gpt6_astra_low",
+        "gpt6_astra_arc_none",
+        "bb_gemini4_argon_high",
+        "gemini4_argon_arc_medium",
+        "bb_gemini4_argon_low",
+        "grok47_high",
+        "grok47_arc_medium",
+        "grok47_arc_low",
+        "claude_opus55_max",
+        "claude_opus55_xhigh",
+        "claude_opus55_arc_high",
+        "claude_opus55_arc_medium",
+        "bb_claude_opus55_low",
+        "claude_fable51_max",
+        "claude_fable51_arc_xhigh",
+        "claude_fable51_arc_high",
+        "claude_fable51_arc_medium",
+        "bb_claude_fable51_low",
+        "deepseek_v4_pro_0813_arc_max",
+        "deepseek_v4_pro_0813_arc_high",
+        "deepseek_v4_pro_0813_arc_low",
+        "deepseek_v4_pro_0813_arc_none",
+        "kimi_k3_arc_max",
+        "kimi_k3_arc_high",
+        "kimi_k3_arc_low",
+        "claude_opus5_max",
+        "claude_opus5_arc_high",
+        "livebench_deepseek_v41_flash_1017_max",
+        "livebench_minimax_m31_flash_max",
+        "livebench_kimi_k31_pro_max"
+      ],
+      "name": "Frontier — December 12, 2026",
+      "reason": "December Frontier with seven LiveBench V2 categories. The three additional max-effort setups are labeled separately from Vals.",
+      "reviewed_at": "2026-12-12",
+      "saturation_policy_version": "manual-v1",
+      "version": "1.0.0"
+    },
+    {
+      "benchmark_ids": [
         "aa_aime_2025",
         "aa_analyst_agent",
         "aa_apex_agents",
@@ -21158,7 +21314,12 @@
         "swe_bench_pro_private_gemini25_pro_preview_0605",
         "swe_bench_pro_private_claude_sonnet4",
         "swe_bench_pro_private_gpt52_codex",
-        "swe_bench_pro_private_muse_spark11"
+        "swe_bench_pro_private_muse_spark11",
+        "livebench_gpt52_codex_unknown",
+        "livebench_muse_spark11_xhigh",
+        "livebench_deepseek_v41_flash_1017_max",
+        "livebench_minimax_m31_flash_max",
+        "livebench_kimi_k31_pro_max"
       ],
       "name": "All models",
       "reason": "All curated models and benchmark variants, including unscored releases when explicitly requested.",
@@ -134755,7 +134916,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_amps_hard",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -134853,6 +135014,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 98.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_amps_hard_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 98.0,
@@ -134946,6 +135120,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 82.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_amps_hard_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 99.0,
@@ -135018,6 +135205,7 @@
         "deepseek_v4_pro_0813",
         "glm53",
         "glm53_flash",
+        "gpt52_codex",
         "gpt56_sol",
         "gpt61_sol",
         "gpt6_astra",
@@ -135041,7 +135229,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_code_completion",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -135139,6 +135327,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 86.957,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_code_completion_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 84.783,
@@ -135232,6 +135433,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 78.261,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_code_completion_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 80.435,
@@ -135298,7 +135512,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_code_generation",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -135396,6 +135610,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 80.282,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_code_generation_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 83.099,
@@ -135489,6 +135716,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 76.056,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_code_generation_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 81.69,
@@ -135555,7 +135795,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_connections",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -135653,6 +135893,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 95.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_connections_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 100.0,
@@ -135746,6 +135999,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 98.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_connections_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 94.0,
@@ -135815,12 +136081,14 @@
         "deepseek_v4_1_flash",
         "deepseek_v4_pro_0813",
         "glm53",
+        "gpt52_codex",
         "gpt56_sol",
         "gpt61_sol",
         "gpt6_astra",
         "grok46",
         "grok47",
         "kimi_k3",
+        "muse_spark11",
         "muse_wonder"
       ],
       "policy_version": "capability-saturation-1.0",
@@ -135834,7 +136102,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_consecutive_events",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -135932,6 +136200,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 89.016,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_consecutive_events_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 90.214,
@@ -136025,6 +136306,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 71.086,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_consecutive_events_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 90.504,
@@ -136095,7 +136389,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_integrals_with_game",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -136193,6 +136487,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 75.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_integrals_with_game_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 100.0,
@@ -136286,6 +136593,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 83.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_integrals_with_game_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 96.0,
@@ -136367,7 +136687,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_javascript",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -136465,6 +136785,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 68.182,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_javascript_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 63.636,
@@ -136558,6 +136891,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 77.273,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_javascript_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 77.273,
@@ -136624,7 +136970,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_logic_with_navigation",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -136722,6 +137068,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 68.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_logic_with_navigation_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 82.0,
@@ -136815,6 +137174,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 78.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_logic_with_navigation_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 76.0,
@@ -136881,7 +137253,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_math_comp",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -136979,6 +137351,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 95.098,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_math_comp_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 95.098,
@@ -137072,6 +137457,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 96.078,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_math_comp_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 97.059,
@@ -137142,6 +137540,7 @@
         "deepseek_v4_1_flash",
         "deepseek_v4_pro_0813",
         "glm53",
+        "gpt52_codex",
         "gpt56_sol",
         "gpt61_sol",
         "gpt6_astra",
@@ -137149,6 +137548,7 @@
         "grok47",
         "kimi_k3",
         "mistral_large4",
+        "muse_spark11",
         "muse_spark13",
         "muse_wonder",
         "qwen38_max"
@@ -137164,7 +137564,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_olympiad",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -137262,6 +137662,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 86.997,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_olympiad_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 91.693,
@@ -137355,6 +137768,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 87.501,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_olympiad_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 91.741,
@@ -137421,7 +137847,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_paraphrase",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -137519,6 +137945,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 67.05,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_paraphrase_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 71.517,
@@ -137612,6 +138051,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 69.4,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_paraphrase_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 78.617,
@@ -137678,7 +138130,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_plot_unscrambling",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -137776,6 +138228,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 56.035,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_plot_unscrambling_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 79.051,
@@ -137869,6 +138334,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 63.026,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_plot_unscrambling_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 68.381,
@@ -137935,7 +138413,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_python",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -138033,6 +138511,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 60.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_python_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 55.0,
@@ -138126,6 +138617,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 55.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_python_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 55.0,
@@ -138192,7 +138696,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_simplify",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -138290,6 +138794,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 60.567,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_simplify_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 70.517,
@@ -138383,6 +138900,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 65.7,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_simplify_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 72.517,
@@ -138449,7 +138979,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_spatial",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -138547,6 +139077,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 94.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_spatial_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 100.0,
@@ -138640,6 +139183,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 100.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_spatial_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 100.0,
@@ -138716,6 +139272,7 @@
         "gpt6_astra",
         "grok46",
         "kimi_k3",
+        "muse_spark11",
         "muse_spark13",
         "muse_wonder",
         "qwen38_27b",
@@ -138732,7 +139289,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_story_generation",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -138830,6 +139387,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 74.783,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_story_generation_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 75.917,
@@ -138923,6 +139493,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 69.15,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_story_generation_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 77.483,
@@ -138989,7 +139572,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_summarize",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -139087,6 +139670,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 63.383,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_summarize_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 69.433,
@@ -139180,6 +139776,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 74.3,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_summarize_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 83.4,
@@ -139246,7 +139855,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_tablejoin",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -139344,6 +139953,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 45.596,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_tablejoin_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 49.308,
@@ -139437,6 +140059,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 46.558,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_tablejoin_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 48.192,
@@ -139503,7 +140138,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_tablereformat",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -139601,6 +140236,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 100.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_tablereformat_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 100.0,
@@ -139694,6 +140342,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 100.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_tablereformat_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 100.0,
@@ -139764,6 +140425,7 @@
         "deepseek_v4_pro_0813",
         "glm53",
         "glm53_flash",
+        "gpt52_codex",
         "gpt56_sol",
         "gpt61_sol",
         "gpt6_astra",
@@ -139771,6 +140433,7 @@
         "grok47",
         "kimi_k3",
         "mistral_large4",
+        "muse_spark11",
         "muse_spark13",
         "muse_wonder",
         "qwen38_27b",
@@ -139787,7 +140450,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_theory_of_mind",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -139885,6 +140548,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 78.846,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_theory_of_mind_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 84.615,
@@ -139978,6 +140654,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 76.923,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_theory_of_mind_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 84.615,
@@ -140044,7 +140733,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_typescript",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -140142,6 +140831,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 20.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_typescript_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 50.0,
@@ -140235,6 +140937,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 43.333,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_typescript_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 60.0,
@@ -140301,7 +141016,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_typos",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -140399,6 +141114,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 70.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_typos_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 84.0,
@@ -140492,6 +141220,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 62.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_typos_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 86.0,
@@ -140558,7 +141299,7 @@
     {
       "benchmark_id": "livebench_v1_20260625_zebra_puzzle",
       "distinct_lab_count": 9,
-      "distinct_model_count": 18,
+      "distinct_model_count": 20,
       "eligible": true,
       "evidence": [
         {
@@ -140656,6 +141397,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_gpt52_codex_unknown"
+          ],
+          "conservative_value": 70.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_livebench_v1_20260625_zebra_puzzle_livebench_gpt52_codex_unknown"
+          ]
+        },
+        {
+          "configuration_ids": [
             "gpt56_sol_max"
           ],
           "conservative_value": 100.0,
@@ -140749,6 +141503,19 @@
         },
         {
           "configuration_ids": [
+            "livebench_muse_spark11_xhigh"
+          ],
+          "conservative_value": 96.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_livebench_v1_20260625_zebra_puzzle_livebench_muse_spark11_xhigh"
+          ]
+        },
+        {
+          "configuration_ids": [
             "muse_spark13_xhigh"
           ],
           "conservative_value": 98.0,
@@ -140822,6 +141589,7 @@
         "gpt6_astra",
         "grok46",
         "kimi_k3",
+        "muse_spark11",
         "muse_spark13",
         "muse_wonder",
         "qwen38_27b",
@@ -141089,6 +141857,64 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "livebench_v2_20260902_design_layout",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v41_flash_1017_max"
+          ],
+          "conservative_value": 83.4,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_livebench_v2_20260902_design_layout_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k31_pro_max"
+          ],
+          "conservative_value": 77.8,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_livebench_v2_20260902_design_layout_livebench_kimi_k31_pro_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_minimax_m31_flash_max"
+          ],
+          "conservative_value": 74.0,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_design_layout_livebench_minimax_m31_flash_max"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_design_layout_series_20261205",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_research",
       "distinct_lab_count": 10,
       "distinct_model_count": 18,
@@ -141337,6 +142163,64 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "livebench_v2_20260902_research_series",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_research",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v41_flash_1017_max"
+          ],
+          "conservative_value": 79.5,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_livebench_v2_20260902_research_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k31_pro_max"
+          ],
+          "conservative_value": 77.9,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_livebench_v2_20260902_research_livebench_kimi_k31_pro_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_minimax_m31_flash_max"
+          ],
+          "conservative_value": 72.7,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_research_livebench_minimax_m31_flash_max"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_research_series_20261205",
       "state": "not_saturated",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -141594,6 +142478,64 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "livebench_v2_20260902_browser_series",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_browser",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v41_flash_1017_max"
+          ],
+          "conservative_value": 76.0,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_livebench_v2_20260902_browser_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k31_pro_max"
+          ],
+          "conservative_value": 80.0,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_livebench_v2_20260902_browser_livebench_kimi_k31_pro_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_minimax_m31_flash_max"
+          ],
+          "conservative_value": 92.0,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_browser_livebench_minimax_m31_flash_max"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_browser_series_20261205",
       "state": "not_saturated",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -141859,6 +142801,68 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "livebench_v2_20260902_coding",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v41_flash_1017_max"
+          ],
+          "conservative_value": 96.0,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_livebench_v2_20260902_coding_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k31_pro_max"
+          ],
+          "conservative_value": 81.8,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_livebench_v2_20260902_coding_livebench_kimi_k31_pro_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_minimax_m31_flash_max"
+          ],
+          "conservative_value": 83.9,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_coding_livebench_minimax_m31_flash_max"
+          ]
+        }
+      ],
+      "high_lab_count": 1,
+      "high_lab_ids": [
+        "deepseek"
+      ],
+      "ineligible_reasons": [],
+      "models_at_threshold": [
+        "deepseek_v41_flash_1017"
+      ],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_coding_series_20261205",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_long_horizon",
       "distinct_lab_count": 10,
       "distinct_model_count": 18,
@@ -142107,6 +143111,64 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "livebench_v2_20260902_long_horizon_series",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_long_horizon",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v41_flash_1017_max"
+          ],
+          "conservative_value": 50.9,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_livebench_v2_20260902_long_horizon_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k31_pro_max"
+          ],
+          "conservative_value": 49.5,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_livebench_v2_20260902_long_horizon_livebench_kimi_k31_pro_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_minimax_m31_flash_max"
+          ],
+          "conservative_value": 34.7,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_long_horizon_livebench_minimax_m31_flash_max"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_long_horizon_series_20261205",
       "state": "not_saturated",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -142365,6 +143427,64 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v41_flash_1017_max"
+          ],
+          "conservative_value": 79.5,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_livebench_v2_20260902_data_analysis_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k31_pro_max"
+          ],
+          "conservative_value": 79.1,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_livebench_v2_20260902_data_analysis_livebench_kimi_k31_pro_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_minimax_m31_flash_max"
+          ],
+          "conservative_value": 71.4,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_data_analysis_livebench_minimax_m31_flash_max"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "distinct_lab_count": 10,
       "distinct_model_count": 18,
@@ -142617,6 +143737,64 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "livebench_v2_20260902_reasoning_series",
+      "state": "not_saturated",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "livebench_deepseek_v41_flash_1017_max"
+          ],
+          "conservative_value": 89.1,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v41_flash_1017",
+          "observation_ids": [
+            "o_livebench_v2_20260902_reasoning_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_kimi_k31_pro_max"
+          ],
+          "conservative_value": 91.1,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_livebench_v2_20260902_reasoning_livebench_kimi_k31_pro_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_minimax_m31_flash_max"
+          ],
+          "conservative_value": 82.9,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_livebench_v2_20260902_reasoning_livebench_minimax_m31_flash_max"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
       "state": "not_saturated",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"

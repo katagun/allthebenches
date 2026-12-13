@@ -82619,6 +82619,83 @@
       "value": 76.5
     },
     {
+      "benchmark_id": "livebench_v2_20260902_browser",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_browser_livebench_deepseek_v41_flash_1017_max"
+      ],
+      "series_id": "livebench_v2_20260902_browser_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 76.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_coding",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_coding_livebench_deepseek_v41_flash_1017_max"
+      ],
+      "series_id": "livebench_v2_20260902_coding_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 96.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_data_analysis_livebench_deepseek_v41_flash_1017_max"
+      ],
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 79.5
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_design_layout",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_design_layout_livebench_deepseek_v41_flash_1017_max"
+      ],
+      "series_id": "livebench_v2_20260902_design_layout_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 83.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_long_horizon",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_deepseek_v41_flash_1017_max"
+      ],
+      "series_id": "livebench_v2_20260902_long_horizon_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 50.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_reasoning_livebench_deepseek_v41_flash_1017_max"
+      ],
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 89.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_research",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_research_livebench_deepseek_v41_flash_1017_max"
+      ],
+      "series_id": "livebench_v2_20260902_research_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 79.5
+    },
+    {
       "benchmark_id": "livebench_v1_20260625_amps_hard",
       "configuration_id": "livebench_deepseek_v4_1_flash_max",
       "observation_ids": [
@@ -83896,6 +83973,259 @@
     },
     {
       "benchmark_id": "livebench_v1_20260625_amps_hard",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_amps_hard_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_amps_hard_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 98.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_completion",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_code_completion_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_code_completion_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 86.957
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_generation",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_code_generation_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_code_generation_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 80.282
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_connections",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_connections_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_connections_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 95.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_consecutive_events",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_consecutive_events_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_consecutive_events_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 89.016
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_integrals_with_game",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_integrals_with_game_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_integrals_with_game_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 75.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_javascript",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_javascript_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_javascript_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 68.182
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_logic_with_navigation",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_logic_with_navigation_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_logic_with_navigation_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 68.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_math_comp",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_math_comp_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_math_comp_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 95.098
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_olympiad",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_olympiad_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_olympiad_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 86.997
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_paraphrase",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_paraphrase_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_paraphrase_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 67.05
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_plot_unscrambling",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_plot_unscrambling_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_plot_unscrambling_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 56.035
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_python",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_python_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_python_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 60.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_simplify",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_simplify_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_simplify_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 60.567
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_spatial",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_spatial_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_spatial_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 94.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_story_generation",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_story_generation_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_story_generation_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.783
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_summarize",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_summarize_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_summarize_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 63.383
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablejoin",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_tablejoin_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_tablejoin_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 45.596
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablereformat",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_tablereformat_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_tablereformat_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 100.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_theory_of_mind",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_theory_of_mind_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_theory_of_mind_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 78.846
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typescript",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_typescript_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_typescript_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 20.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typos",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_typos_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_typos_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 70.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_zebra_puzzle",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "observation_ids": [
+        "o_livebench_v1_20260625_zebra_puzzle_livebench_gpt52_codex_unknown"
+      ],
+      "series_id": "livebench_v1_20260625_zebra_puzzle_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 70.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_amps_hard",
       "configuration_id": "livebench_gpt61_sol_xhigh",
       "observation_ids": [
         "o_livebench_v1_20260625_amps_hard_livebench_gpt61_sol_xhigh"
@@ -84489,6 +84819,83 @@
       "value": 84.5
     },
     {
+      "benchmark_id": "livebench_v2_20260902_browser",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_browser_livebench_kimi_k31_pro_max"
+      ],
+      "series_id": "livebench_v2_20260902_browser_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 80.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_coding",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_coding_livebench_kimi_k31_pro_max"
+      ],
+      "series_id": "livebench_v2_20260902_coding_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 81.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_data_analysis_livebench_kimi_k31_pro_max"
+      ],
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 79.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_design_layout",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_design_layout_livebench_kimi_k31_pro_max"
+      ],
+      "series_id": "livebench_v2_20260902_design_layout_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 77.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_long_horizon",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_kimi_k31_pro_max"
+      ],
+      "series_id": "livebench_v2_20260902_long_horizon_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 49.5
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_reasoning_livebench_kimi_k31_pro_max"
+      ],
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 91.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_research",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_research_livebench_kimi_k31_pro_max"
+      ],
+      "series_id": "livebench_v2_20260902_research_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 77.9
+    },
+    {
       "benchmark_id": "livebench_v1_20260625_amps_hard",
       "configuration_id": "livebench_kimi_k3_max",
       "observation_ids": [
@@ -84828,6 +85235,336 @@
       "state": "selected",
       "unit": "%",
       "value": 79.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_browser",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_browser_livebench_minimax_m31_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_browser_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 92.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_coding",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_coding_livebench_minimax_m31_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_coding_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 83.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_data_analysis_livebench_minimax_m31_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 71.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_design_layout",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_design_layout_livebench_minimax_m31_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_design_layout_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_long_horizon",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_minimax_m31_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_long_horizon_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 34.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_reasoning_livebench_minimax_m31_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 82.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_research",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "observation_ids": [
+        "o_livebench_v2_20260902_research_livebench_minimax_m31_flash_max"
+      ],
+      "series_id": "livebench_v2_20260902_research_series_20261205",
+      "state": "selected",
+      "unit": "%",
+      "value": 72.7
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_amps_hard",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_amps_hard_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_amps_hard_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 82.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_completion",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_code_completion_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_code_completion_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 78.261
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_generation",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_code_generation_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_code_generation_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 76.056
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_connections",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_connections_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_connections_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 98.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_consecutive_events",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_consecutive_events_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_consecutive_events_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 71.086
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_integrals_with_game",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_integrals_with_game_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_integrals_with_game_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 83.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_javascript",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_javascript_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_javascript_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 77.273
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_logic_with_navigation",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_logic_with_navigation_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_logic_with_navigation_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 78.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_math_comp",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_math_comp_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_math_comp_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 96.078
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_olympiad",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_olympiad_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_olympiad_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 87.501
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_paraphrase",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_paraphrase_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_paraphrase_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 69.4
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_plot_unscrambling",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_plot_unscrambling_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_plot_unscrambling_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 63.026
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_python",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_python_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_python_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 55.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_simplify",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_simplify_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_simplify_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 65.7
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_spatial",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_spatial_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_spatial_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 100.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_story_generation",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_story_generation_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_story_generation_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 69.15
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_summarize",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_summarize_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_summarize_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 74.3
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablejoin",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_tablejoin_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_tablejoin_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 46.558
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablereformat",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_tablereformat_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_tablereformat_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 100.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_theory_of_mind",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_theory_of_mind_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_theory_of_mind_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 76.923
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typescript",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_typescript_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_typescript_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 43.333
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typos",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_typos_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_typos_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 62.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_zebra_puzzle",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "observation_ids": [
+        "o_livebench_v1_20260625_zebra_puzzle_livebench_muse_spark11_xhigh"
+      ],
+      "series_id": "livebench_v1_20260625_zebra_puzzle_series",
+      "state": "selected",
+      "unit": "%",
+      "value": 96.0
     },
     {
       "benchmark_id": "livebench_v1_20260625_amps_hard",
@@ -430953,6 +431690,1815 @@
       },
       "unit": "%",
       "value": 51.5
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_amps_hard",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_amps_hard_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=AMPS_Hard; raw=98.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_amps_hard_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 98.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_amps_hard",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_amps_hard_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=AMPS_Hard; raw=82.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_amps_hard_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 82.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_completion",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_code_completion_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=code_completion; raw=86.957",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_code_completion_series",
+      "setup": {
+        "category": "Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 86.957
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_completion",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_code_completion_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=code_completion; raw=78.261",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_code_completion_series",
+      "setup": {
+        "category": "Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.261
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_generation",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_code_generation_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=code_generation; raw=80.282",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_code_generation_series",
+      "setup": {
+        "category": "Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 80.282
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_code_generation",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_code_generation_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=code_generation; raw=76.056",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_code_generation_series",
+      "setup": {
+        "category": "Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 76.056
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_connections",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_connections_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=connections; raw=95.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_connections_series",
+      "setup": {
+        "category": "Language",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 95.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_connections",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_connections_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=connections; raw=98.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_connections_series",
+      "setup": {
+        "category": "Language",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 98.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_consecutive_events",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_consecutive_events_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=consecutive_events; raw=89.016",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_consecutive_events_series",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 89.016
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_consecutive_events",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_consecutive_events_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=consecutive_events; raw=71.086",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_consecutive_events_series",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 71.086
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_integrals_with_game",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_integrals_with_game_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=integrals_with_game; raw=75.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_integrals_with_game_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 75.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_integrals_with_game",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_integrals_with_game_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=integrals_with_game; raw=83.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_integrals_with_game_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 83.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_javascript",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_javascript_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=javascript; raw=68.182",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_javascript_series",
+      "setup": {
+        "category": "Agentic Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 68.182
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_javascript",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_javascript_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=javascript; raw=77.273",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_javascript_series",
+      "setup": {
+        "category": "Agentic Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 77.273
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_logic_with_navigation",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_logic_with_navigation_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=logic_with_navigation; raw=68.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_logic_with_navigation_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 68.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_logic_with_navigation",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_logic_with_navigation_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=logic_with_navigation; raw=78.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_logic_with_navigation_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_math_comp",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_math_comp_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=math_comp; raw=95.098",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_math_comp_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 95.098
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_math_comp",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_math_comp_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=math_comp; raw=96.078",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_math_comp_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 96.078
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_olympiad",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_olympiad_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=olympiad; raw=86.997",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_olympiad_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 86.997
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_olympiad",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_olympiad_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=olympiad; raw=87.501",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_olympiad_series",
+      "setup": {
+        "category": "Mathematics",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 87.501
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_paraphrase",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_paraphrase_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=paraphrase; raw=67.05",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_paraphrase_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 67.05
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_paraphrase",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_paraphrase_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=paraphrase; raw=69.4",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_paraphrase_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 69.4
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_plot_unscrambling",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_plot_unscrambling_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=plot_unscrambling; raw=56.035",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_plot_unscrambling_series",
+      "setup": {
+        "category": "Language",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 56.035
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_plot_unscrambling",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_plot_unscrambling_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=plot_unscrambling; raw=63.026",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_plot_unscrambling_series",
+      "setup": {
+        "category": "Language",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 63.026
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_python",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_python_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=python; raw=60.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_python_series",
+      "setup": {
+        "category": "Agentic Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 60.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_python",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_python_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=python; raw=55.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_python_series",
+      "setup": {
+        "category": "Agentic Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 55.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_simplify",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_simplify_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=simplify; raw=60.567",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_simplify_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 60.567
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_simplify",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_simplify_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=simplify; raw=65.7",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_simplify_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 65.7
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_spatial",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_spatial_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=spatial; raw=94.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_spatial_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 94.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_spatial",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_spatial_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=spatial; raw=100.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_spatial_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 100.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_story_generation",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_story_generation_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=story_generation; raw=74.783",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_story_generation_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.783
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_story_generation",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_story_generation_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=story_generation; raw=69.15",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_story_generation_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 69.15
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_summarize",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_summarize_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=summarize; raw=63.383",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_summarize_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 63.383
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_summarize",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_summarize_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=summarize; raw=74.3",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_summarize_series",
+      "setup": {
+        "category": "IF",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.3
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablejoin",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_tablejoin_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=tablejoin; raw=45.596",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_tablejoin_series",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 45.596
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablejoin",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_tablejoin_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=tablejoin; raw=46.558",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_tablejoin_series",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 46.558
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablereformat",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_tablereformat_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=tablereformat; raw=100.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_tablereformat_series",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 100.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_tablereformat",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_tablereformat_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=tablereformat; raw=100.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_tablereformat_series",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 100.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_theory_of_mind",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_theory_of_mind_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=theory_of_mind; raw=78.846",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_theory_of_mind_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.846
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_theory_of_mind",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_theory_of_mind_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=theory_of_mind; raw=76.923",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_theory_of_mind_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 76.923
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typescript",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_typescript_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=typescript; raw=20.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_typescript_series",
+      "setup": {
+        "category": "Agentic Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 20.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typescript",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_typescript_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=typescript; raw=43.333",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_typescript_series",
+      "setup": {
+        "category": "Agentic Coding",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 43.333
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typos",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_typos_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=typos; raw=70.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_typos_series",
+      "setup": {
+        "category": "Language",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 70.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_typos",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_typos_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=typos; raw=62.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_typos_series",
+      "setup": {
+        "category": "Language",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 62.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_zebra_puzzle",
+      "configuration_id": "livebench_gpt52_codex_unknown",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_zebra_puzzle_livebench_gpt52_codex_unknown",
+      "locator": "CSV row model=gpt-5.2-codex; column=zebra_puzzle; raw=70.0",
+      "reported_at": "2026-06-25T00:00:00Z",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_zebra_puzzle_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "unknown",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "gpt-5.2-codex"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 70.0
+    },
+    {
+      "benchmark_id": "livebench_v1_20260625_zebra_puzzle",
+      "configuration_id": "livebench_muse_spark11_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v1_20260625_zebra_puzzle_livebench_muse_spark11_xhigh",
+      "locator": "CSV row model=muse-spark-1.1-xhigh; column=zebra_puzzle; raw=96.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v1_20260625_zebra_puzzle_series",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-06-25",
+        "effort_metadata_sha256": null,
+        "effort_metadata_source": null,
+        "metric_scope": "single task",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-06-25",
+        "upstream_model_id": "muse-spark-1.1-xhigh"
+      },
+      "source_id": "livebench_v1_20260625",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 96.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_long_horizon",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_long_horizon_livebench_deepseek_v41_flash_1017_max",
+      "locator": "CSV row model=deepseek-v4.1-flash-1017; column=long_agentic; raw=50.9",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_long_horizon_series_20261205",
+      "setup": {
+        "category": "Long-Horizon",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "deepseek-v4.1-flash-1017"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 50.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_long_horizon",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_long_horizon_livebench_minimax_m31_flash_max",
+      "locator": "CSV row model=minimax-m3.1-flash; column=long_agentic; raw=34.7",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_long_horizon_series_20261205",
+      "setup": {
+        "category": "Long-Horizon",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "minimax-m3.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 34.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_long_horizon",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_long_horizon_livebench_kimi_k31_pro_max",
+      "locator": "CSV row model=kimi-k3.1-pro; column=long_agentic; raw=49.5",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_long_horizon_series_20261205",
+      "setup": {
+        "category": "Long-Horizon",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "kimi-k3.1-pro"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 49.5
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_reasoning_livebench_deepseek_v41_flash_1017_max",
+      "locator": "CSV row model=deepseek-v4.1-flash-1017; column=reasoning; raw=89.1",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "deepseek-v4.1-flash-1017"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 89.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_reasoning_livebench_minimax_m31_flash_max",
+      "locator": "CSV row model=minimax-m3.1-flash; column=reasoning; raw=82.9",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "minimax-m3.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 82.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_reasoning_livebench_kimi_k31_pro_max",
+      "locator": "CSV row model=kimi-k3.1-pro; column=reasoning; raw=91.1",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "kimi-k3.1-pro"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 91.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_coding",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_coding_livebench_deepseek_v41_flash_1017_max",
+      "locator": "CSV row model=deepseek-v4.1-flash-1017; column=coding; raw=96.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_coding_series_20261205",
+      "setup": {
+        "category": "Coding",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "deepseek-v4.1-flash-1017"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 96.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_coding",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_coding_livebench_minimax_m31_flash_max",
+      "locator": "CSV row model=minimax-m3.1-flash; column=coding; raw=83.9",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_coding_series_20261205",
+      "setup": {
+        "category": "Coding",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "minimax-m3.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 83.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_coding",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_coding_livebench_kimi_k31_pro_max",
+      "locator": "CSV row model=kimi-k3.1-pro; column=coding; raw=81.8",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_coding_series_20261205",
+      "setup": {
+        "category": "Coding",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "kimi-k3.1-pro"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 81.8
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_browser",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_browser_livebench_deepseek_v41_flash_1017_max",
+      "locator": "CSV row model=deepseek-v4.1-flash-1017; column=browser; raw=76.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_browser_series_20261205",
+      "setup": {
+        "category": "Browser",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "deepseek-v4.1-flash-1017"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 76.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_browser",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_browser_livebench_minimax_m31_flash_max",
+      "locator": "CSV row model=minimax-m3.1-flash; column=browser; raw=92.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_browser_series_20261205",
+      "setup": {
+        "category": "Browser",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "minimax-m3.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 92.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_browser",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_browser_livebench_kimi_k31_pro_max",
+      "locator": "CSV row model=kimi-k3.1-pro; column=browser; raw=80.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_browser_series_20261205",
+      "setup": {
+        "category": "Browser",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "kimi-k3.1-pro"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 80.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_data_analysis_livebench_deepseek_v41_flash_1017_max",
+      "locator": "CSV row model=deepseek-v4.1-flash-1017; column=data_analysis; raw=79.5",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "deepseek-v4.1-flash-1017"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 79.5
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_data_analysis_livebench_minimax_m31_flash_max",
+      "locator": "CSV row model=minimax-m3.1-flash; column=data_analysis; raw=71.4",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "minimax-m3.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 71.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_data_analysis_livebench_kimi_k31_pro_max",
+      "locator": "CSV row model=kimi-k3.1-pro; column=data_analysis; raw=79.1",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "kimi-k3.1-pro"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 79.1
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_research",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_research_livebench_deepseek_v41_flash_1017_max",
+      "locator": "CSV row model=deepseek-v4.1-flash-1017; column=research; raw=79.5",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_research_series_20261205",
+      "setup": {
+        "category": "Research",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "deepseek-v4.1-flash-1017"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 79.5
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_research",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_research_livebench_minimax_m31_flash_max",
+      "locator": "CSV row model=minimax-m3.1-flash; column=research; raw=72.7",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_research_series_20261205",
+      "setup": {
+        "category": "Research",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "minimax-m3.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 72.7
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_research",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_research_livebench_kimi_k31_pro_max",
+      "locator": "CSV row model=kimi-k3.1-pro; column=research; raw=77.9",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_research_series_20261205",
+      "setup": {
+        "category": "Research",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "kimi-k3.1-pro"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 77.9
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_design_layout",
+      "configuration_id": "livebench_deepseek_v41_flash_1017_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_design_layout_livebench_deepseek_v41_flash_1017_max",
+      "locator": "CSV row model=deepseek-v4.1-flash-1017; column=design; raw=83.4",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_design_layout_series_20261205",
+      "setup": {
+        "category": "Design",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "deepseek-v4.1-flash-1017"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 83.4
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_design_layout",
+      "configuration_id": "livebench_minimax_m31_flash_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_design_layout_livebench_minimax_m31_flash_max",
+      "locator": "CSV row model=minimax-m3.1-flash; column=design; raw=74.0",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_design_layout_series_20261205",
+      "setup": {
+        "category": "Design",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "minimax-m3.1-flash"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 74.0
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_design_layout",
+      "configuration_id": "livebench_kimi_k31_pro_max",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_design_layout_livebench_kimi_k31_pro_max",
+      "locator": "CSV row model=kimi-k3.1-pro; column=design; raw=77.8",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_design_layout_series_20261205",
+      "setup": {
+        "category": "Design",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "max",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "kimi-k3.1-pro"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 77.8
     }
   ],
   "schema_version": "1.0.0"

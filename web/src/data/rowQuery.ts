@@ -7,7 +7,7 @@ export function queryRows(data: AppData, view: ViewState, expandedIds: Set<strin
   const rows = rowsForView(data, view, expandedIds, asOf);
   const sort = view.sort;
   if (!sort) {
-    const newestFirst = !view.compare && (view.presetId === CURRENT_FRONTIER_PRESET_ID || presetIncludesAllModels(data, view.presetId));
+    const newestFirst = !view.compare && (view.presetId === CURRENT_FRONTIER_PRESET_ID || view.presetId === 'frontier_dec2026' || presetIncludesAllModels(data, view.presetId));
     return rows.sort((a, b) => {
       // ISO release dates sort chronologically; absent dates belong after known releases.
       const releaseOrder = newestFirst ? (b.model.release_date ?? '').localeCompare(a.model.release_date ?? '') : 0;

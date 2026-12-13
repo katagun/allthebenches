@@ -190,7 +190,10 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
             config = aa._resolve_configuration(row, model)[0] if model else None
             decisions.append({"source_model": row.get("slug"), "model_id": model,
                               "status": "mapped" if config else "unresolved_identity_or_configuration"})
+        alternate_captures = [{"observation_id": obs["id"], "prior_observation_ids": obs["setup"]["prior_observation_ids"]}
+                              for obs in fragment["observations"] if "prior_observation_ids" in obs["setup"]]
         return fragment, {"source": "Artificial Analysis", "decisions": decisions, "source_array": model_array,
+                          "alternate_capture_candidates": alternate_captures,
                           "counts": {"source_models": len(models), "candidate_observations": len(fragment["observations"])},
                           "scope": "Reviewed metrics from public model records. The initialModels layout covers only the chart's initial selection and does not establish an Intelligence Index version."}
     if source == "arena":

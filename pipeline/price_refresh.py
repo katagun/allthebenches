@@ -15,6 +15,7 @@ import tempfile
 import httpx
 
 from .collectors import collect_openrouter_endpoints
+from .freshness import check_published_prices, load_deployed_prices
 from .schema import Dataset
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,7 +84,41 @@ def apply_alibaba(dataset: dict, evidence: dict) -> None:
     source.update(retrieved_at=observed, content_sha256=hashlib.sha256(evidence['html'].encode()).hexdigest())
 
 
-def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = None) -> dict:
+def retain_published_quotes(dataset: dict, previous: dict) -> int:
+    """Recover newer last-known evidence by exact existing quote and source identity."""
+    published = {row['id']: row for row in previous['prices'] + previous['last_known_prices']}
+    published_sources = {row['id']: row for row in previous['sources']}
+    sources = {row['id']: row for row in dataset['sources']}
+    retained = 0
+    for i, current in enumerate(dataset['prices']):
+        old = published.get(current['id'])
+        if old is None or any(old[key] != current[key] for key in ('route_id', 'quote_scope', 'currency', 'price_unit')):
+            continue
+        observed = datetime.fromisoformat(old['observed_at'])
+        if observed <= datetime.fromisoformat(current['observed_at']):
+            continue
+        source = published_sources.get(old['source_id'])
+        if source is None or source['url'] != sources[current['source_id']]['url']:
+            continue
+        source = dict(source)
+        if (captured_at := source.get('retrieved_at')) is None or datetime.fromisoformat(captured_at) != observed:
+            # Older deployments shared a feed-wide source record across capture dates.
+            # Its URL still identifies the listing, but its hash cannot authenticate this quote.
+            source.update(retrieved_at=None, content_sha256=None)
+        source_id = source['id']
+        if source_id in sources and sources[source_id] != source:
+            key = hashlib.sha256(json.dumps(source, sort_keys=True).encode()).hexdigest()[:16]
+            source_id = f"{source_id}_retained_{key}"
+        if source_id not in sources:
+            sources[source_id] = {**source, 'id': source_id}
+            dataset['sources'].append(sources[source_id])
+        dataset['prices'][i] = {**old, 'source_id': source_id}
+        retained += 1
+    return retained
+
+
+def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = None,
+            *, previous_publication: dict | None = None) -> dict:
     """Replay last accepted evidence, fetch again, and publish validated data."""
     original = json.loads(dataset_path.read_text())
     Dataset.model_validate(original)
@@ -111,9 +146,16 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
                     envelope['status'] = 'ok'
             replay_path = Path(temporary) / 'replay.json'
             replay_path.write_text(json.dumps(replay))
-            importer(working, replay_path)
-        result = collect_openrouter_endpoints(reviewed_ids(original), staging, client)
-        importer(working, endpoint_path)
+            importer(working, replay_path, pin_sources=True)
+            if old.get('partial_endpoints'):
+                replay_path.write_text(json.dumps({'endpoints': old['partial_endpoints']}))
+                importer(working, replay_path, pin_sources=True)
+        result = collect_openrouter_endpoints(reviewed_ids(original), staging, client, retain_partial=True)
+        importer(working, endpoint_path, pin_sources=True)
+        if result.get('partial_endpoints'):
+            partial_path = Path(temporary) / 'partial.json'
+            partial_path.write_text(json.dumps({'endpoints': result['partial_endpoints']}))
+            importer(working, partial_path, pin_sources=True)
         updated = json.loads(working.read_text())
         baseline_quote = next(p for p in original['prices'] if p.get('route_id') == ALIBABA_ROUTE)
         previous = json.loads(alibaba_path.read_text()) if alibaba_path.exists() else {
@@ -143,10 +185,11 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
             prior = originals.get(price['id'])
             if prior and datetime.fromisoformat(prior['observed_at']) > datetime.fromisoformat(price['observed_at']):
                 updated['prices'][i] = prior
+        retained = retain_published_quotes(updated, previous_publication) if previous_publication else 0
         Dataset.model_validate(updated)
         dataset_path.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + '\n')
     report = {'reviewed_openrouter_ids': reviewed_ids(original), 'attempts': result['attempts'],
-              'alibaba': evidence['status']}
+              'alibaba': evidence['status'], 'recovered_published_quotes': retained}
     (staging / 'price-refresh-report.json').write_text(json.dumps(report, indent=2) + '\n')
     return report
 
@@ -156,15 +199,31 @@ def main():
     parser.add_argument('--dataset', type=Path, default=Path('data/curated/dataset.json'))
     parser.add_argument('--staging', type=Path, default=Path('data/cache/price-refresh'))
     parser.add_argument('--output', type=Path, help='Build deployment data with refreshed feed health')
+    parser.add_argument('--previous-data-url', help='Recover last-known quotes from the previous deployed market snapshot')
     args = parser.parse_args()
-    report = refresh(args.dataset, args.staging)
+    previous = None
+    if args.previous_data_url:
+        with httpx.Client(timeout=30, follow_redirects=True) as client:
+            previous, _ = load_deployed_prices(client, args.previous_data_url)
+    report = refresh(args.dataset, args.staging, previous_publication=previous)
     if args.output:
         from .build import build, load_dataset
         from .feed_health import feed_health
         manifest = json.loads((args.output / 'manifest.json').read_text())
         feeds = [f for f in manifest['feeds'] if f['source_id'] not in ('openrouter-endpoints', 'alibaba')]
         feeds += [f for f in feed_health(args.staging) if f['source_id'] in ('openrouter-endpoints', 'alibaba')]
-        build(load_dataset(args.dataset), args.output, feeds)
+        as_of = datetime.now(timezone.utc)
+        build(load_dataset(args.dataset), args.output, feeds, price_as_of=as_of)
+        current = json.loads((args.output / 'market.json').read_text())
+        sources = json.loads((args.output / 'details.json').read_text())['sources']
+        freshness = check_published_prices(current, sources, as_of)
+        report['publication_prices'] = {
+            'current': len(freshness['mutable_data']['prices']),
+            'last_known': len(freshness['last_known_prices']),
+        }
+        (args.staging / 'price-refresh-report.json').write_text(json.dumps(report, indent=2) + '\n')
+        if freshness['issues'] or freshness['missing_provenance_count']:
+            raise ValueError(f"Invalid price publication: {freshness['issues']} {freshness['missing_provenance']}")
     print(json.dumps(report))
 
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { PriceObservation, ServingRoute } from '../generated/dataset';
 import { DEFAULT_VIEW, parseViewState } from '../state/viewState';
-import { eligiblePrices, priceAtMost, priceFreshness, PRICE_MAX_AGE_MS } from './prices';
+import { eligiblePrices, marketPriceEvidence, priceAtMost, priceFreshness, PRICE_MAX_AGE_MS } from './prices';
 
 const now = Date.parse('2026-10-22T12:00:00Z');
 const route = { id: 'route', availability: 'listed' } as ServingRoute;
@@ -19,6 +19,15 @@ describe('price eligibility', () => {
     for (const date of ['invalid', new Date(now + 1).toISOString()]) {
       expect(eligible({ ...price, observed_at: date }, { includeStalePrices: true })).toEqual([]);
     }
+  });
+  it('keeps last-known observations behind the explicit historical opt-in', () => {
+    const evidence = marketPriceEvidence({
+      schema_version: 'test', routes: [route], prices: [], last_known_prices: [price], performance: [], usage: [],
+    });
+    // A browser clock behind the publication clock must still treat this quote as last-known.
+    expect(priceFreshness(evidence[0], now)).toBe('stale');
+    expect(eligible(evidence[0])).toEqual([]);
+    expect(eligible(evidence[0], { includeStalePrices: true })).toMatchObject([{ id: price.id, observed_at: price.observed_at }]);
   });
   it('rejects unsupported units, currencies, unavailable quotes and routes, even in historical mode', () => {
     for (const change of [{ currency: 'EUR' }, { price_unit: 'USD per token' }, { available: false }, { route_id: null }]) {

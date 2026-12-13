@@ -50,13 +50,29 @@ it('compact data preserves every preset and evidence-sensitive filter result', a
   }
 });
 
-it('includes exact published report values and units before downloading evidence', () => {
-  const records = new Map(comparison.observations.map((record: { id: string; value: number; unit: string }) => [record.id, record]));
+it('reconstructs every display cell and the exact report values before downloading evidence', async () => {
+  vi.stubGlobal('fetch', vi.fn(async () => response(comparison)));
+  const startup = await loadSnapshots('/values/');
+  expect(startup.results.cells).toEqual(results.cells);
+  const records = new Map(startup.details.observations.map(record => [record.id, record]));
+  expect(records.size).toBe(details.observations.length);
   for (const report of details.observations) {
-    expect(records.get(report.id)).toMatchObject({ value: report.value, unit: report.unit });
+    expect(records.get(report.id)).toMatchObject({
+      benchmark_id: report.benchmark_id, configuration_id: report.configuration_id,
+      series_id: report.series_id, review_state: report.review_state, reporting_relationship: report.reporting_relationship,
+      value: report.value, unit: report.unit,
+    });
   }
 });
 
+it('reads the previous comparison format during a cached rollout', async () => {
+  const legacy = { catalog, market, manifest, cells: results.cells, series: details.series,
+    observations: details.observations, evidence_file: comparison.evidence_file };
+  vi.stubGlobal('fetch', vi.fn(async () => response(legacy)));
+  const startup = await loadSnapshots('/legacy/');
+  expect(startup.results.cells).toEqual(results.cells);
+  expect(startup.details.observations).toEqual(details.observations);
+});
 
 it('loads route performance only with content-addressed evidence and keeps startup immutable', async () => {
   const fetcher = vi.fn(async (url: string) => response(url.endsWith('comparison.json') ? comparison : { ...details, route_performance: market.performance }));
@@ -69,4 +85,49 @@ it('loads route performance only with content-addressed evidence and keeps start
   expect(full.market.performance.length).toBeGreaterThan(0);
   expect(data.market.performance).toEqual([]);
   expect(full.details).toEqual(details);
+});
+
+it('keeps LiveBench and Vals setups distinct in saved, expanded, filtered and Compare views', () => {
+  const data = { catalog, results, details, market, manifest } as unknown as AppData;
+  const view = structuredClone(DEFAULT_VIEW);
+  const model = 'kimi_k31_pro';
+  const vals = 'vals_kimi_k31_pro_overall_v22';
+  const live = 'livebench_kimi_k31_pro_max';
+  const coding = 'livebench_v2_20260902_coding';
+  const rows = (expanded = false) => rowsForView(data, view, new Set(expanded ? [model] : []))
+    .filter(row => row.model.id === model);
+  expect(rows()[0].observations.get(coding)?.configuration_id).toBe(live);
+  expect(rows()[0].observations.get('vals_index_v22')?.configuration_id).toBe(vals);
+  expect(rows(true).find(row => row.id === vals)?.observations.has(coding)).toBe(false);
+  expect(rows(true).find(row => row.id === live)?.observations.get(coding)?.value).toBe(81.8);
+  view.presetId = 'frontier_dec2026';
+  expect(rows()[0].observations.has(coding)).toBe(false);
+  view.presetId = DEFAULT_VIEW.presetId;
+  view.filters.reasoningModes = ['max'];
+  expect(rows()[0].observations.has('vals_index_v22')).toBe(false);
+  view.filters.reasoningModes = [];
+  view.compare = true;
+  view.selectedConfigurationIds = [vals];
+  expect(rows()[0].observations.has(coding)).toBe(false);
+});
+
+it('keeps the original report identities when Arena or AA has the most scores in All models', () => {
+  const data = { catalog, results, details, market, manifest } as unknown as AppData;
+  const view = { ...structuredClone(DEFAULT_VIEW), presetId: 'all_models_oct2026' };
+  const rows = (expand = false) => rowsForView(data, view, new Set(expand ? ['kimi_k31_pro'] : []));
+  const primary = rows().find(row => row.model.id === 'kimi_k31_pro')!;
+  expect(primary.id).toBe('arena_hf_kimi_k31_pro_max');
+  expect(primary.observations.get('arena_hf_text_overall_20261122')?.configuration_id).toBe(primary.id);
+  expect(primary.observations.get('livebench_v2_20260902_coding')?.configuration_id).toBe('livebench_kimi_k31_pro_max');
+  expect(primary.observations.get('vals_index_v22')?.configuration_id).toBe('vals_kimi_k31_pro_overall_v22');
+  expect(primary.observations.get('epoch_capabilities_index_20261205')?.configuration_id).toBe('epoch_eci_aggregate_kimi_k31_pro');
+  const expanded = rows(true).find(row => row.id === primary.id)!;
+  expect([...expanded.observations.values()].every(cell => cell.configuration_id === primary.id)).toBe(true);
+  view.filters.reasoningModes = ['max'];
+  expect(rows().find(row => row.id === primary.id)?.observations.has('vals_index_v22')).toBe(false);
+  view.filters.reasoningModes = [];
+  view.search = 'AA-Omniscience';
+  const aa = rows().find(row => row.model.id === 'kimi_k31_pro')!;
+  expect(aa.id).toBe('aa_kimi_k31_pro_max');
+  expect(aa.observations.get('aa_omniscience_index_v11')?.configuration_id).toBe(aa.id);
 });

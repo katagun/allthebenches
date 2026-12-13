@@ -1,0 +1,567 @@
+{
+  "candidate_observations": 29,
+  "candidate_sha256": "2a3103daa53b33eceb443e0d6ef9e93fd50b70ab53ea4c05d189e3abee839d17",
+  "conflicts": [],
+  "dataset_sha256": "c8b4b8e3c45e36be809bc496c9fd6a5210495bd9e316dd1a70a8769705b40d41",
+  "entities": {
+    "conflict": 0,
+    "new": 66,
+    "unchanged": 0
+  },
+  "publication": "review_required",
+  "scale_v2_unmatched_models": {
+    "full": [
+      "Claude Sonnet 5.5 (mini-swe-agent) xhigh",
+      "Muse Spark Open (mini-swe-agent) xhigh",
+      "Gemini 3.8 Flash (mini-swe-agent) high",
+      "Claude Sonnet 5 (Claude Code) xhigh",
+      "GPT 5.6 Terra (Codex) xhigh",
+      "Inkling (mini-swe-agent) xhigh",
+      "Claude Haiku 5.5 (mini-swe-agent) high"
+    ],
+    "hard": [
+      "Claude Sonnet 5 (Claude Code) xhigh",
+      "GPT 5.6 Terra (Codex) xhigh",
+      "Muse Spark Open (mini-swe-agent) xhigh",
+      "Claude Sonnet 5.5 (mini-swe-agent) xhigh",
+      "Gemini 3.8 Flash (mini-swe-agent) high",
+      "Inkling (mini-swe-agent) xhigh",
+      "Claude Haiku 5.5 (mini-swe-agent) high",
+      "Claude Haiku 4.5 (Claude Code) xhigh"
+    ]
+  },
+  "source_captures": {
+    "swe_bench_official_leaderboards": {
+      "capture": "leaderboards.json",
+      "locator": "Pinned leaderboard file, results keyed by submission folder",
+      "sha256": "83cd949a9582f4dd68b0a07148cd86ff0eae6a05b0f2d2298a8f3717baf89d2d",
+      "url": "https://raw.githubusercontent.com/SWE-bench/swe-bench.github.io/193160a463a435d05cf44a1fa9dc5eac832113c3/data/leaderboards.json"
+    },
+    "swe_bench_qwen38_27b_card": {
+      "capture": "qwen.md",
+      "locator": "Multimodal Software Engineering benchmark table and SWE-MM methodology",
+      "sha256": "7c24f46af1e0024e6ce9b799df6f4865f9200acf3b6f92b6530c37248cc9e821",
+      "url": "https://huggingface.co/Qwen/Qwen3.8-27B/blob/37561816e66b5b9153b1b64c10968c18c1e6f4a0/README.md"
+    },
+    "swe_bench_scale_v1": {
+      "capture": "pro-v1.html",
+      "locator": "Public result array",
+      "sha256": "0a61d714a1dff242b1bd3f2e0bd50d64ff2ef0e79d22977c5128bedcd30e7e6a",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro"
+    },
+    "swe_bench_scale_v2": {
+      "capture": "pro-v2.html",
+      "locator": "Full and Hard result arrays",
+      "sha256": "0229cdc247bcd4552317a1e61a28e12fe46d60dd0d774786ef28f7befa80d75d",
+      "url": "https://labs.scale.com/leaderboard/swe_bench_pro_public_v2"
+    }
+  },
+  "upstream_matches": [
+    {
+      "catalog_model_id": "claude_opus5",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_claude_opus5",
+      "row": {
+        "company": "anthropic",
+        "confidenceInterval_upper": 0.4,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-07T01:44:58.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 102.79400000000001,
+        "model": "Claude Opus 5 (Claude Code) xhigh",
+        "new": false,
+        "rank": 1,
+        "score": 99.4,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "gemini4_argon",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_gemini4_argon",
+      "row": {
+        "company": "google",
+        "confidenceInterval_upper": 0.45,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-14T16:34:00.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 102.79400000000001,
+        "model": "Gemini 4 Argon (mini-swe-agent) high",
+        "new": true,
+        "rank": 2,
+        "score": 99.22,
+        "version": "openai/gemini/gemini-4-argon"
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "claude_fable51",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_claude_fable51",
+      "row": {
+        "company": "anthropic",
+        "confidenceInterval_upper": 0.5,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-07T01:44:58.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 102.79400000000001,
+        "model": "Claude Fable 5.1 (Claude Code) high",
+        "new": false,
+        "rank": 2,
+        "score": 99.1,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "kimi_k3",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_kimi_k3",
+      "row": {
+        "company": "moonshot",
+        "confidenceInterval_upper": 0.9,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-07T01:44:58.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 102.79400000000001,
+        "model": "Kimi K3 (mini-swe-agent) max",
+        "new": false,
+        "rank": 3,
+        "score": 97.7,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "inkling2_small",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_inkling2_small",
+      "row": {
+        "company": "thinkingmachines",
+        "confidenceInterval_upper": 1.46,
+        "contaminationMessage": "",
+        "createdAt": "2026-11-06T00:07:33.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 102.79400000000001,
+        "model": "Inkling 2 Small (mini-swe-agent) xhigh",
+        "new": true,
+        "rank": 4,
+        "score": 97.66,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "gpt6_astra",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_gpt6_astra",
+      "row": {
+        "company": "openai",
+        "confidenceInterval_upper": 1.1,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-07T01:44:58.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 102.79400000000001,
+        "model": "GPT 6 Astra (Codex) high",
+        "new": false,
+        "rank": 5,
+        "score": 96.9,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "muse_wonder",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_muse_wonder",
+      "row": {
+        "company": "meta",
+        "confidenceInterval_upper": 1.12,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-14T17:57:23.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 102.79400000000001,
+        "model": "Muse Wonder 1.0 (mini-swe-agent) xhigh",
+        "new": true,
+        "rank": 5,
+        "score": 96.73,
+        "version": "openai/meta_ai/muse-wonder-1.0"
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "minimax_m31_flash",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_minimax_m31_flash",
+      "row": {
+        "company": "minimax",
+        "confidenceInterval_upper": 1.16,
+        "contaminationMessage": "",
+        "createdAt": "2026-11-02T19:45:17.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 102.79400000000001,
+        "model": "MiniMax M3.1 Flash (mini-swe-agent) xhigh",
+        "new": true,
+        "rank": 6,
+        "score": 96.57,
+        "version": "openai/fireworks_ai/minimax-m3p1-flash"
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "gpt61_sol",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_gpt61_sol",
+      "row": {
+        "company": "openai",
+        "confidenceInterval_upper": 1.24,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-07T01:44:58.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 102.79400000000001,
+        "model": "GPT 6.1 Sol (mini-swe-agent) xhigh",
+        "new": true,
+        "rank": 6,
+        "score": 96.11,
+        "version": "gpt-6.1-sol"
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "glm53",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_glm53",
+      "row": {
+        "company": "zai",
+        "confidenceInterval_upper": 1.3,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-07T01:44:58.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 102.79400000000001,
+        "model": "GLM 5.3 (mini-swe-agent) max",
+        "new": false,
+        "rank": 7,
+        "score": 95.6,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "gpt56_sol",
+      "observation_id": "swe_bench_pro_v2_full_swe_bench_scale_v2_gpt56_sol",
+      "row": {
+        "company": "openai",
+        "confidenceInterval_upper": 1.4,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-07T01:44:58.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 102.79400000000001,
+        "model": "GPT 5.6 Sol (Codex) xhigh",
+        "new": false,
+        "rank": 8,
+        "score": 95.5,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "claude_opus5",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_claude_opus5",
+      "row": {
+        "company": "anthropic",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-09-22T15:34:02.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 100.94,
+        "model": "Claude Opus 5 (Claude Code) xhigh",
+        "new": false,
+        "rank": 1,
+        "score": 98,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "claude_fable51",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_claude_fable51",
+      "row": {
+        "company": "anthropic",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-09-22T15:34:45.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 100.94,
+        "model": "Claude Fable 5.1 (Claude Code) high",
+        "new": false,
+        "rank": 2,
+        "score": 92.2,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "gemini4_argon",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_gemini4_argon",
+      "row": {
+        "company": "google",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-14T16:34:01.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 100.94,
+        "model": "Gemini 4 Argon (mini-swe-agent) high",
+        "new": true,
+        "rank": 3,
+        "score": 92.16,
+        "version": "openai/gemini/gemini-4-argon"
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "gpt6_astra",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_gpt6_astra",
+      "row": {
+        "company": "openai",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-09-22T15:35:13.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 100.94,
+        "model": "GPT 6 Astra (Codex) high",
+        "new": false,
+        "rank": 4,
+        "score": 90.2,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "muse_wonder",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_muse_wonder",
+      "row": {
+        "company": "meta",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-10-14T17:57:24.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 100.94,
+        "model": "Muse Wonder 1.0 (mini-swe-agent) xhigh",
+        "new": true,
+        "rank": 4,
+        "score": 90.2,
+        "version": "openai/meta_ai/muse-wonder-1.0"
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "kimi_k3",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_kimi_k3",
+      "row": {
+        "company": "moonshot",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-09-22T03:41:35.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 100.94,
+        "model": "Kimi K3 (mini-swe-agent) max",
+        "new": false,
+        "rank": 6,
+        "score": 88.2,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "inkling2_small",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_inkling2_small",
+      "row": {
+        "company": "thinkingmachines",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-11-06T00:00:45.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 100.94,
+        "model": "Inkling 2 Small (mini-swe-agent) xhigh",
+        "new": true,
+        "rank": 8,
+        "score": 86.27,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "minimax_m31_flash",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_minimax_m31_flash",
+      "row": {
+        "company": "minimax",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-11-02T19:45:18.000Z",
+        "deprecated": false,
+        "isNew": true,
+        "maxScore": 100.94,
+        "model": "MiniMax M3.1 Flash (mini-swe-agent) xhigh",
+        "new": true,
+        "rank": 9,
+        "score": 84.31,
+        "version": "openai/fireworks_ai/minimax-m3p1-flash"
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "glm53",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_glm53",
+      "row": {
+        "company": "zai",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-09-22T03:41:36.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 100.94,
+        "model": "GLM 5.3 (mini-swe-agent) max",
+        "new": false,
+        "rank": 10,
+        "score": 84.3,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "gpt56_sol",
+      "observation_id": "swe_bench_pro_v2_hard_swe_bench_scale_v2_gpt56_sol",
+      "row": {
+        "company": "openai",
+        "confidenceInterval_upper": 0,
+        "contaminationMessage": "",
+        "createdAt": "2026-09-22T03:41:36.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 100.94,
+        "model": "GPT 5.6 Sol (Codex) xhigh",
+        "new": false,
+        "rank": 11,
+        "score": 82.4,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v2"
+    },
+    {
+      "catalog_model_id": "llama31_405b_instruct",
+      "observation_id": "swe_bench_pro_v1_public_swe_bench_scale_v1_llama31_405b_instruct",
+      "row": {
+        "company": "meta",
+        "confidenceInterval_upper": 2.15,
+        "contaminationMessage": "",
+        "createdAt": "2026-01-27T03:56:01.000Z",
+        "deprecated": false,
+        "isNew": false,
+        "maxScore": 66.538,
+        "model": "llama3-1-405b-instruct",
+        "new": false,
+        "rank": 22,
+        "score": 11.18,
+        "version": ""
+      },
+      "source": "swe_bench_scale_v1"
+    },
+    {
+      "catalog_model_id": "gpt4o",
+      "observation_id": "swe_bench_full_official_swe_bench_official_swe_agent_gpt4o",
+      "row": {
+        "agent": "SWE-agent",
+        "checked": true,
+        "date": "2024-07-28",
+        "folder": "20240728_sweagent_gpt4o",
+        "name": "SWE-agent + GPT 4o (2024-05-13)",
+        "resolved": 11.99
+      },
+      "source": "swe_bench_official_leaderboards"
+    },
+    {
+      "catalog_model_id": "claude3_opus",
+      "observation_id": "swe_bench_full_official_swe_bench_official_swe_agent_claude3_opus",
+      "row": {
+        "agent": "SWE-agent",
+        "checked": true,
+        "date": "2024-04-02",
+        "folder": "20240402_sweagent_claude3opus",
+        "name": "SWE-agent + Claude 3 Opus",
+        "resolved": 10.51
+      },
+      "source": "swe_bench_official_leaderboards"
+    },
+    {
+      "catalog_model_id": "gpt4o",
+      "observation_id": "swe_bench_verified_official_swe_bench_official_swe_agent_gpt4o",
+      "row": {
+        "agent": "SWE-agent",
+        "checked": true,
+        "date": "2024-07-28",
+        "folder": "20240728_sweagent_gpt4o",
+        "name": "SWE-agent + GPT 4o (2024-05-13)",
+        "resolved": 23.2
+      },
+      "source": "swe_bench_official_leaderboards"
+    },
+    {
+      "catalog_model_id": "claude3_opus",
+      "observation_id": "swe_bench_verified_official_swe_bench_official_swe_agent_claude3_opus",
+      "row": {
+        "agent": "SWE-agent",
+        "checked": true,
+        "date": "2024-04-02",
+        "folder": "20240402_sweagent_claude3opus",
+        "name": "SWE-agent + Claude 3 Opus",
+        "resolved": 15.8
+      },
+      "source": "swe_bench_official_leaderboards"
+    },
+    {
+      "catalog_model_id": "gpt4o",
+      "observation_id": "swe_bench_lite_official_swe_bench_official_swe_agent_gpt4o",
+      "row": {
+        "agent": "SWE-agent",
+        "checked": true,
+        "date": "2024-07-28",
+        "folder": "20240728_sweagent_gpt4o",
+        "name": "SWE-agent + GPT 4o (2024-05-13)",
+        "resolved": 18.33
+      },
+      "source": "swe_bench_official_leaderboards"
+    },
+    {
+      "catalog_model_id": "claude3_opus",
+      "observation_id": "swe_bench_lite_official_swe_bench_official_swe_agent_claude3_opus",
+      "row": {
+        "agent": "SWE-agent",
+        "checked": true,
+        "date": "2024-04-02",
+        "folder": "20240402_sweagent_claude3opus",
+        "name": "SWE-agent + Claude 3 Opus",
+        "resolved": 11.67
+      },
+      "source": "swe_bench_official_leaderboards"
+    },
+    {
+      "catalog_model_id": "qwen38_27b",
+      "observation_id": "swe_bench_multimodal_qwen_dev_swe_bench_qwen_vision_report_qwen38_27b",
+      "row": {
+        "SWE-MM": 38.6,
+        "dataset": "modified public dev",
+        "model": "Qwen3.8-27B"
+      },
+      "source": "swe_bench_qwen38_27b_card"
+    }
+  ]
+}

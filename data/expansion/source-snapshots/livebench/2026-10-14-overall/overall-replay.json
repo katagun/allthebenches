@@ -1,0 +1,450 @@
+{
+  "archived_capture_index": "../../../../automation/livebench/captures.json",
+  "capture_sha256_by_url": {
+    "https://livebench.ai/": "0df6712aba143efdabd179149251af60499d6f5c38b499f298960855549b55e7",
+    "https://livebench.ai/breakdown_2026_09_02.json": "8aa70d4dda6071ecb7589211edfea6f93c4f52cadba7da059ff8421fdb6e65ab",
+    "https://livebench.ai/categories_2026_09_02.json": "6af780738e495c0339618208ded779325e59d951c38ead7a566fe54e68bb07b1",
+    "https://livebench.ai/static/js/main.38b3cf3c.js": "9d753925034a4107c9bff51667faa07f48322d32e6f34d534f833cb2357edbb7",
+    "https://livebench.ai/table_2026_09_02.csv": "dea13d4db85a4a1c898f29835f5c58635848f1904870490ff14259596d66abcc"
+  },
+  "live_leaderboard_url": "https://livebench.ai/",
+  "method": "Replay the archived publisher JavaScript with its captured homepage, CSV, categories, and breakdown. For each reviewed configuration, match all seven displayed suite scores to its exact CSV row and copy the Overall column. Independently check the default equal-weight mean at the same one-decimal precision.",
+  "publisher": "LiveBench",
+  "release_display_date": "2026-10-14",
+  "release_key": "2026-09-02",
+  "rows": [
+    {
+      "configuration_id": "bb_gemini4_argon_high",
+      "overall_as_displayed": "84.1",
+      "reasoning_effort": "high",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_bb_gemini4_argon_high",
+        "o_livebench_v2_20260902_reasoning_bb_gemini4_argon_high",
+        "o_livebench_v2_20260902_coding_bb_gemini4_argon_high",
+        "o_livebench_v2_20260902_browser_bb_gemini4_argon_high",
+        "o_livebench_v2_20260902_data_analysis_bb_gemini4_argon_high",
+        "o_livebench_v2_20260902_research_bb_gemini4_argon_high",
+        "o_livebench_v2_20260902_design_layout_bb_gemini4_argon_high"
+      ],
+      "source_model": "gemini-4-argon",
+      "suite_scores": {
+        "browser": "92.0",
+        "coding": "89.7",
+        "data_analysis": "85.2",
+        "design_layout": "73.7",
+        "long_horizon": "69.9",
+        "reasoning": "95.1",
+        "research": "83.1"
+      }
+    },
+    {
+      "configuration_id": "bb_mistral_large4_high",
+      "overall_as_displayed": "47.7",
+      "reasoning_effort": "high",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_bb_mistral_large4_high",
+        "o_livebench_v2_20260902_reasoning_bb_mistral_large4_high",
+        "o_livebench_v2_20260902_coding_bb_mistral_large4_high",
+        "o_livebench_v2_20260902_browser_bb_mistral_large4_high",
+        "o_livebench_v2_20260902_data_analysis_bb_mistral_large4_high",
+        "o_livebench_v2_20260902_research_bb_mistral_large4_high",
+        "o_livebench_v2_20260902_design_layout_bb_mistral_large4_high"
+      ],
+      "source_model": "mistral-large-4",
+      "suite_scores": {
+        "browser": "8.0",
+        "coding": "60.0",
+        "data_analysis": "76.5",
+        "design_layout": "65.6",
+        "long_horizon": "11.8",
+        "reasoning": "83.9",
+        "research": "28.1"
+      }
+    },
+    {
+      "configuration_id": "claude_fable51_max",
+      "overall_as_displayed": "88.0",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_claude_fable51_max",
+        "o_livebench_v2_20260902_reasoning_claude_fable51_max",
+        "o_livebench_v2_20260902_coding_claude_fable51_max",
+        "o_livebench_v2_20260902_browser_claude_fable51_max",
+        "o_livebench_v2_20260902_data_analysis_claude_fable51_max",
+        "o_livebench_v2_20260902_research_claude_fable51_max",
+        "o_livebench_v2_20260902_design_layout_claude_fable51_max"
+      ],
+      "source_model": "claude-fable-5.1",
+      "suite_scores": {
+        "browser": "100.0",
+        "coding": "97.7",
+        "data_analysis": "80.3",
+        "design_layout": "83.4",
+        "long_horizon": "80.8",
+        "reasoning": "91.7",
+        "research": "82.0"
+      }
+    },
+    {
+      "configuration_id": "claude_opus55_max",
+      "overall_as_displayed": "86.5",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_claude_opus55_max",
+        "o_livebench_v2_20260902_reasoning_claude_opus55_max",
+        "o_livebench_v2_20260902_coding_claude_opus55_max",
+        "o_livebench_v2_20260902_browser_claude_opus55_max",
+        "o_livebench_v2_20260902_data_analysis_claude_opus55_max",
+        "o_livebench_v2_20260902_research_claude_opus55_max",
+        "o_livebench_v2_20260902_design_layout_claude_opus55_max"
+      ],
+      "source_model": "claude-opus-5.5",
+      "suite_scores": {
+        "browser": "80.0",
+        "coding": "96.3",
+        "data_analysis": "80.3",
+        "design_layout": "86.9",
+        "long_horizon": "85.0",
+        "reasoning": "92.2",
+        "research": "85.0"
+      }
+    },
+    {
+      "configuration_id": "claude_opus5_max",
+      "overall_as_displayed": "82.1",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_claude_opus5_max",
+        "o_livebench_v2_20260902_reasoning_claude_opus5_max",
+        "o_livebench_v2_20260902_coding_claude_opus5_max",
+        "o_livebench_v2_20260902_browser_claude_opus5_max",
+        "o_livebench_v2_20260902_data_analysis_claude_opus5_max",
+        "o_livebench_v2_20260902_research_claude_opus5_max",
+        "o_livebench_v2_20260902_design_layout_claude_opus5_max"
+      ],
+      "source_model": "claude-opus-5",
+      "suite_scores": {
+        "browser": "84.0",
+        "coding": "90.8",
+        "data_analysis": "74.6",
+        "design_layout": "83.0",
+        "long_horizon": "62.1",
+        "reasoning": "91.2",
+        "research": "88.9"
+      }
+    },
+    {
+      "configuration_id": "gpt56_sol_max",
+      "overall_as_displayed": "76.3",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_gpt56_sol_max",
+        "o_livebench_v2_20260902_reasoning_gpt56_sol_max",
+        "o_livebench_v2_20260902_coding_gpt56_sol_max",
+        "o_livebench_v2_20260902_browser_gpt56_sol_max",
+        "o_livebench_v2_20260902_data_analysis_gpt56_sol_max",
+        "o_livebench_v2_20260902_research_gpt56_sol_max",
+        "o_livebench_v2_20260902_design_layout_gpt56_sol_max"
+      ],
+      "source_model": "gpt-5.6-sol",
+      "suite_scores": {
+        "browser": "88.0",
+        "coding": "89.7",
+        "data_analysis": "79.8",
+        "design_layout": "81.6",
+        "long_horizon": "48.5",
+        "reasoning": "91.7",
+        "research": "54.5"
+      }
+    },
+    {
+      "configuration_id": "gpt61_sol_max",
+      "overall_as_displayed": "85.4",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_gpt61_sol_max",
+        "o_livebench_v2_20260902_reasoning_gpt61_sol_max",
+        "o_livebench_v2_20260902_coding_gpt61_sol_max",
+        "o_livebench_v2_20260902_browser_gpt61_sol_max",
+        "o_livebench_v2_20260902_data_analysis_gpt61_sol_max",
+        "o_livebench_v2_20260902_research_gpt61_sol_max",
+        "o_livebench_v2_20260902_design_layout_gpt61_sol_max"
+      ],
+      "source_model": "gpt-6.1-sol",
+      "suite_scores": {
+        "browser": "88.0",
+        "coding": "96.0",
+        "data_analysis": "82.7",
+        "design_layout": "82.1",
+        "long_horizon": "73.0",
+        "reasoning": "92.6",
+        "research": "83.5"
+      }
+    },
+    {
+      "configuration_id": "gpt6_astra_max",
+      "overall_as_displayed": "86.1",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_gpt6_astra_max",
+        "o_livebench_v2_20260902_reasoning_gpt6_astra_max",
+        "o_livebench_v2_20260902_coding_gpt6_astra_max",
+        "o_livebench_v2_20260902_browser_gpt6_astra_max",
+        "o_livebench_v2_20260902_data_analysis_gpt6_astra_max",
+        "o_livebench_v2_20260902_research_gpt6_astra_max",
+        "o_livebench_v2_20260902_design_layout_gpt6_astra_max"
+      ],
+      "source_model": "gpt-6-astra",
+      "suite_scores": {
+        "browser": "84.0",
+        "coding": "93.7",
+        "data_analysis": "83.0",
+        "design_layout": "82.0",
+        "long_horizon": "82.4",
+        "reasoning": "92.7",
+        "research": "85.2"
+      }
+    },
+    {
+      "configuration_id": "grok47_xhigh",
+      "overall_as_displayed": "74.1",
+      "reasoning_effort": "xhigh",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_grok47_xhigh",
+        "o_livebench_v2_20260902_reasoning_grok47_xhigh",
+        "o_livebench_v2_20260902_coding_grok47_xhigh",
+        "o_livebench_v2_20260902_browser_grok47_xhigh",
+        "o_livebench_v2_20260902_data_analysis_grok47_xhigh",
+        "o_livebench_v2_20260902_research_grok47_xhigh",
+        "o_livebench_v2_20260902_design_layout_grok47_xhigh"
+      ],
+      "source_model": "grok-4.7",
+      "suite_scores": {
+        "browser": "60.0",
+        "coding": "84.5",
+        "data_analysis": "76.9",
+        "design_layout": "78.0",
+        "long_horizon": "50.1",
+        "reasoning": "82.7",
+        "research": "86.4"
+      }
+    },
+    {
+      "configuration_id": "livebench_deepseek_v4_1_flash_max",
+      "overall_as_displayed": "78.0",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_deepseek_v4_1_flash_max",
+        "o_livebench_v2_20260902_reasoning_livebench_deepseek_v4_1_flash_max",
+        "o_livebench_v2_20260902_coding_livebench_deepseek_v4_1_flash_max",
+        "o_livebench_v2_20260902_browser_livebench_deepseek_v4_1_flash_max",
+        "o_livebench_v2_20260902_data_analysis_livebench_deepseek_v4_1_flash_max",
+        "o_livebench_v2_20260902_research_livebench_deepseek_v4_1_flash_max",
+        "o_livebench_v2_20260902_design_layout_livebench_deepseek_v4_1_flash_max"
+      ],
+      "source_model": "deepseek-v4.1-flash",
+      "suite_scores": {
+        "browser": "84.0",
+        "coding": "90.2",
+        "data_analysis": "79.3",
+        "design_layout": "79.2",
+        "long_horizon": "40.1",
+        "reasoning": "86.7",
+        "research": "86.8"
+      }
+    },
+    {
+      "configuration_id": "livebench_glm53_flash_max",
+      "overall_as_displayed": "70.6",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_glm53_flash_max",
+        "o_livebench_v2_20260902_reasoning_livebench_glm53_flash_max",
+        "o_livebench_v2_20260902_coding_livebench_glm53_flash_max",
+        "o_livebench_v2_20260902_browser_livebench_glm53_flash_max",
+        "o_livebench_v2_20260902_data_analysis_livebench_glm53_flash_max",
+        "o_livebench_v2_20260902_research_livebench_glm53_flash_max",
+        "o_livebench_v2_20260902_design_layout_livebench_glm53_flash_max"
+      ],
+      "source_model": "glm-5.3-flash",
+      "suite_scores": {
+        "browser": "84.0",
+        "coding": "80.6",
+        "data_analysis": "76.4",
+        "design_layout": "77.2",
+        "long_horizon": "28.4",
+        "reasoning": "77.6",
+        "research": "70.1"
+      }
+    },
+    {
+      "configuration_id": "livebench_glm53_max",
+      "overall_as_displayed": "60.7",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_glm53_max",
+        "o_livebench_v2_20260902_reasoning_livebench_glm53_max",
+        "o_livebench_v2_20260902_coding_livebench_glm53_max",
+        "o_livebench_v2_20260902_browser_livebench_glm53_max",
+        "o_livebench_v2_20260902_data_analysis_livebench_glm53_max",
+        "o_livebench_v2_20260902_research_livebench_glm53_max",
+        "o_livebench_v2_20260902_design_layout_livebench_glm53_max"
+      ],
+      "source_model": "glm-5.3",
+      "suite_scores": {
+        "browser": "0.0",
+        "coding": "82.8",
+        "data_analysis": "70.2",
+        "design_layout": "77.3",
+        "long_horizon": "35.9",
+        "reasoning": "85.8",
+        "research": "73.2"
+      }
+    },
+    {
+      "configuration_id": "livebench_grok46_xhigh",
+      "overall_as_displayed": "74.6",
+      "reasoning_effort": "xhigh",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_grok46_xhigh",
+        "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh",
+        "o_livebench_v2_20260902_coding_livebench_grok46_xhigh",
+        "o_livebench_v2_20260902_browser_livebench_grok46_xhigh",
+        "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh",
+        "o_livebench_v2_20260902_research_livebench_grok46_xhigh",
+        "o_livebench_v2_20260902_design_layout_livebench_grok46_xhigh"
+      ],
+      "source_model": "grok-4.6",
+      "suite_scores": {
+        "browser": "64.0",
+        "coding": "89.1",
+        "data_analysis": "73.9",
+        "design_layout": "79.8",
+        "long_horizon": "40.7",
+        "reasoning": "90.5",
+        "research": "84.5"
+      }
+    },
+    {
+      "configuration_id": "livebench_kimi_k3_max",
+      "overall_as_displayed": "63.4",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_kimi_k3_max",
+        "o_livebench_v2_20260902_reasoning_livebench_kimi_k3_max",
+        "o_livebench_v2_20260902_coding_livebench_kimi_k3_max",
+        "o_livebench_v2_20260902_browser_livebench_kimi_k3_max",
+        "o_livebench_v2_20260902_data_analysis_livebench_kimi_k3_max",
+        "o_livebench_v2_20260902_research_livebench_kimi_k3_max",
+        "o_livebench_v2_20260902_design_layout_livebench_kimi_k3_max"
+      ],
+      "source_model": "kimi-k3",
+      "suite_scores": {
+        "browser": "16.0",
+        "coding": "59.3",
+        "data_analysis": "78.7",
+        "design_layout": "77.2",
+        "long_horizon": "42.8",
+        "reasoning": "90.7",
+        "research": "79.0"
+      }
+    },
+    {
+      "configuration_id": "livebench_qwen38_27b_max",
+      "overall_as_displayed": "62.7",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_qwen38_27b_max",
+        "o_livebench_v2_20260902_reasoning_livebench_qwen38_27b_max",
+        "o_livebench_v2_20260902_coding_livebench_qwen38_27b_max",
+        "o_livebench_v2_20260902_browser_livebench_qwen38_27b_max",
+        "o_livebench_v2_20260902_data_analysis_livebench_qwen38_27b_max",
+        "o_livebench_v2_20260902_research_livebench_qwen38_27b_max",
+        "o_livebench_v2_20260902_design_layout_livebench_qwen38_27b_max"
+      ],
+      "source_model": "qwen3.8-27b",
+      "suite_scores": {
+        "browser": "32.0",
+        "coding": "86.8",
+        "data_analysis": "76.6",
+        "design_layout": "75.9",
+        "long_horizon": "27.9",
+        "reasoning": "80.0",
+        "research": "59.4"
+      }
+    },
+    {
+      "configuration_id": "livebench_qwen38_max_max",
+      "overall_as_displayed": "64.2",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_livebench_qwen38_max_max",
+        "o_livebench_v2_20260902_reasoning_livebench_qwen38_max_max",
+        "o_livebench_v2_20260902_coding_livebench_qwen38_max_max",
+        "o_livebench_v2_20260902_browser_livebench_qwen38_max_max",
+        "o_livebench_v2_20260902_data_analysis_livebench_qwen38_max_max",
+        "o_livebench_v2_20260902_research_livebench_qwen38_max_max",
+        "o_livebench_v2_20260902_design_layout_livebench_qwen38_max_max"
+      ],
+      "source_model": "qwen3.8-max",
+      "suite_scores": {
+        "browser": "32.0",
+        "coding": "60.3",
+        "data_analysis": "78.4",
+        "design_layout": "78.6",
+        "long_horizon": "42.3",
+        "reasoning": "88.2",
+        "research": "69.9"
+      }
+    },
+    {
+      "configuration_id": "muse_spark13_max",
+      "overall_as_displayed": "74.8",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_muse_spark13_max",
+        "o_livebench_v2_20260902_reasoning_muse_spark13_max",
+        "o_livebench_v2_20260902_coding_muse_spark13_max",
+        "o_livebench_v2_20260902_browser_muse_spark13_max",
+        "o_livebench_v2_20260902_data_analysis_muse_spark13_max",
+        "o_livebench_v2_20260902_research_muse_spark13_max",
+        "o_livebench_v2_20260902_design_layout_muse_spark13_max"
+      ],
+      "source_model": "muse-spark-1.3",
+      "suite_scores": {
+        "browser": "80.0",
+        "coding": "90.2",
+        "data_analysis": "79.6",
+        "design_layout": "74.8",
+        "long_horizon": "40.4",
+        "reasoning": "89.7",
+        "research": "68.6"
+      }
+    },
+    {
+      "configuration_id": "muse_wonder_max",
+      "overall_as_displayed": "78.1",
+      "reasoning_effort": "max",
+      "reviewed_category_observation_ids": [
+        "o_livebench_v2_20260902_long_horizon_muse_wonder_max",
+        "o_livebench_v2_20260902_reasoning_muse_wonder_max",
+        "o_livebench_v2_20260902_coding_muse_wonder_max",
+        "o_livebench_v2_20260902_browser_muse_wonder_max",
+        "o_livebench_v2_20260902_data_analysis_muse_wonder_max",
+        "o_livebench_v2_20260902_research_muse_wonder_max",
+        "o_livebench_v2_20260902_design_layout_muse_wonder_max"
+      ],
+      "source_model": "muse-wonder-1.0",
+      "suite_scores": {
+        "browser": "72.0",
+        "coding": "86.2",
+        "data_analysis": "81.6",
+        "design_layout": "75.1",
+        "long_horizon": "53.2",
+        "reasoning": "90.6",
+        "research": "88.0"
+      }
+    }
+  ],
+  "rows_seen_in_publisher_leaderboard": 48
+}

@@ -1,5 +1,6 @@
 /** Versioned, allowlisted client view state shared by URL and browser storage. */
 export const VIEW_VERSION = 1 as const;
+export const CURRENT_FRONTIER_PRESET_ID = 'frontier_20261212';
 export type SortDirection = 'asc' | 'desc';
 export type ScoreCondition = { benchmarkId: string; operator: '>=' | '<=' | '>' | '<' | '='; value: number };
 export type ViewState = {
@@ -13,6 +14,8 @@ export type ViewState = {
   compare: boolean;
   includeUnbenchmarked: boolean;
   hideEmptyPageRows: boolean;
+  requireComparablePageScores: boolean;
+  benchmarkRowOrder?: 'comparable-first' | 'view-order';
   orientation: 'models-rows' | 'benchmarks-rows';
   portraitBenchmarkId: string | null;
   filters: {
@@ -32,8 +35,9 @@ export type ViewState = {
 export type SavedEnvelope = { format_version: 1; saved_at: string; view: ViewState };
 
 export const DEFAULT_VIEW: ViewState = {
-  version: 1, presetId: 'frontier_oct2026', categoryId: null, search: '',
-  visibleColumnIds: [], sort: null, selectedConfigurationIds: [], compare: false, includeUnbenchmarked: false, hideEmptyPageRows: false, orientation: 'benchmarks-rows', portraitBenchmarkId: null,
+  version: 1, presetId: CURRENT_FRONTIER_PRESET_ID, categoryId: null, search: '',
+  visibleColumnIds: [], sort: null, selectedConfigurationIds: [], compare: false, includeUnbenchmarked: false,
+  hideEmptyPageRows: false, requireComparablePageScores: false, orientation: 'benchmarks-rows', portraitBenchmarkId: null,
   filters: {
     labIds: [], countryCodes: [], releaseYears: [], accessStates: [], weightsAvailable: null,
     modalities: [], architectureIds: [], reasoningModes: [], minTotalParametersB: null,
@@ -49,7 +53,8 @@ export type ValidationContext = { knownPresetIds?: ReadonlySet<string>; knownCat
 export type ParseResult = { ok: true; value: ViewState; unresolved: string[] } | { ok: false; reason: string };
 const object = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
 const str = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length <= 300;
-const strings = (v: unknown): v is string[] => Array.isArray(v) && v.length <= 1024 && v.every(str);
+const MAX_ID_COUNT = 1024;
+const strings = (v: unknown): v is string[] => Array.isArray(v) && v.length <= MAX_ID_COUNT && v.every(str);
 const nullableNumber = (v: unknown): v is number | null => v === null || (typeof v === 'number' && Number.isFinite(v));
 const bool = (v: unknown): v is boolean => typeof v === 'boolean';
 
@@ -57,6 +62,9 @@ const bool = (v: unknown): v is boolean => typeof v === 'boolean';
 export function parseViewState(raw: unknown, ctx: ValidationContext = {}): ParseResult {
   if (!object(raw) || raw.version !== VIEW_VERSION) return { ok: false, reason: 'Unsupported or invalid view version' };
   if (raw.orientation !== undefined && raw.orientation !== 'models-rows' && raw.orientation !== 'benchmarks-rows') return { ok: false, reason: 'Invalid orientation' };
+  if (raw.requireComparablePageScores !== undefined && !bool(raw.requireComparablePageScores)) return { ok: false, reason: 'Invalid comparable scores option' };
+  const benchmarkRowOrder = raw.benchmarkRowOrder;
+  if (benchmarkRowOrder !== undefined && benchmarkRowOrder !== 'comparable-first' && benchmarkRowOrder !== 'view-order') return { ok: false, reason: 'Invalid benchmark row order' };
   if (raw.portraitBenchmarkId !== undefined && raw.portraitBenchmarkId !== null && !str(raw.portraitBenchmarkId)) return { ok: false, reason: 'Invalid portrait benchmark' };
   const f = raw.filters;
   if (!object(f) || !str(raw.presetId) || !(raw.categoryId === null || str(raw.categoryId)) || typeof raw.search !== 'string' || raw.search.length > 500 || !strings(raw.visibleColumnIds) || !strings(raw.selectedConfigurationIds) || !bool(raw.compare) || !bool(raw.includeUnbenchmarked) || (raw.hideEmptyPageRows !== undefined && !bool(raw.hideEmptyPageRows))) return { ok: false, reason: 'Invalid view fields' };
@@ -82,7 +90,10 @@ export function parseViewState(raw: unknown, ctx: ValidationContext = {}): Parse
     comparableOnly: f.comparableOnly as boolean, providerReportedAllowed: f.providerReportedAllowed as boolean, independentOnly: f.independentOnly as boolean, incompleteSetupAllowed: f.incompleteSetupAllowed as boolean,
     maxInputPricePerMillion: f.maxInputPricePerMillion as number | null, maxOutputPricePerMillion: f.maxOutputPricePerMillion as number | null, routeIds: [...f.routeIds as string[]], includeFreeRoutes: f.includeFreeRoutes as boolean, includeStalePrices: f.includeStalePrices === true, openRouterUsageAvailable: f.openRouterUsageAvailable as boolean | null,
   };
-  const value: ViewState = { version: VIEW_VERSION, presetId: raw.presetId, categoryId: raw.categoryId as string | null, search: raw.search, visibleColumnIds: [...raw.visibleColumnIds as string[]], sort: sort === null ? null : { id: (sort as {id:string}).id, direction: (sort as {direction:SortDirection}).direction }, selectedConfigurationIds: [...raw.selectedConfigurationIds as string[]], compare: raw.compare, includeUnbenchmarked: raw.includeUnbenchmarked, hideEmptyPageRows: raw.hideEmptyPageRows === true, orientation: raw.orientation === 'models-rows' ? 'models-rows' : 'benchmarks-rows', portraitBenchmarkId: typeof raw.portraitBenchmarkId === 'string' ? raw.portraitBenchmarkId : null, filters: cleanFilters };
+  const value: ViewState = { version: VIEW_VERSION, presetId: raw.presetId, categoryId: raw.categoryId as string | null, search: raw.search, visibleColumnIds: [...raw.visibleColumnIds as string[]], sort: sort === null ? null : { id: (sort as {id:string}).id, direction: (sort as {direction:SortDirection}).direction }, selectedConfigurationIds: [...raw.selectedConfigurationIds as string[]], compare: raw.compare, includeUnbenchmarked: raw.includeUnbenchmarked, hideEmptyPageRows: raw.hideEmptyPageRows === true,
+    requireComparablePageScores: raw.requireComparablePageScores === true,
+    ...(benchmarkRowOrder !== undefined && { benchmarkRowOrder }),
+    orientation: raw.orientation === 'models-rows' ? 'models-rows' : 'benchmarks-rows', portraitBenchmarkId: typeof raw.portraitBenchmarkId === 'string' ? raw.portraitBenchmarkId : null, filters: cleanFilters };
   const unresolved: string[] = [];
   const checkIds = (name: string, ids: string[], known?: ReadonlySet<string>) => { if (known) for (const id of ids) if (!known.has(id)) unresolved.push(`${name}: ${id}`); };
   if (value.portraitBenchmarkId) checkIds('portrait benchmark', [value.portraitBenchmarkId], ctx.knownBenchmarkIds);
@@ -92,22 +103,67 @@ export function parseViewState(raw: unknown, ctx: ValidationContext = {}): Parse
   checkIds('benchmark', [...cleanFilters.benchmarkIds, ...cleanFilters.scoreConditions.map(x => x.benchmarkId)], ctx.knownBenchmarkIds);
   return { ok: true, value, unresolved };
 }
-// b1 identifies the UTF-8 base64url transport; the JSON has its own schema version.
+// Both formats are UTF-8 base64url. b2 also shares adjacent ID prefixes.
 const URL_PREFIX = 'b1.';
+const COMPACT_URL_PREFIX = 'b2.';
 const MAX_STATE_BYTES = 32768;
+const MAX_EXPANDED_STATE_BYTES = 65536;
+type EncodedId = string | [prefixLength: number, suffix: string];
+
+function encodeIds(ids: string[]): EncodedId[] {
+  let prior = '';
+  return ids.map(id => {
+    let length = 0;
+    while (length < id.length && id[length] === prior[length]) length += 1;
+    const packed: EncodedId = length > 6 ? [length, id.slice(length)] : id;
+    prior = id;
+    return packed;
+  });
+}
+
+function decodeIds(encoded: unknown): string[] {
+  if (!Array.isArray(encoded) || encoded.length > MAX_ID_COUNT) throw new Error('Invalid shared IDs');
+  let prior = '';
+  return encoded.map(item => {
+    let id = item;
+    if (Array.isArray(item)) {
+      const [length, suffix] = item;
+      if (item.length !== 2 || !Number.isInteger(length) || length < 1 || length > prior.length
+        || typeof suffix !== 'string' || suffix.length + length > 300) throw new Error('Invalid shared ID prefix');
+      id = prior.slice(0, length) + suffix;
+    }
+    if (!str(id)) throw new Error('Invalid shared ID');
+    prior = id;
+    return id;
+  });
+}
+
 export function encodeViewState(view: ViewState): string {
-  const bytes = new TextEncoder().encode(JSON.stringify(view));
+  const encoder = new TextEncoder();
+  let bytes = encoder.encode(JSON.stringify(view));
+  let prefix = URL_PREFIX;
+  if (bytes.length > MAX_STATE_BYTES) {
+    if (bytes.length > MAX_EXPANDED_STATE_BYTES) throw new Error('Shared view is too large');
+    bytes = encoder.encode(JSON.stringify({
+      ...view,
+      visibleColumnIds: encodeIds(view.visibleColumnIds),
+      selectedConfigurationIds: encodeIds(view.selectedConfigurationIds),
+    }));
+    prefix = COMPACT_URL_PREFIX;
+  }
   if (bytes.length > MAX_STATE_BYTES) throw new Error('Shared view is too large');
   let binary = '';
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return URL_PREFIX + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return prefix + btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 export function decodeViewState(encoded: string, ctx?: ValidationContext): ParseResult {
   try {
+    const compact = encoded.startsWith(COMPACT_URL_PREFIX);
+    const prefix = compact ? COMPACT_URL_PREFIX : URL_PREFIX;
     let json: string;
-    if (encoded.startsWith(URL_PREFIX)) {
-      if (encoded.length > URL_PREFIX.length + Math.ceil(MAX_STATE_BYTES * 4 / 3)) return { ok: false, reason: 'Shared view is too large' };
-      const payload = encoded.slice(URL_PREFIX.length);
+    if (encoded.startsWith(prefix)) {
+      if (encoded.length > prefix.length + Math.ceil(MAX_STATE_BYTES * 4 / 3)) return { ok: false, reason: 'Shared view is too large' };
+      const payload = encoded.slice(prefix.length);
       if (!/^[A-Za-z0-9_-]+$/.test(payload) || payload.length % 4 === 1) throw new Error('Invalid base64url');
       const binary = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
       if (binary.length > MAX_STATE_BYTES) return { ok: false, reason: 'Shared view is too large' };
@@ -117,7 +173,16 @@ export function decodeViewState(encoded: string, ctx?: ValidationContext): Parse
       if (encoded.length > MAX_STATE_BYTES || new TextEncoder().encode(encoded).length > MAX_STATE_BYTES) return { ok: false, reason: 'Shared view is too large' };
       json = encoded;
     }
-    return parseViewState(JSON.parse(json), ctx);
+    const parsed: unknown = JSON.parse(json);
+    if (!compact) return parseViewState(parsed, ctx);
+    if (!object(parsed)) throw new Error('Invalid compact view');
+    const expanded = {
+      ...parsed,
+      visibleColumnIds: decodeIds(parsed.visibleColumnIds),
+      selectedConfigurationIds: decodeIds(parsed.selectedConfigurationIds),
+    };
+    if (new TextEncoder().encode(JSON.stringify(expanded)).length > MAX_EXPANDED_STATE_BYTES) return { ok: false, reason: 'Shared view is too large' };
+    return parseViewState(expanded, ctx);
   } catch { return { ok: false, reason: 'Malformed shared view' }; }
 }
 export function storageKey(baseUrl: string): string { const path = new URL(baseUrl, location.origin).pathname.replace(/\/+$/, '') || '/'; return `allthebenches:${path}/:saved-view`; }

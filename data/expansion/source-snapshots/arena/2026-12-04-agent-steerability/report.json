@@ -1,0 +1,137 @@
+{
+  "candidate_observations": 8,
+  "candidate_sha256": "1335924101db818cf8c988ba871ff42f7a4dd3cd31da83a736439d489c4c2011",
+  "candidates_left_in_proposal": 690,
+  "captures_manifest_sha256": "f953bd41bf5a26917c00fd4d2cff84557c0406df1e1b99b8be4dedd47e95f3b2",
+  "catalog_base_commit": "cea14fa8ffb17e31d242b1010deda471d5658f5a",
+  "conflicts": [],
+  "dataset_sha256": "8342d7a1fca798afeb08fa46c8109cdb06c6c37a6d9ecc70a6bec949d27e2c35",
+  "detailed_rows": [
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_claude_opus55_max_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "claude_opus55_max",
+      "external_mapping_id": "arena_agent_steerability_claude_opus_5_5_max_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_claude_opus55_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 1,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_claude_opus55_max_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 2,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5.5 (Max)",
+      "source_parquet_row_index_zero_based": 1
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_claude_fable51_max_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "claude_fable51_max",
+      "external_mapping_id": "arena_agent_steerability_claude_fable_5_1_max_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_claude_fable51_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 6,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_claude_fable51_max_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 7,
+      "reasoning_effort": "max",
+      "source_label": "Claude Fable 5.1 (Max)",
+      "source_parquet_row_index_zero_based": 6
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_gpt6_astra_max_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "gpt6_astra_max",
+      "external_mapping_id": "arena_agent_steerability_gpt_6_astra_max_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_gpt6_astra_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 8,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_gpt6_astra_max_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 9,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6 Astra (Max)",
+      "source_parquet_row_index_zero_based": 8
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "bb_gemini4_argon_high",
+      "external_mapping_id": "arena_agent_steerability_gemini_4_argon_high_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_bb_gemini4_argon_high_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 12,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_bb_gemini4_argon_high_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 13,
+      "reasoning_effort": "high",
+      "source_label": "Gemini 4 Argon (High)",
+      "source_parquet_row_index_zero_based": 12
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_gpt61_sol_max_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "gpt61_sol_max",
+      "external_mapping_id": "arena_agent_steerability_gpt_6_1_sol_max_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_gpt61_sol_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 14,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_gpt61_sol_max_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 15,
+      "reasoning_effort": "max",
+      "source_label": "GPT-6.1 Sol (Max)",
+      "source_parquet_row_index_zero_based": 14
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "arena_hf_muse_wonder_full_max",
+      "external_mapping_id": "arena_agent_steerability_muse_wonder_full_max_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_arena_hf_muse_wonder_full_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 19,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_arena_hf_muse_wonder_full_max_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 21,
+      "reasoning_effort": "max",
+      "source_label": "Muse Wonder Full (Max)",
+      "source_parquet_row_index_zero_based": 20
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_claude_opus5_max_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "claude_opus5_max",
+      "external_mapping_id": "arena_agent_steerability_claude_opus_5_max_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_claude_opus5_max_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 27,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_claude_opus5_max_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 30,
+      "reasoning_effort": "max",
+      "source_label": "Claude Opus 5 (Max)",
+      "source_parquet_row_index_zero_based": 29
+    },
+    {
+      "candidate_observation_id": "o_arena_hf_agent_steerability_overall_20261204_grok47_xhigh_arena_hf_agent_steerability_64c90b10290e",
+      "configuration_id": "grok47_xhigh",
+      "external_mapping_id": "arena_agent_steerability_grok_4_7_xhigh_64c90b10290e",
+      "matched_december_4_confirmed_success_observation_id": "o_arena_hf_agent_task_outcome_explicit_overall_20261204_grok47_xhigh_arena_hf_agent_task_outcome_explicit_64c90b10290e",
+      "prior_parquet_row_index_zero_based": 52,
+      "prior_reviewed_observation_id": "o_arena_hf_agent_steerability_overall_20261203_grok47_xhigh_arena_hf_agent_steerability_c1520cf6165c",
+      "rank": 54,
+      "reasoning_effort": "xhigh",
+      "source_label": "Grok 4.7 (xHigh)",
+      "source_parquet_row_index_zero_based": 53
+    }
+  ],
+  "entities": {
+    "conflict": 0,
+    "new": 19,
+    "unchanged": 0
+  },
+  "prior_capture_manifest": {
+    "path": "../2026-11-19-to-12-03/captures.json",
+    "sha256": "d706110f7ae8f6403277044a98beb766e2e921fdfd0816c80d8600ce1c68baad"
+  },
+  "prior_identity_parquet_sha256": "88bb0ffcb4c9077709aafda5958b06c07d0f930d820dcffc1dcf9351ba28bb64",
+  "prior_identity_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/c1520cf6165cc53004f972f7907790bb8d0d832e/agent_steerability/latest-00000-of-00001.parquet",
+  "prior_identity_revision": "c1520cf6165cc53004f972f7907790bb8d0d832e",
+  "proposal_candidate_sha256": "eeb55e96c0265a2d60ff93b86443595499dfefbb2e8b57db32807415e3bc5daa",
+  "proposal_candidates_reviewed_for_selection": 698,
+  "proposal_head": "0b811c4f14c16927c4f3367d7f20ec129e734a19",
+  "proposal_pr": "https://github.com/katagun/allthebenches/pull/47",
+  "publication": "review_required",
+  "selection": "December 4 Agent Arena Steerability IPS scores for the eight reviewed December 4 Confirmed Success configurations. Each has an exact Arena label, explicit effort, and configuration match in the reviewed December 3 Steerability snapshot.",
+  "shared_evidence": {
+    "captures": {
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset": "0df9502034686f4b68dd3307baa1c06d9bccec7a406eb50997b4af4665589c12",
+      "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/64c90b10290ee75663109b4d4e5cecea5b1c0fed?recursive=true&expand=false": "5d5c34cc5d6a7e012bf887317e338d287c7f938e50c52d2d21a73a702bf823a5",
+      "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/README.md": "57b6b80a70b18ed8da36e10d66b31405b726be84daf680ae779c704bfd22c0d5"
+    },
+    "manifest": "../2026-12-04-webdev-overall/captures.json",
+    "manifest_sha256": "195635b97847922d2e6bb5d7486597569bc74ba5f982d0ce42547c5e44a68d85"
+  },
+  "source_parquet_sha256": "1fa41a257babcbf62de4bd0d2962dfac416025663b1354283729682cf3ecaba0",
+  "source_parquet_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent_steerability/latest-00000-of-00001.parquet",
+  "upstream_revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed"
+}

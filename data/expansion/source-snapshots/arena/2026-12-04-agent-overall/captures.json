@@ -1,0 +1,9 @@
+{
+  "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent/latest-00000-of-00001.parquet": {
+    "bytes": 11957,
+    "content_type": "application/octet-stream",
+    "retrieved_at": "2026-12-05T07:24:42.970407+00:00",
+    "sha256": "46ceaed4cf9269f8242cf8bd67ce9dd3bc9cb39a08477d927f1a56bb553adf8e",
+    "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/64c90b10290ee75663109b4d4e5cecea5b1c0fed/agent/latest-00000-of-00001.parquet"
+  }
+}

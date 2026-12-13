@@ -1,0 +1,45 @@
+arena_label,organization,model_id,effort
+Claude Fable 5.2 (Max),anthropic,claude_fable52,max
+Claude Fable 5.2 (xHigh),anthropic,claude_fable52,xhigh
+Claude Fable 5.1 (Max),anthropic,claude_fable51,max
+Claude Opus 5.5 (Max),anthropic,claude_opus55,max
+Claude Opus 5.5 (High),anthropic,claude_opus55,high
+Claude Opus 5 (Max),anthropic,claude_opus5,max
+Claude Opus 5 (High),anthropic,claude_opus5,high
+Claude Opus 4.6 (High),anthropic,claude_opus46,high
+Claude Opus 4.6,anthropic,claude_opus46,unknown
+"DeepSeek-V4-Pro (High, 20260813)",deepseek,deepseek_v4_pro_0813,high
+Gemini 4 Argon (High),google,gemini4_argon,high
+Gemini 4 Carbon (High),google,gemini4_carbon,high
+Gemini 4 Hydrogen (High),google,gemini4_hydrogen,high
+Gemini 4 Hydrogen (xHigh),google,gemini4_hydrogen,xhigh
+Gemini 4 Neon (High),google,gemini4_neon,high
+Gemini 4 Neon (xHigh),google,gemini4_neon,xhigh
+GLM-5.3-Flash,zai,glm53_flash,unknown
+GLM-5.3 (Max),zai,glm53,max
+GLM-5.4 (Max),zai,glm54,max
+GPT-5.2,openai,gpt52,unknown
+GPT-5.2 (High),openai,gpt52,high
+GPT-5.2-Codex,openai,gpt52_codex,unknown
+GPT-5.6 Sol (xHigh),openai,gpt56_sol,xhigh
+GPT-6 Astra (Max),openai,gpt6_astra,max
+GPT-6.1 Sol (Max),openai,gpt61_sol,max
+GPT-6.1 Sol (Medium),openai,gpt61_sol,medium
+Grok 4.6 (High),xai,grok46,high
+Grok 4.6 (xHigh),xai,grok46,xhigh
+Grok 4.7 (xHigh),xai,grok47,xhigh
+Inkling 2 Mini,thinky,inkling2_mini,unknown
+Inkling 2 Small,thinky,inkling2_small,unknown
+Kimi K3 (Max),moonshot,kimi_k3,max
+Kimi K3.1 Pro (Max),moonshot,kimi_k31_pro,max
+MiniMax-M3.1-Flash,minimax,minimax_m31_flash,unknown
+MiniMax-M4,minimax,minimax_m4,unknown
+Mistral Large 4,mistral,mistral_large4,unknown
+Muse Spark 1.1,meta,muse_spark11,unknown
+Muse Spark 1.3 (Max),meta,muse_spark13,max
+Muse Spark 1.3 (xHigh),meta,muse_spark13,xhigh
+Muse Wonder (Max),meta,muse_wonder,max
+Muse Wonder Full (Max),meta,muse_wonder_full,max
+Qwen3.8-27B,alibaba,qwen38_27b,unknown
+Qwen3.8-Max,alibaba,qwen38_max,unknown
+Qwen4-Max (xHigh),alibaba,qwen4_max,xhigh

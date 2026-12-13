@@ -64,12 +64,18 @@ describe('curated preset switching', () => {
     const preset = fixture.catalog.presets.find(item => item.name.toLowerCase().includes('all models') && (item.benchmark_ids?.length ?? 0) >= 300);
     expect(preset).toBeTruthy();
     if (!preset) return;
-    const encoded = encodeViewState({ ...structuredClone(DEFAULT_VIEW), orientation: 'models-rows' as const, presetId: preset.id, visibleColumnIds: preset.benchmark_ids ?? [], compare: true, selectedConfigurationIds: fixture.catalog.configurations.map(config => config.id) });
-    expect(decodeViewState(encoded).ok).toBe(true);
+    const view = {
+      ...structuredClone(DEFAULT_VIEW), orientation: 'models-rows' as const, presetId: preset.id,
+      visibleColumnIds: preset.benchmark_ids ?? [], compare: true,
+      selectedConfigurationIds: fixture.catalog.configurations.map(config => config.id),
+    };
+    const encoded = encodeViewState(view);
+    expect(encoded.length).toBeLessThanOrEqual(43694);
+    expect(decodeViewState(encoded)).toEqual({ ok: true, value: view, unresolved: [] });
   });
   it('keeps every curated frontier column in the default view, including later pages', () => {
     const data = structuredClone(fixture);
-    const frontier = data.catalog.presets.find(p => p.id === 'frontier_oct2026')!;
+    const frontier = data.catalog.presets.find(p => p.id === DEFAULT_VIEW.presetId)!;
     // More than one page ensures the default cannot silently truncate the preset.
     frontier.benchmark_ids = data.catalog.benchmarks.slice(0, 22).map(b => b.id);
     expect(makeDefault(data).orientation).toBe('benchmarks-rows');

@@ -1,4 +1,5 @@
 import { detailScore } from '../data/formatScore';
+import { marketPriceEvidence, priceFreshness } from '../data/prices';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { loadFullSnapshots, type FullAppData as AppData } from '../data/snapshots';
@@ -60,6 +61,8 @@ function EntityContent({ data, route }: { data: AppData; route: EntityRoute | nu
   const publishedConfigurationIds = [...new Set(records.map(record => record.configuration_id))];
   const disputed = new Set(data.results.cells.filter(cell => cell.state === 'disputed').flatMap(cell => cell.observation_ids));
   const matrixView = { ...structuredClone(DEFAULT_VIEW), presetId: allPreset?.id ?? DEFAULT_VIEW.presetId, selectedConfigurationIds: model ? publishedConfigurationIds : [], compare: !!model, includeUnbenchmarked: true, visibleColumnIds: model ? [...new Set(records.map(item => item.benchmark_id))] : benchmark ? [benchmark.id] : [], orientation: 'benchmarks-rows' as const };
+  const priceEvidence = model ? marketPriceEvidence(data.market) : [];
+  const priceAsOf = Date.now();
   if (!model && !benchmark) return <><h1>Page not found</h1><p>This model or benchmark is not in the current snapshot.</p></>;
   return <>
     <header className="entity-heading"><span className="entity-kind">{model ? 'Model release' : 'Benchmark variant'}</span><h1>{model ? <ModelIdentity name={title} labId={labs[0]?.id} labName={labs[0]?.name}/> : title}</h1><p>{model ? `${labs.map(lab => lab.name).join(' · ')} · ${model.release_date ?? 'Release date unknown'}` : `${benchmark!.category} · ${versionLabel(benchmark!.version)} · ${benchmark!.metric_name}`}</p><a className="entity-matrix-link" href={viewUrl(matrixView).toString()}>View {model ? 'this model' : 'this benchmark'} in the matrix →</a> <a className="entity-matrix-link" href={staticPageHref(route)}>Permanent reference page</a></header>
@@ -75,10 +78,10 @@ function EntityContent({ data, route }: { data: AppData; route: EntityRoute | nu
       {pages > 1 && <nav className="entity-pagination" aria-label="Score pages"><Button variant="outline" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)}>Previous</Button><span>{currentPage + 1} / {pages}</span><Button variant="outline" disabled={currentPage + 1 === pages} onClick={() => setPage(currentPage + 1)}>Next</Button></nav>}
     </section>
     {model && <details className="entity-metadata"><summary>Model metadata & serving routes</summary><dl className="entity-facts"><div><dt>Version</dt><dd>{model.version ?? 'Not specified'}</dd></div><div><dt>Developer headquarters</dt><dd>{labs.flatMap(lab => lab.hq_country_codes ?? []).join(', ') || 'Unknown'}</dd></div><div><dt>Configurations</dt><dd>{data.catalog.configurations.filter(config => config.model_id === model.id).map(config => config.reasoning_label ?? config.mode ?? 'Unknown').join(' · ')}</dd></div></dl><h3>Size claims</h3>{data.details.metadata_claims.filter(claim => claim.entity_id === model.id && claim.field.includes('parameter')).map(claim => <p key={claim.id}>{claim.field}: {JSON.stringify(claim.value)} {claim.unit} · {claim.basis.replaceAll('_', ' ')} · {claim.confidence_rationale}</p>)}<p>Only recorded claims are shown; an absent size is unknown.</p><h3>Serving routes</h3>{data.market.routes.filter(route => route.model_id === model.id).map(route => {
-      const prices = data.market.prices.filter(price => price.route_id === route.id);
+      const prices = priceEvidence.filter(price => price.route_id === route.id);
       const performance = (data.market.performance ?? []).filter(item => item.route_id === route.id);
       const groups = [...new Map(performance.map(item => [`${item.metric}:${item.workload ?? 'all workloads'}`, item.workload])).entries()];
-      const listedPrice = prices[0];
+      const listedPrice = prices.find(price => price.available && priceFreshness(price, priceAsOf) === 'fresh');
       const medianLatency = performance.find(item => item.metric === 'latency' && item.percentile === 'p50' && item.workload == null);
       const medianThroughput = performance.find(item => item.metric === 'throughput' && item.percentile === 'p50' && item.workload == null);
       const latencyLabel = medianLatency ? medianLatency.normalization_basis === 'inferred_ms_scale' ? `≈${medianLatency.value.toLocaleString(undefined, { maximumFractionDigits: 2 })} s (unit inferred)` : `${medianLatency.value.toLocaleString(undefined, { maximumFractionDigits: 2 })} ${medianLatency.unit === 'source_reported' ? '(API-reported unit)' : 's'}` : 'unknown';
@@ -87,7 +90,7 @@ function EntityContent({ data, route }: { data: AppData; route: EntityRoute | nu
       const performanceStale = !!performanceCapturedAt && Date.now() - Date.parse(performanceCapturedAt) > performanceWindowSeconds * 1000;
       return <details className="entity-route" key={route.id}><summary><strong>{route.provider}</strong> · {route.routing_variant ?? 'Provider variant unknown'} · {route.availability} · In {listedPrice?.input_price ?? 'unknown'} / out {listedPrice?.output_price ?? 'unknown'} {listedPrice?.currency ?? 'USD'} per 1M · p50 latency {latencyLabel} · p50 throughput {medianThroughput ? `${medianThroughput.value.toLocaleString()} tokens/s` : 'unknown'}{performanceCapturedAt ? ` · metrics ${compactAgeLabel(performanceCapturedAt)}${performanceStale ? ' · stale' : ''}` : ''}</summary><div>
         <p>{route.quantization ?? 'Quantization unknown'}</p>
-        {prices.map(price => { const discountFraction = price.discount_fraction == null ? undefined : Number(price.discount_fraction); return <div key={price.id}><p>Input {price.input_price ?? 'unknown'} / output {price.output_price ?? 'unknown'} {price.price_unit}{discountFraction != null && discountFraction > 0 ? ` after ${(discountFraction * 100).toLocaleString()}% endpoint discount` : ''} · observed {new Date(price.observed_at).toLocaleString()} · <a href={sources.get(price.source_id)?.url} target="_blank" rel="noreferrer">Source</a></p>
+        {prices.map(price => { const discountFraction = price.discount_fraction == null ? undefined : Number(price.discount_fraction); return <div key={price.id}><p>Input {price.input_price ?? 'unknown'} / output {price.output_price ?? 'unknown'} {price.price_unit}{discountFraction != null && discountFraction > 0 ? ` after ${(discountFraction * 100).toLocaleString()}% endpoint discount` : ''} · {priceFreshness(price, priceAsOf) === 'stale' ? 'Last-known quote · ' : ''}observed {new Date(price.observed_at).toLocaleString()} · <a href={sources.get(price.source_id)?.url} target="_blank" rel="noreferrer">Source</a></p>
           <p>Cache read {price.cache_read_price ?? 'unknown'} · standard cache write {price.cache_write_price ?? 'unknown'} {price.price_unit}{price.cache_write_1h_price != null ? ` · 1-hour cache write ${price.cache_write_1h_price} ${price.price_unit}` : ''}</p>
           {(price.additional_charges ?? []).map(charge => <p key={charge.name}>{charge.name.replaceAll('_', ' ')}: {charge.amount} {charge.unit === 'source_reported_unit' ? 'USD (billing unit not specified by the API)' : charge.unit}</p>)}
           {(price.restrictions ?? []).map((restriction, index) => <p key={`${price.id}-restriction-${index}`}>{restriction}</p>)}

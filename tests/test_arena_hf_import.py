@@ -1,10 +1,14 @@
 import json
+import shutil
 import sys
 import types
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
+
 from pipeline import arena_import
+from pipeline.automation import digest, run, write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,6 +20,11 @@ def dataset_before_staged_import(dataset, fragment_name):
     for table, records in fragment.items():
         ids = {item["id"] for item in records}
         base[table] = [item for item in base[table] if item["id"] not in ids]
+    # Later Arena snapshots can reuse configurations created by the staged import.
+    configuration_ids = {item["id"] for item in base["configurations"]}
+    base["observations"] = [
+        item for item in base["observations"] if item["configuration_id"] in configuration_ids
+    ]
     return base
 
 
@@ -99,3 +108,149 @@ def test_arena_snapshot_reuse_requires_exact_date_and_ips_metrics_keep_signed_di
     assert deepseek[1] == "high"
     assert arena_import.resolve_source_model("deepseek-r1-0528", model_lookup)[2] is None
     assert arena_import.resolve_source_model("GLM-5.2 (Max)", model_lookup)[2] is None
+
+
+def test_same_bytes_reuse_a_partial_publication_and_changed_bytes_split_series(monkeypatch, tmp_path):
+    rows = [
+        {"model_name": f"Model ({effort})", "category": "overall", "leaderboard_publish_date": "2026-11-22",
+         "rating": 1200, "rating_lower": 1190, "rating_upper": 1210, "vote_count": 100, "rank": rank}
+        for rank, effort in enumerate(("High", "Medium"), start=1)
+    ]
+    parquet = types.SimpleNamespace(read_table=lambda _: types.SimpleNamespace(to_pylist=lambda: rows))
+    monkeypatch.setitem(sys.modules, "pyarrow", types.SimpleNamespace(parquet=parquet))
+    monkeypatch.setitem(sys.modules, "pyarrow.parquet", parquet)
+    dataset = {
+        "models": [{"id": "model", "name": "Model"}], "configurations": [], "sources": [],
+        "series": [], "benchmarks": [], "observations": [], "external_mappings": [],
+    }
+    files = {"text": tmp_path / "text-capture"}
+    old_revision, new_revision = "a" * 40, "b" * 40
+    entry = {"path": "text/latest-original.parquet", "sha256": "1" * 64,
+             "retrieved_at": "2026-11-23T12:00:00Z"}
+    original, _ = arena_import.build(dataset, files, [entry], revision=old_revision)
+    source, = original["sources"]
+    evaluation, = original["series"]
+    assert source["id"] == "arena_hf_text_aaaaaaaaaaaa"
+    assert evaluation["id"].endswith("_aaaaaaaaaaaa")
+    assert source["retrieved_at"] == entry["retrieved_at"]
+    high, medium = original["observations"]
+    for name, records in original.items():
+        dataset[name] = records if name != "observations" else [high | {"review_state": "reviewed"}]
+    # A later revision has the same bytes, but uses a different name for the latest file.
+    matching = entry | {"path": "text/latest-renamed.parquet", "retrieved_at": "2026-12-04T11:00:00Z"}
+    replay, report = arena_import.build(dataset, files, [matching], revision=new_revision)
+    assert replay["observations"] == [medium]
+    assert replay["series"] == replay["sources"] == replay["external_mappings"] == []
+    assert report["counts"]["duplicate_identical"] == 1
+    assert report["partitions"][0]["source_reused"] is True
+
+    # Different bytes with a changed count are evidence for a separate series on the same benchmark/date.
+    rows[0]["vote_count"] = 101
+    changed, report = arena_import.build(dataset, files, [entry | {"sha256": "2" * 64}], revision=new_revision)
+    new_source, = changed["sources"]
+    new_series, = changed["series"]
+    assert new_source["id"] == "arena_hf_text_bbbbbbbbbbbb"
+    assert new_series["id"] != evaluation["id"]
+    assert new_series["benchmark_id"] == evaluation["benchmark_id"]
+    assert {row["series_id"] for row in changed["observations"]} == {new_series["id"]}
+    assert {row["source_id"] for row in changed["external_mappings"]} == {new_source["id"]}
+    assert {row["id"] for row in changed["external_mappings"]}.isdisjoint(
+        row["id"] for row in original["external_mappings"]
+    )
+    assert report["counts"]["preserved_alternate_source_snapshot"] == 1
+    with pytest.raises(ValueError, match="immutable partition has a different checksum"):
+        arena_import.build(dataset, files, [entry | {"sha256": "2" * 64}], revision=old_revision)
+
+
+def test_replay_47_archive_against_the_published_catalog(tmp_path):
+    pytest.importorskip("pyarrow.parquet")
+    promoted = ROOT / "data/expansion/source-snapshots/arena"
+    archive = promoted / "2026-11-19-to-12-03"
+    output = tmp_path / "arena"
+    shutil.copytree(archive / "raw", output / "raw")
+    shutil.copyfile(archive / "captures.json", output / "captures.json")
+    catalog = ROOT / "data/curated/dataset.json"
+    current = json.loads(catalog.read_bytes())
+    report = run("arena", output, catalog, offline=True)
+    new = json.loads((output / "candidate.json").read_bytes())
+    assert report["conflicts"] == []
+    assert new["sources"] == []
+    # Newly cataloged releases may make a previously empty archived benchmark
+    # eligible for staging. Those candidates must still reuse the archived sources.
+    def series_identity(row):
+        return row["benchmark_id"], row.get("protocol"), row.get("protocol_version")
+
+    assert {series_identity(row) for row in new["series"]}.isdisjoint(
+        series_identity(row) for row in current["series"]
+    )
+    assert {row["id"] for row in new["series"]} <= {row["series_id"] for row in new["observations"]}
+    assert report["coverage"]["revision"] == "c1520cf6165cc53004f972f7907790bb8d0d832e"
+    assert all(row["source_reused"] for row in report["coverage"]["partitions"])
+    assert next(row for row in report["coverage"]["partitions"] if row["partition"] == "agent_bash_recovery_steps")[
+        "source_id"
+    ] == "arena_hf_agent_bash_recovery_steps_20261018"
+    duplicates = {row["existing_observation_id"] for row in report["coverage"]["decisions"]
+                  if row["status"] == "duplicate_identical"}
+    for name in ("2026-11-22-text-overall", "2026-11-19-to-12-03"):
+        promoted_rows = json.loads((promoted / name / "candidate.json").read_bytes())["observations"]
+        assert {row["id"] for row in promoted_rows} <= duplicates
+
+    published_cells = {(row["configuration_id"], row["benchmark_id"], row["series_id"], row["source_id"])
+                       for row in current["observations"] if row["evaluator"] == "Arena"}
+    assert published_cells.isdisjoint(
+        (row["configuration_id"], row["benchmark_id"], row["series_id"], row["source_id"])
+        for row in new["observations"]
+    )
+    snapshot = [(output / name).read_bytes() for name in ("candidate.json", "report.json")]
+    run("arena", output, catalog, offline=True)
+    assert [(output / name).read_bytes() for name in ("candidate.json", "report.json")] == snapshot
+
+
+def test_arena_review_scope_replays_without_expanding_the_batch(tmp_path, monkeypatch):
+    pytest.importorskip("pyarrow.parquet")
+    archive = ROOT / "data/expansion/source-snapshots/arena/2026-11-19-to-12-03"
+    output = tmp_path / "arena"
+    shutil.copytree(archive / "raw", output / "raw")
+    shutil.copyfile(archive / "captures.json", output / "captures.json")
+    catalog = ROOT / "data/curated/dataset.json"
+    full_report = run("arena", output, catalog, offline=True)
+    full = json.loads((output / "candidate.json").read_bytes())
+    selected = full["observations"][0]
+    published = next(row["existing_observation_id"] for row in full_report["coverage"]["decisions"]
+                     if row["status"] == "duplicate_identical")
+    scope_path = output / "scope.json"
+    scope = {"revision": full_report["coverage"]["revision"], "observation_ids": [selected["id"], published]}
+    write_json(scope_path, scope)
+
+    def reject_download(*args):
+        pytest.fail("Scoped collection must use the archived Arena revision")
+
+    monkeypatch.setattr("pipeline.automation.Archive._download", reject_download)
+    report = run("arena", output, catalog)
+    candidate_path = output / "candidate.json"
+    scoped = json.loads(candidate_path.read_bytes())
+    assert scoped["observations"] == [selected]
+    assert {row["id"] for row in scoped["configurations"]} <= {selected["configuration_id"]}
+    assert {row["id"] for row in scoped["benchmarks"]} <= {selected["benchmark_id"]}
+    assert {row["id"] for row in scoped["series"]} <= {selected["series_id"]}
+    assert {row["id"] for row in scoped["sources"]} <= {selected["source_id"]}
+    assert {row["external_id"] for row in scoped["external_mappings"]} <= {selected["setup"]["upstream_model_id"]}
+    assert report["conflicts"] == []
+    assert report["coverage"] == full_report["coverage"]
+    assert report["review_scope"] == {
+        "revision": scope["revision"], "scope_sha256": digest(scope_path.read_bytes()),
+        "observation_ids_in_scope": 2, "already_published_in_scope": 1,
+        "candidates_outside_scope": len(full["observations"]) - 1,
+    }
+
+    snapshot = candidate_path.read_bytes()
+    assert run("arena", output, catalog, offline=True) == report
+    assert candidate_path.read_bytes() == snapshot
+
+    write_json(scope_path, scope | {"revision": "f" * 40})
+    with pytest.raises(ValueError, match="does not match the archived revision"):
+        run("arena", output, catalog)
+    write_json(scope_path, scope | {"observation_ids": [selected["id"], "missing"]})
+    with pytest.raises(ValueError, match="unreproduced observation IDs: missing"):
+        run("arena", output, catalog)
+    assert candidate_path.read_bytes() == snapshot

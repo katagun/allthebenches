@@ -49,6 +49,18 @@ describe('versioned view state', () => {
     expect(parseViewState({ ...DEFAULT_VIEW, version: 2 })).toMatchObject({ ok: false });
     expect(parseViewState(DEFAULT_VIEW, { knownPresetIds: new Set(['other']) })).toMatchObject({ ok: false });
   });
+  it('shares the comparable page scores filter and defaults older views to off', () => {
+    const view = { ...structuredClone(DEFAULT_VIEW), requireComparablePageScores: true };
+    expect(decodeViewState(encodeViewState(view))).toMatchObject({ ok: true, value: { requireComparablePageScores: true } });
+    expect(parseViewState({ ...view, requireComparablePageScores: undefined })).toMatchObject({ ok: true, value: { requireComparablePageScores: false } });
+    expect(parseViewState({ ...view, requireComparablePageScores: 'true' })).toMatchObject({ ok: false });
+  });
+  it('keeps explicit benchmark row order overrides and accepts views using the preset default', () => {
+    const view = { ...DEFAULT_VIEW, benchmarkRowOrder: 'view-order' as const };
+    expect(decodeViewState(encodeViewState(view))).toMatchObject({ ok: true, value: { benchmarkRowOrder: 'view-order' } });
+    expect(parseViewState(DEFAULT_VIEW)).toMatchObject({ ok: true, value: DEFAULT_VIEW });
+    expect(parseViewState({ ...view, benchmarkRowOrder: 'invalid' })).toMatchObject({ ok: false });
+  });
   it('retains restrictive IDs that disappeared from the current dataset', () => {
     const result = parseViewState({ ...structuredClone(DEFAULT_VIEW), filters: { ...DEFAULT_VIEW.filters, benchmarkIds: ['removed-benchmark'] } }, { knownBenchmarkIds: new Set() });
     expect(result.ok && result.unresolved).toContain('benchmark: removed-benchmark');
@@ -71,4 +83,14 @@ describe('saved views', () => {
     const storage = { setItem: () => { throw new Error('blocked'); } } as unknown as Storage;
     expect(writeSavedView(storage, 'k', DEFAULT_VIEW)).toBe(false);
   });
+});
+
+it('round-trips large ordered selections with unknown IDs and rejects invalid prefix lengths', () => {
+  const visibleColumnIds = Array.from({ length: 480 }, (_, index) => `arena_reconciled_view_with_long_shared_benchmark_prefix_and_unresolved_id_${index}`);
+  const view = { ...DEFAULT_VIEW, visibleColumnIds, selectedConfigurationIds: ['known', 'future-model'], search: '評価' };
+  const encoded = encodeViewState(view);
+  expect(encoded).toMatch(/^b2\./);
+  expect(decodeViewState(encoded)).toEqual({ ok: true, value: view, unresolved: [] });
+  const invalid = btoa(JSON.stringify({ ...DEFAULT_VIEW, visibleColumnIds: [[500, 'bad']] })).replace(/=+$/, '');
+  expect(decodeViewState(`b2.${invalid}`).ok).toBe(false);
 });

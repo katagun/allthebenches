@@ -2,7 +2,7 @@ import type { PriceObservation } from '../generated/dataset';
 import type { DisplayRow } from '../data/selectors';
 import type { FullAppData } from '../data/snapshots';
 import type { ViewState } from '../state/viewState';
-import { eligiblePrices, priceFreshness } from '../data/prices';
+import { eligiblePrices, marketPriceEvidence, priceFreshness } from '../data/prices';
 import { SheetDescription, SheetHeader, SheetTitle } from './ui/sheet';
 
 export const amount = (value: string | number | null | undefined) => value == null ? 'Unknown' : `$${Number(value).toLocaleString(undefined, { maximumSignificantDigits: 6 })}`;
@@ -23,7 +23,7 @@ export function MobilePriceSummary({ row, asOf, onOpen }: { row: DisplayRow; asO
 export function ModelPrices({ data, modelId, filters, asOf }: { data: FullAppData; modelId: string; filters: ViewState['filters']; asOf: number }) {
   const model = data.catalog.models.find(item => item.id === modelId);
   const routes = data.market.routes.filter(route => route.model_id === modelId);
-  const prices = eligiblePrices(data.market.prices, routes, filters, asOf);
+  const prices = eligiblePrices(marketPriceEvidence(data.market), routes, filters, asOf);
   return <><SheetHeader><SheetTitle>API prices · {model?.name}</SheetTitle><SheetDescription>Provider route quotes in USD per 1 million tokens. Prices describe serving routes, not benchmark evaluation costs.</SheetDescription></SheetHeader>
     <div className="drawer-scroll detail-scroll price-details">
       <p>Quotes match the current route and freshness settings. Input and output ranges may come from different routes; inspect each route for a paired quote.</p>

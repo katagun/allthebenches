@@ -42,7 +42,7 @@ flowchart TD
   UI --> CSV[CSV download]
 ```
 
-URL state takes precedence over saved state and defaults. `#/?v=b1.` stores state in the fragment so large comparisons never reach the static host’s request-line limit. Detail routes carry the same fragment parameter; legacy query-string links remain readable. `b1.` encodes UTF-8 JSON as base64url; legacy JSON links remain readable. Encoding is not encryption. State is size-limited and allowlist-validated. Local storage is opt-in; shared links do not silently replace the saved view.
+URL state takes precedence over saved state and defaults. The `v` fragment stores shared comparisons outside the static host’s request line. Detail routes carry the same fragment parameter. `b1.` encodes UTF-8 JSON as base64url. For large selections, `b2.` shares adjacent ID prefixes while preserving the complete selection and its order. Legacy JSON and query-string links remain readable. The app limits payload sizes and validates the decoded fields. Local storage is opt-in and opening a shared link preserves the saved view.
 
 `loadSnapshots` fetches the manifest and its versioned compact comparison snapshot. Full source and observation evidence is loaded separately by `loadEvidence` when a detail sheet or CSV export needs it. Score eligibility works with the compact snapshot, so ordinary rendering does not require the evidence download.
 

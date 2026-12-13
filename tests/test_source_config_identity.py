@@ -32,12 +32,16 @@ def test_arena_reuses_reviewed_identity_not_first_matching_effort(monkeypatch, t
     data = dataset("Arena")
     fragment, _ = arena_build(data, {"text": tmp_path / "capture"}, [{"path": "text/latest-file", "sha256": "a" * 64}])
     assert fragment["observations"][0]["configuration_id"] == "original_source_config"
-    data["observations"].extend(fragment["observations"])
+    for table, rows in fragment.items():
+        data.setdefault(table, []).extend(
+            [row | {"review_state": "reviewed"} for row in rows] if table == "observations" else rows
+        )
     replay, coverage = arena_build(data, {"text": tmp_path / "capture"}, [{"path": "text/latest-file", "sha256": "a" * 64}])
     assert replay["observations"] == []
     assert coverage["counts"]["duplicate_identical"] == 1
     row["vote_count"] = 101
-    changed, _ = arena_build(data, {"text": tmp_path / "capture"}, [{"path": "text/latest-file", "sha256": "b" * 64}])
+    changed, _ = arena_build(data, {"text": tmp_path / "capture"}, [{"path": "text/latest-file", "sha256": "b" * 64}],
+                             revision="b" * 40)
     assert len(changed["observations"]) == 1
     data["observations"] = []
     fragment, _ = arena_build(data, {"text": tmp_path / "capture"}, [{"path": "text/latest-file", "sha256": "a" * 64}])

@@ -51,6 +51,18 @@ in offline mode. Missing or corrupt evidence fails closed. Reports record catalo
 parser and evidence hashes. Download retries are bounded; 429 and transient server
 errors retry, permanent client errors fail, and decoded payloads are size-limited.
 
+An Arena review can pin its current batch in `data/automation/arena/scope.json`.
+The file records the archived `revision` and the exact `observation_ids` under
+review. Both scheduled collection and CI then replay that archive. The report
+keeps full-source coverage and records how many candidates fall outside the
+review scope or already match published observations. The candidate retains
+only in-scope rows and their dependencies. Once every scoped ID matches an identical
+reviewed observation, the next online run collects the current Arena revision
+and removes the pin after successful validation. A failed fetch or invalid
+response preserves the pinned manifest for retry. A partial review stays pinned.
+An explicit offline replay never advances the revision or removes the scope.
+New results still require a separate review and promotion.
+
 ## Approval and publication
 
 Read coverage scope, unresolved identities, exclusions and entity conflicts in the
@@ -76,15 +88,19 @@ are not silently widened; changes to preset scope remain a review decision.
 ## Source boundaries
 
 - Epoch: current official ZIP, reviewed mappings, existing primary-metric contracts.
-- Vals: current reviewed pages, exact reviewed label/profile identities and table
-  headers. Unknown identities are queued; changed headers fail. Source-reported
-  latency remains raw row evidence; no new latency unit inference is introduced.
-- AA: current public page serialization, existing reviewed metric fields. Layout
-  drift fails closed; undocumented fields do not become scores automatically.
+- Vals: reviewed pages, exact label/profile matches, and any displayed harness or
+  search tool. The collector accepts the reviewed changes to cost, token and timing
+  columns and preserves their displayed labels in the report. Other header changes
+  fail the check. Source-reported latency remains raw row evidence.
+- AA: reviewed metric fields from the public model-page serialization. The current
+  `initialModels` layout covers the chart's initial selection. It omits the
+  composite Intelligence Index because the serialized rows lack its version.
 - Arena: resolve the current official dataset revision once, fetch immutable files,
   verify available LFS hashes and retain partition-level audit information.
-- LiveBench: reviewed release keys and metric contracts; frontend changes flag a
-  release discovery task. New release semantics are not inferred from filenames.
+- LiveBench: reviewed release keys and metric contracts. The October 14 V2 release
+  is served from `data/20261014/`. Its renamed `design` and `long_agentic` columns
+  retain the reviewed benchmark IDs. Frontend changes flag release discovery, and
+  newer releases require separate review.
 
 This is a shared collection/review foundation, not unrestricted automatic source
 onboarding. Existing adapter audits differ in granularity (source rows versus metric

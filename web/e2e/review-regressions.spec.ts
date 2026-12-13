@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { HOUR, installPriceFixture } from './fixtures/prices';
+import { octoberFrontierUrl } from './fixtures/frontier';
 import { DEFAULT_VIEW, type ViewState } from '../src/state/viewState';
 
 const url = (view: ViewState) => `./#/?v=${encodeURIComponent(JSON.stringify(view))}`;
@@ -28,7 +30,7 @@ test('real worker reselects the primary setup after choosing benchmarks, across 
 
 for (const width of [1440, 390]) {
   test(`stale prices require an explicit saved opt-in at ${width}px`, async ({ page }) => {
-    await page.clock.setFixedTime(new Date('2026-10-28T12:00:00Z'));
+    await installPriceFixture(page, 49 * HOUR);
     await page.setViewportSize({ width, height: 844 });
     const view = { ...structuredClone(DEFAULT_VIEW), presetId: 'all_models_oct2026', visibleColumnIds: ['terminal_bench_4', 'market:price'], filters: { ...DEFAULT_VIEW.filters, maxInputPricePerMillion: 1000 } };
     await page.goto(url(view));
@@ -46,7 +48,7 @@ for (const width of [1440, 390]) {
   test(`reported mobile scores and exact desktop setups at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     // Use the real benchmark ID from the default chooser via its human-readable name.
-    await page.goto('./');
+    await page.goto(octoberFrontierUrl);
     if (width === 390) {
       await page.getByRole('button', { name: 'Choose benchmark', exact: true }).click();
       await page.getByRole('searchbox', { name: 'Search benchmarks' }).fill('Vals Index');
@@ -56,7 +58,7 @@ for (const width of [1440, 390]) {
     if (width === 390) {
       const reported = page.getByRole('button', { name: /Mistral Large 4, Vals Index: 48.66 %/ });
       await expect(reported).toHaveText('48.66%');
-      await expect(reported).toHaveAttribute('data-heat');
+      await expect(reported).not.toHaveAttribute('data-best');
       await expect(page.locator('.portrait-model-score [data-other-setups]')).toHaveCount(0);
       await expect(page.locator('.mobile-score-bar')).toHaveCount(1);
       expect(await page.locator('.mobile-score-bar').evaluate(el => (el as HTMLElement).style.width)).toBe('48.66%');
@@ -74,7 +76,7 @@ for (const width of [1440, 390]) {
       await expect(reported).toHaveText('48.66%');
     } else {
       const alternate = page.getByRole('button', { name: /Mistral Large 4, Vals Index: No score for this setup/ });
-      await expect(alternate).toHaveText('Other setups (1)');
+      await expect(alternate).toHaveText(/^—\s*Reports$/);
       await expect(alternate).not.toHaveAttribute('data-heat');
       await expect(alternate).not.toHaveAttribute('data-best');
       await alternate.click();
@@ -87,7 +89,7 @@ for (const width of [1440, 390]) {
 for (const width of [320, 390, 844]) {
   test(`mobile model scores replace one- and two-setup placeholders at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: width === 844 ? 390 : 844 });
-    await page.goto('./');
+    await page.goto(octoberFrontierUrl);
     await page.getByRole('button', { name: 'Choose benchmark', exact: true }).click();
     await page.getByRole('searchbox', { name: 'Search benchmarks' }).fill('Vals Index');
     await page.getByRole('option').first().click();
@@ -105,7 +107,7 @@ for (const width of [320, 390, 844]) {
     expect(numeric.length).toBeGreaterThan(5);
     expect(numeric.map(row => row.value)).toEqual(numeric.map(row => row.value).sort((a, b) => b! - a!));
     expect(geometry.every(row => row.value === row.bar && row.height <= 48)).toBe(true);
-    expect(numeric.filter(row => row.best).map(row => row.value)).toEqual(numeric.filter(row => row.value === numeric[0].value).map(row => row.value));
+    expect(numeric.filter(row => row.best)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: testInfo.outputPath('reported-scores.png'), animations: 'disabled' });
   });

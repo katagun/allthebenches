@@ -1,11 +1,19 @@
-import type { PriceObservation, ServingRoute } from '../generated/dataset';
+import type { MarketSnapshot, PriceObservation, ServingRoute } from '../generated/dataset';
 import type { ViewState } from '../state/viewState';
 
+type PriceEvidence = PriceObservation & { lastKnown?: true };
+export function marketPriceEvidence(market: MarketSnapshot): PriceEvidence[] {
+  const active = market.prices ?? [];
+  return market.last_known_prices?.length
+    ? [...active, ...market.last_known_prices.map(price => ({ ...price, lastKnown: true as const }))]
+    : active;
+}
+
 export const PRICE_MAX_AGE_MS = 48 * 60 * 60 * 1000;
-export function priceFreshness(price: PriceObservation, asOf: number): 'fresh' | 'stale' | 'invalid' {
+export function priceFreshness(price: PriceEvidence, asOf: number): 'fresh' | 'stale' | 'invalid' {
   const observed = Date.parse(price.observed_at);
   if (!Number.isFinite(observed) || observed > asOf) return 'invalid';
-  return asOf - observed < PRICE_MAX_AGE_MS ? 'fresh' : 'stale';
+  return !price.lastKnown && asOf - observed < PRICE_MAX_AGE_MS ? 'fresh' : 'stale';
 }
 
 /** Decimal comparison without rounding quoted amounts through binary floating point. */
@@ -24,7 +32,7 @@ export function priceAtMost(value: string | number | null | undefined, limit: nu
   return a.coefficient * 10n ** BigInt(a.exponent - exponent) <= b.coefficient * 10n ** BigInt(b.exponent - exponent);
 }
 
-export function eligiblePrices(prices: PriceObservation[], routes: ServingRoute[], filters: ViewState['filters'], asOf: number): PriceObservation[] {
+export function eligiblePrices(prices: PriceEvidence[], routes: ServingRoute[], filters: ViewState['filters'], asOf: number): PriceEvidence[] {
   return prices.filter(price => {
     const route = routes.find(item => item.id === price.route_id);
     const freshness = priceFreshness(price, asOf);

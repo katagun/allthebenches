@@ -80,3 +80,65 @@ The October snapshot adds 10 Arena leaderboard variants with 55 reviewed observa
 The curated snapshot now includes 75 BullshitBench observations from 25 exact model/reasoning rows in the pinned V1 and V2 CSV snapshots, plus 12 TRACES observations for three exact model identities. BullshitBench has six benchmark variants: average grade, clear-pushback rate, and accepted-nonsense rate for each separately versioned suite. V1 maps to three local releases per metric; V2 maps to ten. CSV clear and accepted rates retain their all-attempt denominator, and V1/V2 are not combined. The dedicated [BullshitBench preset](../data/presets/bullshitbench_oct2026.json) and [TRACES preset](../data/presets/traces_oct2026.json) keep each view scoped to its reviewed evidence.
 
 TRACES records four distinct aggregate metrics from Intellicat's full-panel-10x result snapshot. Its three mapped releases are GPT-5.6 Sol, DeepSeek R1 Distill Qwen 32B, and Llama 3.1 8B Instruct. The model reasoning settings and endpoint-level routes are not disclosed, and the interval confidence level is not stated. See the [BullshitBench audit](../data/expansion/bullshit-benchmark-audit.md) and [TRACES audit](../data/expansion/intellicat-audit.md) for pinned source identities, extraction locators, metric meaning, and limitations.
+
+## December 4 model catalog refresh
+
+This pass adds 15 sourced releases and 25 reviewed observations. The **Models** directory includes all 15. The **All models** preset includes the new configurations and benchmarks. Enable **Include models without scores** there to include Gemini Decision 1, GLM-5.4, and TML-d24-varloop-research in the matrix. The October Frontier preset remains a dated comparison cohort.
+
+| Lab | Releases added | Primary release evidence |
+| --- | --- | --- |
+| Anthropic | Claude Fable 5.2 | [Release and availability](https://www.anthropic.com/claude-fable-and-mythos-5-2) |
+| Google DeepMind | Gemini 4 Carbon, Hydrogen, Neon, and Gemini Decision 1 | [Carbon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/), [Hydrogen](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/), [Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/), [Decision 1](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) |
+| Amazon | Amazon Ergo 1.0 | [Launch](https://www.aboutamazon.com/amazon-ergo), [weights and Amazon license](https://huggingface.co/Amazon-FMR/Ergo) |
+| Thinking Machines Lab | Inkling 2 Small, Inkling 2 Mini, and TML-d24-varloop-research | [Small](https://thinkingmachines.ai/news/inkling-2-small/), [Mini](https://thinkingmachines.ai/news/inkling-2-mini/), [research checkpoint](https://thinkingmachines.ai/model-card/tml-d24-varloop-research/) |
+| DeepSeek and Moonshot AI | DeepSeek V4.1 Flash 1017 and Kimi K3.1 Pro | [DeepSeek model card](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017), [Kimi launch](https://forum.moonshot.ai/t/kimi-k3-1-pro-has-launched-start-exploring-now/629), [Kimi model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
+| MiniMax, Alibaba, and Z.ai | MiniMax M3.1 Flash, MiniMax M4, Qwen4-Max, and GLM-5.4 | [M3.1 Flash](https://www.minimax.io/blog/minimax-m31f), [M4](https://www.minimax.io/blog/m4), [Qwen4-Max](https://qwen.ai/blog/qwen4-max), [GLM-5.4](https://z.ai/blog/glm-5.4?lang=en) |
+
+- The December 3 **Vals Index v2.2** overall leaderboard contributes 12 observations in a single series. Each result belongs to its own Vals-reported configuration. The published sector weights and component versions define the series, and reasoning settings remain unreported where the overall score does not specify them. The December 3 table gives Fable 5.2 at 70.06%, Neon at 69.23%, Carbon at 68.83% and Hydrogen at 67.07%. This explicitly versioned leaderboard has its own benchmark record. [Vals AI leaderboard and methodology](https://www.vals.ai/benchmarks/vals_index)
+- **Terminal-Bench 4.1** has a distinct benchmark record because the scorer changed. For Hydrogen, Google reports 57.0% from its vision harness, averaged over five attempts. For Neon, Google quotes Artificial Analysis’ 65.2% from Antigravity CLI. These scores have separate series. [Benchmark release](https://www.tbench.ai/news/terminal-bench-4-1) · [Hydrogen setup](https://deepmind.google/models/evals-methodology/gemini-4-hydrogen/) · [Neon setup](https://deepmind.google/models/evals-methodology/gemini-4-neon/)
+- The other 11 observations attach to existing exact benchmark versions. DeepSWE v1.1 includes source-specific results from Thinking Machines, DeepSeek, Moonshot and MiniMax. FrontierSWE v2 preserves Proximal’s original evaluator attribution for Fable and Carbon, and Ergo’s scores are Amazon self-reports. We retained the separate series because the available reports document different harnesses or leave setup details open. [FrontierSWE leaderboard](https://www.frontierswe.com/) · [Google Carbon methodology](https://deepmind.google/models/evals-methodology/gemini-4-carbon/) · [MiniMax model card](https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash)
+- Weights availability records distinguish downloadable checkpoints from announced releases. Ergo’s provider license has commercial terms, and Moonshot lists a Kimi-specific license. MiniMax announced M4’s weights separately from its hosted launch. This refresh includes release metadata and benchmark evidence. Price and serving-route discovery is tracked independently. [Ergo license](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md) · [Kimi model card](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) · [M4 launch](https://www.minimax.io/blog/m4)
+
+### Default Frontier view
+
+Frontier now starts from the December preset. It places the 12 releases with reviewed results from the catalog refresh first, in release-date order. Their exact Vals AI configurations supply scores in the first row, Vals Index v2.2. The preset also includes Terminal-Bench 4.1, the prior benchmark rows, and the October comparison models. The October preset remains available in **More views** and through its saved and shared links. [December Frontier preset](../data/presets/frontier_dec2026.json) · [October Frontier preset](../data/presets/frontier_oct2026.json)
+
+## November 22 Arena Text review
+
+The reviewed Text Overall snapshot adds eight Arena ratings for seven releases using existing exact model and effort mappings. The November partition has a revision-specific source and its own dated benchmark and series. All models includes the new variant. The source's rating points, published bounds, vote counts, and ranks are preserved. The 142 conflicts in the original Arena proposal remain staged for review. [Review records and source captures](../data/expansion/source-snapshots/arena/2026-11-22-text-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## Arena November 19 to December 3 review
+
+The pinned collection adds 2,559 observations and 120 dated benchmark variants. All models includes the new variants and the two reviewed Arena configurations. Bradley–Terry ratings, signed Agent Arena IPS estimates, and their published bounds use the source scales. The 118 formatting aliases and 21 additional mappings were checked against the exact release and Arena effort. The eight previously published Text Overall scores and 19 identical October Bash Recovery Steps scores retain their existing records. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-11-19-to-12-03/)
+
+## December 4 WebDev Arena Overall review
+
+This batch adds eight ratings from the December 4 `overall` rows, using configurations with the same reported model label and effort in the reviewed December 2 snapshot. The December 4 benchmark and series preserve Arena’s original rating points, published bounds, vote counts, and ranks. All models includes the December 4 snapshot in its WebDev Arena group alongside the earlier snapshots. The other 738 candidates remain in the Arena proposal for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Overall IPS review
+
+The reviewed batch adds six positive and two negative IPS scores from the December 4 Overall partition. All eight use the same explicit Arena model label, effort, and catalog configuration as the reviewed December 3 snapshot. The dated benchmark and series preserve the signed score, published 95% bounds, observation and session counts, and rank. All models includes the December 4 snapshot in the Agent Arena group. The other 730 candidates stay in the Arena proposal for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-overall/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 WebDev Arena HTML review
+
+Eight ratings from Arena’s December 4 HTML category retain the source’s rating points, bounds, vote counts, and ranks. Each configuration has the same Arena label and explicitly reported effort in the reviewed December 2 HTML snapshot. The HTML category gets its own dated benchmark and evaluation series. It reuses the existing immutable December 4 WebDev Parquet source. The other 722 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-html/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Bash Reliability review
+
+Eight December 4 Bash Reliability records retain the source’s signed IPS scores, 95% intervals, observation and session counts, and source ranks. Each has an exact model and effort match in the reviewed December 3 Bash Reliability snapshot. The December 4 signal has its own benchmark, evaluation series, and pinned Parquet source. The other 714 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-bash-reliability/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 WebDev Arena React review
+
+Eight ratings from Arena’s December 4 React category retain the original rating points, published bounds, variance, vote counts, and ranks. Each uses the same Arena label, explicitly reported effort, and catalog configuration as the reviewed December 2 React snapshot. The new React slice has a distinct benchmark and evaluation series and reuses the pinned WebDev source and existing mappings. The other 706 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-webdev-react/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Confirmed Success review
+
+Eight December 4 Confirmed Success values retain Arena’s signed IPS scores, published 95% intervals, observation and session counts, and ranks. Each uses an exact Arena label and effort from the reviewed December 3 IPS snapshot. December 4 has its own benchmark, evaluation series, and pinned Parquet source. The historical percentage series remains separate. The other 698 candidates stay staged. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-confirmed-success/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Steerability review
+
+Eight December 4 Steerability values retain Arena’s signed IPS scores, published 95% confidence intervals, observation and session counts, and ranks. They cover the eight reviewed December 4 Confirmed Success configurations, with exact Arena label and effort matches in the December 3 Steerability snapshot. The December 4 Steerability benchmark has its own series and pinned Parquet source. The other 690 ratings are staged for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-steerability/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)
+
+## December 4 Agent Arena Praise vs Complaint review
+
+Eight December 4 Praise vs Complaint values retain Arena’s IPS scores, published 95% confidence intervals, observation and session counts, and ranks. They cover the same December 4 configurations as the Confirmed Success and Steerability batches, with exact model label and effort matches in the December 3 Praise vs Complaint archive. The December 4 benchmark has its own evaluation series and pinned Parquet source. The other 682 candidates stay staged for review. [Review and archived evidence](../data/expansion/source-snapshots/arena/2026-12-04-agent-praise-complaint/) · [Arena proposal #47](https://github.com/katagun/allthebenches/pull/47)

@@ -21,7 +21,7 @@ for (const [width, height] of [[320, 740], [390, 844], [844, 390], [1024, 768]])
     const bars = page.locator('.mobile-score-bar');
     expect(await bars.count()).toBeGreaterThan(2);
     expect(await bars.evaluateAll(items => new Set(items.map(el => (el as HTMLElement).style.backgroundColor)).size)).toBeGreaterThan(1);
-    await page.locator('.portrait-model-score .score-button[data-heat]').first().click();
+    await page.locator('.portrait-model-score .score-button:not(.missing)').first().click();
     await expect(page.getByRole('heading', { name: 'Result evidence', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Close', exact: true }).click();
     await page.getByRole('button', { name: 'Options', exact: true }).click();

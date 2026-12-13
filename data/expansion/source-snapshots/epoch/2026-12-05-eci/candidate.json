@@ -1,0 +1,768 @@
+{
+  "benchmarks": [
+    {
+      "category": "reasoning",
+      "direction": "higher",
+      "documentation_url": "https://epoch.ai/eci",
+      "family_id": "epoch_capabilities_index",
+      "id": "epoch_capabilities_index_20261205",
+      "metric_name": "Capabilities Index",
+      "modality": "text",
+      "name": "Epoch Capabilities Index",
+      "owner": "Epoch AI",
+      "subset": "Model-level score",
+      "unit": "index points",
+      "version": "2026-12-05"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "epoch_eci_aggregate_claude_fable52",
+      "mode": "not_applicable",
+      "model_id": "claude_fable52",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_gemini4_neon",
+      "mode": "not_applicable",
+      "model_id": "gemini4_neon",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_gemini4_carbon",
+      "mode": "not_applicable",
+      "model_id": "gemini4_carbon",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_gpt6_astra",
+      "mode": "not_applicable",
+      "model_id": "gpt6_astra",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_gpt61_sol",
+      "mode": "not_applicable",
+      "model_id": "gpt61_sol",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_claude_opus55",
+      "mode": "not_applicable",
+      "model_id": "claude_opus55",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_gemini4_hydrogen",
+      "mode": "not_applicable",
+      "model_id": "gemini4_hydrogen",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_gemini4_argon",
+      "mode": "not_applicable",
+      "model_id": "gemini4_argon",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_claude_opus5",
+      "mode": "not_applicable",
+      "model_id": "claude_opus5",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_muse_wonder",
+      "mode": "not_applicable",
+      "model_id": "muse_wonder",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_kimi_k31_pro",
+      "mode": "not_applicable",
+      "model_id": "kimi_k31_pro",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_deepseek_v41_flash_1017",
+      "mode": "not_applicable",
+      "model_id": "deepseek_v41_flash_1017",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_muse_spark13",
+      "mode": "not_applicable",
+      "model_id": "muse_spark13",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_glm53",
+      "mode": "not_applicable",
+      "model_id": "glm53",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_grok47",
+      "mode": "not_applicable",
+      "model_id": "grok47",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_inkling2_mini",
+      "mode": "not_applicable",
+      "model_id": "inkling2_mini",
+      "reasoning_label": "Epoch model aggregate"
+    },
+    {
+      "id": "epoch_eci_aggregate_deepseek_r1",
+      "mode": "not_applicable",
+      "model_id": "deepseek_r1",
+      "reasoning_label": "Epoch model aggregate"
+    }
+  ],
+  "observations": [
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_claude_fable52",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_claude_fable52",
+      "locator": "eci_scores.csv, row 2, eci for Claude Fable 5.2",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          169.46,
+          176.52
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "claude-fable-5-2-fallback_max",
+          "claude-fable-5-2_max",
+          "claude-fable-5-2_unknown",
+          "claude-fable-5-2_xhigh"
+        ],
+        "source_model": "Claude Fable 5.2",
+        "source_organization": "Anthropic",
+        "source_release_date": "2026-11-09"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 169.46,
+        "upper": 176.52
+      },
+      "unit": "index points",
+      "value": 172.87
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_gemini4_neon",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_gemini4_neon",
+      "locator": "eci_scores.csv, row 3, eci for Gemini 4 Neon",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          168.27,
+          175.32
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "gemini-4-neon_high",
+          "gemini-4-neon_medium",
+          "gemini-4-neon_unknown",
+          "gemini-4-neon_xhigh"
+        ],
+        "source_model": "Gemini 4 Neon",
+        "source_organization": "Google DeepMind",
+        "source_release_date": "2026-11-18"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 168.27,
+        "upper": 175.32
+      },
+      "unit": "index points",
+      "value": 171.58
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_gemini4_carbon",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_gemini4_carbon",
+      "locator": "eci_scores.csv, row 5, eci for Gemini 4 Carbon",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          166.0,
+          172.1
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "gemini-4-carbon_high",
+          "gemini-4-carbon_medium",
+          "gemini-4-carbon_unknown"
+        ],
+        "source_model": "Gemini 4 Carbon",
+        "source_organization": "Google DeepMind",
+        "source_release_date": "2026-11-10"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 166.0,
+        "upper": 172.1
+      },
+      "unit": "index points",
+      "value": 168.89
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_gpt6_astra",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_gpt6_astra",
+      "locator": "eci_scores.csv, row 6, eci for GPT-6 Astra",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          166.01,
+          171.94
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "gpt-6-astra_high",
+          "gpt-6-astra_max",
+          "gpt-6-astra_promax",
+          "gpt-6-astra_unknown",
+          "gpt-6-astra_xhigh"
+        ],
+        "source_model": "GPT-6 Astra",
+        "source_organization": "OpenAI",
+        "source_release_date": "2026-09-03"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 166.01,
+        "upper": 171.94
+      },
+      "unit": "index points",
+      "value": 168.87
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_gpt61_sol",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_gpt61_sol",
+      "locator": "eci_scores.csv, row 7, eci for GPT-6.1 Sol",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          165.52,
+          171.41
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "gpt-6.1-sol_max",
+          "gpt-6.1-sol_medium",
+          "gpt-6.1-sol_unknown",
+          "gpt-6.1-sol_xhigh"
+        ],
+        "source_model": "GPT-6.1 Sol",
+        "source_organization": "OpenAI",
+        "source_release_date": "2026-09-29"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 165.52,
+        "upper": 171.41
+      },
+      "unit": "index points",
+      "value": 168.29
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_claude_opus55",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_claude_opus55",
+      "locator": "eci_scores.csv, row 8, eci for Claude Opus 5.5",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          165.47,
+          171.32
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "claude-opus-5-5-fallback_max",
+          "claude-opus-5-5_high",
+          "claude-opus-5-5_max",
+          "claude-opus-5-5_medium",
+          "claude-opus-5-5_unknown",
+          "claude-opus-5-5_xhigh"
+        ],
+        "source_model": "Claude Opus 5.5",
+        "source_organization": "Anthropic",
+        "source_release_date": "2026-09-22"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 165.47,
+        "upper": 171.32
+      },
+      "unit": "index points",
+      "value": 168.27
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_gemini4_hydrogen",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_gemini4_hydrogen",
+      "locator": "eci_scores.csv, row 12, eci for Gemini 4 Hydrogen",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          163.51,
+          169.3
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "gemini-4-hydrogen_high",
+          "gemini-4-hydrogen_unknown",
+          "gemini-4-hydrogen_xhigh"
+        ],
+        "source_model": "Gemini 4 Hydrogen",
+        "source_organization": "Google DeepMind",
+        "source_release_date": "2026-11-12"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 163.51,
+        "upper": 169.3
+      },
+      "unit": "index points",
+      "value": 166.29
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_gemini4_argon",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_gemini4_argon",
+      "locator": "eci_scores.csv, row 13, eci for Gemini 4 Argon",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          163.65,
+          169.09
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "gemini-4-argon_high",
+          "gemini-4-argon_low",
+          "gemini-4-argon_medium",
+          "gemini-4-argon_unknown"
+        ],
+        "source_model": "Gemini 4 Argon",
+        "source_organization": "Google DeepMind",
+        "source_release_date": "2026-10-13"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 163.65,
+        "upper": 169.09
+      },
+      "unit": "index points",
+      "value": 166.28
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_claude_opus5",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_claude_opus5",
+      "locator": "eci_scores.csv, row 15, eci for Claude Opus 5",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          161.98,
+          167.07
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "claude-opus-5_max",
+          "claude-opus-5_unknown",
+          "claude-opus-5_xhigh"
+        ],
+        "source_model": "Claude Opus 5",
+        "source_organization": "Anthropic",
+        "source_release_date": "2026-07-24"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 161.98,
+        "upper": 167.07
+      },
+      "unit": "index points",
+      "value": 164.41
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_muse_wonder",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_muse_wonder",
+      "locator": "eci_scores.csv, row 20, eci for Muse Wonder",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          159.46,
+          164.12
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "muse-wonder-1.0_max",
+          "muse-wonder-1.0_unknown",
+          "muse-wonder-1.0_xhigh"
+        ],
+        "source_model": "Muse Wonder",
+        "source_organization": "Meta AI",
+        "source_release_date": "2026-10-12"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 159.46,
+        "upper": 164.12
+      },
+      "unit": "index points",
+      "value": 161.66
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_kimi_k31_pro",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_kimi_k31_pro",
+      "locator": "eci_scores.csv, row 21, eci for Kimi K3.1 Pro",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          158.72,
+          163.31
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "kimi-k3.1-pro-together_max",
+          "kimi-k3.1-pro_max",
+          "kimi-k3.1-pro_unknown",
+          "kimi-k3.1-pro_xhigh"
+        ],
+        "source_model": "Kimi K3.1 Pro",
+        "source_organization": "Moonshot",
+        "source_release_date": "2026-10-23"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 158.72,
+        "upper": 163.31
+      },
+      "unit": "index points",
+      "value": 160.92
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_deepseek_v41_flash_1017",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_deepseek_v41_flash_1017",
+      "locator": "eci_scores.csv, row 28, eci for DeepSeek V4.1 Flash 1017",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          157.07,
+          161.6
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "deepseek-v4.1-flash-1017_high",
+          "deepseek-v4.1-flash-1017_max"
+        ],
+        "source_model": "DeepSeek V4.1 Flash 1017",
+        "source_organization": "DeepSeek",
+        "source_release_date": "2026-10-17"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 157.07,
+        "upper": 161.6
+      },
+      "unit": "index points",
+      "value": 159.23
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_muse_spark13",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_muse_spark13",
+      "locator": "eci_scores.csv, row 33, eci for Muse Spark 1.3",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          156.02,
+          160.26
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "muse-spark-1.3_max",
+          "muse-spark-1.3_unknown",
+          "muse-spark-1.3_xhigh"
+        ],
+        "source_model": "Muse Spark 1.3",
+        "source_organization": "Meta AI",
+        "source_release_date": "2026-09-02"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 156.02,
+        "upper": 160.26
+      },
+      "unit": "index points",
+      "value": 158.05
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_glm53",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_glm53",
+      "locator": "eci_scores.csv, row 39, eci for GLM-5.3",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          154.75,
+          159.11
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "glm-5.3_max",
+          "glm-5.3_unknown"
+        ],
+        "source_model": "GLM-5.3",
+        "source_organization": "Z.ai (Zhipu AI)",
+        "source_release_date": "2026-08-14"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 154.75,
+        "upper": 159.11
+      },
+      "unit": "index points",
+      "value": 156.87
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_grok47",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_grok47",
+      "locator": "eci_scores.csv, row 44, eci for Grok 4.7",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          154.39,
+          158.24
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "grok-4.7_high",
+          "grok-4.7_unknown",
+          "grok-4.7_xhigh"
+        ],
+        "source_model": "Grok 4.7",
+        "source_organization": "xAI",
+        "source_release_date": "2026-09-21"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 154.39,
+        "upper": 158.24
+      },
+      "unit": "index points",
+      "value": 156.21
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_inkling2_mini",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_inkling2_mini",
+      "locator": "eci_scores.csv, row 70, eci for Inkling 2 Mini",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          149.82,
+          153.63
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "inkling-2-mini_unknown",
+          "inkling-2-mini_xhigh"
+        ],
+        "source_model": "Inkling 2 Mini",
+        "source_organization": "Thinking Machines",
+        "source_release_date": "2026-11-20"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 149.82,
+        "upper": 153.63
+      },
+      "unit": "index points",
+      "value": 151.67
+    },
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "configuration_id": "epoch_eci_aggregate_deepseek_r1",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_deepseek_r1",
+      "locator": "eci_scores.csv, row 138, eci for DeepSeek-R1",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "epoch_capabilities_index_20261205_publisher_fit",
+      "setup": {
+        "credible_interval_90_percent": [
+          136.65,
+          140.38
+        ],
+        "methodology": "https://epoch.ai/data/eci-documentation/methodology",
+        "publisher_snapshot": "2026-12-05",
+        "scope": "Model-level estimate across the publisher’s eligible inputs",
+        "source_input_model_versions": [
+          "DeepSeek-R1"
+        ],
+        "source_model": "DeepSeek-R1",
+        "source_organization": "DeepSeek",
+        "source_release_date": "2025-01-20"
+      },
+      "source_id": "epoch_capabilities_index_20261205_scores",
+      "uncertainty": {
+        "kind": "Bayesian credible interval",
+        "level": 0.9,
+        "lower": 136.65,
+        "upper": 140.38
+      },
+      "unit": "index points",
+      "value": 138.57
+    }
+  ],
+  "series": [
+    {
+      "benchmark_id": "epoch_capabilities_index_20261205",
+      "comparability": "Point estimates from the same publisher fit on the same index scale. Rankings by point estimate do not account for credible-interval overlap.",
+      "comparability_status": "comparable",
+      "evaluator": "Epoch AI",
+      "id": "epoch_capabilities_index_20261205_publisher_fit",
+      "protocol": "Epoch Capabilities Index publisher fit",
+      "protocol_version": "2026-12-05",
+      "setup_fingerprint": "epoch_capabilities_index_20261205"
+    }
+  ],
+  "sources": [
+    {
+      "attribution": "Epoch AI, Epoch Capabilities Index (ECI)",
+      "content_sha256": "cce4d3b2a28fec971ec19fee4f910560a493436b21175869f0f1a460c34e89b8",
+      "id": "epoch_capabilities_index_20261205_scores",
+      "license": "CC BY 4.0",
+      "locator": "eci_scores.csv",
+      "method": "Official CSV, eci and 90% credible interval columns preserved",
+      "publisher": "Epoch AI",
+      "retrieved_at": "2026-12-05T21:00:02Z",
+      "title": "Epoch AI · Capabilities Index score download",
+      "url": "https://epoch.ai/data/eci_scores.csv",
+      "version": "2026-12-05 snapshot"
+    }
+  ]
+}

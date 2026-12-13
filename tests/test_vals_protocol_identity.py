@@ -62,3 +62,45 @@ def test_unreviewed_tool_is_not_guessed_from_model_or_rank(tmp_path, monkeypatch
     result, coverage = run_rows(tmp_path, monkeypatch, mutate)
     assert [r['protocol_cells']['Search Tool'] for r in result['rows']] == ['Native']
     assert coverage['decisions'][0]['status'] == 'unresolved_identity'
+
+
+def test_refresh_reconciles_by_reviewed_identity_and_preserves_evidence():
+    import pytest
+
+    original = {
+        'id': 'o_vals_example', 'configuration_id': 'config', 'benchmark_id': 'bench',
+        'evaluator': 'Vals AI', 'review_state': 'reviewed', 'value': 25, 'unit': '%',
+        'source_id': 'page', 'series_id': 'old',
+        'setup': {'benchmark_page_url': 'url', 'source_model_label': 'Example',
+                  'source_model_profile_url': 'profile', 'score_header': 'Accuracy',
+                  'protocol_cells': {'Search Tool': 'Native', 'Cost/Task': '$8'}},
+    }
+    catalog = {'observations': [original]}
+
+    def refresh(value, digest, cost, tool='Native', version='1.1'):
+        row = dict(deepcopy(original), value=value, review_state='candidate')
+        row['setup']['protocol_cells'].update({'Search Tool': tool, 'Cost/Task': cost, 'Duration': '2m'})
+        fragment = {'sources': [{'id': 'page', 'url': 'url', 'content_sha256': digest}],
+                    'observations': [row], 'series': [{'id': 'old'}]}
+        vals_import.reconcile_refresh(fragment, catalog, {'url': version})
+        return fragment
+
+    empty = {'observations': [], 'sources': [], 'series': []}
+    assert refresh(25, 'a', '$42') == empty
+    first = refresh(26, 'a', '$1')
+    second = refresh(26, 'b', '$42')
+    assert first['series'] == second['series']
+    assert first['series'][0]['tools'] == 'Search Tool: Native'
+    assert first['series'][0]['comparability_status'] == 'unknown'
+    row, = first['observations']
+    assert row['source_id'] == first['sources'][0]['id'] != second['sources'][0]['id']
+    assert row['setup']['prior_observation_ids'] == [original['id']]
+    assert row['id'] != original['id'] and row['series_id'] != original['series_id']
+    assert second['observations'][0]['setup']['protocol_cells']['Cost/Task'] == '$42'
+    catalog['observations'].append(dict(row, review_state='reviewed'))
+    assert refresh(26, 'c', '$15') == empty
+    assert refresh(26, 'd', '$15', version='2')['series'] != first['series']
+    with pytest.raises(ValueError, match='identity changed'):
+        refresh(26, 'e', '$5', tool='Exa')
+    with pytest.raises(ValueError, match='Missing Vals benchmark version'):
+        refresh(29, 'f', '$5', version=None)

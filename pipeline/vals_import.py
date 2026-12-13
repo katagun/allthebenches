@@ -123,6 +123,59 @@ def build_expansion(snapshot: dict[str, Any], curated: dict[str, Any]) -> dict[s
     return out
 
 
+def _vals_identity(row: dict) -> tuple:
+    setup = row["setup"]
+    cells = setup["protocol_cells"]
+    return (row["configuration_id"], row["benchmark_id"], row["unit"], row["evaluator"],
+            setup["benchmark_page_url"], setup["source_model_label"], setup["source_model_profile_url"],
+            setup["score_header"], cells.get("Harness"), cells.get("Search Tool"))
+
+
+def reconcile_refresh(fragment: dict, curated: dict, versions: dict[str, str]) -> dict[str, str]:
+    """Reconcile the frozen importer's row IDs against reviewed catalog evidence.
+
+    Each legacy row is a reviewed identity contract. Keep its original source, series
+    and measurement intact. A subsequent capture may report a different value.
+    """
+    published = {o["id"]: o for o in curated["observations"] if o["review_state"] == "reviewed"}
+    known = {(o["setup"]["vals_original_id"], o["setup"]["vals_version"], o["value"])
+             for o in published.values() if (o.get("setup") or {}).get("vals_original_id")}
+    pages = {s["id"]: s for s in fragment["sources"]}
+    sources, series, observations, candidates = {}, {}, [], {}
+    for row in fragment["observations"]:
+        original = row["id"]
+        prior = published.get(original)
+        if prior is None or _vals_identity(prior) != _vals_identity(row):
+            raise ValueError(f"Vals reviewed row identity changed: {original}")
+        page = pages[row["source_id"]]
+        version = versions.get(page["url"])
+        if row["value"] == prior["value"] or (original, version, row["value"]) in known:
+            continue
+        if not version:
+            raise ValueError(f"Missing Vals benchmark version for changed score: {original}")
+        # A page hash identifies evidence only. The reviewed row already distinguishes
+        # model, metric, harness and search tool. Rank, cost and timings stay in setup.
+        capture = page["content_sha256"][:16]
+        source_id = f'{page["id"]}_{capture}'
+        if source_id not in sources:
+            sources[source_id] = dict(page, id=source_id)
+        setup = row["setup"]
+        setup.update(vals_original_id=original, vals_version=version, prior_observation_ids=[original])
+        protocol = setup["protocol_cells"]
+        tools = "; ".join(f"{k}: {protocol[k]}" for k in ("Harness", "Search Tool") if k in protocol)
+        series_id = f'series_{original}_v{slug(version)}'
+        series[series_id] = {
+            "id": series_id, "benchmark_id": row["benchmark_id"], "evaluator": "Vals AI",
+            "protocol": f'Vals AI version {version}, {setup["score_header"]}',
+            "tools": tools or None, "comparability_status": "unknown",
+            "comparability": "Vals does not specify the full evaluation setup for this row.",
+        }
+        candidates[original] = f"{original}_{capture}"
+        observations.append(dict(row, id=candidates[original], series_id=series_id, source_id=source_id))
+    fragment.update(observations=observations, series=list(series.values()), sources=list(sources.values()))
+    return candidates
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--snapshot", type=Path, required=True)

@@ -1,6 +1,12 @@
 name: Collect benchmark review proposals
 on:
   workflow_dispatch:
+    inputs:
+      source:
+        description: Collect one source or the full scheduled set
+        type: choice
+        default: all
+        options: [all, epoch, vals, aa, arena, livebench]
   schedule:
     - cron: '23 7 * * *'
 permissions:
@@ -15,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [epoch, vals, aa, arena, livebench]
+        source: ${{ fromJSON(inputs.source && inputs.source != 'all' && format('["{0}"]', inputs.source) || '["epoch","vals","aa","arena","livebench"]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:

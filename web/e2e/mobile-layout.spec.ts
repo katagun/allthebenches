@@ -579,7 +579,15 @@ test('All models puts comparable benchmarks first on each model page without hid
   const matchingRows = await benchmarks.allTextContents();
   expect(matchingRows.length).toBeGreaterThan(0);
   expect(matchingRows.length).toBeLessThan(openingRows.length);
-  expect(openingRows.slice(0, matchingRows.length)).toEqual(matchingRows);
+  // Filtering removes LiveBench Overall on this page and exposes its seven
+  // comparable categories. Only the top-level rows were visible before filtering.
+  const topLevel = await table.locator('tbody tr:not(.leaderboard-slice) .benchmark-detail-link').allTextContents();
+  expect(topLevel.length).toBeGreaterThan(0);
+  expect(openingRows.slice(0, topLevel.length)).toEqual(topLevel);
+  const categories = table.locator('tr.leaderboard-slice[data-leaderboard-group="livebench"]');
+  await expect(categories).toHaveCount(7);
+  await expect(categories.locator('[data-best]')).toHaveCount(7);
+  await expect(comparable).toHaveCount(matchingRows.length);
   await filter.uncheck();
 
   await benchmarkPages.getByRole('button', { name: 'Next benchmarks' }).click();

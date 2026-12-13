@@ -1,3 +1,4 @@
+import gzip
 import json
 from collections import Counter
 from hashlib import sha256
@@ -139,3 +140,56 @@ def test_chart_cannot_infer_omniscience_version_from_field_names(label):
            "omniscience": 5.0, "omniscienceAccuracy": 0.5, "omniscienceHallucinationRate": 0.9}
     proposal = aa.build_fragment([row], label, "2026-12-12T07:28:35Z", model_array="initialModels")
     assert not proposal["observations"] and not proposal["configurations"]
+
+
+def test_alternate_reports_match_chart_model_pages_and_prior_identities():
+    review = json.loads((ALTERNATE_REVIEW / "report.json").read_bytes())
+    captures = (ALTERNATE_REVIEW / "captures.json").read_bytes()
+    assert sha256(captures).hexdigest() == review["captures_manifest_sha256"]
+    pages = {}
+    for url, capture in json.loads(captures).items():
+        raw = gzip.decompress((ALTERNATE_REVIEW / "raw" / (capture["sha256"] + ".gz")).read_bytes())
+        assert len(raw) == capture["bytes"] and sha256(raw).hexdigest() == capture["sha256"]
+        rows, layout = aa.load_payload(raw)
+        assert layout == "initialModels"
+        pages[url] = {r["slug"]: r for r in rows}
+
+    payload = (ALTERNATE_REVIEW / "candidate.json").read_bytes()
+    assert sha256(payload).hexdigest() == review["candidate_sha256"]
+    approved = {o["id"]: o for o in json.loads(payload)["observations"]}
+    assert set(approved) == {r["observation_id"] for r in review["detailed_rows"]}
+    assert len(approved) == 4 and not approved.keys() & review["held"].keys()
+    assert len(approved) + len(review["held"]) == review["proposal_candidates_reviewed_for_selection"]
+
+    catalog = {key: {r["id"]: r for r in aa._CANONICAL[key]} for key in
+               ("observations", "models", "configurations", "sources", "series")}
+    for receipt in review["detailed_rows"]:
+        score = catalog["observations"][receipt["observation_id"]]
+        assert score == dict(approved[score["id"]], review_state="reviewed")
+        prior = catalog["observations"][receipt["prior_observation_id"]]
+        assert score["setup"]["prior_observation_ids"] == [prior["id"]]
+        assert prior["benchmark_id"] == score["benchmark_id"]
+        assert prior["configuration_id"] == score["configuration_id"]
+        assert prior["value"] == receipt["prior_value"]
+        assert prior["series_id"] != score["series_id"] and not score.get("supersedes")
+        assert catalog["series"][score["series_id"]]["comparability_status"] == "unknown"
+        config = catalog["configurations"][score["configuration_id"]]
+        model = catalog["models"][config["model_id"]]
+        setup = score["setup"]
+        source = catalog["sources"][score["source_id"]]
+        assert source["content_sha256"] == review["primary_capture_sha256"]
+        slug = setup["aa_model_slug"]
+        field = score["locator"].rsplit(".", 1)[1]
+        assert score["locator"] == receipt["locator"] == f"initialModels[{slug}].{field}"
+        for url in (source["url"], receipt["publisher_model_url"]):
+            row = pages[url][slug]
+            assert row["id"] == setup["aa_model_id"] == prior["setup"]["aa_model_id"]
+            assert row["release"]["name"] == model["name"]
+            assert row["release"]["slug"] == setup["aa_release_slug"]
+            assert row["creator"]["slug"] in model["lab_ids"]
+            assert row["releaseDate"] == model["release_date"] == setup["aa_release_date"]
+            assert row["effort"]["slug"] == config["reasoning_label"] == setup["aa_effort_slug"]
+            assert row["suffix"] == setup["aa_suffix"]
+            assert row[field] == receipt["source_value"] == setup["source_field_value"]
+            scale = {("fraction", "%"): 100, ("Elo", "Elo"): 1}[receipt["source_unit"], score["unit"]]
+            assert score["value"] == row[field] * scale

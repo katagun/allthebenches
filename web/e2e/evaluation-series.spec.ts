@@ -95,3 +95,30 @@ for (const width of [1440, 390]) {
     }
   });
 }
+
+for (const width of [1440, 390]) {
+  test(`Artificial Analysis keeps changed reports separate and unranked at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [config, benchmark, locator, october, december] of [
+      ['aa_claude_opus55_max', 'aa_mlcr_hard', '[claude-opus-5-5].mlcrOverall', '66.6666666666667 %', '27.7777777777778 %'],
+      ['aa_grok47_xhigh', 'aa_gdpval_v21', '[grok-4-7].gdpval', '1,711.07 Elo', '1,719.17 Elo'],
+      ['aa_grok47_xhigh', 'terminal_science_01', '[grok-4-7].terminalBenchScience', '4.76190476190476 %', '11.4285714285714 %'],
+      ['aa_grok47_xhigh', 'aa_mlcr_hard', '[grok-4-7].mlcrOverall', '15 %', '20 %'],
+    ]) {
+      await page.goto(comparisonUrl(config, [benchmark]));
+      const score = page.getByRole('button', { name: /Multiple evaluation series/ });
+      await expect(score).toHaveText('Multiple series');
+      await expect(score).not.toHaveAttribute('data-best');
+      await expect(score).not.toHaveAttribute('data-heat');
+      await score.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog.locator('[data-evaluation-series]')).toHaveCount(2);
+      for (const [array, value] of [['models', october], ['initialModels', december]]) {
+        const record = dialog.locator('.evidence-record').filter({ has: page.getByText(array + locator, { exact: true }) });
+        await expect(record.locator('.evidence-value')).toContainText(value);
+        await expect(record.locator('.source-list a')).toHaveAttribute('href', 'https://artificialanalysis.ai/models/mistral-large-4');
+      }
+      await page.getByRole('button', { name: 'Close', exact: true }).click();
+    }
+  });
+}

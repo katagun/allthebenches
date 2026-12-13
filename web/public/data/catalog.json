@@ -14078,6 +14078,177 @@
       "unit": "Arena rating points",
       "upper_bound": null,
       "version": "Leaderboard published 2026-11-25; pinned source revision c1520cf"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_agent_overall",
+      "id": "arena_hf_agent_overall_20261212",
+      "lower_bound": null,
+      "metric_name": "IPS estimate",
+      "modality": "text, tools",
+      "name": "Agent Arena Overall IPS Score · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "IPS score",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-12; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_agent_bash_reliability_overall",
+      "id": "arena_hf_agent_bash_reliability_overall_20261212",
+      "lower_bound": null,
+      "metric_name": "IPS estimate",
+      "modality": "text, tools",
+      "name": "Agent Arena Bash Reliability · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "IPS score",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-12; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_agent_praise_complaint_overall",
+      "id": "arena_hf_agent_praise_complaint_overall_20261212",
+      "lower_bound": null,
+      "metric_name": "IPS estimate",
+      "modality": "text, tools",
+      "name": "Agent Arena Praise vs Complaint · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "IPS score",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-12; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_agent_steerability_overall",
+      "id": "arena_hf_agent_steerability_overall_20261212",
+      "lower_bound": null,
+      "metric_name": "IPS estimate",
+      "modality": "text, tools",
+      "name": "Agent Arena Steerability · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "IPS score",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-12; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_agent_task_outcome_explicit_overall",
+      "id": "arena_hf_agent_task_outcome_explicit_overall_20261212",
+      "lower_bound": null,
+      "metric_name": "IPS estimate",
+      "modality": "text, tools",
+      "name": "Agent Arena Confirmed Success · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "IPS score",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-12; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_webdev_overall",
+      "id": "arena_hf_webdev_overall_20261210",
+      "lower_bound": null,
+      "metric_name": "Arena rating (Bradley–Terry)",
+      "modality": "text, tools",
+      "name": "Code Arena WebDev · Overall",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "Arena rating points",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-10; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_webdev_webdev",
+      "id": "arena_hf_webdev_webdev_20261210",
+      "lower_bound": null,
+      "metric_name": "Arena rating (Bradley–Terry)",
+      "modality": "text, tools",
+      "name": "Code Arena WebDev · Webdev",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "Arena rating points",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-10; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_webdev_webdev_html",
+      "id": "arena_hf_webdev_webdev_html_20261210",
+      "lower_bound": null,
+      "metric_name": "Arena rating (Bradley–Terry)",
+      "modality": "text, tools",
+      "name": "Code Arena WebDev · Webdev-html",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "Arena rating points",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-10; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://arena.ai/leaderboard",
+      "family_id": "arena_hf_webdev_webdev_react",
+      "id": "arena_hf_webdev_webdev_react_20261210",
+      "lower_bound": null,
+      "metric_name": "Arena rating (Bradley–Terry)",
+      "modality": "text, tools",
+      "name": "Code Arena WebDev · Webdev-react",
+      "owner": "Arena",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "Arena rating points",
+      "upper_bound": null,
+      "version": "Leaderboard published 2026-12-10; pinned source revision 59bcb8b"
     }
   ],
   "configurations": [
@@ -21238,7 +21409,16 @@
         "aa_omniscience_index_v11",
         "arena_hf_webdev_webdev_20261204",
         "arena_hf_vision_captioning_20261125",
-        "arena_hf_vision_style_control_captioning_20261125"
+        "arena_hf_vision_style_control_captioning_20261125",
+        "arena_hf_agent_overall_20261212",
+        "arena_hf_agent_bash_reliability_overall_20261212",
+        "arena_hf_agent_praise_complaint_overall_20261212",
+        "arena_hf_agent_steerability_overall_20261212",
+        "arena_hf_agent_task_outcome_explicit_overall_20261212",
+        "arena_hf_webdev_overall_20261210",
+        "arena_hf_webdev_webdev_20261210",
+        "arena_hf_webdev_webdev_html_20261210",
+        "arena_hf_webdev_webdev_react_20261210"
       ],
       "id": "all_models_oct2026",
       "model_configuration_ids": [
@@ -198050,6 +198230,3957 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "arena_hf_vision_style_control_captioning_20261125_hf_vision_style_control_c1520cf6165c",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_agent_overall_20261212",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 31,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 0.17695187592561124,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_claude_fable51_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_max"
+          ],
+          "conservative_value": 0.32926081971629273,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_claude_fable52_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 0.09501834996179671,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_claude_opus5_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus55_high",
+            "claude_opus55_max"
+          ],
+          "conservative_value": 0.18123735040477035,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_claude_opus55_high_arena_hf_agent_59bcb8bdf6ec",
+            "o_arena_hf_agent_overall_20261212_claude_opus55_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": -0.02961068984980671,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_deepseek_v4_pro_0813_high_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 0.12573937721737083,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_bb_gemini4_argon_high_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 0.20705692190826322,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_gemini4_carbon_high_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 0.16450031870947765,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_gemini4_hydrogen_xhigh_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 0.21684981622411825,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_gemini4_neon_xhigh_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": -0.003962062106529413,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_glm53_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": -0.0458780636600136,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_glm53_flash_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 0.005375011921425083,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_glm54_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt56_sol_xhigh"
+          ],
+          "conservative_value": 0.04152998023035124,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_gpt56_sol_xhigh_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt61_sol_medium",
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 0.09477085889011543,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_gpt61_sol_medium_arena_hf_agent_59bcb8bdf6ec",
+            "o_arena_hf_agent_overall_20261212_gpt61_sol_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 0.159324115444746,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_gpt6_astra_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_grok46_xhigh"
+          ],
+          "conservative_value": 0.001581075266462823,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_grok46_xhigh_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 0.020354123244499284,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_grok47_xhigh_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": -0.07298306132411209,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_inkling2_mini_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": -0.0017640885698154856,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_inkling2_small_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 0.004482116655389125,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_kimi_k3_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 0.053266839898494754,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_kimi_k31_pro_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": -0.05742639727287166,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_minimax_m31_flash_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 0.08512667825280798,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_minimax_m4_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": -0.08660641196140062,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_mistral_large4_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": -0.11517905078375897,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_muse_spark11_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max"
+          ],
+          "conservative_value": 0.010721712607817832,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_muse_spark13_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 0.015648547075988017,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_muse_wonder_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 0.09594072568459183,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_muse_wonder_full_max_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": -0.06672575144297284,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_qwen38_27b_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": -0.010161660565182572,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_qwen38_max_unknown_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 0.0537546558198586,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261212_arena_hf_qwen4_max_xhigh_arena_hf_agent_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_agent_overall_20261212_hf_agent_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261212",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 31,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 0.08834800661947625,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_claude_fable51_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_max"
+          ],
+          "conservative_value": 0.12359257017385748,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_claude_fable52_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 0.07977902631633832,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_claude_opus5_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus55_high",
+            "claude_opus55_max"
+          ],
+          "conservative_value": 0.10276984332970256,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_claude_opus55_high_arena_hf_agent_bash_reliability_59bcb8bdf6ec",
+            "o_arena_hf_agent_bash_reliability_overall_20261212_claude_opus55_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": -0.0024436810167872414,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_deepseek_v4_pro_0813_high_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": -0.06597029602170326,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_bb_gemini4_argon_high_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": -0.061661057070869524,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_gemini4_carbon_high_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": -0.048360329861778434,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_gemini4_hydrogen_xhigh_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": -0.06763001681478589,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_gemini4_neon_xhigh_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": -0.07618111382456558,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_glm53_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": -0.1331447297879508,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_glm53_flash_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": -0.09913675938130387,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_glm54_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt56_sol_xhigh"
+          ],
+          "conservative_value": 0.0909027263748011,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_gpt56_sol_xhigh_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt61_sol_medium",
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 0.05285097263058566,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_gpt61_sol_medium_arena_hf_agent_bash_reliability_59bcb8bdf6ec",
+            "o_arena_hf_agent_bash_reliability_overall_20261212_gpt61_sol_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 0.06131120406632254,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_gpt6_astra_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_grok46_xhigh"
+          ],
+          "conservative_value": 0.09127024841986192,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_grok46_xhigh_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 0.07560527079393395,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_grok47_xhigh_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": -7.652180465728131e-05,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_inkling2_mini_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": 0.01963361335605418,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_inkling2_small_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": -0.031167721833642498,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_kimi_k3_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 0.044505012196105254,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_kimi_k31_pro_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": -0.06185759593552956,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_minimax_m31_flash_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": -0.06911520790900486,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_minimax_m4_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": -0.09193898667725484,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_mistral_large4_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": -0.044141615356677405,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_muse_spark11_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max"
+          ],
+          "conservative_value": 0.004050599136200567,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_muse_spark13_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 0.03989023398984262,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_muse_wonder_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 0.06543050215798388,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_muse_wonder_full_max_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": -0.14679288636387325,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_qwen38_27b_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": -0.0663955357650011,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_qwen38_max_unknown_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 0.025388569099046715,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261212_arena_hf_qwen4_max_xhigh_arena_hf_agent_bash_reliability_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_agent_bash_reliability_overall_20261212_hf_agent_bash_reliability_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261212",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 31,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 0.2956020789369752,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_claude_fable51_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_max"
+          ],
+          "conservative_value": 0.6557815972225023,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_claude_fable52_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 0.16238382364237924,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_claude_opus5_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus55_high",
+            "claude_opus55_max"
+          ],
+          "conservative_value": 0.32007374106572273,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_claude_opus55_high_arena_hf_agent_praise_complaint_59bcb8bdf6ec",
+            "o_arena_hf_agent_praise_complaint_overall_20261212_claude_opus55_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": -0.01972466558676944,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_deepseek_v4_pro_0813_high_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 0.239020968640292,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_bb_gemini4_argon_high_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 0.4187069865174865,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_gemini4_carbon_high_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 0.32707294521757246,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_gemini4_hydrogen_xhigh_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 0.42863652789872775,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_gemini4_neon_xhigh_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": 0.031199276244198826,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_glm53_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": -0.04745243791899223,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_glm53_flash_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 0.003649854701144095,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_glm54_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt56_sol_xhigh"
+          ],
+          "conservative_value": 0.028147590907709685,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_gpt56_sol_xhigh_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt61_sol_medium",
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 0.14179989197011778,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_gpt61_sol_medium_arena_hf_agent_praise_complaint_59bcb8bdf6ec",
+            "o_arena_hf_agent_praise_complaint_overall_20261212_gpt61_sol_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 0.25787338937072846,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_gpt6_astra_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_grok46_xhigh"
+          ],
+          "conservative_value": -0.027750806977913878,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_grok46_xhigh_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 0.024606819293297888,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_grok47_xhigh_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": -0.08447215591097201,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_inkling2_mini_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": -0.027527067699608443,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_inkling2_small_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 0.015086549140801542,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_kimi_k3_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 0.08457188451372277,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_kimi_k31_pro_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": -0.09239030198304365,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_minimax_m31_flash_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 0.14214254684149752,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_minimax_m4_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": -0.13874881621777568,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_mistral_large4_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": -0.1392931773120447,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_muse_spark11_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max"
+          ],
+          "conservative_value": 0.004575404818773832,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_muse_spark13_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": -0.01853384175938899,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_muse_wonder_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 0.13706000655659412,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_muse_wonder_full_max_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": -0.055066161100893796,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_qwen38_27b_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": -0.012878995144384064,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_qwen38_max_unknown_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 0.07548493842977988,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261212_arena_hf_qwen4_max_xhigh_arena_hf_agent_praise_complaint_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_agent_praise_complaint_overall_20261212_hf_agent_praise_complaint_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_agent_steerability_overall_20261212",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 31,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 0.12661978832238235,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_claude_fable51_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_max"
+          ],
+          "conservative_value": 0.2230180209383753,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_claude_fable52_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 0.014369861178390397,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_claude_opus5_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus55_high",
+            "claude_opus55_max"
+          ],
+          "conservative_value": 0.14107746458472487,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_claude_opus55_high_arena_hf_agent_steerability_59bcb8bdf6ec",
+            "o_arena_hf_agent_steerability_overall_20261212_claude_opus55_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": -0.060869281619867655,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_deepseek_v4_pro_0813_high_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 0.10335150072332666,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_bb_gemini4_argon_high_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 0.159520022551757,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_gemini4_carbon_high_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 0.12467106892437851,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_gemini4_hydrogen_xhigh_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 0.16772055597795404,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_gemini4_neon_xhigh_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": -0.044422552722464925,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_glm53_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": -0.06349166753296392,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_glm53_flash_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 0.032348044718866265,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_glm54_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt56_sol_xhigh"
+          ],
+          "conservative_value": 0.02395179760306765,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_gpt56_sol_xhigh_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt61_sol_medium",
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 0.0963625023062078,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_gpt61_sol_medium_arena_hf_agent_steerability_59bcb8bdf6ec",
+            "o_arena_hf_agent_steerability_overall_20261212_gpt61_sol_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 0.10756123825458053,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_gpt6_astra_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_grok46_xhigh"
+          ],
+          "conservative_value": -0.02136323920830041,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_grok46_xhigh_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": -0.039367574801371596,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_grok47_xhigh_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": -0.08353097990166009,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_inkling2_mini_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": -0.00773099334934757,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_inkling2_small_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": -0.018975603968891364,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_kimi_k3_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 0.03797219802229934,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_kimi_k31_pro_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": -0.041235022857517734,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_minimax_m31_flash_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 0.076033347773596,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_minimax_m4_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": -0.07524100162443265,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_mistral_large4_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": -0.1896149431761917,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_muse_spark11_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max"
+          ],
+          "conservative_value": 0.0022607894491574743,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_muse_spark13_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 0.014957143840759968,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_muse_wonder_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 0.05732133830161046,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_muse_wonder_full_max_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": -0.08781138509547654,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_qwen38_27b_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": -0.030268231492732334,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_qwen38_max_unknown_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 0.041958077597997245,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261212_arena_hf_qwen4_max_xhigh_arena_hf_agent_steerability_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_agent_steerability_overall_20261212_hf_agent_steerability_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_agent_task_outcome_explicit_overall_20261212",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 31,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 0.15293569517054373,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_claude_fable51_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_max"
+          ],
+          "conservative_value": 0.21181696575921827,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_claude_fable52_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus5_max"
+          ],
+          "conservative_value": 0.11592102688734973,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_claude_opus5_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus55_high",
+            "claude_opus55_max"
+          ],
+          "conservative_value": 0.12179459910139734,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_claude_opus55_high_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec",
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_claude_opus55_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": -0.021821626759292778,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_deepseek_v4_pro_0813_high_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 0.13070049890803093,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_bb_gemini4_argon_high_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 0.17730274614511254,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_gemini4_carbon_high_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 0.14818726627210999,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_gemini4_hydrogen_xhigh_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 0.19643228131512502,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_gemini4_neon_xhigh_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": 0.037446616017695944,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_glm53_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": 0.016943247535883943,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_glm53_flash_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 0.03238302199562937,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_glm54_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt56_sol_xhigh"
+          ],
+          "conservative_value": 0.04780417910805146,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_gpt56_sol_xhigh_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt61_sol_medium",
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 0.058701325216898304,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_gpt61_sol_medium_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec",
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_gpt61_sol_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 0.16154417439814084,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_gpt6_astra_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_grok46_xhigh"
+          ],
+          "conservative_value": 0.00901268540890321,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_grok46_xhigh_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 0.04819755146685423,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_grok47_xhigh_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": -0.08739931791943156,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_inkling2_mini_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": 0.019266944376574724,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_inkling2_small_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 0.035160324038773005,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_kimi_k3_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 0.04163735101065691,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_kimi_k31_pro_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": -0.03643826764672464,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_minimax_m31_flash_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 0.11432508322423685,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_minimax_m4_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": -0.04316313068406641,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_mistral_large4_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": -0.052147749576581304,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_muse_spark11_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max"
+          ],
+          "conservative_value": 0.02866450029133083,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_muse_spark13_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 0.03840149568966578,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_muse_wonder_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 0.10869594395887494,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_muse_wonder_full_max_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": -0.017266140672097974,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_qwen38_27b_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": 0.04077918254147794,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_qwen38_max_unknown_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 0.05800399479220464,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261212_arena_hf_qwen4_max_xhigh_arena_hf_agent_task_outcome_explicit_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_agent_task_outcome_explicit_overall_20261212_hf_agent_task_outcome_explicit_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_webdev_overall_20261210",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 33,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 1742.4537349562445,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_claude_fable51_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_xhigh"
+          ],
+          "conservative_value": 1815.4926677047265,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_claude_fable52_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus46_high",
+            "arena_hf_claude_opus46_unknown"
+          ],
+          "conservative_value": 1536.7632585142812,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus46",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_claude_opus46_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_overall_20261210_arena_hf_claude_opus46_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus5_high",
+            "claude_opus5_max"
+          ],
+          "conservative_value": 1656.908594157353,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_claude_opus5_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_overall_20261210_claude_opus5_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus55_max"
+          ],
+          "conservative_value": 1817.3623296783314,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_claude_opus55_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": 1581.4798378114683,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_deepseek_v4_pro_0813_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 1684.8234526720976,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_bb_gemini4_argon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 1758.3277684907805,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_gemini4_carbon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 1700.480591867182,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_gemini4_hydrogen_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 1761.012838847995,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_gemini4_neon_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": 1621.872408011038,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_glm53_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": 1612.0122871272201,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_glm53_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 1690.506196113254,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_glm54_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt52_unknown"
+          ],
+          "conservative_value": 1419.0372731458024,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_gpt52_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt52_codex_unknown"
+          ],
+          "conservative_value": 1339.0941684109787,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_gpt52_codex_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 1748.2810778996247,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_gpt61_sol_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 1764.6781412533594,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_gpt6_astra_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok46_high"
+          ],
+          "conservative_value": 1618.4283831759833,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_grok46_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 1640.1594772450867,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_grok47_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": 1560.150664006355,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_inkling2_mini_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": 1639.4691341312964,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_inkling2_small_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 1659.7634960569173,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_kimi_k3_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 1681.3744236907082,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_kimi_k31_pro_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": 1582.967215427919,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_minimax_m31_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 1732.3468855319468,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_minimax_m4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": 1570.5660491868202,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_mistral_large4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": 1541.2562156502804,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_muse_spark11_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max",
+            "muse_spark13_xhigh"
+          ],
+          "conservative_value": 1617.7640138491497,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_muse_spark13_max_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_overall_20261210_muse_spark13_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 1642.7570880343776,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_muse_wonder_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 1722.5910485691238,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_muse_wonder_full_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": 1590.3387236780081,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_qwen38_27b_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": 1670.6943239936218,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_qwen38_max_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 1740.9468341694271,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261210_arena_hf_qwen4_max_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_webdev_overall_20261210_hf_webdev_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_webdev_webdev_20261210",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 33,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 1742.4537349562445,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_claude_fable51_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_xhigh"
+          ],
+          "conservative_value": 1815.4926677047265,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_claude_fable52_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus46_high",
+            "arena_hf_claude_opus46_unknown"
+          ],
+          "conservative_value": 1536.7632585142812,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus46",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_claude_opus46_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_claude_opus46_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus5_high",
+            "claude_opus5_max"
+          ],
+          "conservative_value": 1656.908594157353,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_claude_opus5_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_20261210_claude_opus5_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus55_max"
+          ],
+          "conservative_value": 1817.3623296783314,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_claude_opus55_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": 1581.4798378114683,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_deepseek_v4_pro_0813_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 1684.8234526720976,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_bb_gemini4_argon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 1758.3277684907805,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_gemini4_carbon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 1700.480591867182,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_gemini4_hydrogen_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 1761.012838847995,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_gemini4_neon_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": 1621.872408011038,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_glm53_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": 1612.0122871272201,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_glm53_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 1690.506196113254,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_glm54_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt52_unknown"
+          ],
+          "conservative_value": 1419.0372731458024,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_gpt52_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt52_codex_unknown"
+          ],
+          "conservative_value": 1339.0941684109787,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_gpt52_codex_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 1748.2810778996247,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_gpt61_sol_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 1764.6781412533594,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_gpt6_astra_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok46_high"
+          ],
+          "conservative_value": 1618.4283831759833,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_grok46_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 1640.1594772450867,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_grok47_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": 1560.150664006355,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_inkling2_mini_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": 1639.4691341312964,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_inkling2_small_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 1659.7634960569173,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_kimi_k3_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 1681.3744236907082,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_kimi_k31_pro_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": 1582.967215427919,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_minimax_m31_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 1732.3468855319468,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_minimax_m4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": 1570.5660491868202,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_mistral_large4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": 1541.2562156502804,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_muse_spark11_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max",
+            "muse_spark13_xhigh"
+          ],
+          "conservative_value": 1617.7640138491497,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_muse_spark13_max_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_20261210_muse_spark13_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 1642.7570880343776,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_muse_wonder_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 1722.5910485691238,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_muse_wonder_full_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": 1590.3387236780081,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_qwen38_27b_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": 1670.6943239936218,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_qwen38_max_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 1740.9468341694271,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261210_arena_hf_qwen4_max_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_webdev_webdev_20261210_hf_webdev_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_webdev_webdev_html_20261210",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 33,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 1684.1093144414876,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_claude_fable51_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_xhigh"
+          ],
+          "conservative_value": 1780.3495864792312,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_claude_fable52_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus46_high",
+            "arena_hf_claude_opus46_unknown"
+          ],
+          "conservative_value": 1547.9866395522686,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus46",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_claude_opus46_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_claude_opus46_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus5_high",
+            "claude_opus5_max"
+          ],
+          "conservative_value": 1649.958612114211,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_claude_opus5_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_html_20261210_claude_opus5_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus55_max"
+          ],
+          "conservative_value": 1778.3788704107806,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_claude_opus55_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": 1564.7641230491645,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_deepseek_v4_pro_0813_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 1704.1838819685845,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_bb_gemini4_argon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 1750.285610454786,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_gemini4_carbon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 1704.3919375406617,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_gemini4_hydrogen_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 1750.5474844876499,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_gemini4_neon_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": 1600.022237903458,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_glm53_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": 1583.3126457922208,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_glm53_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 1665.5920034765304,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_glm54_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt52_unknown"
+          ],
+          "conservative_value": 1428.9257505154712,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_gpt52_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt52_codex_unknown"
+          ],
+          "conservative_value": 1349.0030257156914,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_gpt52_codex_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 1799.6785249682603,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_gpt61_sol_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 1798.7826597916205,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_gpt6_astra_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok46_high"
+          ],
+          "conservative_value": 1597.950660452365,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_grok46_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 1628.2161237392652,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_grok47_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": 1548.809723829444,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_inkling2_mini_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": 1623.4839567829513,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_inkling2_small_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 1642.3274912907223,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_kimi_k3_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 1675.6982260764316,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_kimi_k31_pro_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": 1547.4917439097576,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_minimax_m31_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 1732.438992140842,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_minimax_m4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": 1557.6286271154572,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_mistral_large4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": 1538.814343398204,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_muse_spark11_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max",
+            "muse_spark13_xhigh"
+          ],
+          "conservative_value": 1615.9679033384223,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_muse_spark13_max_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_html_20261210_muse_spark13_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 1641.3132620785445,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_muse_wonder_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 1716.896053701807,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_muse_wonder_full_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": 1571.15807376139,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_qwen38_27b_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": 1626.9778991937624,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_qwen38_max_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 1744.7137397221386,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261210_arena_hf_qwen4_max_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_webdev_webdev_html_20261210_hf_webdev_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "arena_hf_webdev_webdev_react_20261210",
+      "distinct_lab_count": 12,
+      "distinct_model_count": 32,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "claude_fable51_max"
+          ],
+          "conservative_value": 1788.99450456509,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_claude_fable51_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_fable52_xhigh"
+          ],
+          "conservative_value": 1878.335836691991,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable52",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_claude_fable52_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus46_high",
+            "arena_hf_claude_opus46_unknown"
+          ],
+          "conservative_value": 1526.867219803772,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus46",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_claude_opus46_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_claude_opus46_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_claude_opus5_high",
+            "claude_opus5_max"
+          ],
+          "conservative_value": 1678.7153803022895,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_claude_opus5_high_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_react_20261210_claude_opus5_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "claude_opus55_max"
+          ],
+          "conservative_value": 1868.441425218521,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_claude_opus55_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": 1586.0391305565372,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_deepseek_v4_pro_0813_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "bb_gemini4_argon_high"
+          ],
+          "conservative_value": 1699.3942240218594,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_bb_gemini4_argon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_carbon_high"
+          ],
+          "conservative_value": 1785.7321718084872,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_carbon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_gemini4_carbon_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_hydrogen_xhigh"
+          ],
+          "conservative_value": 1726.3336864173996,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_hydrogen",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_gemini4_hydrogen_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gemini4_neon_xhigh"
+          ],
+          "conservative_value": 1796.3291004121374,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_neon",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_gemini4_neon_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_max"
+          ],
+          "conservative_value": 1641.262522489186,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_glm53_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm53_flash_unknown"
+          ],
+          "conservative_value": 1630.8008492984352,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_glm53_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_glm54_max"
+          ],
+          "conservative_value": 1741.3626532395765,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm54",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_glm54_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_gpt52_codex_unknown"
+          ],
+          "conservative_value": 1328.7209107273516,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt52_codex",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_gpt52_codex_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt61_sol_max"
+          ],
+          "conservative_value": 1758.5861078404419,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_gpt61_sol_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "gpt6_astra_max"
+          ],
+          "conservative_value": 1775.166311980486,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_gpt6_astra_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok46_high"
+          ],
+          "conservative_value": 1632.2247940833356,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_grok46_high_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "grok47_xhigh"
+          ],
+          "conservative_value": 1662.0917512460483,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_grok47_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_mini_unknown"
+          ],
+          "conservative_value": 1568.2225657975428,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_mini",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_inkling2_mini_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_inkling2_small_unknown"
+          ],
+          "conservative_value": 1652.8873536614976,
+          "lab_ids": [
+            "thinking_machines"
+          ],
+          "model_id": "inkling2_small",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_inkling2_small_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k3_max"
+          ],
+          "conservative_value": 1673.8102748283222,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k3",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_kimi_k3_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_kimi_k31_pro_max"
+          ],
+          "conservative_value": 1696.0558500054321,
+          "lab_ids": [
+            "moonshot"
+          ],
+          "model_id": "kimi_k31_pro",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_kimi_k31_pro_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m31_flash_unknown"
+          ],
+          "conservative_value": 1601.9550698721596,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m31_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_minimax_m31_flash_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_minimax_m4_unknown"
+          ],
+          "conservative_value": 1768.0931082421096,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_minimax_m4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "mistral_large4_unknown"
+          ],
+          "conservative_value": 1581.4431839619588,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_mistral_large4_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_spark11_unknown"
+          ],
+          "conservative_value": 1529.7007564379614,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark11",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_muse_spark11_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_spark13_max",
+            "muse_spark13_xhigh"
+          ],
+          "conservative_value": 1626.9795068355515,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_muse_spark13_max_arena_hf_webdev_59bcb8bdf6ec",
+            "o_arena_hf_webdev_webdev_react_20261210_muse_spark13_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "muse_wonder_max"
+          ],
+          "conservative_value": 1652.4266669111921,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_muse_wonder_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_muse_wonder_full_max"
+          ],
+          "conservative_value": 1741.4908472542004,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_muse_wonder_full_max_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_27b_unknown"
+          ],
+          "conservative_value": 1595.1940072803327,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_qwen38_27b_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen38_max_unknown"
+          ],
+          "conservative_value": 1679.2991630374847,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_qwen38_max_unknown_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_qwen4_max_xhigh"
+          ],
+          "conservative_value": 1770.240836656225,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen4_max",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261210_arena_hf_qwen4_max_xhigh_arena_hf_webdev_59bcb8bdf6ec"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "arena_hf_webdev_webdev_react_20261210_hf_webdev_59bcb8bdf6ec",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"

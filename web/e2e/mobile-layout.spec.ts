@@ -677,8 +677,10 @@ test('All models expands Vision, Search, WebDev, and Document Arena independentl
       slices: ['arena_vision_overall_bt_20261009', 'arena_hf_vision_ocr_20261125', 'arena_hf_vision_style_control_overall_20261125'] },
     { id: 'search', name: 'Search Arena', date: '2026-11-19', overall: 'arena_hf_search_overall_20261119',
       slices: ['arena_search_overall_bt_20261013', 'arena_hf_search_factuality_overall_20261119', 'arena_hf_search_style_control_overall_20261119'] },
-    { id: 'webdev', name: 'WebDev Arena', date: '2026-12-04', overall: 'arena_hf_webdev_overall_20261204',
-      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_image_to_webdev_20261130',
+    { id: 'webdev', name: 'WebDev Arena', date: '2026-12-10', overall: 'arena_hf_webdev_overall_20261210',
+      slices: ['arena_webdev_overall_bt_20261016', 'arena_hf_webdev_overall_20261202', 'arena_hf_webdev_overall_20261204',
+        'arena_hf_webdev_image_to_webdev_20261130', 'arena_hf_webdev_webdev_20261210',
+        'arena_hf_webdev_webdev_html_20261210', 'arena_hf_webdev_webdev_react_20261210',
         'arena_hf_webdev_webdev_html_20261202', 'arena_hf_webdev_webdev_html_20261204',
         'arena_hf_webdev_webdev_react_20261202', 'arena_hf_webdev_webdev_react_20261204'] },
     { id: 'document', name: 'Document Arena', date: '2026-11-30', overall: 'arena_hf_document_overall_20261130',
@@ -758,7 +760,7 @@ test('All models groups Agent Arena signals under its overall IPS score', async 
   await search.fill('Agent Arena Bash Reliability');
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await expect(overall).toHaveCount(0);
-  for (const date of ['2026-12-03', '2026-12-04']) {
+  for (const date of ['2026-12-03', '2026-12-04', '2026-12-12']) {
     const id = `arena_hf_agent_bash_reliability_overall_${date.replaceAll('-', '')}`;
     const bash = slices.filter({ has: page.locator(`a[href*="/benchmarks/${id}?"]`) });
     await expect(bash.locator('.benchmark-variant-label')).toHaveText(`IPS score · ${date}`);
@@ -773,7 +775,7 @@ test('All models groups Agent Arena signals under its overall IPS score', async 
   const labels = slices.locator('.benchmark-variant-label');
   await expect(labels.filter({ hasText: /^percent · 2026-10-16$/ })).toHaveCount(1);
   await expect(labels.filter({ hasText: /^IPS score · 2026-10-16$/ })).toHaveCount(1);
-  for (const date of ['2026-12-03', '2026-12-04']) {
+  for (const date of ['2026-12-03', '2026-12-04', '2026-12-12']) {
     const id = `arena_hf_agent_task_outcome_explicit_overall_${date.replaceAll('-', '')}`;
     const result = slices.filter({ has: page.locator(`a[href*="/benchmarks/${id}?"]`) });
     await expect(result.locator('.benchmark-variant-label')).toHaveText(`IPS score · ${date}`);

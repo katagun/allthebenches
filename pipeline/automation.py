@@ -200,10 +200,21 @@ def run(source: str, output: Path, dataset_path: Path, *, offline=False) -> dict
     with tempfile.TemporaryDirectory() as temp, httpx.Client(timeout=60, follow_redirects=True,
             headers={'User-Agent': 'allthebenches/1.0 (public benchmark evidence collector)'}) as client:
         archive = Archive(output, Path(temp), offline=offline or scope_bytes is not None, client=client)
+        release_scope = False
         try:
             # Capture timestamps are stable for unchanged content. Adapters use the
             # raw manifest as authoritative evidence; replay is independent of clock.
             fragment, coverage = collect_and_parse(source, archive, '1970-01-01T00:00:00Z', dataset)
+            review_scope = None
+            if scope_bytes is not None:
+                fragment, review_scope = _scope_arena_proposal(fragment, coverage, scope_bytes)
+                # Only the archived replay can prove every scoped ID matches a
+                # reviewed score. Offline checks must never advance the source.
+                if not offline and review_scope['already_published_in_scope'] == review_scope['observation_ids_in_scope']:
+                    release_scope = True
+                    review_scope = None
+                    archive = Archive(output, Path(temp), client=client)
+                    fragment, coverage = collect_and_parse(source, archive, '1970-01-01T00:00:00Z', dataset)
             retrieved = max(r['retrieved_at'] for r in archive.captures.values())
             fragment = json.loads(json.dumps(fragment).replace('1970-01-01T00:00:00Z', retrieved))
             coverage = json.loads(json.dumps(coverage).replace('1970-01-01T00:00:00Z', retrieved))
@@ -211,9 +222,6 @@ def run(source: str, output: Path, dataset_path: Path, *, offline=False) -> dict
                 capture = archive.captures.get(row.get('url'))
                 if capture:
                     row['retrieved_at'] = capture['retrieved_at']
-            review_scope = None
-            if scope_bytes is not None:
-                fragment, review_scope = _scope_arena_proposal(fragment, coverage, scope_bytes)
             report = assess(fragment, dataset)
             if review_scope is not None:
                 report['review_scope'] = review_scope
@@ -242,12 +250,17 @@ def run(source: str, output: Path, dataset_path: Path, *, offline=False) -> dict
                 'Never resolve conflicts by silently overwriting existing observations.\n')
             failure = output / 'failure.json'
             failure.unlink(missing_ok=True)
+            if release_scope:
+                # Leave the old manifest replayable if a download or validation fails.
+                archive.save()
+                scope_path.unlink()
             return report
         except Exception as exc:
             write_json(output / 'failure.json', {'source': source, 'error': f'{type(exc).__name__}: {exc}'})
             raise
         finally:
-            archive.save()
+            if not release_scope:
+                archive.save()
 
 
 def main():

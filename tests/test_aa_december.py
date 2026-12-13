@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 
 from pipeline import aa_import as aa
+from pipeline.automation import assess
+from pipeline.merge_expansions import merge_fragments
 
 SNAPSHOT = Path(__file__).resolve().parents[1] / "data/expansion/source-snapshots/aa/2026-12-12"
 
@@ -66,16 +68,56 @@ def test_december_aa_review_matches_pinned_chart_rows():
     assert comparable == {metric + "_v11": 12 for metric in aa.OMNISCIENCE_V11}
 
 
-def test_chart_replay_leaves_only_the_unresolved_rows():
+def test_chart_replay_leaves_only_the_unresolved_rows(monkeypatch):
     rows = json.loads((SNAPSHOT / "initialModels.json").read_text())
     report = json.loads((SNAPSHOT / "report.json").read_text())
     chart = b'AA-Omniscience v1.1 ' + json.dumps(rows).encode()
     proposal = aa.build_fragment(rows, chart, "2026-12-12T07:28:35Z", model_array="initialModels")
     assert len(proposal["observations"]) == len(report["held"])
-    existing = {o["id"] for o in aa._CANONICAL["observations"]}
-    assert {o["id"] for o in proposal["observations"] if o["id"] in existing} == {
-        key for key, reason in report["held"].items() if reason == "revised"}
-    assert proposal["sources"][0]["id"] == "aa_chart_" + sha256(chart).hexdigest()[:16]
+    digest = sha256(chart).hexdigest()[:16]
+    source, = proposal["sources"]
+    assert source["id"] == f"aa_chart_{digest}"
+    existing = {o["id"]: o for o in aa._CANONICAL["observations"]}
+    by_prior_id = {}
+    series = {s["id"]: s for s in proposal["series"]}
+    for obs in proposal["observations"]:
+        assert obs["id"] not in existing
+        if "prior_observation_ids" not in obs["setup"]:
+            continue
+        prior_id, = obs["setup"]["prior_observation_ids"]
+        prior = existing[prior_id]
+        by_prior_id[prior_id] = obs
+        assert obs["value"] != prior["value"]
+        assert obs["source_id"] == source["id"]
+        assert obs["series_id"] != prior["series_id"]
+        assert obs["series_id"].endswith(digest)
+        assert series[obs["series_id"]]["comparability_status"] == "unknown"
+        assert obs["review_state"] == "candidate"
+        assert obs["supersedes"] == []
+    assert by_prior_id.keys() == {key for key, reason in report["held"].items() if reason == "revised"}
+
+    alternate_reports = list(by_prior_id.values())
+    reviewed = {
+        "sources": [source],
+        "observations": alternate_reports,
+        "series": [series[obs["series_id"]] for obs in alternate_reports],
+    }
+    monkeypatch.setattr(aa, "_CANONICAL", merge_fragments(aa._CANONICAL, [reviewed], reviewed=True))
+    for raw in [chart, chart + b" different HTML with the same scores"]:
+        replayed = aa.build_fragment(rows, raw, "2026-12-13T00:00:00Z", model_array="initialModels")
+        assert not any("prior_observation_ids" in obs["setup"] for obs in replayed["observations"])
+        assert len(replayed["observations"]) == len(report["held"]) - len(alternate_reports)
+    assert not aa.build_fragment(rows, chart, "2026-12-13T00:00:00Z", model_array="initialModels")["sources"]
+
+    alternate = next(obs for obs in alternate_reports if obs["benchmark_id"] == "aa_gdpval_v21")
+    field = alternate["locator"].rsplit(".", 1)[1]
+    parsed = [
+        dict(row, **{field: row[field] + 1}) if row["id"] == alternate["setup"]["aa_model_id"] else row
+        for row in rows
+    ]
+    inconsistent = aa.build_fragment(parsed, chart, "2026-12-13T00:00:00Z", model_array="initialModels")
+    conflicts = assess(inconsistent, aa._CANONICAL)["conflicts"]
+    assert [(conflict["table"], conflict["id"]) for conflict in conflicts] == [("observations", alternate["id"])]
 
 
 @pytest.mark.parametrize("label", [b"", b"AA-Omniscience v2.0", b"AA-Omniscience v1.1 and AA-Omniscience v1.2"])

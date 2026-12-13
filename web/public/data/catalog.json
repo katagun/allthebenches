@@ -17851,6 +17851,14 @@
       "precision": null,
       "reasoning_budget_tokens": null,
       "reasoning_label": null
+    },
+    {
+      "id": "aa_minimax_m4_max",
+      "mode": "enabled",
+      "model_id": "minimax_m4",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
     }
   ],
   "coverage_gaps": [
@@ -20013,11 +20021,12 @@
         "video"
       ],
       "name": "MiniMax M4",
-      "release_date": "2026-12-04",
+      "release_date": "2026-12-03",
       "release_date_precision": "day",
       "source_ids": [
         "minimax_m4_launch",
-        "minimax_release_archive"
+        "minimax_release_archive",
+        "minimax_m4_api_release_notes_20261203"
       ],
       "upstream_ids": {},
       "version": "4",
@@ -21852,6 +21861,7 @@
         "aa_inkling2_small_unknown",
         "aa_deepseek_v41_flash_1017_max",
         "aa_qwen4_max_xhigh",
+        "aa_minimax_m4_max",
         "arena_hf_claude_fable52_max",
         "arena_hf_gemini4_neon_xhigh",
         "arena_hf_gemini4_carbon_high",
@@ -29151,6 +29161,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_terminal_science_01",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 43.3333333333333,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_terminal_science_01_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_terminal_science_01",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -75098,6 +75140,38 @@
       "evidence": [
         {
           "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 70.58990724387027,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_automationbench_657_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_automationbench_657",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "aa_automationbench_657",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
             "aa_mistral_large4_unknown"
           ],
           "conservative_value": 59.90136246808686,
@@ -81406,6 +81480,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_aa_kimi_k3_aa-kimi-k3-max_kimi-k3_aa_gdp_pdf",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "aa_gdp_pdf",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 27.400000000000002,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_gdp_pdf_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_gdp_pdf",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -93362,6 +93468,38 @@
       "evidence": [
         {
           "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 33.8888888888889,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mlcr_hard_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mlcr_hard",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
             "aa_muse_spark13_max"
           ],
           "conservative_value": 43.3333333333333,
@@ -94694,6 +94832,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_aa_kimi_k3_aa-kimi-k3-max_kimi-k3_aa_mmmu_pro",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "aa_mmmu_pro",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 81.4450867052023,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mmmu_pro_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mmmu_pro",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -197350,8 +197520,8 @@
     },
     {
       "benchmark_id": "aa_omniscience_accuracy_v11",
-      "distinct_lab_count": 9,
-      "distinct_model_count": 12,
+      "distinct_lab_count": 10,
+      "distinct_model_count": 13,
       "eligible": true,
       "evidence": [
         {
@@ -197473,6 +197643,19 @@
         },
         {
           "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 40.96666666666667,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_accuracy_v11_baeb6964c8150b67"
+          ]
+        },
+        {
+          "configuration_ids": [
             "aa_muse_wonder_max"
           ],
           "conservative_value": 38.03333333333334,
@@ -197525,8 +197708,8 @@
     },
     {
       "benchmark_id": "aa_omniscience_hallucination_v11",
-      "distinct_lab_count": 9,
-      "distinct_model_count": 12,
+      "distinct_lab_count": 10,
+      "distinct_model_count": 13,
       "eligible": false,
       "evidence": [
         {
@@ -197648,6 +197831,19 @@
         },
         {
           "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 41.61490683229814,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_hallucination_v11_baeb6964c8150b67"
+          ]
+        },
+        {
+          "configuration_ids": [
             "aa_muse_wonder_max"
           ],
           "conservative_value": 20.87143625605164,
@@ -197702,8 +197898,8 @@
     },
     {
       "benchmark_id": "aa_omniscience_index_v11",
-      "distinct_lab_count": 9,
-      "distinct_model_count": 12,
+      "distinct_lab_count": 10,
+      "distinct_model_count": 13,
       "eligible": true,
       "evidence": [
         {
@@ -197821,6 +198017,19 @@
           "model_id": "kimi_k31_pro",
           "observation_ids": [
             "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_omniscience_index_v11_13161775ac973ab7"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "aa_minimax_m4_max"
+          ],
+          "conservative_value": 16.4,
+          "lab_ids": [
+            "minimax"
+          ],
+          "model_id": "minimax_m4",
+          "observation_ids": [
+            "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_index_v11_baeb6964c8150b67"
           ]
         },
         {

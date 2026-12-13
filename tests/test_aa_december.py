@@ -10,8 +10,10 @@ from pipeline import aa_import as aa
 from pipeline.automation import assess
 from pipeline.merge_expansions import merge_fragments
 
-SNAPSHOT = Path(__file__).resolve().parents[1] / "data/expansion/source-snapshots/aa/2026-12-12"
+ROOT = Path(__file__).resolve().parents[1]
+SNAPSHOT = ROOT / "data/expansion/source-snapshots/aa/2026-12-12"
 ALTERNATE_REVIEW = SNAPSHOT.with_name("2026-12-13-alternate-reports")
+MINIMAX_REVIEW = SNAPSHOT.with_name("2026-12-13-minimax-m4")
 
 
 def test_december_aa_review_matches_pinned_chart_rows():
@@ -74,16 +76,19 @@ def test_chart_replay_leaves_only_the_unresolved_rows(monkeypatch):
     rows = json.loads((SNAPSHOT / "initialModels.json").read_text())
     report = json.loads((SNAPSHOT / "report.json").read_text())
     chart = b'AA-Omniscience v1.1 ' + json.dumps(rows).encode()
-    approved = json.loads((ALTERNATE_REVIEW / "candidate.json").read_text())
+    approved = [
+        obs for review in (ALTERNATE_REVIEW, MINIMAX_REVIEW)
+        for obs in json.loads((review / "candidate.json").read_text())["observations"]
+    ]
     published = {obs["id"]: obs for obs in aa._CANONICAL["observations"]}
-    for obs in approved["observations"]:
+    for obs in approved:
         assert published[obs["id"]] == dict(obs, review_state="reviewed")
     replayed = aa.build_fragment(rows, chart, "2026-12-13T00:00:00Z", model_array="initialModels")
-    assert len(replayed["observations"]) == len(report["held"]) - len(approved["observations"])
+    assert len(replayed["observations"]) == len(report["held"]) - len(approved)
     assert not any("prior_observation_ids" in obs["setup"] for obs in replayed["observations"])
 
-    # Replay the earlier catalog state to exercise staging before the four reports were reviewed.
-    for obs in approved["observations"]:
+    # Restore the catalog state before the two batches were reviewed.
+    for obs in approved:
         del published[obs["id"]]
     monkeypatch.setattr(aa, "_CANONICAL", dict(aa._CANONICAL, observations=list(published.values())))
     proposal = aa.build_fragment(rows, chart, "2026-12-12T07:28:35Z", model_array="initialModels")
@@ -140,6 +145,68 @@ def test_chart_cannot_infer_omniscience_version_from_field_names(label):
            "omniscience": 5.0, "omniscienceAccuracy": 0.5, "omniscienceHallucinationRate": 0.9}
     proposal = aa.build_fragment([row], label, "2026-12-12T07:28:35Z", model_array="initialModels")
     assert not proposal["observations"] and not proposal["configurations"]
+
+
+def test_minimax_m4_review_matches_archived_release_and_benchmark_evidence():
+    receipt = json.loads((MINIMAX_REVIEW / "report.json").read_bytes())
+    captures = (MINIMAX_REVIEW / "captures.json").read_bytes()
+    payload = (MINIMAX_REVIEW / "candidate.json").read_bytes()
+    assert sha256(captures).hexdigest() == receipt["captures_manifest_sha256"]
+    assert sha256(payload).hexdigest() == receipt["candidate_sha256"]
+    archives = {}
+    for url, capture in json.loads(captures).items():
+        if "repository_archive" in capture:
+            path = ROOT / capture["repository_archive"]
+        else:
+            path = MINIMAX_REVIEW / "raw" / (capture["sha256"] + ".gz")
+        raw = gzip.decompress(path.read_bytes())
+        assert len(raw) == capture["bytes"] and sha256(raw).hexdigest() == capture["sha256"]
+        archives[url] = raw
+
+    approved = json.loads(payload)
+    identity = receipt["model_identity"]
+    model, = (m for m in aa._CANONICAL["models"] if m["id"] == identity["catalog_model"])
+    configuration, = approved["configurations"]
+    assert configuration in aa._CANONICAL["configurations"]
+    correction = receipt["release_date_correction"]
+    assert model["release_date"] == correction["after"] == "2026-12-03"
+    assert correction["source_id"] in model["source_ids"]
+    assert b"Dec. 3, 2026" in archives[correction["api_release_notes_url"]]
+
+    def minimax_row(url):
+        rows, layout = aa.load_payload(archives[url])
+        assert layout == "initialModels"
+        row, = [r for r in rows if r["id"] == identity["model_uuid"]]
+        assert row["effort"]["slug"] == configuration["reasoning_label"] == "max"
+        return row
+
+    sources = {source["id"]: source for source in aa._CANONICAL["sources"]}
+    source_ids = {obs["source_id"] for obs in approved["observations"]}
+    chart_id, = source_ids
+    chart = minimax_row(sources[chart_id]["url"])
+    model_page = minimax_row(identity["model_page"])
+    assert chart["releaseDate"] == model_page["releaseDate"] == model["release_date"]
+    assert chart["release"]["slug"] == model_page["release"]["slug"] == identity["evaluator_release_slug"]
+    assert chart["creator"]["slug"] == model_page["creator"]["slug"] == identity["creator"]
+    assert chart["suffix"] == model_page["suffix"] == identity["suffix"]
+    leaderboard = minimax_row(receipt["omniscience"]["evaluation_page"])
+    leaderboard_fields = {"omniscience": "score", "omniscienceAccuracy": "accuracy",
+                          "omniscienceHallucinationRate": "hallucinationRate"}
+    series = {s["id"]: s for s in aa._CANONICAL["series"]}
+    published = {obs["id"]: obs for obs in aa._CANONICAL["observations"]}
+    assert len(approved["observations"]) == 8
+    for obs in approved["observations"]:
+        assert published[obs["id"]] == dict(obs, review_state="reviewed")
+        field = obs["locator"].rsplit(".", 1)[1]
+        assert chart[field] == model_page[field] == obs["setup"]["source_field_value"]
+        assert obs["value"] == chart[field] * (100 if obs["unit"] == "%" else 1)
+        protocol = series[obs["series_id"]]
+        if field in leaderboard_fields:
+            assert chart[field] == leaderboard[leaderboard_fields[field]]
+            assert protocol["protocol_version"] == "v1.1"
+            assert protocol["comparability_status"] == "comparable"
+        else:
+            assert protocol["comparability_status"] == "unknown"
 
 
 def test_alternate_reports_match_chart_model_pages_and_prior_identities():

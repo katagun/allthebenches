@@ -1,0 +1,349 @@
+{
+  "configurations": [
+    {
+      "id": "aa_minimax_m4_max",
+      "mode": "enabled",
+      "model_id": "minimax_m4",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
+    }
+  ],
+  "observations": [
+    {
+      "benchmark_id": "aa_omniscience_index_v11",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_index_v11_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].omniscience",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "aa_omniscience_index_v11_20261212",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "source_field_unit": "points",
+        "source_field_value": 16.4
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "points",
+      "value": 16.4
+    },
+    {
+      "benchmark_id": "aa_omniscience_accuracy_v11",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_accuracy_v11_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].omniscienceAccuracy",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "aa_omniscience_accuracy_v11_20261212",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.4096666666666667
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 40.96666666666667
+    },
+    {
+      "benchmark_id": "aa_omniscience_hallucination_v11",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_hallucination_v11_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].omniscienceHallucinationRate",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "aa_omniscience_hallucination_v11_20261212",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.4161490683229814
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 41.61490683229814
+    },
+    {
+      "benchmark_id": "aa_mmmu_pro",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mmmu_pro_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].mmmuPro",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mmmu_pro",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.814450867052023
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 81.4450867052023
+    },
+    {
+      "benchmark_id": "aa_gdp_pdf",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_gdp_pdf_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].gdpPdfAllPass",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_gdp_pdf",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.274
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 27.400000000000002
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_terminal_science_01_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].terminalBenchScience",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_terminal_science_01",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.433333333333333
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 43.3333333333333
+    },
+    {
+      "benchmark_id": "aa_automationbench_657",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_automationbench_657_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].automationBenchPartialScore",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_automationbench_657",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.7058990724387026
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 70.58990724387027
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "configuration_id": "aa_minimax_m4_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mlcr_hard_baeb6964c8150b67",
+      "locator": "initialModels[minimax-m4].mlcrOverall",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mlcr_hard",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "016154a8-f4e4-4ba2-a4ac-58f4ec7bfb8a",
+        "aa_model_name": "MiniMax-M4 (Max)",
+        "aa_model_slug": "minimax-m4",
+        "aa_release_date": "2026-12-03",
+        "aa_release_slug": "minimax-m4",
+        "aa_suffix": "Max",
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.338888888888889
+      },
+      "source_id": "aa_chart_baeb6964c8150b67",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 33.8888888888889
+    }
+  ],
+  "series": [
+    {
+      "benchmark_id": "aa_mmmu_pro",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mmmu_pro",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_gdp_pdf",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_gdp_pdf",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_terminal_science_01",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "0.1",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_automationbench_657",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_automationbench_657",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mlcr_hard",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    }
+  ],
+  "sources": [
+    {
+      "content_sha256": "13fbd7fcd82762cc7feaccca68b12d5999c1c8c642823a98a26c4ba06993cc89",
+      "id": "minimax_m4_api_release_notes_20261203",
+      "locator": "MiniMax M4 entry under December 3, 2026",
+      "publisher": "MiniMax",
+      "retrieved_at": "2026-12-13T18:08:47.127800+00:00",
+      "title": "MiniMax API model release notes",
+      "url": "https://platform.minimax.io/docs/release-notes/models"
+    }
+  ]
+}

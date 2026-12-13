@@ -1,0 +1,38 @@
+{
+  "https://artificialanalysis.ai/evaluations/omniscience": {
+    "bytes": 876793,
+    "content_type": "text/html",
+    "retrieved_at": "2026-12-13T18:09:21.596613+00:00",
+    "sha256": "a5f7a4bae5b70f190625a2e7c34390e37fb4fbd656620cfb855a875aed682ce9",
+    "url": "https://artificialanalysis.ai/evaluations/omniscience"
+  },
+  "https://artificialanalysis.ai/models/minimax-m4": {
+    "bytes": 1138591,
+    "content_type": "text/html",
+    "retrieved_at": "2026-12-13T18:08:46.526369+00:00",
+    "sha256": "6f587952b51c2539b94be4606a2e8f6784790f34ad2b2515046d192210d25284",
+    "url": "https://artificialanalysis.ai/models/minimax-m4"
+  },
+  "https://artificialanalysis.ai/models/mistral-large-4": {
+    "bytes": 1177815,
+    "content_type": "text/html; charset=utf-8",
+    "repository_archive": "data/expansion/source-snapshots/aa/2026-12-13-alternate-reports/raw/baeb6964c8150b670dcbb47383d52e96f04cb40791480d17e44cc882e3e980fb.gz",
+    "retrieved_at": "2026-12-13T07:28:43.774573+00:00",
+    "sha256": "baeb6964c8150b670dcbb47383d52e96f04cb40791480d17e44cc882e3e980fb",
+    "url": "https://artificialanalysis.ai/models/mistral-large-4"
+  },
+  "https://platform.minimax.io/docs/release-notes/models": {
+    "bytes": 215114,
+    "content_type": "text/html",
+    "retrieved_at": "2026-12-13T18:08:47.127800+00:00",
+    "sha256": "13fbd7fcd82762cc7feaccca68b12d5999c1c8c642823a98a26c4ba06993cc89",
+    "url": "https://platform.minimax.io/docs/release-notes/models"
+  },
+  "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway": {
+    "bytes": 534010,
+    "content_type": "text/html",
+    "retrieved_at": "2026-12-13T18:08:47.980917+00:00",
+    "sha256": "a1b1854b0416d899021eccf068e8080637cd6769b97d7294f61cd13e2353aed6",
+    "url": "https://vercel.com/changelog/minimax-m4-now-available-on-ai-gateway"
+  }
+}

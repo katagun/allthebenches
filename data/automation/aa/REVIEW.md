@@ -1,7 +1,7 @@
 # aa source update
 
-Candidate observations: 48.
+Candidate observations: 40.
 
-Entity changes: {'new': 101, 'unchanged': 0, 'conflict': 0}.
+Entity changes: {'new': 84, 'unchanged': 0, 'conflict': 0}.
 
 This PR stages evidence and candidates only. Merging it does not publish scores. Review report.json for coverage and conflicts, then explicitly promote an approved fragment. Never resolve conflicts by silently overwriting existing observations.

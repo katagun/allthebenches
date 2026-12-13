@@ -1,7 +1,7 @@
 {
   "adapter_sha256": "5ed169bb088bb419fe5493d6a8f91451710c9e7ef1af36e1bac18b846c9f6cfd",
-  "candidate_observations": 48,
-  "candidate_sha256": "47cdf7fedac5a8eb400882a4168c1606b01bd51f39a5a5b83b0bb505bdf0fe70",
+  "candidate_observations": 40,
+  "candidate_sha256": "017ee87b3c6d3659b47a3a7701c64abafc613dbae70b8239413eb5e4dd0d380d",
   "conflicts": [],
   "contract": {
     "adapter": "aa",
@@ -11,7 +11,7 @@
   "coverage": {
     "alternate_capture_candidates": [],
     "counts": {
-      "candidate_observations": 48,
+      "candidate_observations": 40,
       "source_models": 31
     },
     "decisions": [
@@ -175,11 +175,11 @@
     "source": "Artificial Analysis",
     "source_array": "initialModels"
   },
-  "dataset_sha256": "4425cb3c3075a2e8dcdf13be1e63a85946be424c43f6d52b7054d4e17e3ef1d9",
+  "dataset_sha256": "4d4e7f6c8204af74d35f27e9b7a99cf2cf1b580ee5f84d83b36fa38fc565260e",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 101,
+    "new": 84,
     "unchanged": 0
   },
   "evidence_sha256": "3e4a9b01c3cdbc26bb0b023efe0ee4f651e249c4d80ab7bd3f0f2bfeda1347bd",

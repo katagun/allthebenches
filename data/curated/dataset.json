@@ -401843,6 +401843,1824 @@
       "uncertainty": null,
       "unit": "%",
       "value": 33.8888888888889
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_gemini4_argon_gemini4_argon_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_gemini4_argon_6_356332dacdad4abb",
+      "locator": "table row 2; model link /models/google_gemini-4-argon; exact displayed score 27.08%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_gemini4_argon_6_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_hlab_gemini4_argon_6"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "high",
+        "protocol_cells": {
+          "Cost / Test": "$10.55",
+          "Duration / Test": "29m15s",
+          "Tokens / Test": "6.92m"
+        },
+        "rank": "2",
+        "raw_score": "27.08%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "Gemini 4 Argon",
+        "source_model_profile_source_id": "vals_profile_gemini4_argon",
+        "source_model_profile_url": "https://www.vals.ai/models/google_gemini-4-argon",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_gemini4_argon_6",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 27.08
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_muse_wonder_full_vals_profile_meta_muse_wonder_full_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_muse_wonder_full_4_356332dacdad4abb",
+      "locator": "table row 6; model link /models/meta_muse-wonder-full; exact displayed score 23.33%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_muse_wonder_full_4_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard href identifies this exact Vals profile; its title corroborates the source label and canonical release/variant. The profile is not evidence that this profile setting applied to every leaderboard evaluation.",
+        "prior_observation_ids": [
+          "o_vals_hlab_muse_wonder_full_4"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$5.41",
+          "Duration / Test": "44m09s",
+          "Tokens / Test": "11.36m"
+        },
+        "rank": "6",
+        "raw_score": "23.33%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "Wonder Full",
+        "source_model_profile_source_id": "vals_profile_meta_muse-wonder-full",
+        "source_model_profile_url": "https://www.vals.ai/models/meta_muse-wonder-full",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_muse_wonder_full_4",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 23.33
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_grok47_grok47_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_grok47_14_356332dacdad4abb",
+      "locator": "table row 10; model link /models/grok_grok-4.7; exact displayed score 18.33%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_grok47_14_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_hlab_grok47_14"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Cost / Test": "$10.75",
+          "Duration / Test": "35m48s",
+          "Tokens / Test": "9.24m"
+        },
+        "rank": "10",
+        "raw_score": "18.33%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "Grok 4.7",
+        "source_model_profile_source_id": "vals_profile_grok47",
+        "source_model_profile_url": "https://www.vals.ai/models/grok_grok-4.7",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_grok47_14",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 18.33
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_deepseek_v4_pro_0813_deepseek_v4_pro_0813_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_deepseek_v4_pro_0813_28_356332dacdad4abb",
+      "locator": "table row 31; model link /models/deepseek_deepseek-v4-pro-0813; exact displayed score 10.83%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_deepseek_v4_pro_0813_28_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_hlab_deepseek_v4_pro_0813_28"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$0.80",
+          "Duration / Test": "10m55s",
+          "Tokens / Test": "6.30m"
+        },
+        "rank": "31",
+        "raw_score": "10.83%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "DeepSeek V4 Pro 0813",
+        "source_model_profile_source_id": "vals_profile_deepseek_v4_pro_0813",
+        "source_model_profile_url": "https://www.vals.ai/models/deepseek_deepseek-v4-pro-0813",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_deepseek_v4_pro_0813_28",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 10.83
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_glm53_flash_32_356332dacdad4abb",
+      "locator": "table row 32; model link /models/zai_glm-5.3-flash; exact displayed score 10.42%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_glm53_flash_32_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard href identifies this exact Vals profile; its title corroborates the source label and canonical release/variant. The profile is not evidence that this profile setting applied to every leaderboard evaluation.",
+        "prior_observation_ids": [
+          "o_vals_hlab_glm53_flash_32"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$0.32",
+          "Duration / Test": "12m25s",
+          "Tokens / Test": "8.47m"
+        },
+        "rank": "32",
+        "raw_score": "10.42%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "GLM 5.3 Flash",
+        "source_model_profile_source_id": "vals_profile_zai_glm-5.3-flash",
+        "source_model_profile_url": "https://www.vals.ai/models/zai_glm-5.3-flash",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_glm53_flash_32",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 10.42
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_claude_opus55_claude_opus55_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_claude_opus55_42_356332dacdad4abb",
+      "locator": "table row 35; model link /models/anthropic_claude-opus-5-5; exact displayed score 9.17%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_claude_opus55_42_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_hlab_claude_opus55_42"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Compute Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$21.81",
+          "Duration / Test": "58m27s",
+          "Tokens / Test": "31.62m"
+        },
+        "rank": "35",
+        "raw_score": "9.17%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "Claude Opus 5.5",
+        "source_model_profile_source_id": "vals_profile_claude_opus55",
+        "source_model_profile_url": "https://www.vals.ai/models/anthropic_claude-opus-5-5",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_claude_opus55_42",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 9.17
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_gpt6_astra_gpt6_astra_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_gpt6_astra_35_356332dacdad4abb",
+      "locator": "table row 38; model link /models/openai_gpt-6-astra; exact displayed score 7.08%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_gpt6_astra_35_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_hlab_gpt6_astra_35"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$25.46",
+          "Duration / Test": "32m33s",
+          "Tokens / Test": "11.01m"
+        },
+        "rank": "38",
+        "raw_score": "7.08%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "GPT-6 Astra",
+        "source_model_profile_source_id": "vals_profile_gpt6_astra",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6-astra",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_gpt6_astra_35",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 7.08
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "configuration_id": "vals_gpt61_sol_gpt61_sol_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_hlab_gpt61_sol_36_356332dacdad4abb",
+      "locator": "table row 39; model link /models/openai_gpt-6.1-sol; exact displayed score 6.25%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_hlab_gpt61_sol_36_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/hlab",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_hlab_gpt61_sol_36"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$3.54",
+          "Duration / Test": "40m26s",
+          "Tokens / Test": "10.32m"
+        },
+        "rank": "39",
+        "raw_score": "6.25%",
+        "row_configuration_status": "unknown",
+        "score_header": "Task Pass Rate",
+        "source_model_label": "GPT-6.1 Sol",
+        "source_model_profile_source_id": "vals_profile_gpt61_sol",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6.1-sol",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_hlab_gpt61_sol_36",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_hlab_356332dacdad4abb",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 6.25
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "configuration_id": "vals_gemini4_argon_gemini4_argon_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_legal_research_gemini4_argon_4_c89a3e72d84870e3",
+      "locator": "table row 3; model link /models/google_gemini-4-argon; exact displayed score 62.98%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_legal_research_gemini4_argon_4_v2",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/legal_research",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_legal_research_gemini4_argon_4"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "high",
+        "protocol_cells": {
+          "Cost / Test": "$3.11",
+          "Duration / Test": "31m05s",
+          "Tokens / Test": "4.35m"
+        },
+        "rank": "3",
+        "raw_score": "62.98%",
+        "row_configuration_status": "unknown",
+        "score_header": "All-Pass",
+        "source_model_label": "Gemini 4 Argon",
+        "source_model_profile_source_id": "vals_profile_gemini4_argon",
+        "source_model_profile_url": "https://www.vals.ai/models/google_gemini-4-argon",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_legal_research_gemini4_argon_4",
+        "vals_version": "2"
+      },
+      "source_id": "vals_page_legal_research_c89a3e72d84870e3",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 62.98
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "configuration_id": "vals_claude_opus55_claude_opus55_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_legal_research_claude_opus55_7_c89a3e72d84870e3",
+      "locator": "table row 8; model link /models/anthropic_claude-opus-5-5; exact displayed score 57.21%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_legal_research_claude_opus55_7_v2",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/legal_research",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_legal_research_claude_opus55_7"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Compute Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$23.45",
+          "Duration / Test": "1h48m",
+          "Tokens / Test": "9.78m"
+        },
+        "rank": "8",
+        "raw_score": "57.21%",
+        "row_configuration_status": "unknown",
+        "score_header": "All-Pass",
+        "source_model_label": "Claude Opus 5.5",
+        "source_model_profile_source_id": "vals_profile_claude_opus55",
+        "source_model_profile_url": "https://www.vals.ai/models/anthropic_claude-opus-5-5",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_legal_research_claude_opus55_7",
+        "vals_version": "2"
+      },
+      "source_id": "vals_page_legal_research_c89a3e72d84870e3",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 57.21
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "configuration_id": "vals_grok47_grok47_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_legal_research_grok47_14_c89a3e72d84870e3",
+      "locator": "table row 12; model link /models/grok_grok-4.7; exact displayed score 53.85%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_legal_research_grok47_14_v2",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/legal_research",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_legal_research_grok47_14"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Cost / Test": "$2.53",
+          "Duration / Test": "20m28s",
+          "Tokens / Test": "2.33m"
+        },
+        "rank": "12",
+        "raw_score": "53.85%",
+        "row_configuration_status": "unknown",
+        "score_header": "All-Pass",
+        "source_model_label": "Grok 4.7",
+        "source_model_profile_source_id": "vals_profile_grok47",
+        "source_model_profile_url": "https://www.vals.ai/models/grok_grok-4.7",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_legal_research_grok47_14",
+        "vals_version": "2"
+      },
+      "source_id": "vals_page_legal_research_c89a3e72d84870e3",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 53.85
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "configuration_id": "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_legal_research_glm53_flash_17_c89a3e72d84870e3",
+      "locator": "table row 24; model link /models/zai_glm-5.3-flash; exact displayed score 47.60%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_legal_research_glm53_flash_17_v2",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/legal_research",
+        "model_mapping_evidence": "Exact Vals leaderboard href identifies this exact Vals profile; its title corroborates the source label and canonical release/variant. The profile is not evidence that this profile setting applied to every leaderboard evaluation.",
+        "prior_observation_ids": [
+          "o_vals_legal_research_glm53_flash_17"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$0.23",
+          "Duration / Test": "48m13s",
+          "Tokens / Test": "3.15m"
+        },
+        "rank": "24",
+        "raw_score": "47.60%",
+        "row_configuration_status": "unknown",
+        "score_header": "All-Pass",
+        "source_model_label": "GLM 5.3 Flash",
+        "source_model_profile_source_id": "vals_profile_zai_glm-5.3-flash",
+        "source_model_profile_url": "https://www.vals.ai/models/zai_glm-5.3-flash",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_legal_research_glm53_flash_17",
+        "vals_version": "2"
+      },
+      "source_id": "vals_page_legal_research_c89a3e72d84870e3",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 47.6
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "configuration_id": "vals_gpt6_astra_gpt6_astra_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_legal_research_gpt6_astra_31_c89a3e72d84870e3",
+      "locator": "table row 25; model link /models/openai_gpt-6-astra; exact displayed score 47.12%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_legal_research_gpt6_astra_31_v2",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/legal_research",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_legal_research_gpt6_astra_31"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$10.43",
+          "Duration / Test": "25m29s",
+          "Tokens / Test": "1.48m"
+        },
+        "rank": "25",
+        "raw_score": "47.12%",
+        "row_configuration_status": "unknown",
+        "score_header": "All-Pass",
+        "source_model_label": "GPT-6 Astra",
+        "source_model_profile_source_id": "vals_profile_gpt6_astra",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6-astra",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_legal_research_gpt6_astra_31",
+        "vals_version": "2"
+      },
+      "source_id": "vals_page_legal_research_c89a3e72d84870e3",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 47.12
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "configuration_id": "vals_deepseek_v4_pro_0813_deepseek_v4_pro_0813_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_legal_research_deepseek_v4_pro_0813_28_c89a3e72d84870e3",
+      "locator": "table row 26; model link /models/deepseek_deepseek-v4-pro-0813; exact displayed score 46.63%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_legal_research_deepseek_v4_pro_0813_28_v2",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/legal_research",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_legal_research_deepseek_v4_pro_0813_28"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$1.08",
+          "Duration / Test": "41m32s",
+          "Tokens / Test": "2.23m"
+        },
+        "rank": "26",
+        "raw_score": "46.63%",
+        "row_configuration_status": "unknown",
+        "score_header": "All-Pass",
+        "source_model_label": "DeepSeek V4 Pro 0813",
+        "source_model_profile_source_id": "vals_profile_deepseek_v4_pro_0813",
+        "source_model_profile_url": "https://www.vals.ai/models/deepseek_deepseek-v4-pro-0813",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_legal_research_deepseek_v4_pro_0813_28",
+        "vals_version": "2"
+      },
+      "source_id": "vals_page_legal_research_c89a3e72d84870e3",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 46.63
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "configuration_id": "vals_gpt61_sol_gpt61_sol_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_legal_research_gpt61_sol_36_c89a3e72d84870e3",
+      "locator": "table row 28; model link /models/openai_gpt-6.1-sol; exact displayed score 44.23%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_legal_research_gpt61_sol_36_v2",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/legal_research",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_legal_research_gpt61_sol_36"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$2.06",
+          "Duration / Test": "34m27s",
+          "Tokens / Test": "1.67m"
+        },
+        "rank": "28",
+        "raw_score": "44.23%",
+        "row_configuration_status": "unknown",
+        "score_header": "All-Pass",
+        "source_model_label": "GPT-6.1 Sol",
+        "source_model_profile_source_id": "vals_profile_gpt61_sol",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6.1-sol",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_legal_research_gpt61_sol_36",
+        "vals_version": "2"
+      },
+      "source_id": "vals_page_legal_research_c89a3e72d84870e3",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 44.23
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "configuration_id": "vals_claude_opus55_claude_opus55_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_sage_claude_opus55_37_c1af5bb8aeb1e91d",
+      "locator": "table row 2; model link /models/anthropic_claude-opus-5-5; exact displayed score 91.30%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_sage_claude_opus55_37_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/sage",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_sage_claude_opus55_37"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Compute Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Latency": "88.09s",
+          "Tokens / Test": "26.15k",
+          "Total Cost": "$69.08"
+        },
+        "rank": "2",
+        "raw_score": "91.30%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Claude Opus 5.5",
+        "source_model_profile_source_id": "vals_profile_claude_opus55",
+        "source_model_profile_url": "https://www.vals.ai/models/anthropic_claude-opus-5-5",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_sage_claude_opus55_37",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_sage_c1af5bb8aeb1e91d",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 91.3
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "configuration_id": "vals_gpt61_sol_gpt61_sol_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_sage_gpt61_sol_35_c1af5bb8aeb1e91d",
+      "locator": "table row 3; model link /models/openai_gpt-6.1-sol; exact displayed score 90.49%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_sage_gpt61_sol_35_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/sage",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_sage_gpt61_sol_35"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Latency": "50.43s",
+          "Tokens / Test": "25.36k",
+          "Total Cost": "$20.17"
+        },
+        "rank": "3",
+        "raw_score": "90.49%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "GPT-6.1 Sol",
+        "source_model_profile_source_id": "vals_profile_gpt61_sol",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6.1-sol",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_sage_gpt61_sol_35",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_sage_c1af5bb8aeb1e91d",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 90.49
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "configuration_id": "vals_gemini4_argon_gemini4_argon_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_sage_gemini4_argon_4_c1af5bb8aeb1e91d",
+      "locator": "table row 5; model link /models/google_gemini-4-argon; exact displayed score 89.46%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_sage_gemini4_argon_4_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/sage",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_sage_gemini4_argon_4"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "high",
+        "protocol_cells": {
+          "Latency": "29.17s",
+          "Tokens / Test": "8.63k",
+          "Total Cost": "$18.26"
+        },
+        "rank": "5",
+        "raw_score": "89.46%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Gemini 4 Argon",
+        "source_model_profile_source_id": "vals_profile_gemini4_argon",
+        "source_model_profile_url": "https://www.vals.ai/models/google_gemini-4-argon",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_sage_gemini4_argon_4",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_sage_c1af5bb8aeb1e91d",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 89.46
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "configuration_id": "vals_grok47_grok47_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_sage_grok47_59_c1af5bb8aeb1e91d",
+      "locator": "table row 8; model link /models/grok_grok-4.7; exact displayed score 88.70%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_sage_grok47_59_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/sage",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_sage_grok47_59"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Latency": "2m01s",
+          "Tokens / Test": "36.40k",
+          "Total Cost": "$26.90"
+        },
+        "rank": "8",
+        "raw_score": "88.70%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Grok 4.7",
+        "source_model_profile_source_id": "vals_profile_grok47",
+        "source_model_profile_url": "https://www.vals.ai/models/grok_grok-4.7",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_sage_grok47_59",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_sage_c1af5bb8aeb1e91d",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 88.7
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "configuration_id": "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_sage_deepseek_v4_1_flash_29_c1af5bb8aeb1e91d",
+      "locator": "table row 20; model link /models/deepseek_deepseek-v4.1-flash; exact displayed score 85.38%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_sage_deepseek_v4_1_flash_29_v1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/sage",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_sage_deepseek_v4_1_flash_29"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Latency": "33.11s",
+          "Tokens / Test": "17.00k",
+          "Total Cost": "$2.78"
+        },
+        "rank": "20",
+        "raw_score": "85.38%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "DeepSeek V4.1 Flash",
+        "source_model_profile_source_id": "vals_profile_deepseek_v4_1_flash",
+        "source_model_profile_url": "https://www.vals.ai/models/deepseek_deepseek-v4.1-flash",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_sage_deepseek_v4_1_flash_29",
+        "vals_version": "1.1"
+      },
+      "source_id": "vals_page_sage_c1af5bb8aeb1e91d",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 85.38
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "configuration_id": "vals_gemini4_argon_gemini4_argon_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_tax_agent_bench_gemini4_argon_4_66f1c322db4fdac5",
+      "locator": "table row 6; model link /models/google_gemini-4-argon; exact displayed score 49.22%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_tax_agent_bench_gemini4_argon_4_v1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/tax_agent_bench",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_tax_agent_bench_gemini4_argon_4"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "high",
+        "protocol_cells": {
+          "Cost / Test": "$3.47",
+          "Duration / Test": "16m26s",
+          "Tokens / Test": "1.55m"
+        },
+        "rank": "6",
+        "raw_score": "49.22%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Gemini 4 Argon",
+        "source_model_profile_source_id": "vals_profile_gemini4_argon",
+        "source_model_profile_url": "https://www.vals.ai/models/google_gemini-4-argon",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_tax_agent_bench_gemini4_argon_4",
+        "vals_version": "1"
+      },
+      "source_id": "vals_page_tax_agent_bench_66f1c322db4fdac5",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 49.22
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "configuration_id": "vals_claude_opus55_claude_opus55_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_tax_agent_bench_claude_opus55_2_66f1c322db4fdac5",
+      "locator": "table row 8; model link /models/anthropic_claude-opus-5-5; exact displayed score 44.54%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_tax_agent_bench_claude_opus55_2_v1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/tax_agent_bench",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_tax_agent_bench_claude_opus55_2"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Compute Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$14.40",
+          "Duration / Test": "1h07m",
+          "Tokens / Test": "4.75m"
+        },
+        "rank": "8",
+        "raw_score": "44.54%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Claude Opus 5.5",
+        "source_model_profile_source_id": "vals_profile_claude_opus55",
+        "source_model_profile_url": "https://www.vals.ai/models/anthropic_claude-opus-5-5",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_tax_agent_bench_claude_opus55_2",
+        "vals_version": "1"
+      },
+      "source_id": "vals_page_tax_agent_bench_66f1c322db4fdac5",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 44.54
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "configuration_id": "vals_muse_spark13_muse_spark13_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_tax_agent_bench_muse_spark13_11_66f1c322db4fdac5",
+      "locator": "table row 20; model link /models/meta_muse_spark_1_3; exact displayed score 37.89%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_tax_agent_bench_muse_spark13_11_v1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/tax_agent_bench",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_tax_agent_bench_muse_spark13_11"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Cost / Test": "$0.32",
+          "Duration / Test": "8m25s",
+          "Tokens / Test": "519.24k"
+        },
+        "rank": "20",
+        "raw_score": "37.89%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Muse Spark 1.3",
+        "source_model_profile_source_id": "vals_profile_muse_spark13",
+        "source_model_profile_url": "https://www.vals.ai/models/meta_muse_spark_1_3",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_tax_agent_bench_muse_spark13_11",
+        "vals_version": "1"
+      },
+      "source_id": "vals_page_tax_agent_bench_66f1c322db4fdac5",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 37.89
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "configuration_id": "vals_grok47_grok47_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_tax_agent_bench_grok47_12_66f1c322db4fdac5",
+      "locator": "table row 22; model link /models/grok_grok-4.7; exact displayed score 35.75%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_tax_agent_bench_grok47_12_v1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/tax_agent_bench",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_tax_agent_bench_grok47_12"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Cost / Test": "$1.80",
+          "Duration / Test": "16m36s",
+          "Tokens / Test": "1.51m"
+        },
+        "rank": "22",
+        "raw_score": "35.75%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Grok 4.7",
+        "source_model_profile_source_id": "vals_profile_grok47",
+        "source_model_profile_url": "https://www.vals.ai/models/grok_grok-4.7",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_tax_agent_bench_grok47_12",
+        "vals_version": "1"
+      },
+      "source_id": "vals_page_tax_agent_bench_66f1c322db4fdac5",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 35.75
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_gpt6_astra_gpt6_astra_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_gpt6_astra_1_6c50bcd01b66deda",
+      "locator": "table row 4; model link /models/openai_gpt-6-astra; exact displayed score 68.57%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_gpt6_astra_1_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_gpt6_astra_1"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$20.80",
+          "Duration / Test": "1h49m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "5.94m"
+        },
+        "rank": "4",
+        "raw_score": "68.57%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "GPT-6 Astra",
+        "source_model_profile_source_id": "vals_profile_gpt6_astra",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6-astra",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_gpt6_astra_1",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 68.57
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_gpt61_sol_gpt61_sol_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_gpt61_sol_2_6c50bcd01b66deda",
+      "locator": "table row 7; model link /models/openai_gpt-6.1-sol; exact displayed score 57.14%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_gpt61_sol_2_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_gpt61_sol_2"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$3.44",
+          "Duration / Test": "1h23m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "4.99m"
+        },
+        "rank": "7",
+        "raw_score": "57.14%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "GPT-6.1 Sol",
+        "source_model_profile_source_id": "vals_profile_gpt61_sol",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6.1-sol",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_gpt61_sol_2",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 57.14
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_claude_opus55_claude_opus55_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_claude_opus55_3_6c50bcd01b66deda",
+      "locator": "table row 8; model link /models/anthropic_claude-opus-5-5; exact displayed score 50.00%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_claude_opus55_3_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_claude_opus55_3"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Compute Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$19.12",
+          "Duration / Test": "2h28m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "26.38m"
+        },
+        "rank": "8",
+        "raw_score": "50.00%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Claude Opus 5.5",
+        "source_model_profile_source_id": "vals_profile_claude_opus55",
+        "source_model_profile_url": "https://www.vals.ai/models/anthropic_claude-opus-5-5",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_claude_opus55_3",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 50.0
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_gemini4_argon_gemini4_argon_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_gemini4_argon_5_6c50bcd01b66deda",
+      "locator": "table row 10; model link /models/google_gemini-4-argon; exact displayed score 48.57%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_gemini4_argon_5_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_gemini4_argon_5"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "high",
+        "protocol_cells": {
+          "Cost / Test": "$44.90",
+          "Duration / Test": "1h46m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "32.18m"
+        },
+        "rank": "10",
+        "raw_score": "48.57%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Gemini 4 Argon",
+        "source_model_profile_source_id": "vals_profile_gemini4_argon",
+        "source_model_profile_url": "https://www.vals.ai/models/google_gemini-4-argon",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_gemini4_argon_5",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 48.57
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_muse_wonder_full_vals_profile_meta_muse_wonder_full_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_muse_wonder_full_7_6c50bcd01b66deda",
+      "locator": "table row 13; model link /models/meta_muse-wonder-full; exact displayed score 38.57%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_muse_wonder_full_7_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard href identifies this exact Vals profile; its title corroborates the source label and canonical release/variant. The profile is not evidence that this profile setting applied to every leaderboard evaluation.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_muse_wonder_full_7"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$22.81",
+          "Duration / Test": "3h35m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "53.29m"
+        },
+        "rank": "13",
+        "raw_score": "38.57%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Wonder Full",
+        "source_model_profile_source_id": "vals_profile_meta_muse-wonder-full",
+        "source_model_profile_url": "https://www.vals.ai/models/meta_muse-wonder-full",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_muse_wonder_full_7",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 38.57
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_gpt56_sol_gpt56_sol_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_gpt56_sol_11_6c50bcd01b66deda",
+      "locator": "table row 17; model link /models/openai_gpt-5.6-sol; exact displayed score 24.29%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_gpt56_sol_11_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_gpt56_sol_11"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$7.32",
+          "Duration / Test": "1h44m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "9.55m"
+        },
+        "rank": "17",
+        "raw_score": "24.29%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "GPT-5.6 Sol",
+        "source_model_profile_source_id": "vals_profile_gpt56_sol",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-5.6-sol",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_gpt56_sol_11",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 24.29
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_grok47_grok47_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_grok47_16_6c50bcd01b66deda",
+      "locator": "table row 24; model link /models/grok_grok-4.7; exact displayed score 11.43%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_grok47_16_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_grok47_16"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Cost / Test": "$17.04",
+          "Duration / Test": "1h33m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "16.72m"
+        },
+        "rank": "24",
+        "raw_score": "11.43%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Grok 4.7",
+        "source_model_profile_source_id": "vals_profile_grok47",
+        "source_model_profile_url": "https://www.vals.ai/models/grok_grok-4.7",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_grok47_16",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 11.43
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "configuration_id": "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_terminal-bench-science_deepseek_v4_1_flash_40_6c50bcd01b66deda",
+      "locator": "table row 47; model link /models/deepseek_deepseek-v4.1-flash; exact displayed score 1.43%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_terminal-bench-science_deepseek_v4_1_flash_40_v0_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_terminal-bench-science_deepseek_v4_1_flash_40"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$0.47",
+          "Duration / Test": "2h57m",
+          "Harness": "Mini-SWE-agent",
+          "Tokens / Test": "25.46m"
+        },
+        "rank": "47",
+        "raw_score": "1.43%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "DeepSeek V4.1 Flash",
+        "source_model_profile_source_id": "vals_profile_deepseek_v4_1_flash",
+        "source_model_profile_url": "https://www.vals.ai/models/deepseek_deepseek-v4.1-flash",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_terminal-bench-science_deepseek_v4_1_flash_40",
+        "vals_version": "0.1"
+      },
+      "source_id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 1.43
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "configuration_id": "vals_claude_opus55_claude_opus55_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vals_index_claude_opus55_3_60153ab5df9d20d7",
+      "locator": "table row 6; model link /models/anthropic_claude-opus-5-5; exact displayed score 68.60%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vals_index_claude_opus55_3_v2_3",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vals_index",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vals_index_claude_opus55_3"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Compute Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$24.93",
+          "Duration / Test": "1h23m",
+          "Tokens / Test": "59.83m"
+        },
+        "rank": "6",
+        "raw_score": "68.60%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "Claude Opus 5.5",
+        "source_model_profile_source_id": "vals_profile_claude_opus55",
+        "source_model_profile_url": "https://www.vals.ai/models/anthropic_claude-opus-5-5",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vals_index_claude_opus55_3",
+        "vals_version": "2.3"
+      },
+      "source_id": "vals_page_vals_index_60153ab5df9d20d7",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 68.6
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "configuration_id": "vals_gpt61_sol_gpt61_sol_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vals_index_gpt61_sol_9_60153ab5df9d20d7",
+      "locator": "table row 11; model link /models/openai_gpt-6.1-sol; exact displayed score 62.55%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vals_index_gpt61_sol_9_v2_3",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vals_index",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vals_index_gpt61_sol_9"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$3.45",
+          "Duration / Test": "44m25s",
+          "Tokens / Test": "9.40m"
+        },
+        "rank": "11",
+        "raw_score": "62.55%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "GPT-6.1 Sol",
+        "source_model_profile_source_id": "vals_profile_gpt61_sol",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6.1-sol",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vals_index_gpt61_sol_9",
+        "vals_version": "2.3"
+      },
+      "source_id": "vals_page_vals_index_60153ab5df9d20d7",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 62.55
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "configuration_id": "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vals_index_glm53_flash_41_60153ab5df9d20d7",
+      "locator": "table row 26; model link /models/zai_glm-5.3-flash; exact displayed score 49.57%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vals_index_glm53_flash_41_v2_3",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vals_index",
+        "model_mapping_evidence": "Exact Vals leaderboard href identifies this exact Vals profile; its title corroborates the source label and canonical release/variant. The profile is not evidence that this profile setting applied to every leaderboard evaluation.",
+        "prior_observation_ids": [
+          "o_vals_vals_index_glm53_flash_41"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$2.05",
+          "Duration / Test": "1h03m",
+          "Tokens / Test": "62.40m"
+        },
+        "rank": "26",
+        "raw_score": "49.57%",
+        "row_configuration_status": "unknown",
+        "score_header": "Accuracy",
+        "source_model_label": "GLM 5.3 Flash",
+        "source_model_profile_source_id": "vals_profile_zai_glm-5.3-flash",
+        "source_model_profile_url": "https://www.vals.ai/models/zai_glm-5.3-flash",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vals_index_glm53_flash_41",
+        "vals_version": "2.3"
+      },
+      "source_id": "vals_page_vals_index_60153ab5df9d20d7",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 49.57
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_claude_opus55_claude_opus55_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_claude_opus55_5_7fb43236ae430593",
+      "locator": "table row 8; model link /models/anthropic_claude-opus-5-5; exact displayed score 78.49%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_claude_opus55_5_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_claude_opus55_5"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Compute Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$35.77",
+          "Duration / Test": "1h36m",
+          "Harness": "OpenHands",
+          "Tokens / Test": "112.33m"
+        },
+        "rank": "8",
+        "raw_score": "78.49%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Claude Opus 5.5",
+        "source_model_profile_source_id": "vals_profile_claude_opus55",
+        "source_model_profile_url": "https://www.vals.ai/models/anthropic_claude-opus-5-5",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_claude_opus55_5",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 78.49
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_gpt6_astra_gpt6_astra_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_gpt6_astra_7_7fb43236ae430593",
+      "locator": "table row 9; model link /models/openai_gpt-6-astra; exact displayed score 77.53%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_gpt6_astra_7_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_gpt6_astra_7"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$38.51",
+          "Duration / Test": "39m04s",
+          "Harness": "OpenHands",
+          "Tokens / Test": "16.43m"
+        },
+        "rank": "9",
+        "raw_score": "77.53%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "GPT-6 Astra",
+        "source_model_profile_source_id": "vals_profile_gpt6_astra",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6-astra",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_gpt6_astra_7",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 77.53
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_gemini4_argon_gemini4_argon_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_gemini4_argon_2_7fb43236ae430593",
+      "locator": "table row 15; model link /models/google_gemini-4-argon; exact displayed score 75.36%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_gemini4_argon_2_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_gemini4_argon_2"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "high",
+        "protocol_cells": {
+          "Cost / Test": "$8.11",
+          "Duration / Test": "37m28s",
+          "Harness": "OpenHands",
+          "Tokens / Test": "9.15m"
+        },
+        "rank": "15",
+        "raw_score": "75.36%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Gemini 4 Argon",
+        "source_model_profile_source_id": "vals_profile_gemini4_argon",
+        "source_model_profile_url": "https://www.vals.ai/models/google_gemini-4-argon",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_gemini4_argon_2",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 75.36
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_gpt61_sol_gpt61_sol_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_gpt61_sol_8_7fb43236ae430593",
+      "locator": "table row 17; model link /models/openai_gpt-6.1-sol; exact displayed score 75.10%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_gpt61_sol_8_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_gpt61_sol_8"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$6.23",
+          "Duration / Test": "1h15m",
+          "Harness": "OpenHands",
+          "Tokens / Test": "21.67m"
+        },
+        "rank": "17",
+        "raw_score": "75.10%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "GPT-6.1 Sol",
+        "source_model_profile_source_id": "vals_profile_gpt61_sol",
+        "source_model_profile_url": "https://www.vals.ai/models/openai_gpt-6.1-sol",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_gpt61_sol_8",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 75.1
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_grok47_grok47_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_grok47_11_7fb43236ae430593",
+      "locator": "table row 24; model link /models/grok_grok-4.7; exact displayed score 69.07%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_grok47_11_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_grok47_11"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Cost / Test": "$15.83",
+          "Duration / Test": "35m47s",
+          "Harness": "OpenHands",
+          "Tokens / Test": "15.50m"
+        },
+        "rank": "24",
+        "raw_score": "69.07%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Grok 4.7",
+        "source_model_profile_source_id": "vals_profile_grok47",
+        "source_model_profile_url": "https://www.vals.ai/models/grok_grok-4.7",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_grok47_11",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 69.07
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_muse_wonder_full_vals_profile_meta_muse_wonder_full_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_muse_wonder_full_12_7fb43236ae430593",
+      "locator": "table row 26; model link /models/meta_muse-wonder-full; exact displayed score 68.64%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_muse_wonder_full_12_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard href identifies this exact Vals profile; its title corroborates the source label and canonical release/variant. The profile is not evidence that this profile setting applied to every leaderboard evaluation.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_muse_wonder_full_12"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$2.29",
+          "Duration / Test": "10m48s",
+          "Harness": "OpenHands",
+          "Tokens / Test": "4.50m"
+        },
+        "rank": "26",
+        "raw_score": "68.64%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Wonder Full",
+        "source_model_profile_source_id": "vals_profile_meta_muse-wonder-full",
+        "source_model_profile_url": "https://www.vals.ai/models/meta_muse-wonder-full",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_muse_wonder_full_12",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 68.64
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_deepseek_v4_1_flash_16_7fb43236ae430593",
+      "locator": "table row 30; model link /models/deepseek_deepseek-v4.1-flash; exact displayed score 67.42%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_deepseek_v4_1_flash_16_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_deepseek_v4_1_flash_16"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$0.41",
+          "Duration / Test": "15m28s",
+          "Harness": "OpenHands",
+          "Tokens / Test": "28.73m"
+        },
+        "rank": "30",
+        "raw_score": "67.42%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "DeepSeek V4.1 Flash",
+        "source_model_profile_source_id": "vals_profile_deepseek_v4_1_flash",
+        "source_model_profile_url": "https://www.vals.ai/models/deepseek_deepseek-v4.1-flash",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_deepseek_v4_1_flash_16",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 67.42
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_deepseek_v4_pro_0813_deepseek_v4_pro_0813_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_deepseek_v4_pro_0813_21_7fb43236ae430593",
+      "locator": "table row 38; model link /models/deepseek_deepseek-v4-pro-0813; exact displayed score 64.56%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_deepseek_v4_pro_0813_21_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_deepseek_v4_pro_0813_21"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$0.36",
+          "Duration / Test": "1h06m",
+          "Harness": "OpenHands",
+          "Tokens / Test": "36.76m"
+        },
+        "rank": "38",
+        "raw_score": "64.56%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "DeepSeek V4 Pro 0813",
+        "source_model_profile_source_id": "vals_profile_deepseek_v4_pro_0813",
+        "source_model_profile_url": "https://www.vals.ai/models/deepseek_deepseek-v4-pro-0813",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_deepseek_v4_pro_0813_21",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 64.56
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_muse_spark13_muse_spark13_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_muse_spark13_19_7fb43236ae430593",
+      "locator": "table row 45; model link /models/meta_muse_spark_1_3; exact displayed score 61.20%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_muse_spark13_19_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard model display name matches the canonical curated release name.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_muse_spark13_19"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "xhigh",
+        "protocol_cells": {
+          "Cost / Test": "$2.10",
+          "Duration / Test": "12m54s",
+          "Harness": "OpenHands",
+          "Tokens / Test": "8.09m"
+        },
+        "rank": "45",
+        "raw_score": "61.20%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "Muse Spark 1.3",
+        "source_model_profile_source_id": "vals_profile_muse_spark13",
+        "source_model_profile_url": "https://www.vals.ai/models/meta_muse_spark_1_3",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_muse_spark13_19",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 61.2
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "configuration_id": "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified",
+      "evaluator": "Vals AI",
+      "id": "o_vals_vibe-code_glm53_flash_72_7fb43236ae430593",
+      "locator": "table row 54; model link /models/zai_glm-5.3-flash; exact displayed score 19.42%",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "series_o_vals_vibe-code_glm53_flash_72_v1_1_1",
+      "setup": {
+        "benchmark_page_url": "https://www.vals.ai/benchmarks/vibe-code",
+        "model_mapping_evidence": "Exact Vals leaderboard href identifies this exact Vals profile; its title corroborates the source label and canonical release/variant. The profile is not evidence that this profile setting applied to every leaderboard evaluation.",
+        "prior_observation_ids": [
+          "o_vals_vibe-code_glm53_flash_72"
+        ],
+        "profile_setting_application": "not established for this leaderboard row",
+        "profile_setting_label": "Reasoning Effort",
+        "profile_setting_value": "max",
+        "protocol_cells": {
+          "Cost / Test": "$4.70",
+          "Duration / Test": "1h24m",
+          "Harness": "OpenHands",
+          "Tokens / Test": "146.42m"
+        },
+        "rank": "54",
+        "raw_score": "19.42%",
+        "row_configuration_status": "unknown",
+        "score_header": "Score",
+        "source_model_label": "GLM 5.3 Flash",
+        "source_model_profile_source_id": "vals_profile_zai_glm-5.3-flash",
+        "source_model_profile_url": "https://www.vals.ai/models/zai_glm-5.3-flash",
+        "uncertainty": "not displayed on the source leaderboard page",
+        "vals_original_id": "o_vals_vibe-code_glm53_flash_72",
+        "vals_version": "1.1.1"
+      },
+      "source_id": "vals_page_vibe-code_7fb43236ae430593",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 19.42
     }
   ],
   "presets": [
@@ -447035,6 +448853,411 @@
       "sampling": null,
       "setup_fingerprint": null,
       "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_gemini4_argon_6_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_muse_wonder_full_4_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_grok47_14_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_deepseek_v4_pro_0813_28_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_glm53_flash_32_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_claude_opus55_42_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_gpt6_astra_35_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_hlab_gpt61_sol_36_v1_1",
+      "protocol": "Vals AI version 1.1, Task Pass Rate",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_legal_research_gemini4_argon_4_v2",
+      "protocol": "Vals AI version 2, All-Pass",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_legal_research_claude_opus55_7_v2",
+      "protocol": "Vals AI version 2, All-Pass",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_legal_research_grok47_14_v2",
+      "protocol": "Vals AI version 2, All-Pass",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_legal_research_glm53_flash_17_v2",
+      "protocol": "Vals AI version 2, All-Pass",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_legal_research_gpt6_astra_31_v2",
+      "protocol": "Vals AI version 2, All-Pass",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_legal_research_deepseek_v4_pro_0813_28_v2",
+      "protocol": "Vals AI version 2, All-Pass",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_legal_research_gpt61_sol_36_v2",
+      "protocol": "Vals AI version 2, All-Pass",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_sage_claude_opus55_37_v1_1",
+      "protocol": "Vals AI version 1.1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_sage_gpt61_sol_35_v1_1",
+      "protocol": "Vals AI version 1.1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_sage_gemini4_argon_4_v1_1",
+      "protocol": "Vals AI version 1.1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_sage_grok47_59_v1_1",
+      "protocol": "Vals AI version 1.1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_sage_deepseek_v4_1_flash_29_v1_1",
+      "protocol": "Vals AI version 1.1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_tax_agent_bench_gemini4_argon_4_v1",
+      "protocol": "Vals AI version 1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_tax_agent_bench_claude_opus55_2_v1",
+      "protocol": "Vals AI version 1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_tax_agent_bench_muse_spark13_11_v1",
+      "protocol": "Vals AI version 1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_tax_agent_bench_grok47_12_v1",
+      "protocol": "Vals AI version 1, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_gpt6_astra_1_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_gpt61_sol_2_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_claude_opus55_3_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_gemini4_argon_5_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_muse_wonder_full_7_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_gpt56_sol_11_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_grok47_16_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_terminal-bench-science_deepseek_v4_1_flash_40_v0_1",
+      "protocol": "Vals AI version 0.1, Score",
+      "tools": "Harness: Mini-SWE-agent"
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vals_index_claude_opus55_3_v2_3",
+      "protocol": "Vals AI version 2.3, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vals_index_gpt61_sol_9_v2_3",
+      "protocol": "Vals AI version 2.3, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vals_index_glm53_flash_41_v2_3",
+      "protocol": "Vals AI version 2.3, Accuracy",
+      "tools": null
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_claude_opus55_5_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_gpt6_astra_7_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_gemini4_argon_2_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_gpt61_sol_8_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_grok47_11_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_muse_wonder_full_12_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_deepseek_v4_1_flash_16_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_deepseek_v4_pro_0813_21_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_muse_spark13_19_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "comparability": "Vals does not specify the full evaluation setup for this row.",
+      "comparability_status": "unknown",
+      "evaluator": "Vals AI",
+      "id": "series_o_vals_vibe-code_glm53_flash_72_v1_1_1",
+      "protocol": "Vals AI version 1.1.1, Score",
+      "tools": "Harness: OpenHands"
     }
   ],
   "sources": [
@@ -451904,6 +454127,104 @@
       "retrieved_at": "2026-12-13T18:08:47.127800+00:00",
       "title": "MiniMax API model release notes",
       "url": "https://platform.minimax.io/docs/release-notes/models"
+    },
+    {
+      "attribution": "Vals AI",
+      "content_sha256": "356332dacdad4abb9fb86fa8f1b0aff54e3e27e58f181a1bf9a3ffb1341f5019",
+      "id": "vals_page_hlab_356332dacdad4abb",
+      "license": null,
+      "locator": "Leaderboard table; row number and exact displayed cells retained in the frozen snapshot.",
+      "method": "Leaderboard observations were selected by exact canonical name or a separately documented verified profile-link mapping; values and units are unchanged.",
+      "original_evaluator": "Vals AI",
+      "publisher": "Vals AI",
+      "retrieved_at": "2026-12-13T16:46:23.389423+00:00",
+      "title": "Harvey's Legal Agent Benchmark",
+      "url": "https://www.vals.ai/benchmarks/hlab",
+      "version": "Frozen public page capture"
+    },
+    {
+      "attribution": "Vals AI",
+      "content_sha256": "c89a3e72d84870e354871a9e060cef08572ce19845d3fcddc37cc14d92932ee3",
+      "id": "vals_page_legal_research_c89a3e72d84870e3",
+      "license": null,
+      "locator": "Leaderboard table; row number and exact displayed cells retained in the frozen snapshot.",
+      "method": "Leaderboard observations were selected by exact canonical name or a separately documented verified profile-link mapping; values and units are unchanged.",
+      "original_evaluator": "Vals AI",
+      "publisher": "Vals AI",
+      "retrieved_at": "2026-12-13T16:46:23.842763+00:00",
+      "title": "Legal Research Bench",
+      "url": "https://www.vals.ai/benchmarks/legal_research",
+      "version": "Frozen public page capture"
+    },
+    {
+      "attribution": "Vals AI",
+      "content_sha256": "c1af5bb8aeb1e91d8421d5647c470c28534dce7c2586cef5ff9d9f74c535134f",
+      "id": "vals_page_sage_c1af5bb8aeb1e91d",
+      "license": null,
+      "locator": "Leaderboard table; row number and exact displayed cells retained in the frozen snapshot.",
+      "method": "Leaderboard observations were selected by exact canonical name or a separately documented verified profile-link mapping; values and units are unchanged.",
+      "original_evaluator": "Vals AI",
+      "publisher": "Vals AI",
+      "retrieved_at": "2026-12-13T16:46:25.336954+00:00",
+      "title": "SAGE",
+      "url": "https://www.vals.ai/benchmarks/sage",
+      "version": "Frozen public page capture"
+    },
+    {
+      "attribution": "Vals AI",
+      "content_sha256": "66f1c322db4fdac5c04cdd48de3d0bcb9da43ca0f62b60cc418a7aef9e93313b",
+      "id": "vals_page_tax_agent_bench_66f1c322db4fdac5",
+      "license": null,
+      "locator": "Leaderboard table; row number and exact displayed cells retained in the frozen snapshot.",
+      "method": "Leaderboard observations were selected by exact canonical name or a separately documented verified profile-link mapping; values and units are unchanged.",
+      "original_evaluator": "Vals AI",
+      "publisher": "Vals AI",
+      "retrieved_at": "2026-12-13T16:46:25.905754+00:00",
+      "title": "Tax Agent Bench",
+      "url": "https://www.vals.ai/benchmarks/tax_agent_bench",
+      "version": "Frozen public page capture"
+    },
+    {
+      "attribution": "Vals AI",
+      "content_sha256": "6c50bcd01b66deda77395411f36b83416181f873ac6a9e2905ca4d128473b04d",
+      "id": "vals_page_terminal-bench-science_6c50bcd01b66deda",
+      "license": null,
+      "locator": "Leaderboard table; row number and exact displayed cells retained in the frozen snapshot.",
+      "method": "Leaderboard observations were selected by exact canonical name or a separately documented verified profile-link mapping; values and units are unchanged.",
+      "original_evaluator": "Vals AI",
+      "publisher": "Vals AI",
+      "retrieved_at": "2026-12-13T16:46:26.415314+00:00",
+      "title": "Terminal-Bench-Science",
+      "url": "https://www.vals.ai/benchmarks/terminal-bench-science",
+      "version": "Frozen public page capture"
+    },
+    {
+      "attribution": "Vals AI",
+      "content_sha256": "60153ab5df9d20d7b336eed549d066fb3b7266487ff708313ffa06b35cd6d5be",
+      "id": "vals_page_vals_index_60153ab5df9d20d7",
+      "license": null,
+      "locator": "Leaderboard table; row number and exact displayed cells retained in the frozen snapshot.",
+      "method": "Leaderboard observations were selected by exact canonical name or a separately documented verified profile-link mapping; values and units are unchanged.",
+      "original_evaluator": "Vals AI",
+      "publisher": "Vals AI",
+      "retrieved_at": "2026-12-13T16:46:26.577226+00:00",
+      "title": "Vals Index",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "version": "Frozen public page capture"
+    },
+    {
+      "attribution": "Vals AI",
+      "content_sha256": "7fb43236ae430593b66b697ddcfe18345044c610a852f213afdb6f289af81559",
+      "id": "vals_page_vibe-code_7fb43236ae430593",
+      "license": null,
+      "locator": "Leaderboard table; row number and exact displayed cells retained in the frozen snapshot.",
+      "method": "Leaderboard observations were selected by exact canonical name or a separately documented verified profile-link mapping; values and units are unchanged.",
+      "original_evaluator": "Vals AI",
+      "publisher": "Vals AI",
+      "retrieved_at": "2026-12-13T16:46:27.057629+00:00",
+      "title": "Vibe Code Bench",
+      "url": "https://www.vals.ai/benchmarks/vibe-code",
+      "version": "Frozen public page capture"
     }
   ],
   "usage": [],

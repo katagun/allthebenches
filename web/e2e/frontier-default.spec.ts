@@ -55,6 +55,10 @@ test('Frontier keeps Vals and shows seven comparable max-effort LiveBench catego
   await expect(liveBench.locator('[data-heat]')).toHaveCount(21);
   await expect(liveBench.locator('[data-best]')).toHaveCount(7);
   await expect(table.locator('tbody tr').first().locator('.benchmark-coverage')).toHaveText('12 of 13 scored');
+  // Newest-first alone splits the comparable models across laptop pages.
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect(table.locator('thead th')).toHaveCount(8);
+  await expect(liveBench.locator('[data-heat]')).toHaveCount(21);
   await page.getByRole('checkbox', { name: '2+ comparable scores' }).check();
   await expect(liveBench).toHaveCount(7);
   const coding = table.getByRole('button', { name: /DeepSeek V4\.1 Flash 1017, LiveBench V2 · coding: 96 %, max reasoning/ });

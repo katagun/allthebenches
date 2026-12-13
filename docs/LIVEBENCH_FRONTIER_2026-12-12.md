@@ -22,6 +22,6 @@ For releases newer than the suite label, the individual report date remains unkn
 
 The earlier December preset selected Vals configurations for these releases and omitted LiveBench categories. Importing a score alone could only make another setup available. The December 12 preset keeps Vals Index v2.2 first and places the seven V2 categories directly below it. Older preset URLs retain their original columns.
 
-In a collapsed Frontier column the max label identifies a score from the explicitly included LiveBench configuration. The score keeps its original configuration in the evidence drawer and CSV. Expansion, Compare, and reasoning filters retain separate setups. The mobile picker selects the reporting setup for each benchmark. Coverage and highlighting use the current model page and the exact comparison series. A narrow page may split the three releases.
+In a collapsed Frontier column the max label identifies a score from the explicitly included LiveBench configuration. The score keeps its original configuration in the evidence drawer and CSV. Expansion, Compare, and reasoning filters retain separate setups. The mobile picker selects the reporting setup for each benchmark. Coverage and highlighting use the current model page and the exact comparison series. The three paired releases appear together first, then other releases follow in date order. An explicit sort takes precedence.
 
 The source replay, compact dataset, expanded configurations, saved view, Compare, and desktop and mobile evidence tests cover these decisions.

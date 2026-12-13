@@ -8,7 +8,16 @@ export function queryRows(data: AppData, view: ViewState, expandedIds: Set<strin
   const sort = view.sort;
   if (!sort) {
     const newestFirst = !view.compare && (view.presetId === CURRENT_FRONTIER_PRESET_ID || view.presetId === 'frontier_dec2026' || presetIncludesAllModels(data, view.presetId));
+    // Keep the explicitly paired releases together even when the viewport fits
+    // only a few columns. Use preset membership so expanding a setup never
+    // changes which releases lead the page.
+    const frontier = !view.compare && view.presetId === CURRENT_FRONTIER_PRESET_ID
+      ? data.catalog.presets.find(preset => preset.id === view.presetId) : undefined;
+    const paired = new Set(frontier?.model_configuration_ids?.filter(id => id.startsWith('livebench_')));
+    const featured = new Set(data.catalog.configurations.filter(c => paired.has(c.id)).map(c => c.model_id));
     return rows.sort((a, b) => {
+      const coverageOrder = Number(featured.has(b.model.id)) - Number(featured.has(a.model.id));
+      if (coverageOrder) return coverageOrder;
       // ISO release dates sort chronologically; absent dates belong after known releases.
       const releaseOrder = newestFirst ? (b.model.release_date ?? '').localeCompare(a.model.release_date ?? '') : 0;
       return releaseOrder || a.lab.name.localeCompare(b.lab.name) || a.model.name.localeCompare(b.model.name) || (a.configuration.reasoning_label ?? '').localeCompare(b.configuration.reasoning_label ?? '');

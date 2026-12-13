@@ -910,8 +910,15 @@ test('All models groups Artificial Analysis under its Intelligence Index', async
   await search.fill('AA-Omniscience');
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await expect(overall).toHaveCount(0);
-  await expect(slices).toHaveCount(3);
-  expect((await slices.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
+  await expect(slices).toHaveCount(6);
+  const current = slices.filter({ hasText: 'v1.1' });
+  const legacy = slices.filter({ hasNotText: 'v1.1' });
+  expect((await current.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Net score']);
+  expect((await legacy.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
+  await expect(current.locator('[data-best]')).toHaveCount(3);
+  await expect(legacy.locator('[data-best]')).toHaveCount(0);
+  await table.getByRole('button', { name: /Claude Fable 5\.2, AA-Omniscience: 66\.76/ }).click();
+  await expect(page.locator('[data-evaluation-series="aa_omniscience_index_v11_20261212"]')).toContainText('claude-fable-5-2');
 });
 
 test('All models starts with the Epoch Capabilities Index and expands its archive benchmarks', async ({ page }) => {

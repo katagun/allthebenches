@@ -110,3 +110,19 @@ it('keeps LiveBench and Vals setups distinct in saved, expanded, filtered and Co
   view.selectedConfigurationIds = [vals];
   expect(rows()[0].observations.has(coding)).toBe(false);
 });
+
+it('keeps the original report identities when AA has the most scores in All models', () => {
+  const data = { catalog, results, details, market, manifest } as unknown as AppData;
+  const view = { ...structuredClone(DEFAULT_VIEW), presetId: 'all_models_oct2026' };
+  const rows = (expand = false) => rowsForView(data, view, new Set(expand ? ['kimi_k31_pro'] : []));
+  const primary = rows().find(row => row.model.id === 'kimi_k31_pro')!;
+  expect(primary.id).toBe('aa_kimi_k31_pro_max');
+  expect(primary.observations.get('aa_omniscience_index_v11')?.configuration_id).toBe(primary.id);
+  expect(primary.observations.get('livebench_v2_20260902_coding')?.configuration_id).toBe('livebench_kimi_k31_pro_max');
+  expect(primary.observations.get('vals_index_v22')?.configuration_id).toBe('vals_kimi_k31_pro_overall_v22');
+  expect(primary.observations.get('epoch_capabilities_index_20261205')?.configuration_id).toBe('epoch_eci_aggregate_kimi_k31_pro');
+  const expanded = rows(true).find(row => row.id === primary.id)!;
+  expect([...expanded.observations.values()].every(cell => cell.configuration_id === primary.id)).toBe(true);
+  view.filters.reasoningModes = ['max'];
+  expect(rows().find(row => row.id === primary.id)?.observations.has('vals_index_v22')).toBe(false);
+});

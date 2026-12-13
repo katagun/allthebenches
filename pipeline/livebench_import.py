@@ -7,6 +7,7 @@ No scores are averaged across suites. Run with:
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import csv
 import hashlib
 import json
@@ -114,6 +115,23 @@ def config_lookup(dataset: dict) -> dict[tuple[str, str], str]:
     return result
 
 
+def table_source_id(sources: dict, release_id: str, digest: str) -> str:
+    """A suite label can refer to several distinct CSV captures."""
+    matches = [key for key, source in sources.items()
+               if (key == release_id or key.startswith(release_id + "_capture_"))
+               and source.get("content_sha256") == digest]
+    if len(matches) > 1:
+        raise ValueError(f"Ambiguous LiveBench capture for {release_id}")
+    if matches:
+        return matches[0]
+    if release_id not in sources:
+        return release_id
+    key = f"{release_id}_capture_{digest[:12]}"
+    if key in sources:
+        raise ValueError(f"LiveBench capture hash collision for {key}")
+    return key
+
+
 def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
           categories_v2_path: Path, breakdown_v2_path: Path, frontend_config_path: Path,
           retrieved_at: str = "2026-10-18T00:00:00Z", *,
@@ -123,6 +141,18 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
 
     source_configs = source_configuration_index(dataset, "LiveBench")
     configurations = {c["id"]: c for c in dataset["configurations"]}
+    sources = {s["id"]: s for s in dataset.get("sources", [])}
+    prior_scores = defaultdict(list)
+    series_by_source = defaultdict(set)
+    for score in dataset["observations"]:
+        if score.get("evaluator") != "LiveBench":
+            continue
+        setup = score.get("setup") or {}
+        key = (score["configuration_id"], score["benchmark_id"], setup.get("release_key"),
+               setup.get("upstream_model_id"), setup.get("reasoning_effort"))
+        prior_scores[key].append(score)
+        if score.get("series_id"):
+            series_by_source[score["source_id"], score["benchmark_id"]].add(score["series_id"])
     frontend_capture = json.loads(frontend_config_path.read_text(encoding="utf-8"))
     frontend = frontend_capture["v2_models"]
     frontend_url = frontend_capture.get("source_url", FRONTEND_URL)
@@ -156,17 +186,21 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
         if set(rows[0]) - {"model"} - set(cat_for_column):
             raise ValueError(f"Unclassified {generation} columns: {set(rows[0]) - {'model'} - set(cat_for_column)}")
         capture_id = f"livebench_{generation}_{release_key.replace('-', '')}"
-        source_id = capture_id
-        fragment["sources"].append({"id": source_id, "url": table_url, "title": f"LiveBench {generation.upper()} dated score table ({display_date})",
-            "publisher": "LiveBench", "original_evaluator": "LiveBench", "retrieved_at": retrieved_at,
-            "published_at": display_date + "T00:00:00Z", "version": f"{generation.upper()} release key {release_key}; display date {display_date}",
-            "content_sha256": sha256(path), "license": "Apache-2.0", "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
-            "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
-            "locator": f"CSV header and all model rows; categories from {V1_CATEGORIES_URL if generation == 'v1' else v2_categories_url}"})
+        digest = sha256(path)
+        source_id = table_source_id(sources, capture_id, digest)
+        capture_suffix = source_id.removeprefix(capture_id)
+        # Published sources retain their original URL and capture timestamp.
+        if source_id not in sources:
+            fragment["sources"].append({"id": source_id, "url": table_url, "title": f"LiveBench {generation.upper()} dated score table ({display_date})",
+                "publisher": "LiveBench", "original_evaluator": "LiveBench", "retrieved_at": retrieved_at,
+                "published_at": None if capture_suffix else display_date + "T00:00:00Z", "version": f"{generation.upper()} release key {release_key}; display date {display_date}",
+                "content_sha256": digest, "license": "Apache-2.0", "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
+                "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
+                "locator": f"CSV header and all model rows; categories from {V1_CATEGORIES_URL if generation == 'v1' else v2_categories_url}"})
         # Every numeric cell in the full source snapshot is in the denominator.
         available_cells = sum(1 for row in rows for col in row if col != "model" and row[col].strip() not in ("", "-", "n/a", "N/A"))
         coverage["captures"].append({"generation": generation, "release_key": release_key,
-            "display_date": display_date, "table_url": table_url, "sha256": sha256(path),
+            "display_date": display_date, "table_url": table_url, "sha256": digest, "source_id": source_id,
             "rows": len(rows), "columns": len(rows[0]) - 1, "numeric_cells": available_cells,
             "categories_url": V1_CATEGORIES_URL if generation == "v1" else v2_categories_url,
             "categories_sha256": sha256(categories_v1_path if generation == "v1" else categories_v2_path),
@@ -195,10 +229,15 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                 "direction": "higher", "owner": "LiveBench",
                 "task": "Historical v1 task score; no suite averages inferred." if generation == "v1" else f"LiveBench 2.0 suite score for {pretty}; the published value is source-reported, not reconstructed from breakdowns.",
                 "documentation_url": "https://livebench.ai/methodology"})
-            series_id = benchmark_id + "_series"
-            fragment["series"].append({"id": series_id, "benchmark_id": benchmark_id, "evaluator": "LiveBench",
-                "protocol": "LiveBench public dated table; task mean score on 0–100 scale.", "protocol_version": version,
-                "comparability_status": "comparable", "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites."})
+            existing_series = series_by_source[source_id, benchmark_id]
+            if len(existing_series) > 1:
+                raise ValueError(f"Ambiguous LiveBench series for {source_id}/{benchmark_id}")
+            series_id = next(iter(existing_series), benchmark_id + "_series" + capture_suffix)
+            if not existing_series:
+                fragment["series"].append({"id": series_id, "benchmark_id": benchmark_id, "evaluator": "LiveBench",
+                    "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
+                    "protocol_version": f"{version} · CSV {digest[:12]}" if capture_suffix else version,
+                    "comparability_status": "comparable", "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites."})
             for row in rows:
                 raw = row[column].strip()
                 if raw in ("", "-", "n/a", "N/A"):
@@ -248,34 +287,34 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                         mode = "unknown" if effort == "unknown" else "default" if effort == "default" else "disabled" if effort == "none" else "enabled"
                         created_configs[key] = {"id": cid, "model_id": model_id, "reasoning_label": None if effort == "unknown" else effort, "mode": mode}
                     config_id = created_configs[key]["id"]
-                # A dated suite can add rows after its display date. A missing row
-                # publication date must not cause a duplicate on the next capture.
-                duplicate = next((o for o in dataset["observations"]
-                    if o["configuration_id"] == config_id and o["benchmark_id"] == benchmark_id
-                    and (str(o.get("reported_at") or "").startswith(display_date)
-                         or (o["evaluator"] == "LiveBench" and not o.get("reported_at")
-                             and o.get("setup", {}).get("release_key") == release_key
-                             and o.get("setup", {}).get("upstream_model_id") == external_name))), None)
-                if duplicate and float(duplicate["value"]) == value:
-                    coverage["decisions"].append({"source_row": external_name, "column": column, "release": release_key, "status": "duplicate_existing", "existing_observation_id": duplicate["id"], "same_value": float(duplicate["value"]) == value})
+                # Search every capture for this exact upstream setup. An older
+                # value must not hide a later match on the next replay.
+                prior = prior_scores[config_id, benchmark_id, release_key, external_name, effort]
+                duplicate = next((o for o in prior if o["unit"] == "%" and o["value"] == value), None)
+                if duplicate:
+                    coverage["decisions"].append({"source_row": external_name, "column": column, "release": release_key,
+                        "status": "duplicate_existing", "existing_observation_id": duplicate["id"], "same_value": True})
                     continue
-                oid = f"o_{benchmark_id}_{config_id}"
+                same_source = next((o for o in prior if o["source_id"] == source_id), None)
+                oid = f"o_{benchmark_id}_{config_id}{capture_suffix}"
                 obs = {"id": oid, "configuration_id": config_id, "benchmark_id": benchmark_id, "series_id": series_id,
                     "value": value, "unit": "%", "source_id": source_id, "locator": f"CSV row model={external_name}; column={column}; raw={raw}",
-                    "evaluator": "LiveBench", "reporting_relationship": "evaluator_measurement", "reported_at": display_date + "T00:00:00Z",
+                    "evaluator": "LiveBench", "reporting_relationship": "evaluator_measurement", "reported_at": None if capture_suffix else display_date + "T00:00:00Z",
                     "setup": {"upstream_model_id": external_name, "reasoning_effort": effort,
                         "release_key": release_key, "display_date": display_date, "category": category,
                         "effort_metadata_source": frontend_url if generation == "v2" or external_name in frontend else None,
                         "effort_metadata_sha256": frontend_capture.get("frontend_sha256") if generation == "v2" or external_name in frontend else None,
                         "metric_scope": "single task" if generation == "v1" else "suite score; not an average of suite categories"},
                     "review_state": "candidate"}
-                if duplicate:
+                # A different CSV alone is not evidence that an earlier score
+                # was wrong. Corrections require a discrepancy in the same file.
+                if same_source:
                     obs["id"] += "_correction_" + hashlib.sha256(str(value).encode()).hexdigest()[:12]
                     oid = obs["id"]
-                    obs["supersedes"] = [duplicate["id"]]
-                    obs["setup"]["correction_previous_value"] = duplicate["value"]
+                    obs["supersedes"] = [same_source["id"]]
+                    obs["setup"]["correction_previous_value"] = same_source["value"]
                 fragment["observations"].append(obs)
-                fragment["external_mappings"].append({"id": f"livebench_{generation}_{re.sub(r'[^a-z0-9]+','_',external_name.lower()).strip('_')}", "source_id": source_id,
+                fragment["external_mappings"].append({"id": f"livebench_{generation}_{re.sub(r'[^a-z0-9]+','_',external_name.lower()).strip('_')}{capture_suffix}", "source_id": source_id,
                     "external_id": external_name, "internal_model_id": model_id, "status": "reviewed",
                     "evidence": "LiveBench frontend key muse-wonder-1.0 and display name Muse Wonder 1.0 map to Meta's Muse Wonder API release; Meta identifies Muse Wonder and Muse Wonder Full as distinct models. Effort is taken from LiveBench metadata." if norm(base_name) == norm("Muse Wonder 1.0") else f"LiveBench {generation} row identity; exact model label/display metadata and effort {effort}."})
                 coverage["decisions"].append({"source_row": external_name, "column": column, "release": release_key, "status": "candidate_import", "observation_id": oid})

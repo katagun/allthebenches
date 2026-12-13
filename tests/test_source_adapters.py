@@ -120,7 +120,11 @@ def test_livebench_relocated_release_keeps_reviewed_metric_ids(tmp_path):
         lb.V1_CATEGORIES_URL: (capture / "categories_v1_2026_06_25.json").read_bytes(),
     })
     fragment, coverage = adapters.collect_and_parse("livebench", archive, "now", dataset)
-    observations = {row["benchmark_id"]: row for row in fragment["observations"] if row["source_id"] == "livebench_v2_20260902"}
+    digest = hashlib.sha256(archive.fixtures[table]).hexdigest()
+    source_id = f"livebench_v2_20260902_capture_{digest[:12]}"
+    assert coverage["captures"][1]["source_id"] == source_id
+    assert [s["id"] for s in fragment["sources"]] == [source_id]
+    observations = {row["benchmark_id"]: row for row in fragment["observations"] if row["source_id"] == source_id}
     design = observations["livebench_v2_20260902_design_layout"]
     assert design["value"] == 75.1 and "column=design;" in design["locator"]
     assert design["setup"]["effort_metadata_source"] == bundle_url
@@ -172,6 +176,40 @@ def test_vals_accepts_display_columns_and_keeps_harness_identity(tmp_path, monke
     assert row["protocol_cells"]["Duration / Test"] == "1m"
     assert coverage["table_headers"]["swebench"] == headers
     assert [decision["status"] for decision in coverage["decisions"]] == ["candidate_import", "unresolved_identity"]
+
+
+@pytest.mark.parametrize("cost_header", ["Est. API cost", "Cost / 6 games", "Cost / 7 games"])
+def test_vals_cua_preserves_reviewed_cost_header(tmp_path, monkeypatch, cost_header):
+    from pipeline import vals_import
+
+    path = "data/expansion/vals-all-source-snapshot-2026-10-18.json"
+    baseline = json.loads((adapters.ROOT / path).read_text())
+    page = next(p for p in baseline["pages"] if p["slug"] == "cua_bench")
+    reviewed = next(r for r in baseline["rows"] if r["source_slug"] == page["slug"])
+    baseline.update(pages=[page], rows=[reviewed])
+    snapshot_path = tmp_path / path
+    snapshot_path.parent.mkdir(parents=True)
+    snapshot_path.write_text(json.dumps(baseline))
+    monkeypatch.setattr(adapters, "ROOT", tmp_path)
+    monkeypatch.setattr(vals_import, "build_expansion", lambda snapshot, _: {"sources": [], "observations": snapshot["rows"]})
+
+    headers = ["Rank", "Model", "Accuracy", cost_header, "Time / action"]
+    html = "<table><tr>" + "".join(f"<th>{header}</th>" for header in headers) + "</tr>"
+    html += (f'<tr><td>1</td><th><a href="{reviewed["model_page_href"]}">{reviewed["model_label"]}</a></th>'
+             '<td>19.17%</td><td>$1821.37*</td><td>32.09s</td></tr></table>')
+    html += "<table><tr><th>Public game</th><th>Ladder</th></tr></table>"
+    archive = Archive(tmp_path, {page["url"]: html.encode()})
+    if cost_header == "Cost / 7 games":
+        with pytest.raises(ValueError, match="contract drift"):
+            adapters.collect_and_parse("vals", archive, "now", {})
+        return
+
+    fragment, coverage = adapters.collect_and_parse("vals", archive, "now", {})
+    row, = fragment["observations"]
+    assert row["observation_id"] == reviewed["observation_id"]
+    assert row["value"] == 19.17
+    assert row["protocol_cells"] == {cost_header: "$1821.37*", "Time / action": "32.09s"}
+    assert coverage["table_headers"]["cua_bench"] == headers
 
 
 def test_aa_html_flight_chunks_are_decoded_not_executed(tmp_path):

@@ -1,11 +1,12 @@
 import csv
+import gzip
 import json
 from copy import deepcopy
 from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
-from pipeline.livebench_import import V2_RELEASE_URLS, build
+from pipeline.livebench_import import V2_RELEASE_URLS, build, extract_frontend_models
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "data/expansion/source-snapshots/livebench"
@@ -157,3 +158,48 @@ def test_december_livebench_exact_rows_and_replay(tmp_path):
     ids = {o["id"] for o in fragment["observations"]}
     assert not {o["id"] for o in repeated["observations"]} & ids
     assert ids <= {d.get("existing_observation_id") for d in coverage["decisions"]}
+
+
+def test_relocated_livebench_table_reuses_capture_without_overwriting_scores(tmp_path):
+    from pipeline.automation import assess
+    from pipeline.merge_expansions import merge_fragments
+
+    dataset = json.loads((ROOT / "data/curated/dataset.json").read_text())
+    source = "livebench_v2_20260902_capture_20261205"
+    config = "livebench_grok46_xhigh"
+    # Replay from the state before the two December observations were published.
+    dataset["observations"] = [o for o in dataset["observations"]
+                               if not (o["source_id"] == source and o["configuration_id"] == config)]
+    dataset["external_mappings"] = [m for m in dataset["external_mappings"]
+                                    if not (m["source_id"] == source and m["external_id"] == "grok-4.6")]
+    bundle = json.loads((DECEMBER / "report.json").read_bytes())["effort_bundle_sha256"]
+    script = gzip.decompress((ROOT / "data/automation/livebench/raw" / f"{bundle}.gz").read_bytes())
+    assert sha256(script).hexdigest() == bundle
+    frontend = extract_frontend_models(script.decode())
+    assert frontend["grok-4.6"] == {"display_name": "Grok 4.6", "effort": "xhigh"}
+    metadata = tmp_path / "metadata.json"
+    metadata.write_text(json.dumps({"v2_models": frontend, "frontend_sha256": bundle,
+                                    "source_url": "https://livebench.ai/static/js/main.cc7b26fc.js"}))
+    paths = [CAPTURE / "table_v1_2026_06_25.csv", DECEMBER / "table.csv",
+             CAPTURE / "categories_v1_2026_06_25.json", DECEMBER / "categories.json",
+             CAPTURE / "breakdown_v2_2026_09_02.json", metadata]
+    fragment, coverage = build(dataset, *paths, v2_urls=V2_RELEASE_URLS)
+    assert [c["source_id"] for c in coverage["captures"]] == ["livebench_v1_20260625", source]
+    assert not fragment["sources"] and not fragment["series"]
+    assert not assess(fragment, dataset)["conflicts"]
+    mapping, = fragment["external_mappings"]
+    assert (mapping["external_id"], mapping["internal_model_id"], mapping["source_id"]) == ("grok-4.6", "grok46", source)
+    scores = fragment["observations"]
+    assert {o["benchmark_id"]: o["value"] for o in scores} == {
+        "livebench_v2_20260902_reasoning": 91.2, "livebench_v2_20260902_data_analysis": 75.3,
+    }
+    for score in scores:
+        assert score["configuration_id"] == config and score["source_id"] == source
+        assert score["series_id"] == score["benchmark_id"] + "_series_20261205"
+        assert not score.get("supersedes") and score["reported_at"] is None
+    merged = merge_fragments(dataset, [fragment], reviewed=True)
+    for _ in range(2):
+        replay, review = build(merged, *paths, v2_urls=V2_RELEASE_URLS)
+        assert not replay["observations"]
+        assert {o["id"] for o in scores} <= {d["existing_observation_id"] for d in review["decisions"]}
+        merged["observations"].reverse()

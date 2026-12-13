@@ -56,8 +56,12 @@ The file records the archived `revision` and the exact `observation_ids` under
 review. Both scheduled collection and CI then replay that archive. The report
 keeps full-source coverage and records how many candidates fall outside the
 review scope or already match published observations. The candidate retains
-only in-scope rows and their dependencies. Remove the scope when opening the
-batch to a full refresh.
+only in-scope rows and their dependencies. Once every scoped ID matches an identical
+reviewed observation, the next online run collects the current Arena revision
+and removes the pin after successful validation. A failed fetch or invalid
+response preserves the pinned manifest for retry. A partial review stays pinned.
+An explicit offline replay never advances the revision or removes the scope.
+New results still require a separate review and promotion.
 
 ## Approval and publication
 
@@ -95,8 +99,11 @@ are not silently widened; changes to preset scope remain a review decision.
   verify available LFS hashes and retain partition-level audit information.
 - LiveBench: reviewed release keys and metric contracts. The October 14 V2 release
   is served from `data/20261014/`. Its renamed `design` and `long_agentic` columns
-  retain the reviewed benchmark IDs. Frontend changes flag release discovery, and
-  newer releases require separate review.
+  retain the reviewed benchmark IDs. Match a CSV to its release and content hash
+  before assigning its source and evaluation series. Reuse prior retrieval metadata
+  for identical bytes. Preserve changed values from different captures as separate
+  reports without marking an earlier measurement as superseded. Frontend changes
+  flag release discovery, and newer releases require separate review.
 
 This is a shared collection/review foundation, not unrestricted automatic source
 onboarding. Existing adapter audits differ in granularity (source rows versus metric

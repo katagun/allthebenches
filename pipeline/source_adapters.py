@@ -74,6 +74,9 @@ def _vals_table_contract(slug: str, headers: list[str]) -> list[str]:
         aliases["Total Cost"] = "Cost In / Out"
     if slug == "voice-code-bench":
         aliases["TSR"] = "TSR ↑"
+    if slug == "cua_bench":
+        # Match the leaderboard column here. Preserve its original cost basis in the row evidence.
+        aliases["Cost / 6 games"] = "Est. API cost"
     return [aliases.get(header, header) for header in headers if header not in auxiliary]
 
 

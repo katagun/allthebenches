@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import re
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -287,7 +288,7 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
     # Use the explicit benchmark component records when present. They retain
     # their protocol identity instead of treating cost/time fields as results.
     field_map = list(FIELD_MAP)
-    existing = {}
+    existing = defaultdict(list)
     if chart:
         # The release label must occur in the captured chart description. A
         # field name alone does not identify a version or a question set.
@@ -300,7 +301,7 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
         for published in _CANONICAL.get("observations", []):
             model_uuid = (published.get("setup") or {}).get("aa_model_id")
             if model_uuid and published.get("review_state") == "reviewed":
-                existing[model_uuid, published["configuration_id"], published["benchmark_id"]] = published
+                existing[model_uuid, published["configuration_id"], published["benchmark_id"]].append(published)
     for row in models:
         canonical_model = _resolve_model(row)
         if canonical_model is None:
@@ -325,20 +326,29 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
                 continue
             obs, series = _observation(row, canonical_model, config_id, bench_id, field, float(raw_value), scale, source_id, config_key, model_array)
             if chart:
-                prior = existing.get((str(row["id"]), config_id, bench_id))
-                if prior:
-                    # Locators changed from models to initialModels. Never
-                    # silently replace a different measurement for the same ID.
-                    if prior["unit"] == obs["unit"] and prior["value"] == obs["value"] and all(
-                        prior["setup"].get(key) == obs["setup"].get(key)
-                        for key in ("aa_release_slug", "aa_effort_slug", "source_field_value", "source_field_unit")
-                    ):
-                        continue
-                    obs["id"] = prior["id"]
+                prior_reports = existing.get((str(row["id"]), config_id, bench_id), [])
+                same_capture = next((prior for prior in prior_reports if prior["source_id"] == source_id), None)
+                # A published match from any capture can account for an unchanged
+                # score, unless the catalog has its own record for these exact bytes.
+                if any(prior["unit"] == obs["unit"] and prior["value"] == obs["value"] and all(
+                    prior["setup"].get(key) == obs["setup"].get(key)
+                    for key in ("aa_release_slug", "aa_effort_slug", "source_field_value", "source_field_unit")
+                ) for prior in ([same_capture] if same_capture else prior_reports)):
+                    continue
+                if same_capture:
+                    obs["id"] = same_capture["id"]
+                    obs["series_id"] = same_capture["series_id"]
+                elif prior_reports:
+                    # Different chart bytes establish an alternate report, not
+                    # that the previous measurement was wrong or comparable.
+                    series["id"] += f"_{digest[:16]}"
+                    obs["series_id"] = series["id"]
+                    obs["setup"]["prior_observation_ids"] = sorted(prior["id"] for prior in prior_reports)
                 obs["setup"].update(aa_model_slug=row["slug"], aa_model_name=row.get("name"),
                                     aa_release_date=row.get("releaseDate"), aa_suffix=row.get("suffix"))
             observations.append(obs)
-            series_by_id[series["id"]] = series
+            if obs["series_id"] == series["id"]:
+                series_by_id[series["id"]] = series
 
         # AA publishes component scores in intelligenceIndexEvaluations. Cost,
         # time and token fields in the same objects are intentionally ignored.

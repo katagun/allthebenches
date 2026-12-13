@@ -67,3 +67,31 @@ test('the independent filter keeps ARC-AGI and excludes the same setup’s provi
   expect(csv).toContain('"excluded by active filters"');
   expect(csv).not.toContain('"o_claude_opus55_terminal_bench_4_021"');
 });
+
+for (const width of [1440, 390]) {
+  test(`LiveBench keeps both Grok 4.6 xHigh captures unranked at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const [metric, october, december] of [['reasoning', '90.5', '91.2'], ['data_analysis', '73.9', '75.3']]) {
+      const benchmark = `livebench_v2_20260902_${metric}`;
+      await page.goto(comparisonUrl('livebench_grok46_xhigh', [benchmark]));
+      const score = page.getByRole('button', { name: /Grok 4\.6, LiveBench V2 .*Multiple evaluation series/ });
+      await expect(score).toHaveText('Multiple series');
+      await expect(score).not.toHaveAttribute('data-best');
+      await expect(score).not.toHaveAttribute('data-heat');
+      await score.click();
+      const dialog = page.getByRole('dialog');
+      await expect(dialog.locator('[data-evaluation-series]')).toHaveCount(2);
+      for (const [suffix, value, url] of [
+        ['', october, 'https://github.com/katagun/allthebenches/blob/98f20e729cc005b2ce1a9faf97af2492fd4a1590/data/expansion/source-snapshots/livebench/table_2026_09_02.csv'],
+        ['_20261205', december, 'https://livebench.ai/data/20261014/table.csv'],
+      ]) {
+        const record = dialog.locator(`[data-evaluation-series="${benchmark}_series${suffix}"] .evidence-record`);
+        await expect(record.locator('.evidence-value')).toContainText(value);
+        await expect(record).toContainText('grok-4.6');
+        await expect(record).toContainText('xhigh');
+        await expect(record.locator('.source-list a')).toHaveAttribute('href', url);
+      }
+      await page.getByRole('button', { name: 'Close', exact: true }).click();
+    }
+  });
+}

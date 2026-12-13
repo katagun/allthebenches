@@ -1,0 +1,98 @@
+{
+  "candidate_observations": 2,
+  "candidate_sha256": "f8440cab50aea309aa50b08131fa23fc4f3f12eacc50af668e3ef7b42bd17e4c",
+  "conflicts": [],
+  "dataset_sha256": "c0e9ac98067c1e0488dd7645a90dea00c10b5e7ff588b1b6c252128a2c264249",
+  "entities": {
+    "conflict": 0,
+    "new": 3,
+    "unchanged": 30
+  },
+  "evidence_sha256": "37012f14019e54b74ba1f9885687094adc1de1870cbdbff45b4587147ac3d144",
+  "proposal_head": "f604ac6019bbf0eba7b310602bb7b6c006dd95e0",
+  "publication": "review_required",
+  "receipts": [
+    {
+      "breakdown": {
+        "Logic with navigation": 82.0,
+        "Spatial": 98.0,
+        "Theory of mind": 86.5,
+        "Zebra puzzles": 95.5
+      },
+      "breakdown_sha256": "8aa70d4dda6071ecb7589211edfea6f93c4f52cadba7da059ff8421fdb6e65ab",
+      "breakdown_url": "https://livebench.ai/breakdown_2026_09_02.json",
+      "column": "reasoning",
+      "csv_line": 19,
+      "csv_sha256": "dea13d4db85a4a1c898f29835f5c58635848f1904870490ff14259596d66abcc",
+      "frontend_sha256": "9d753925034a4107c9bff51667faa07f48322d32e6f34d534f833cb2357edbb7",
+      "frontend_url": "https://livebench.ai/static/js/main.38b3cf3c.js",
+      "model_metadata": "url:\"https://x.ai/news/grok-4-6\",organization:\"xAI\",displayName:\"Grok 4.6\",effort:\"xhigh\",reasoner:!0",
+      "observation_id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh",
+      "raw": "90.5",
+      "source_id": "livebench_v2_20260902",
+      "source_url": "https://livebench.ai/table_2026_09_02.csv",
+      "upstream_key": "grok-4.6"
+    },
+    {
+      "breakdown": {
+        "Consecutive events": 78.1,
+        "Table join": 43.4,
+        "Table reformat": 100.0
+      },
+      "breakdown_sha256": "8aa70d4dda6071ecb7589211edfea6f93c4f52cadba7da059ff8421fdb6e65ab",
+      "breakdown_url": "https://livebench.ai/breakdown_2026_09_02.json",
+      "column": "data_analysis",
+      "csv_line": 19,
+      "csv_sha256": "dea13d4db85a4a1c898f29835f5c58635848f1904870490ff14259596d66abcc",
+      "frontend_sha256": "9d753925034a4107c9bff51667faa07f48322d32e6f34d534f833cb2357edbb7",
+      "frontend_url": "https://livebench.ai/static/js/main.38b3cf3c.js",
+      "model_metadata": "url:\"https://x.ai/news/grok-4-6\",organization:\"xAI\",displayName:\"Grok 4.6\",effort:\"xhigh\",reasoner:!0",
+      "observation_id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh",
+      "raw": "73.9",
+      "source_id": "livebench_v2_20260902",
+      "source_url": "https://livebench.ai/table_2026_09_02.csv",
+      "upstream_key": "grok-4.6"
+    },
+    {
+      "breakdown": {
+        "Logic with navigation": 80.0,
+        "Spatial": 98.0,
+        "Theory of mind": 90.4,
+        "Zebra puzzles": 96.5
+      },
+      "breakdown_sha256": "5164828355c65cb4a56f5dfed1f1f6e387fa91c9cc1e2243bdb29736fa209dbe",
+      "breakdown_url": "https://livebench.ai/data/20261014/breakdown.json",
+      "column": "reasoning",
+      "csv_line": 33,
+      "csv_sha256": "f2f686ada64729800685c42c3c14c3fb1713585132d99f5149748ffb7472ca8c",
+      "frontend_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+      "frontend_url": "https://livebench.ai/static/js/main.cc7b26fc.js",
+      "model_metadata": "displayName:\"Grok 4.6\",organization:\"xAI\",url:\"https://x.ai/news/grok-4-6\",effort:\"xhigh\",reasoner:!0",
+      "observation_id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205",
+      "raw": "91.2",
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "source_url": "https://livebench.ai/data/20261014/table.csv",
+      "upstream_key": "grok-4.6"
+    },
+    {
+      "breakdown": {
+        "Consecutive events": 84.6,
+        "Table join": 43.1,
+        "Table reformat": 98.0
+      },
+      "breakdown_sha256": "5164828355c65cb4a56f5dfed1f1f6e387fa91c9cc1e2243bdb29736fa209dbe",
+      "breakdown_url": "https://livebench.ai/data/20261014/breakdown.json",
+      "column": "data_analysis",
+      "csv_line": 33,
+      "csv_sha256": "f2f686ada64729800685c42c3c14c3fb1713585132d99f5149748ffb7472ca8c",
+      "frontend_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+      "frontend_url": "https://livebench.ai/static/js/main.cc7b26fc.js",
+      "model_metadata": "displayName:\"Grok 4.6\",organization:\"xAI\",url:\"https://x.ai/news/grok-4-6\",effort:\"xhigh\",reasoner:!0",
+      "observation_id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205",
+      "raw": "75.3",
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "source_url": "https://livebench.ai/data/20261014/table.csv",
+      "upstream_key": "grok-4.6"
+    }
+  ]
+}

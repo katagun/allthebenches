@@ -146543,8 +146543,8 @@
     },
     {
       "benchmark_id": "livebench_v2_20260902_data_analysis",
-      "distinct_lab_count": 3,
-      "distinct_model_count": 3,
+      "distinct_lab_count": 4,
+      "distinct_model_count": 4,
       "eligible": true,
       "evidence": [
         {
@@ -146558,6 +146558,19 @@
           "model_id": "deepseek_v41_flash_1017",
           "observation_ids": [
             "o_livebench_v2_20260902_data_analysis_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_grok46_xhigh"
+          ],
+          "conservative_value": 75.3,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205"
           ]
         },
         {
@@ -146858,8 +146871,8 @@
     },
     {
       "benchmark_id": "livebench_v2_20260902_reasoning",
-      "distinct_lab_count": 3,
-      "distinct_model_count": 3,
+      "distinct_lab_count": 4,
+      "distinct_model_count": 4,
       "eligible": true,
       "evidence": [
         {
@@ -146873,6 +146886,19 @@
           "model_id": "deepseek_v41_flash_1017",
           "observation_ids": [
             "o_livebench_v2_20260902_reasoning_livebench_deepseek_v41_flash_1017_max"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "livebench_grok46_xhigh"
+          ],
+          "conservative_value": 91.2,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205"
           ]
         },
         {

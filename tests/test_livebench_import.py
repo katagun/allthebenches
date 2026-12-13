@@ -11,13 +11,15 @@ from pipeline.livebench_import import V2_RELEASE_URLS, build, extract_frontend_m
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "data/expansion/source-snapshots/livebench"
 DECEMBER = CAPTURE / "2026-12-12"
+REVISED = CAPTURE / "2026-12-13"
 OVERALL = CAPTURE / "2026-10-14-overall"
 
 
 def dataset_before_staged_import(dataset):
     """Remove integrated LiveBench records to make importer coverage deterministic."""
     base = deepcopy(dataset)
-    for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json", DECEMBER / "candidate.json"):
+    for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json", DECEMBER / "candidate.json",
+                 REVISED / "candidate.json"):
         fragment = json.loads(path.read_text())
         for table, records in fragment.items():
             ids = {item["id"] for item in records}
@@ -203,3 +205,39 @@ def test_relocated_livebench_table_reuses_capture_without_overwriting_scores(tmp
         assert not replay["observations"]
         assert {o["id"] for o in scores} <= {d["existing_observation_id"] for d in review["decisions"]}
         merged["observations"].reverse()
+
+
+def test_grok_capture_receipts_match_both_tables_and_published_series():
+    dataset = json.loads((ROOT / "data/curated/dataset.json").read_bytes())
+    scores = {o["id"]: o for o in dataset["observations"]}
+    sources = {s["id"]: s for s in dataset["sources"]}
+    candidate = (REVISED / "candidate.json").read_bytes()
+    review = json.loads((REVISED / "report.json").read_bytes())
+    assert sha256(candidate).hexdigest() == review["candidate_sha256"]
+    assert len(review["receipts"]) == 4
+    for observation in json.loads(candidate)["observations"]:
+        assert scores[observation["id"]] == dict(observation, review_state="reviewed")
+
+    def archived(digest):
+        payload = gzip.decompress((ROOT / "data/automation/livebench/raw" / f"{digest}.gz").read_bytes())
+        assert sha256(payload).hexdigest() == digest
+        return payload.decode("utf-8-sig")
+
+    for receipt in review["receipts"]:
+        score = scores[receipt["observation_id"]]
+        assert score["source_id"] == receipt["source_id"]
+        assert score["review_state"] == "reviewed" and not score.get("supersedes")
+        assert sources[score["source_id"]]["content_sha256"] == receipt["csv_sha256"]
+        rows = list(csv.DictReader(archived(receipt["csv_sha256"]).splitlines()))
+        row = rows[receipt["csv_line"] - 2]
+        assert row["model"] == score["setup"]["upstream_model_id"] == "grok-4.6"
+        assert row[receipt["column"]] == receipt["raw"]
+        assert score["value"] == float(receipt["raw"])
+        assert score["configuration_id"] == "livebench_grok46_xhigh"
+        assert score["setup"]["effort_metadata_sha256"] == receipt["frontend_sha256"]
+        metadata = archived(receipt["frontend_sha256"])
+        assert extract_frontend_models(metadata)["grok-4.6"] == {"display_name": "Grok 4.6", "effort": "xhigh"}
+        assert '"grok-4.6":{' + receipt["model_metadata"] + '}' in metadata
+        assert 'organization:"xAI"' in receipt["model_metadata"]
+        breakdown = json.loads(archived(receipt["breakdown_sha256"]))
+        assert breakdown[score["setup"]["category"]]["models"]["grok-4.6"]["scores"] == receipt["breakdown"]

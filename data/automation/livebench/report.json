@@ -1,7 +1,7 @@
 {
   "adapter_sha256": "1b86c6d208954d1f659823e6d0b8f92d4ff5ef828a094ee1cc2e3469cc52fb80",
-  "candidate_observations": 2,
-  "candidate_sha256": "f8440cab50aea309aa50b08131fa23fc4f3f12eacc50af668e3ef7b42bd17e4c",
+  "candidate_observations": 0,
+  "candidate_sha256": "798a3f3de8b28812b83ed18401f008ea334c4bfba59714782740ea0458a4ba85",
   "conflicts": [],
   "contract": {
     "adapter": "livebench",
@@ -45,8 +45,8 @@
     ],
     "configuration_policy": "Use an explicit source effort label when published; create source-specific exact-effort configurations when no matching canonical configuration exists; use unknown only when the source omits effort.",
     "counts": {
-      "candidate_observations": 2,
-      "duplicate_existing": 651,
+      "candidate_observations": 0,
+      "duplicate_existing": 653,
       "no_score_cells": 0,
       "source_specific_configurations": 0,
       "unresolved_alias_cells": 1365,
@@ -4359,6 +4359,14 @@
       },
       {
         "column": "reasoning",
+        "existing_observation_id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205",
+        "release": "2026-09-02",
+        "same_value": true,
+        "source_row": "grok-4.6",
+        "status": "duplicate_existing"
+      },
+      {
+        "column": "reasoning",
         "existing_observation_id": "o_livebench_v2_20260902_reasoning_grok47_xhigh",
         "release": "2026-09-02",
         "same_value": true,
@@ -4855,6 +4863,14 @@
       },
       {
         "column": "data_analysis",
+        "existing_observation_id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205",
+        "release": "2026-09-02",
+        "same_value": true,
+        "source_row": "grok-4.6",
+        "status": "duplicate_existing"
+      },
+      {
+        "column": "data_analysis",
         "existing_observation_id": "o_livebench_v2_20260902_data_analysis_grok47_xhigh",
         "release": "2026-09-02",
         "same_value": true,
@@ -5302,8 +5318,7 @@
         "unresolved_alias": 1127
       },
       "2026-09-02": {
-        "candidate_import": 2,
-        "duplicate_existing": 145,
+        "duplicate_existing": 147,
         "unresolved_alias": 238
       }
     },
@@ -7340,11 +7355,11 @@
     ],
     "unresolved_configurations": []
   },
-  "dataset_sha256": "c0e9ac98067c1e0488dd7645a90dea00c10b5e7ff588b1b6c252128a2c264249",
+  "dataset_sha256": "84b709e9c7003e25789f3dcd98a8cf42f5454be6cf8c269b7660fcb8256a202e",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 3,
+    "new": 0,
     "unchanged": 30
   },
   "evidence_sha256": "37012f14019e54b74ba1f9885687094adc1de1870cbdbff45b4587147ac3d144",

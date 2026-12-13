@@ -512,66 +512,8 @@
     }
   ],
   "configurations": [],
-  "external_mappings": [
-    {
-      "evidence": "LiveBench v2 row identity; exact model label/display metadata and effort xhigh.",
-      "external_id": "grok-4.6",
-      "id": "livebench_v2_grok_4_6_capture_20261205",
-      "internal_model_id": "grok46",
-      "source_id": "livebench_v2_20260902_capture_20261205",
-      "status": "reviewed"
-    }
-  ],
-  "observations": [
-    {
-      "benchmark_id": "livebench_v2_20260902_reasoning",
-      "configuration_id": "livebench_grok46_xhigh",
-      "evaluator": "LiveBench",
-      "id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205",
-      "locator": "CSV row model=grok-4.6; column=reasoning; raw=91.2",
-      "reported_at": null,
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
-      "setup": {
-        "category": "Reasoning",
-        "display_date": "2026-10-14",
-        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
-        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
-        "metric_scope": "suite score; not an average of suite categories",
-        "reasoning_effort": "xhigh",
-        "release_key": "2026-09-02",
-        "upstream_model_id": "grok-4.6"
-      },
-      "source_id": "livebench_v2_20260902_capture_20261205",
-      "unit": "%",
-      "value": 91.2
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_data_analysis",
-      "configuration_id": "livebench_grok46_xhigh",
-      "evaluator": "LiveBench",
-      "id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205",
-      "locator": "CSV row model=grok-4.6; column=data_analysis; raw=75.3",
-      "reported_at": null,
-      "reporting_relationship": "evaluator_measurement",
-      "review_state": "candidate",
-      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
-      "setup": {
-        "category": "Data Analysis",
-        "display_date": "2026-10-14",
-        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
-        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
-        "metric_scope": "suite score; not an average of suite categories",
-        "reasoning_effort": "xhigh",
-        "release_key": "2026-09-02",
-        "upstream_model_id": "grok-4.6"
-      },
-      "source_id": "livebench_v2_20260902_capture_20261205",
-      "unit": "%",
-      "value": 75.3
-    }
-  ],
+  "external_mappings": [],
+  "observations": [],
   "series": [],
   "sources": []
 }

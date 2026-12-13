@@ -23506,6 +23506,14 @@
       "internal_model_id": "gpt52_codex",
       "source_id": "arena_hf_webdev_59bcb8bdf6ec",
       "status": "reviewed"
+    },
+    {
+      "evidence": "LiveBench v2 row identity; exact model label/display metadata and effort xhigh.",
+      "external_id": "grok-4.6",
+      "id": "livebench_v2_grok_4_6_capture_20261205",
+      "internal_model_id": "grok46",
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "status": "reviewed"
     }
   ],
   "generated_at": "2026-12-04T16:14:58+00:00",
@@ -401390,6 +401398,54 @@
       },
       "unit": "Arena rating points",
       "value": 1328.7209107273516
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205",
+      "locator": "CSV row model=grok-4.6; column=reasoning; raw=91.2",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "unit": "%",
+      "value": 91.2
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205",
+      "locator": "CSV row model=grok-4.6; column=data_analysis; raw=75.3",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "unit": "%",
+      "value": 75.3
     }
   ],
   "presets": [
@@ -449969,7 +450025,7 @@
     },
     {
       "id": "livebench_v2_20260902",
-      "url": "https://livebench.ai/table_2026_09_02.csv",
+      "url": "https://github.com/katagun/allthebenches/blob/98f20e729cc005b2ce1a9faf97af2492fd4a1590/data/expansion/source-snapshots/livebench/table_2026_09_02.csv",
       "title": "LiveBench V2 dated score table (2026-10-14)",
       "publisher": "LiveBench",
       "original_evaluator": "LiveBench",
@@ -449980,7 +450036,7 @@
       "license": "Apache-2.0",
       "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
       "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
-      "locator": "CSV header and all model rows; categories from https://livebench.ai/categories_2026_09_02.json"
+      "locator": "Archived CSV with all model rows. Original table at https://livebench.ai/table_2026_09_02.csv (no longer available)."
     },
     {
       "id": "openai_gpt4o_launch",

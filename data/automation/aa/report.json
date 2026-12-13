@@ -1,55 +1,40 @@
 {
-  "adapter_sha256": "21d945556a5c121d4ad890a5e186df2dceae909696857ed85e9a2968747506d4",
+  "adapter_sha256": "5ed169bb088bb419fe5493d6a8f91451710c9e7ef1af36e1bac18b846c9f6cfd",
   "candidate_observations": 52,
-  "candidate_sha256": "122c292f65679c7f2b607a503b0f72873c080e529e27866f5bfb5982bccee727",
-  "conflicts": [
-    {
-      "changed_fields": [
-        "locator",
-        "setup",
-        "source_id",
-        "value"
-      ],
-      "id": "o_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_20261018",
-      "table": "observations"
-    },
-    {
-      "changed_fields": [
-        "locator",
-        "setup",
-        "source_id",
-        "value"
-      ],
-      "id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_20261018",
-      "table": "observations"
-    },
-    {
-      "changed_fields": [
-        "locator",
-        "setup",
-        "source_id",
-        "value"
-      ],
-      "id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_20261018",
-      "table": "observations"
-    },
-    {
-      "changed_fields": [
-        "locator",
-        "setup",
-        "source_id",
-        "value"
-      ],
-      "id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_20261018",
-      "table": "observations"
-    }
-  ],
+  "candidate_sha256": "5b5081828ad45feed6ded9d02d74b977dce293b676e63259eb6b57cce15fe183",
+  "conflicts": [],
   "contract": {
     "adapter": "aa",
     "cadence": "daily",
     "scope": "Public model-page serialization; reviewed metric fields; estimates excluded"
   },
   "coverage": {
+    "alternate_capture_candidates": [
+      {
+        "observation_id": "o_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_baeb6964c8150b67",
+        "prior_observation_ids": [
+          "o_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_20261018"
+        ]
+      },
+      {
+        "observation_id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_baeb6964c8150b67",
+        "prior_observation_ids": [
+          "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_20261018"
+        ]
+      },
+      {
+        "observation_id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_baeb6964c8150b67",
+        "prior_observation_ids": [
+          "o_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_20261018"
+        ]
+      },
+      {
+        "observation_id": "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_baeb6964c8150b67",
+        "prior_observation_ids": [
+          "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_20261018"
+        ]
+      }
+    ],
     "counts": {
       "candidate_observations": 52,
       "source_models": 31
@@ -215,12 +200,12 @@
     "source": "Artificial Analysis",
     "source_array": "initialModels"
   },
-  "dataset_sha256": "5118786a98ebc6ea3fb5f65ee536c686fca14ef3127edc7fc7350ac6491d1644",
+  "dataset_sha256": "c0e9ac98067c1e0488dd7645a90dea00c10b5e7ff588b1b6c252128a2c264249",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
-    "conflict": 4,
-    "new": 102,
-    "unchanged": 4
+    "conflict": 0,
+    "new": 110,
+    "unchanged": 0
   },
   "evidence_sha256": "3e4a9b01c3cdbc26bb0b023efe0ee4f651e249c4d80ab7bd3f0f2bfeda1347bd",
   "latency_policy": "source_reported_only",

@@ -1,7 +1,7 @@
 {
   "adapter_sha256": "d883cb9ddafd843295ba94f3e36e4427b7f97b370520d794912dc1aec7494c5b",
-  "candidate_observations": 64,
-  "candidate_sha256": "ee92a0ca02a57b0f7a6e04c68a8622ced46f53e404e0223f5b93e74abbe05356",
+  "candidate_observations": 19,
+  "candidate_sha256": "7861b5e3a37aaa1b47044988496c1995d6b6051674dec5b67464080672a780b4",
   "conflicts": [],
   "contract": {
     "adapter": "vals",
@@ -10,8 +10,8 @@
   },
   "coverage": {
     "counts": {
-      "already_reviewed": 412,
-      "candidate_observations": 64,
+      "already_reviewed": 457,
+      "candidate_observations": 19,
       "rows_seen": 3117
     },
     "decisions": [
@@ -9981,10 +9981,10 @@
           "6.92m",
           "29m15s"
         ],
-        "observation_id": "o_vals_hlab_gemini4_argon_6_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_gemini4_argon_6",
         "page": "hlab",
         "row": 2,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -10034,10 +10034,10 @@
           "11.36m",
           "44m09s"
         ],
-        "observation_id": "o_vals_hlab_muse_wonder_full_4_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_muse_wonder_full_4",
         "page": "hlab",
         "row": 6,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -10087,10 +10087,10 @@
           "9.24m",
           "35m48s"
         ],
-        "observation_id": "o_vals_hlab_grok47_14_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_grok47_14",
         "page": "hlab",
         "row": 10,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -10363,10 +10363,10 @@
           "6.30m",
           "10m55s"
         ],
-        "observation_id": "o_vals_hlab_deepseek_v4_pro_0813_28_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_deepseek_v4_pro_0813_28",
         "page": "hlab",
         "row": 31,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -10377,10 +10377,10 @@
           "8.47m",
           "12m25s"
         ],
-        "observation_id": "o_vals_hlab_glm53_flash_32_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_glm53_flash_32",
         "page": "hlab",
         "row": 32,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -10417,10 +10417,10 @@
           "31.62m",
           "58m27s"
         ],
-        "observation_id": "o_vals_hlab_claude_opus55_42_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_claude_opus55_42",
         "page": "hlab",
         "row": 35,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -10457,10 +10457,10 @@
           "11.01m",
           "32m33s"
         ],
-        "observation_id": "o_vals_hlab_gpt6_astra_35_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_gpt6_astra_35",
         "page": "hlab",
         "row": 38,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -10471,10 +10471,10 @@
           "10.32m",
           "40m26s"
         ],
-        "observation_id": "o_vals_hlab_gpt61_sol_36_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_gpt61_sol_36",
         "page": "hlab",
         "row": 39,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -15184,10 +15184,10 @@
           "4.35m",
           "31m05s"
         ],
-        "observation_id": "o_vals_legal_research_gemini4_argon_4_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_gemini4_argon_4",
         "page": "legal_research",
         "row": 3,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -15252,10 +15252,10 @@
           "9.78m",
           "1h48m"
         ],
-        "observation_id": "o_vals_legal_research_claude_opus55_7_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_claude_opus55_7",
         "page": "legal_research",
         "row": 8,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -15306,10 +15306,10 @@
           "2.33m",
           "20m28s"
         ],
-        "observation_id": "o_vals_legal_research_grok47_14_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_grok47_14",
         "page": "legal_research",
         "row": 12,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -15464,10 +15464,10 @@
           "3.15m",
           "48m13s"
         ],
-        "observation_id": "o_vals_legal_research_glm53_flash_17_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_glm53_flash_17",
         "page": "legal_research",
         "row": 24,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -15478,10 +15478,10 @@
           "1.48m",
           "25m29s"
         ],
-        "observation_id": "o_vals_legal_research_gpt6_astra_31_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_gpt6_astra_31",
         "page": "legal_research",
         "row": 25,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -15492,10 +15492,10 @@
           "2.23m",
           "41m32s"
         ],
-        "observation_id": "o_vals_legal_research_deepseek_v4_pro_0813_28_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_deepseek_v4_pro_0813_28",
         "page": "legal_research",
         "row": 26,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -15519,10 +15519,10 @@
           "1.67m",
           "34m27s"
         ],
-        "observation_id": "o_vals_legal_research_gpt61_sol_36_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_gpt61_sol_36",
         "page": "legal_research",
         "row": 28,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -28828,10 +28828,10 @@
           "26.15k",
           "88.09s"
         ],
-        "observation_id": "o_vals_sage_claude_opus55_37_c1af5bb8aeb1e91d",
+        "observation_id": "o_vals_sage_claude_opus55_37",
         "page": "sage",
         "row": 2,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -28842,10 +28842,10 @@
           "25.36k",
           "50.43s"
         ],
-        "observation_id": "o_vals_sage_gpt61_sol_35_c1af5bb8aeb1e91d",
+        "observation_id": "o_vals_sage_gpt61_sol_35",
         "page": "sage",
         "row": 3,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -28869,10 +28869,10 @@
           "8.63k",
           "29.17s"
         ],
-        "observation_id": "o_vals_sage_gemini4_argon_4_c1af5bb8aeb1e91d",
+        "observation_id": "o_vals_sage_gemini4_argon_4",
         "page": "sage",
         "row": 5,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -28909,10 +28909,10 @@
           "36.40k",
           "2m01s"
         ],
-        "observation_id": "o_vals_sage_grok47_59_c1af5bb8aeb1e91d",
+        "observation_id": "o_vals_sage_grok47_59",
         "page": "sage",
         "row": 8,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -29067,10 +29067,10 @@
           "17.00k",
           "33.11s"
         ],
-        "observation_id": "o_vals_sage_deepseek_v4_1_flash_29_c1af5bb8aeb1e91d",
+        "observation_id": "o_vals_sage_deepseek_v4_1_flash_29",
         "page": "sage",
         "row": 20,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -31607,10 +31607,10 @@
           "1.55m",
           "16m26s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_gemini4_argon_4_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_gemini4_argon_4",
         "page": "tax_agent_bench",
         "row": 6,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -31635,10 +31635,10 @@
           "4.75m",
           "1h07m"
         ],
-        "observation_id": "o_vals_tax_agent_bench_claude_opus55_2_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_claude_opus55_2",
         "page": "tax_agent_bench",
         "row": 8,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -31795,10 +31795,10 @@
           "519.24k",
           "8m25s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_muse_spark13_11_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_muse_spark13_11",
         "page": "tax_agent_bench",
         "row": 20,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -31822,10 +31822,10 @@
           "1.51m",
           "16m36s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_grok47_12_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_grok47_12",
         "page": "tax_agent_bench",
         "row": 22,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -37847,10 +37847,10 @@
           "5.94m",
           "1h49m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_gpt6_astra_1_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_gpt6_astra_1",
         "page": "terminal-bench-science",
         "row": 4,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -37890,10 +37890,10 @@
           "4.99m",
           "1h23m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_gpt61_sol_2_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_gpt61_sol_2",
         "page": "terminal-bench-science",
         "row": 7,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -37905,10 +37905,10 @@
           "26.38m",
           "2h28m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_claude_opus55_3_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_claude_opus55_3",
         "page": "terminal-bench-science",
         "row": 8,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -37934,10 +37934,10 @@
           "32.18m",
           "1h46m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_gemini4_argon_5_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_gemini4_argon_5",
         "page": "terminal-bench-science",
         "row": 10,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -37978,10 +37978,10 @@
           "53.29m",
           "3h35m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_muse_wonder_full_7_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_muse_wonder_full_7",
         "page": "terminal-bench-science",
         "row": 13,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -38036,10 +38036,10 @@
           "9.55m",
           "1h44m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_gpt56_sol_11_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_gpt56_sol_11",
         "page": "terminal-bench-science",
         "row": 17,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -38137,10 +38137,10 @@
           "16.72m",
           "1h33m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_grok47_16_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_grok47_16",
         "page": "terminal-bench-science",
         "row": 24,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -38465,10 +38465,10 @@
           "25.46m",
           "2h57m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_deepseek_v4_1_flash_40_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_deepseek_v4_1_flash_40",
         "page": "terminal-bench-science",
         "row": 47,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -38793,10 +38793,10 @@
           "59.83m",
           "1h23m"
         ],
-        "observation_id": "o_vals_vals_index_claude_opus55_3_60153ab5df9d20d7",
+        "observation_id": "o_vals_vals_index_claude_opus55_3",
         "page": "vals_index",
         "row": 6,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -38859,10 +38859,10 @@
           "9.40m",
           "44m25s"
         ],
-        "observation_id": "o_vals_vals_index_gpt61_sol_9_60153ab5df9d20d7",
+        "observation_id": "o_vals_vals_index_gpt61_sol_9",
         "page": "vals_index",
         "row": 11,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -39056,10 +39056,10 @@
           "62.40m",
           "1h03m"
         ],
-        "observation_id": "o_vals_vals_index_glm53_flash_41_60153ab5df9d20d7",
+        "observation_id": "o_vals_vals_index_glm53_flash_41",
         "page": "vals_index",
         "row": 26,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40001,10 +40001,10 @@
           "112.33m",
           "1h36m"
         ],
-        "observation_id": "o_vals_vibe-code_claude_opus55_5_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_claude_opus55_5",
         "page": "vibe-code",
         "row": 8,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40016,10 +40016,10 @@
           "16.43m",
           "39m04s"
         ],
-        "observation_id": "o_vals_vibe-code_gpt6_astra_7_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_gpt6_astra_7",
         "page": "vibe-code",
         "row": 9,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40101,10 +40101,10 @@
           "9.15m",
           "37m28s"
         ],
-        "observation_id": "o_vals_vibe-code_gemini4_argon_2_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_gemini4_argon_2",
         "page": "vibe-code",
         "row": 15,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40130,10 +40130,10 @@
           "21.67m",
           "1h15m"
         ],
-        "observation_id": "o_vals_vibe-code_gpt61_sol_8_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_gpt61_sol_8",
         "page": "vibe-code",
         "row": 17,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40230,10 +40230,10 @@
           "15.50m",
           "35m47s"
         ],
-        "observation_id": "o_vals_vibe-code_grok47_11_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_grok47_11",
         "page": "vibe-code",
         "row": 24,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40259,10 +40259,10 @@
           "4.50m",
           "10m48s"
         ],
-        "observation_id": "o_vals_vibe-code_muse_wonder_full_12_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_muse_wonder_full_12",
         "page": "vibe-code",
         "row": 26,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40317,10 +40317,10 @@
           "28.73m",
           "15m28s"
         ],
-        "observation_id": "o_vals_vibe-code_deepseek_v4_1_flash_16_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_deepseek_v4_1_flash_16",
         "page": "vibe-code",
         "row": 30,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40432,10 +40432,10 @@
           "36.76m",
           "1h06m"
         ],
-        "observation_id": "o_vals_vibe-code_deepseek_v4_pro_0813_21_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_deepseek_v4_pro_0813_21",
         "page": "vibe-code",
         "row": 38,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40531,10 +40531,10 @@
           "8.09m",
           "12m54s"
         ],
-        "observation_id": "o_vals_vibe-code_muse_spark13_19_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_muse_spark13_19",
         "page": "vibe-code",
         "row": 45,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -40658,10 +40658,10 @@
           "146.42m",
           "1h24m"
         ],
-        "observation_id": "o_vals_vibe-code_glm53_flash_72_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_glm53_flash_72",
         "page": "vibe-code",
         "row": 54,
-        "status": "candidate_import"
+        "status": "already_reviewed"
       },
       {
         "cells": [
@@ -41567,12 +41567,12 @@
       "https://www.vals.ai/benchmarks/web_search": "1"
     }
   },
-  "dataset_sha256": "23b8f648869b5edac19f55c61e96e51bb366d5de387224cc9ce380006aeaf56d",
+  "dataset_sha256": "f71e43963052ba666254035b72e2c941d1078f3accee4442d94074f2051272a2",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 135,
-    "unchanged": 0
+    "new": 38,
+    "unchanged": 7
   },
   "evidence_sha256": "da3c6e9e8f1fae998f0ff70d33cb47f77da42f59a7d4c62260d560b0b2c3a524",
   "latency_policy": "source_reported_only",

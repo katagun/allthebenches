@@ -27514,6 +27514,102 @@
     },
     {
       "benchmark_id": "vals_index_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_claude_opus55_claude_opus55_unverified"
+          ],
+          "conservative_value": 68.6,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_vals_vals_index_claude_opus55_3_60153ab5df9d20d7"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vals_index_claude_opus55_3_v2_3",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified"
+          ],
+          "conservative_value": 49.57,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_vals_vals_index_glm53_flash_41_60153ab5df9d20d7"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vals_index_glm53_flash_41_v2_3",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_index_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt61_sol_gpt61_sol_unverified"
+          ],
+          "conservative_value": 62.55,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_vals_vals_index_gpt61_sol_9_60153ab5df9d20d7"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vals_index_gpt61_sol_9_v2_3",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_index_reported",
       "distinct_lab_count": 3,
       "distinct_model_count": 4,
       "eligible": true,
@@ -30502,6 +30598,326 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_proximal_fable52_frontierswe_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_claude_opus55_claude_opus55_unverified"
+          ],
+          "conservative_value": 78.49,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_vals_vibe-code_claude_opus55_5_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_claude_opus55_5_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified"
+          ],
+          "conservative_value": 67.42,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_1_flash",
+          "observation_ids": [
+            "o_vals_vibe-code_deepseek_v4_1_flash_16_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_deepseek_v4_1_flash_16_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_deepseek_v4_pro_0813_deepseek_v4_pro_0813_unverified"
+          ],
+          "conservative_value": 64.56,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_vals_vibe-code_deepseek_v4_pro_0813_21_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_deepseek_v4_pro_0813_21_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gemini4_argon_gemini4_argon_unverified"
+          ],
+          "conservative_value": 75.36,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_vals_vibe-code_gemini4_argon_2_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_gemini4_argon_2_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified"
+          ],
+          "conservative_value": 19.42,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_vals_vibe-code_glm53_flash_72_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_glm53_flash_72_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt61_sol_gpt61_sol_unverified"
+          ],
+          "conservative_value": 75.1,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_vals_vibe-code_gpt61_sol_8_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_gpt61_sol_8_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt6_astra_gpt6_astra_unverified"
+          ],
+          "conservative_value": 77.53,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_vals_vibe-code_gpt6_astra_7_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_gpt6_astra_7_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_grok47_grok47_unverified"
+          ],
+          "conservative_value": 69.07,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_vals_vibe-code_grok47_11_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_grok47_11_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_muse_spark13_muse_spark13_unverified"
+          ],
+          "conservative_value": 61.2,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_vals_vibe-code_muse_spark13_19_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_muse_spark13_19_v1_1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vibe_code_bench_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_muse_wonder_full_vals_profile_meta_muse_wonder_full_unverified"
+          ],
+          "conservative_value": 68.64,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_vals_vibe-code_muse_wonder_full_12_7fb43236ae430593"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_vibe-code_muse_wonder_full_12_v1_1_1",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -62632,6 +63048,262 @@
       "evidence": [
         {
           "configuration_ids": [
+            "vals_claude_opus55_claude_opus55_unverified"
+          ],
+          "conservative_value": 9.17,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_vals_hlab_claude_opus55_42_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_claude_opus55_42_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_deepseek_v4_pro_0813_deepseek_v4_pro_0813_unverified"
+          ],
+          "conservative_value": 10.83,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_vals_hlab_deepseek_v4_pro_0813_28_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_deepseek_v4_pro_0813_28_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gemini4_argon_gemini4_argon_unverified"
+          ],
+          "conservative_value": 27.08,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_vals_hlab_gemini4_argon_6_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_gemini4_argon_6_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified"
+          ],
+          "conservative_value": 10.42,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_vals_hlab_glm53_flash_32_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_glm53_flash_32_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt61_sol_gpt61_sol_unverified"
+          ],
+          "conservative_value": 6.25,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_vals_hlab_gpt61_sol_36_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_gpt61_sol_36_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt6_astra_gpt6_astra_unverified"
+          ],
+          "conservative_value": 7.08,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_vals_hlab_gpt6_astra_35_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_gpt6_astra_35_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_grok47_grok47_unverified"
+          ],
+          "conservative_value": 18.33,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_vals_hlab_grok47_14_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_grok47_14_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_muse_wonder_full_vals_profile_meta_muse_wonder_full_unverified"
+          ],
+          "conservative_value": 23.33,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_vals_hlab_muse_wonder_full_4_356332dacdad4abb"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_hlab_muse_wonder_full_4_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_harvey_s_legal_agent_benchmark_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
             "vals_deepseek_v4_pro_0813_deepseek_v4_pro_0813_unverified"
           ],
           "conservative_value": 7.5,
@@ -64396,6 +65068,230 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "vals_legal_bench_legalbench_cost_in_out_5_25_latency_4_42s",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_claude_opus55_claude_opus55_unverified"
+          ],
+          "conservative_value": 57.21,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_vals_legal_research_claude_opus55_7_c89a3e72d84870e3"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_legal_research_claude_opus55_7_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_deepseek_v4_pro_0813_deepseek_v4_pro_0813_unverified"
+          ],
+          "conservative_value": 46.63,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "o_vals_legal_research_deepseek_v4_pro_0813_28_c89a3e72d84870e3"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_legal_research_deepseek_v4_pro_0813_28_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gemini4_argon_gemini4_argon_unverified"
+          ],
+          "conservative_value": 62.98,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_vals_legal_research_gemini4_argon_4_c89a3e72d84870e3"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_legal_research_gemini4_argon_4_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_glm53_flash_vals_profile_zai_glm_5_3_flash_unverified"
+          ],
+          "conservative_value": 47.6,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53_flash",
+          "observation_ids": [
+            "o_vals_legal_research_glm53_flash_17_c89a3e72d84870e3"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_legal_research_glm53_flash_17_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt61_sol_gpt61_sol_unverified"
+          ],
+          "conservative_value": 44.23,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_vals_legal_research_gpt61_sol_36_c89a3e72d84870e3"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_legal_research_gpt61_sol_36_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt6_astra_gpt6_astra_unverified"
+          ],
+          "conservative_value": 47.12,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_vals_legal_research_gpt6_astra_31_c89a3e72d84870e3"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_legal_research_gpt6_astra_31_v2",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_legal_research_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_grok47_grok47_unverified"
+          ],
+          "conservative_value": 53.85,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_vals_legal_research_grok47_14_c89a3e72d84870e3"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_legal_research_grok47_14_v2",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -68592,6 +69488,166 @@
       "evidence": [
         {
           "configuration_ids": [
+            "vals_claude_opus55_claude_opus55_unverified"
+          ],
+          "conservative_value": 91.3,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_vals_sage_claude_opus55_37_c1af5bb8aeb1e91d"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_sage_claude_opus55_37_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified"
+          ],
+          "conservative_value": 85.38,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_1_flash",
+          "observation_ids": [
+            "o_vals_sage_deepseek_v4_1_flash_29_c1af5bb8aeb1e91d"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_sage_deepseek_v4_1_flash_29_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gemini4_argon_gemini4_argon_unverified"
+          ],
+          "conservative_value": 89.46,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_vals_sage_gemini4_argon_4_c1af5bb8aeb1e91d"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_sage_gemini4_argon_4_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt61_sol_gpt61_sol_unverified"
+          ],
+          "conservative_value": 90.49,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_vals_sage_gpt61_sol_35_c1af5bb8aeb1e91d"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_sage_gpt61_sol_35_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_grok47_grok47_unverified"
+          ],
+          "conservative_value": 88.7,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_vals_sage_grok47_59_c1af5bb8aeb1e91d"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_sage_grok47_59_v1_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_sage_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
             "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified"
           ],
           "conservative_value": 47.88,
@@ -70084,6 +71140,134 @@
       "evidence": [
         {
           "configuration_ids": [
+            "vals_claude_opus55_claude_opus55_unverified"
+          ],
+          "conservative_value": 44.54,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_vals_tax_agent_bench_claude_opus55_2_66f1c322db4fdac5"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_tax_agent_bench_claude_opus55_2_v1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gemini4_argon_gemini4_argon_unverified"
+          ],
+          "conservative_value": 49.22,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_vals_tax_agent_bench_gemini4_argon_4_66f1c322db4fdac5"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_tax_agent_bench_gemini4_argon_4_v1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_grok47_grok47_unverified"
+          ],
+          "conservative_value": 35.75,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_vals_tax_agent_bench_grok47_12_66f1c322db4fdac5"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_tax_agent_bench_grok47_12_v1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_muse_spark13_muse_spark13_unverified"
+          ],
+          "conservative_value": 37.89,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "o_vals_tax_agent_bench_muse_spark13_11_66f1c322db4fdac5"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_tax_agent_bench_muse_spark13_11_v1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_tax_agent_bench_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
             "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified"
           ],
           "conservative_value": 26.63,
@@ -71064,6 +72248,262 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "vals_tax_eval_v2_taxeval_cost_in_out_5_25_latency_58_34s",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_claude_opus55_claude_opus55_unverified"
+          ],
+          "conservative_value": 50.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_claude_opus55_3_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_claude_opus55_3_v0_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_deepseek_v4_1_flash_deepseek_v4_1_flash_unverified"
+          ],
+          "conservative_value": 1.43,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_1_flash",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_deepseek_v4_1_flash_40_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_deepseek_v4_1_flash_40_v0_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gemini4_argon_gemini4_argon_unverified"
+          ],
+          "conservative_value": 48.57,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_gemini4_argon_5_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_gemini4_argon_5_v0_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt56_sol_gpt56_sol_unverified"
+          ],
+          "conservative_value": 24.29,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_gpt56_sol_11_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_gpt56_sol_11_v0_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt61_sol_gpt61_sol_unverified"
+          ],
+          "conservative_value": 57.14,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_gpt61_sol_2_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_gpt61_sol_2_v0_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_gpt6_astra_gpt6_astra_unverified"
+          ],
+          "conservative_value": 68.57,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_gpt6_astra_1_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_gpt6_astra_1_v0_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_grok47_grok47_unverified"
+          ],
+          "conservative_value": 11.43,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_grok47_16_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_grok47_16_v0_1",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "vals_terminal_bench_science_unversioned_as_reported",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "vals_muse_wonder_full_vals_profile_meta_muse_wonder_full_unverified"
+          ],
+          "conservative_value": 38.57,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder_full",
+          "observation_ids": [
+            "o_vals_terminal-bench-science_muse_wonder_full_7_6c50bcd01b66deda"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_o_vals_terminal-bench-science_muse_wonder_full_7_v0_1",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"

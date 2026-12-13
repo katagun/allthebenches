@@ -1,0 +1,159 @@
+{
+  "https://www.vals.ai/benchmarks/hlab": {
+    "bytes": 709131,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T16:46:23.389423+00:00",
+    "sha256": "356332dacdad4abb9fb86fa8f1b0aff54e3e27e58f181a1bf9a3ffb1341f5019",
+    "url": "https://www.vals.ai/benchmarks/hlab"
+  },
+  "https://www.vals.ai/benchmarks/legal_research": {
+    "bytes": 481841,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T16:46:23.842763+00:00",
+    "sha256": "c89a3e72d84870e354871a9e060cef08572ce19845d3fcddc37cc14d92932ee3",
+    "url": "https://www.vals.ai/benchmarks/legal_research"
+  },
+  "https://www.vals.ai/benchmarks/sage": {
+    "bytes": 501594,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T16:46:25.336954+00:00",
+    "sha256": "c1af5bb8aeb1e91d8421d5647c470c28534dce7c2586cef5ff9d9f74c535134f",
+    "url": "https://www.vals.ai/benchmarks/sage"
+  },
+  "https://www.vals.ai/benchmarks/tax_agent_bench": {
+    "bytes": 1264413,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T16:46:25.905754+00:00",
+    "sha256": "66f1c322db4fdac5c04cdd48de3d0bcb9da43ca0f62b60cc418a7aef9e93313b",
+    "url": "https://www.vals.ai/benchmarks/tax_agent_bench"
+  },
+  "https://www.vals.ai/benchmarks/terminal-bench-science": {
+    "bytes": 146224,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T16:46:26.415314+00:00",
+    "sha256": "6c50bcd01b66deda77395411f36b83416181f873ac6a9e2905ca4d128473b04d",
+    "url": "https://www.vals.ai/benchmarks/terminal-bench-science"
+  },
+  "https://www.vals.ai/benchmarks/vals_index": {
+    "bytes": 690220,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T16:46:26.577226+00:00",
+    "sha256": "60153ab5df9d20d7b336eed549d066fb3b7266487ff708313ffa06b35cd6d5be",
+    "url": "https://www.vals.ai/benchmarks/vals_index"
+  },
+  "https://www.vals.ai/benchmarks/vibe-code": {
+    "bytes": 848745,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T16:46:27.057629+00:00",
+    "sha256": "7fb43236ae430593b66b697ddcfe18345044c610a852f213afdb6f289af81559",
+    "url": "https://www.vals.ai/benchmarks/vibe-code"
+  },
+  "https://www.vals.ai/models/alibaba_qwen3.8-max": {
+    "bytes": 390280,
+    "retrieved_at": "2026-12-13T20:38:42.557263+00:00",
+    "sha256": "584bf8085a0f1753b33ef99b67728cab4a6fc0260e41444ee918d5a108d838a5",
+    "url": "https://www.vals.ai/models/alibaba_qwen3.8-max"
+  },
+  "https://www.vals.ai/models/anthropic_claude-fable-5-1": {
+    "bytes": 393807,
+    "retrieved_at": "2026-12-13T20:38:42.564568+00:00",
+    "sha256": "770876437746622bde9361cda5d3c84f4ddaa0c4bbdd6f97407aa083ebe3430d",
+    "url": "https://www.vals.ai/models/anthropic_claude-fable-5-1"
+  },
+  "https://www.vals.ai/models/anthropic_claude-opus-5": {
+    "bytes": 379791,
+    "retrieved_at": "2026-12-13T20:38:42.566352+00:00",
+    "sha256": "e2230689a5d7e3097118d772c1673b1909eebe4fc49f979c9b365e044db2fa68",
+    "url": "https://www.vals.ai/models/anthropic_claude-opus-5"
+  },
+  "https://www.vals.ai/models/anthropic_claude-opus-5-5": {
+    "bytes": 424007,
+    "retrieved_at": "2026-12-13T20:38:42.576311+00:00",
+    "sha256": "909fad09a33bcfc66f69c0d73c21c3421c2d5e14d59edfb31c41d6eb73752c53",
+    "url": "https://www.vals.ai/models/anthropic_claude-opus-5-5"
+  },
+  "https://www.vals.ai/models/deepseek_deepseek-v4-pro-0813": {
+    "bytes": 333454,
+    "retrieved_at": "2026-12-13T20:38:42.726073+00:00",
+    "sha256": "c6b2d99597fd3fa1ac29e1c2b49f6b929822724d61e6a8f332ab954570637af5",
+    "url": "https://www.vals.ai/models/deepseek_deepseek-v4-pro-0813"
+  },
+  "https://www.vals.ai/models/deepseek_deepseek-v4.1-flash": {
+    "bytes": 350835,
+    "retrieved_at": "2026-12-13T20:38:42.772780+00:00",
+    "sha256": "748037c1d6ef5cd285a41862f0e41266b7fb21a75cfce1c3e2f91516002ddf99",
+    "url": "https://www.vals.ai/models/deepseek_deepseek-v4.1-flash"
+  },
+  "https://www.vals.ai/models/google_gemini-4-argon": {
+    "bytes": 392514,
+    "retrieved_at": "2026-12-13T20:38:42.762274+00:00",
+    "sha256": "0cc0798582f191493c39fc9ed2fa87066fda2e43196a75495f1fd1b8dbbe570d",
+    "url": "https://www.vals.ai/models/google_gemini-4-argon"
+  },
+  "https://www.vals.ai/models/grok_grok-4.6": {
+    "bytes": 362468,
+    "retrieved_at": "2026-12-13T20:38:42.771095+00:00",
+    "sha256": "ac8dc5acd4df2b7b95a22326c155763804fd128a3ca198afb67dac31d6863ece",
+    "url": "https://www.vals.ai/models/grok_grok-4.6"
+  },
+  "https://www.vals.ai/models/grok_grok-4.7": {
+    "bytes": 374608,
+    "retrieved_at": "2026-12-13T20:38:42.892900+00:00",
+    "sha256": "55c41c8afc6c784c66704e51ebc54e62f367275cf35fc2cccd1e8e83d9d380a0",
+    "url": "https://www.vals.ai/models/grok_grok-4.7"
+  },
+  "https://www.vals.ai/models/kimi_kimi-k3": {
+    "bytes": 421353,
+    "retrieved_at": "2026-12-13T20:38:42.918621+00:00",
+    "sha256": "2af4df5f952915360bfe737c52c65a89a98644a6eee842d0b21d5c847fc257e5",
+    "url": "https://www.vals.ai/models/kimi_kimi-k3"
+  },
+  "https://www.vals.ai/models/meta_muse-wonder-full": {
+    "bytes": 348285,
+    "retrieved_at": "2026-12-13T20:38:42.915954+00:00",
+    "sha256": "393b7b6e1c5b8335c6505f12b26fd9699a11ce5ee446ebaf07df4459d00e2eb8",
+    "url": "https://www.vals.ai/models/meta_muse-wonder-full"
+  },
+  "https://www.vals.ai/models/meta_muse_spark_1_3": {
+    "bytes": 237008,
+    "retrieved_at": "2026-12-13T20:38:42.921017+00:00",
+    "sha256": "d8226c762a1dddb24fc06f93ab2576995a60e0d406c035d5f150ccbebd1329bb",
+    "url": "https://www.vals.ai/models/meta_muse_spark_1_3"
+  },
+  "https://www.vals.ai/models/meta_muse_spark_1_3_max": {
+    "bytes": 285296,
+    "retrieved_at": "2026-12-13T20:38:43.032834+00:00",
+    "sha256": "1046b51e06c4222539032739c1dff6d9b3cd4c2dff7039ac37fa7df2fb9e95bc",
+    "url": "https://www.vals.ai/models/meta_muse_spark_1_3_max"
+  },
+  "https://www.vals.ai/models/openai_gpt-5.6-sol": {
+    "bytes": 381938,
+    "retrieved_at": "2026-12-13T20:38:43.104838+00:00",
+    "sha256": "7d3bec80296e04e12f802e74274167c4c325b82b6d2544ac649a11a94de165fe",
+    "url": "https://www.vals.ai/models/openai_gpt-5.6-sol"
+  },
+  "https://www.vals.ai/models/openai_gpt-6-astra": {
+    "bytes": 347643,
+    "retrieved_at": "2026-12-13T20:38:43.062627+00:00",
+    "sha256": "a956ea8ef3733c7928f28330120d780f96c02bc224b7d858750d5b42fb5ff13c",
+    "url": "https://www.vals.ai/models/openai_gpt-6-astra"
+  },
+  "https://www.vals.ai/models/openai_gpt-6.1-sol": {
+    "bytes": 366221,
+    "retrieved_at": "2026-12-13T20:38:43.072940+00:00",
+    "sha256": "0308a1302ce50e5301c3994640b4bdcb02f5f93d1aa668b1971b3747c4f2cb2f",
+    "url": "https://www.vals.ai/models/openai_gpt-6.1-sol"
+  },
+  "https://www.vals.ai/models/zai_glm-5.3": {
+    "bytes": 370499,
+    "retrieved_at": "2026-12-13T20:38:43.166005+00:00",
+    "sha256": "1688987665979c09c8ec94b74e8035dba78758a799495fa7d2581ce43a007b10",
+    "url": "https://www.vals.ai/models/zai_glm-5.3"
+  },
+  "https://www.vals.ai/models/zai_glm-5.3-flash": {
+    "bytes": 355128,
+    "retrieved_at": "2026-12-13T20:38:43.212090+00:00",
+    "sha256": "beac2b0a3b131270b7514af3e5107adfb08f82eb1faa16f540dad22ed7cca77d",
+    "url": "https://www.vals.ai/models/zai_glm-5.3-flash"
+  }
+}

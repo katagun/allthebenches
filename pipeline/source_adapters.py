@@ -30,13 +30,22 @@ class Tables(HTMLParser):
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
+        self.versions: set[str] = set()
         self.tables: list[list[dict]] = []
         self.table: list[dict] | None = None
         self.row: dict | None = None
         self.cell: list[str] | None = None
 
     def handle_starttag(self, tag, attrs):
-        if tag == "table":
+        if tag == "astro-island":
+            # Vals embeds its benchmark version in the serialized chart properties.
+            props = json.loads(dict(attrs).get("props") or "{}")
+            if "benchmarkView" in props and "metadata" in props["benchmarkView"][1]:
+                version = props["benchmarkView"][1]["metadata"][1]["version"][1]
+                if not isinstance(version, str) or not re.fullmatch(r"\d+(?:\.\d+)*", version):
+                    raise ValueError(f"Invalid Vals benchmark version: {version}")
+                self.versions.add(version)
+        elif tag == "table":
             if self.table is not None:
                 raise ValueError("Nested Vals tables require review")
             self.table = []
@@ -81,7 +90,7 @@ def _vals_table_contract(slug: str, headers: list[str]) -> list[str]:
 
 
 def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dict]:
-    from pipeline.vals_import import build_expansion
+    from pipeline.vals_import import build_expansion, reconcile_refresh
 
     baseline = json.loads((ROOT / "data/expansion/vals-all-source-snapshot-2026-10-18.json").read_text())
     snapshot = deepcopy(baseline)
@@ -93,6 +102,7 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
     def identity(slug, label, href, cells):
         return (slug, label, href, cells.get("Harness"), cells.get("Search Tool"))
 
+    versions = {}
     contracts = {}
     for row in baseline["rows"]:
         key = identity(row["source_slug"], row["model_label"], row["model_page_href"], row["protocol_cells"])
@@ -102,6 +112,10 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
         parser = Tables()
         parser.feed(raw.decode("utf-8"))
         slug = page["slug"]
+        if len(parser.versions) > 1:
+            raise ValueError(f"Conflicting Vals versions at {page['url']}")
+        if parser.versions:
+            versions[page["url"]] = next(iter(parser.versions))
         expected = _vals_table_contract(slug, page["table_headers"])
         matches = [table for table in parser.tables if table
                    and _vals_table_contract(slug, table[0]["cells"]) == expected]
@@ -157,14 +171,21 @@ def _vals(archive: Archive, retrieved_at: str, dataset: dict) -> tuple[dict, dic
             snapshot["rows"].append(item)
             decisions.append({**decision, "status": "candidate_import", "observation_id": item["observation_id"]})
     fragment = build_expansion(snapshot, dataset)
-    # Profile evidence remains the reviewed frozen capture, not a fresh observation.
-    profiles = {p["source_id"] for p in baseline["model_profiles"].values()}
-    for source in fragment["sources"]:
-        if source["id"] in profiles:
-            source["retrieved_at"] = baseline.get("retrieved_at")
+    if dataset.get("observations"):
+        candidates = reconcile_refresh(fragment, dataset, versions)
+        for decision in decisions:
+            if decision["status"] == "candidate_import":
+                original = decision["observation_id"]
+                if original in candidates:
+                    decision["observation_id"] = candidates[original]
+                else:
+                    decision["status"] = "already_reviewed"
+    counts = Counter(d["status"] for d in decisions)
     return fragment, {"source": "Vals", "retrieved_at": retrieved_at, "decisions": decisions,
                       "table_headers": {page["slug"]: page["table_headers"] for page in snapshot["pages"]},
-                      "counts": {"rows_seen": len(decisions), "candidate_observations": len(snapshot["rows"])},
+                      "versions": versions,
+                      "counts": {"rows_seen": len(decisions), "candidate_observations": counts["candidate_import"],
+                                 "already_reviewed": counts["already_reviewed"]},
                       "scope": "Reviewed pages and exact page/model/link contracts only; new identities require review."}
 
 

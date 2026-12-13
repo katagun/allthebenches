@@ -87,7 +87,9 @@ def test_promotion_requires_matching_approval_and_current_catalog(tmp_path):
 def test_source_registry_matches_workflow():
     from pipeline.automation import SOURCES
     workflow = Path('.github/workflows/benchmark-refresh.yml').read_text()
-    assert f"source: [{', '.join(SOURCES)}]" in workflow
+    assert f"options: [all, {', '.join(SOURCES)}]" in workflow
+    assert json.dumps(list(SOURCES), separators=(',', ':')) in workflow
+    assert "inputs.source && inputs.source != 'all'" in workflow
     assert 'uv run --frozen --group collectors' in workflow
     assert 'gh workflow run checks.yml' in workflow
 

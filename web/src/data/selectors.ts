@@ -414,17 +414,18 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
       output.push(reporting);
       continue;
     }
-    // Changing the most-covered setup to AA must not hide the same release's
+    // Switching the most-covered setup to AA or Arena must not hide the same release's
     // reviewed Vals or LiveBench comparisons. Only explicit publisher setups
     // may supply missing cells, never a sibling chosen by score.
     const collapsed = !expandedIds.has(modelId) && !view.filters.reasoningModes.length;
-    const aaPrimary = allModelPreset && primary.id.startsWith(`aa_${modelId}_`);
+    const publisherPrimary = allModelPreset && (primary.id.startsWith(`aa_${modelId}_`)
+      || primary.id.startsWith(`arena_hf_${modelId}_`));
     const valsId = `vals_${modelId}_overall_v22`;
     const frontierVals = preset.id === CURRENT_FRONTIER_PRESET_ID && primary.id === valsId;
     let displayed = primary;
-    if (collapsed && (frontierVals || aaPrimary)) {
+    if (collapsed && (frontierVals || publisherPrimary)) {
       const liveBench = matchedOptions.find(row => row.id === `livebench_${modelId}_max` && presetConfigIds.has(row.id));
-      const vals = aaPrimary ? matchedOptions.find(row => row.id === valsId && presetConfigIds.has(row.id)) : undefined;
+      const vals = publisherPrimary ? matchedOptions.find(row => row.id === valsId && presetConfigIds.has(row.id)) : undefined;
       if (liveBench || vals) {
         const observations = new Map(primary.observations);
         for (const id of selectedBenchmarks) {

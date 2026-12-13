@@ -251,6 +251,7 @@
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_text_style_control_russian_20261122/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_text_style_control_spanish_20261015/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_text_style_control_spanish_20261122/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_captioning_20261125/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_chinese_20261009/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_chinese_20261125/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_creative_writing_vision_20261009/</loc></url>
@@ -267,6 +268,7 @@
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_ocr_20261009/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_ocr_20261125/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_overall_20261125/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_style_control_captioning_20261125/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_style_control_chinese_20261009/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_style_control_chinese_20261125/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_vision_style_control_creative_writing_vision_20261009/</loc></url>
@@ -290,6 +292,7 @@
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_webdev_overall_20261204/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_webdev_webdev_20261016/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_webdev_webdev_20261202/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/arena_hf_webdev_webdev_20261204/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_webdev_webdev_html_20261016/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_webdev_webdev_html_20261202/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/arena_hf_webdev_webdev_html_20261204/</loc></url>

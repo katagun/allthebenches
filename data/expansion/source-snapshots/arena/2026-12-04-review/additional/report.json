@@ -1,0 +1,13 @@
+{
+  "candidate_observations": 561,
+  "candidate_sha256": "4e38343afb988e24c4adc3785c1225af44685ee502200613ba69e3ecabda7952",
+  "conflicts": [],
+  "dataset_sha256": "124172c8a5afc9f08bafff94744ea4ccdbef63bc3eb291da8672fc81d45dd9e9",
+  "entities": {
+    "conflict": 0,
+    "new": 618,
+    "unchanged": 0
+  },
+  "publication": "review_required",
+  "revision": "64c90b10290ee75663109b4d4e5cecea5b1c0fed"
+}

@@ -516,9 +516,9 @@
     {
       "evidence": "LiveBench v2 row identity; exact model label/display metadata and effort xhigh.",
       "external_id": "grok-4.6",
-      "id": "livebench_v2_grok_4_6",
+      "id": "livebench_v2_grok_4_6_capture_20261205",
       "internal_model_id": "grok46",
-      "source_id": "livebench_v2_20260902",
+      "source_id": "livebench_v2_20260902_capture_20261205",
       "status": "reviewed"
     }
   ],
@@ -527,15 +527,14 @@
       "benchmark_id": "livebench_v2_20260902_reasoning",
       "configuration_id": "livebench_grok46_xhigh",
       "evaluator": "LiveBench",
-      "id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_correction_0dd5c4b2e703",
+      "id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205",
       "locator": "CSV row model=grok-4.6; column=reasoning; raw=91.2",
-      "reported_at": "2026-10-14T00:00:00Z",
+      "reported_at": null,
       "reporting_relationship": "evaluator_measurement",
       "review_state": "candidate",
-      "series_id": "livebench_v2_20260902_reasoning_series",
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
       "setup": {
         "category": "Reasoning",
-        "correction_previous_value": 90.5,
         "display_date": "2026-10-14",
         "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
         "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
@@ -544,10 +543,7 @@
         "release_key": "2026-09-02",
         "upstream_model_id": "grok-4.6"
       },
-      "source_id": "livebench_v2_20260902",
-      "supersedes": [
-        "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh"
-      ],
+      "source_id": "livebench_v2_20260902_capture_20261205",
       "unit": "%",
       "value": 91.2
     },
@@ -555,15 +551,14 @@
       "benchmark_id": "livebench_v2_20260902_data_analysis",
       "configuration_id": "livebench_grok46_xhigh",
       "evaluator": "LiveBench",
-      "id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_correction_8742c9dd7ee2",
+      "id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205",
       "locator": "CSV row model=grok-4.6; column=data_analysis; raw=75.3",
-      "reported_at": "2026-10-14T00:00:00Z",
+      "reported_at": null,
       "reporting_relationship": "evaluator_measurement",
       "review_state": "candidate",
-      "series_id": "livebench_v2_20260902_data_analysis_series",
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
       "setup": {
         "category": "Data Analysis",
-        "correction_previous_value": 73.9,
         "display_date": "2026-10-14",
         "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
         "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
@@ -572,316 +567,11 @@
         "release_key": "2026-09-02",
         "upstream_model_id": "grok-4.6"
       },
-      "source_id": "livebench_v2_20260902",
-      "supersedes": [
-        "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh"
-      ],
+      "source_id": "livebench_v2_20260902_capture_20261205",
       "unit": "%",
       "value": 75.3
     }
   ],
-  "series": [
-    {
-      "benchmark_id": "livebench_v1_20260625_amps_hard",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_amps_hard_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_code_completion",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_code_completion_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_code_generation",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_code_generation_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_connections",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_connections_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_consecutive_events",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_consecutive_events_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_integrals_with_game",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_integrals_with_game_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_javascript",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_javascript_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_logic_with_navigation",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_logic_with_navigation_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_math_comp",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_math_comp_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_olympiad",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_olympiad_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_paraphrase",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_paraphrase_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_plot_unscrambling",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_plot_unscrambling_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_python",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_python_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_simplify",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_simplify_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_spatial",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_spatial_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_story_generation",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_story_generation_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_summarize",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_summarize_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_tablejoin",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_tablejoin_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_tablereformat",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_tablereformat_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_theory_of_mind",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_theory_of_mind_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_typescript",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_typescript_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_typos",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_typos_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v1_20260625_zebra_puzzle",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v1_20260625_zebra_puzzle_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V1 2026-06-25"
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_long_horizon",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v2_20260902_long_horizon_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V2 2026-09-02"
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_reasoning",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v2_20260902_reasoning_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V2 2026-09-02"
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_coding",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v2_20260902_coding_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V2 2026-09-02"
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_browser",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v2_20260902_browser_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V2 2026-09-02"
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_data_analysis",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v2_20260902_data_analysis_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V2 2026-09-02"
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_research",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v2_20260902_research_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V2 2026-09-02"
-    },
-    {
-      "benchmark_id": "livebench_v2_20260902_design_layout",
-      "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites.",
-      "comparability_status": "comparable",
-      "evaluator": "LiveBench",
-      "id": "livebench_v2_20260902_design_layout_series",
-      "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
-      "protocol_version": "LiveBench V2 2026-09-02"
-    }
-  ],
-  "sources": [
-    {
-      "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
-      "content_sha256": "09d810986777c92b75b40a58a1829e0318e34cb5693ecae970b3145852271ba7",
-      "id": "livebench_v1_20260625",
-      "license": "Apache-2.0",
-      "locator": "CSV header and all model rows; categories from https://livebench.ai/v1/categories_2026_06_25.json",
-      "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
-      "original_evaluator": "LiveBench",
-      "published_at": "2026-06-25T00:00:00Z",
-      "publisher": "LiveBench",
-      "retrieved_at": "2026-10-18T16:20:52.626004+00:00",
-      "title": "LiveBench V1 dated score table (2026-06-25)",
-      "url": "https://livebench.ai/v1/table_2026_06_25.csv",
-      "version": "V1 release key 2026-06-25; display date 2026-06-25"
-    },
-    {
-      "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
-      "content_sha256": "f2f686ada64729800685c42c3c14c3fb1713585132d99f5149748ffb7472ca8c",
-      "id": "livebench_v2_20260902",
-      "license": "Apache-2.0",
-      "locator": "CSV header and all model rows; categories from https://livebench.ai/data/20261014/categories.json",
-      "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
-      "original_evaluator": "LiveBench",
-      "published_at": "2026-10-14T00:00:00Z",
-      "publisher": "LiveBench",
-      "retrieved_at": "2026-12-05T07:24:32.109038+00:00",
-      "title": "LiveBench V2 dated score table (2026-10-14)",
-      "url": "https://livebench.ai/data/20261014/table.csv",
-      "version": "V2 release key 2026-09-02; display date 2026-10-14"
-    }
-  ]
+  "series": [],
+  "sources": []
 }

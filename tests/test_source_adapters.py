@@ -120,7 +120,11 @@ def test_livebench_relocated_release_keeps_reviewed_metric_ids(tmp_path):
         lb.V1_CATEGORIES_URL: (capture / "categories_v1_2026_06_25.json").read_bytes(),
     })
     fragment, coverage = adapters.collect_and_parse("livebench", archive, "now", dataset)
-    observations = {row["benchmark_id"]: row for row in fragment["observations"] if row["source_id"] == "livebench_v2_20260902"}
+    digest = hashlib.sha256(archive.fixtures[table]).hexdigest()
+    source_id = f"livebench_v2_20260902_capture_{digest[:12]}"
+    assert coverage["captures"][1]["source_id"] == source_id
+    assert [s["id"] for s in fragment["sources"]] == [source_id]
+    observations = {row["benchmark_id"]: row for row in fragment["observations"] if row["source_id"] == source_id}
     design = observations["livebench_v2_20260902_design_layout"]
     assert design["value"] == 75.1 and "column=design;" in design["locator"]
     assert design["setup"]["effort_metadata_source"] == bundle_url

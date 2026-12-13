@@ -1,26 +1,8 @@
 {
-  "adapter_sha256": "21d945556a5c121d4ad890a5e186df2dceae909696857ed85e9a2968747506d4",
+  "adapter_sha256": "1b86c6d208954d1f659823e6d0b8f92d4ff5ef828a094ee1cc2e3469cc52fb80",
   "candidate_observations": 2,
-  "candidate_sha256": "945b31ca45f8a01d254329d83e8001cc5828140c935e4d23b367aa23dbf08226",
-  "conflicts": [
-    {
-      "changed_fields": [
-        "retrieved_at"
-      ],
-      "id": "livebench_v1_20260625",
-      "table": "sources"
-    },
-    {
-      "changed_fields": [
-        "content_sha256",
-        "locator",
-        "retrieved_at",
-        "url"
-      ],
-      "id": "livebench_v2_20260902",
-      "table": "sources"
-    }
-  ],
+  "candidate_sha256": "f8440cab50aea309aa50b08131fa23fc4f3f12eacc50af668e3ef7b42bd17e4c",
+  "conflicts": [],
   "contract": {
     "adapter": "livebench",
     "cadence": "daily",
@@ -41,6 +23,7 @@
         "release_key": "2026-06-25",
         "rows": 71,
         "sha256": "09d810986777c92b75b40a58a1829e0318e34cb5693ecae970b3145852271ba7",
+        "source_id": "livebench_v1_20260625",
         "table_url": "https://livebench.ai/v1/table_2026_06_25.csv"
       },
       {
@@ -56,6 +39,7 @@
         "release_key": "2026-09-02",
         "rows": 55,
         "sha256": "f2f686ada64729800685c42c3c14c3fb1713585132d99f5149748ffb7472ca8c",
+        "source_id": "livebench_v2_20260902_capture_20261205",
         "table_url": "https://livebench.ai/data/20261014/table.csv"
       }
     ],
@@ -7356,12 +7340,12 @@
     ],
     "unresolved_configurations": []
   },
-  "dataset_sha256": "5118786a98ebc6ea3fb5f65ee536c686fca14ef3127edc7fc7350ac6491d1644",
+  "dataset_sha256": "c0e9ac98067c1e0488dd7645a90dea00c10b5e7ff588b1b6c252128a2c264249",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
-    "conflict": 2,
-    "new": 2,
-    "unchanged": 61
+    "conflict": 0,
+    "new": 3,
+    "unchanged": 30
   },
   "evidence_sha256": "37012f14019e54b74ba1f9885687094adc1de1870cbdbff45b4587147ac3d144",
   "latency_policy": "source_reported_only",

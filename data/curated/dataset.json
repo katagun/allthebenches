@@ -403345,6 +403345,7 @@
         "aa_inkling2_small_unknown",
         "aa_deepseek_v41_flash_1017_max",
         "aa_qwen4_max_xhigh",
+        "aa_minimax_m4_max",
         "arena_hf_claude_fable52_max",
         "arena_hf_gemini4_neon_xhigh",
         "arena_hf_gemini4_carbon_high",

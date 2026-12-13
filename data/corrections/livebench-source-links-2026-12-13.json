@@ -1,0 +1,21 @@
+{
+  "reviewed_on": "2026-12-13",
+  "reason": "Original LiveBench V2 CSV returned HTTP 404. The pinned archive matches the original SHA-256.",
+  "corrections": [
+    {
+      "source_id": "livebench_v2_20260902",
+      "content_sha256": "dea13d4db85a4a1c898f29835f5c58635848f1904870490ff14259596d66abcc",
+      "evidence": "data/expansion/source-snapshots/livebench/table_2026_09_02.csv",
+      "fields": {
+        "url": {
+          "before": "https://livebench.ai/table_2026_09_02.csv",
+          "after": "https://github.com/katagun/allthebenches/blob/98f20e729cc005b2ce1a9faf97af2492fd4a1590/data/expansion/source-snapshots/livebench/table_2026_09_02.csv"
+        },
+        "locator": {
+          "before": "CSV header and all model rows; categories from https://livebench.ai/categories_2026_09_02.json",
+          "after": "Archived CSV with all model rows. Original table at https://livebench.ai/table_2026_09_02.csv (no longer available)."
+        }
+      }
+    }
+  ]
+}

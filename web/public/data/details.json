@@ -11263,6 +11263,17 @@
       "status": "reviewed",
       "valid_from": null,
       "valid_to": null
+    },
+    {
+      "evidence": "LiveBench v2 row identity; exact model label/display metadata and effort xhigh.",
+      "external_id": "grok-4.6",
+      "id": "livebench_v2_grok_4_6_capture_20261205",
+      "internal_model_id": "grok46",
+      "route_id": null,
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "status": "reviewed",
+      "valid_from": null,
+      "valid_to": null
     }
   ],
   "metadata_claims": [
@@ -406578,6 +406589,60 @@
       },
       "unit": "Arena rating points",
       "value": 1328.7209107273516
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_reasoning",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_reasoning_livebench_grok46_xhigh_capture_20261205",
+      "locator": "CSV row model=grok-4.6; column=reasoning; raw=91.2",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_reasoning_series_20261205",
+      "setup": {
+        "category": "Reasoning",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 91.2
+    },
+    {
+      "benchmark_id": "livebench_v2_20260902_data_analysis",
+      "configuration_id": "livebench_grok46_xhigh",
+      "evaluated_at": null,
+      "evaluator": "LiveBench",
+      "id": "o_livebench_v2_20260902_data_analysis_livebench_grok46_xhigh_capture_20261205",
+      "locator": "CSV row model=grok-4.6; column=data_analysis; raw=75.3",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "reviewed",
+      "series_id": "livebench_v2_20260902_data_analysis_series_20261205",
+      "setup": {
+        "category": "Data Analysis",
+        "display_date": "2026-10-14",
+        "effort_metadata_sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
+        "effort_metadata_source": "https://livebench.ai/static/js/main.cc7b26fc.js",
+        "metric_scope": "suite score; not an average of suite categories",
+        "reasoning_effort": "xhigh",
+        "release_key": "2026-09-02",
+        "upstream_model_id": "grok-4.6"
+      },
+      "source_id": "livebench_v2_20260902_capture_20261205",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 75.3
     }
   ],
   "schema_version": "1.0.0",
@@ -444686,14 +444751,14 @@
       "excerpt": null,
       "id": "livebench_v2_20260902",
       "license": "Apache-2.0",
-      "locator": "CSV header and all model rows; categories from https://livebench.ai/categories_2026_09_02.json",
+      "locator": "Archived CSV with all model rows. Original table at https://livebench.ai/table_2026_09_02.csv (no longer available).",
       "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
       "original_evaluator": "LiveBench",
       "published_at": "2026-10-14T00:00:00Z",
       "publisher": "LiveBench",
       "retrieved_at": "2026-10-18T00:00:00Z",
       "title": "LiveBench V2 dated score table (2026-10-14)",
-      "url": "https://livebench.ai/table_2026_09_02.csv",
+      "url": "https://github.com/katagun/allthebenches/blob/98f20e729cc005b2ce1a9faf97af2492fd4a1590/data/expansion/source-snapshots/livebench/table_2026_09_02.csv",
       "version": "V2 release key 2026-09-02; display date 2026-10-14"
     },
     {

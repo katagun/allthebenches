@@ -55,12 +55,13 @@ def test_reviewed_snapshot_manifest_matches_production_and_presets():
     # correction without pretending the original snapshot used the corrected URL.
     from copy import deepcopy
     historical = deepcopy(data)
-    correction = json.loads(Path('data/corrections/livebench-source-links-2026-10-18.json').read_text())
     sources = {s['id']: s for s in historical['sources']}
-    for change in correction['corrections']:
-        source = sources[change['source_id']]
-        assert source['content_sha256'] == change['content_sha256']
-        for field, values in change['fields'].items():
-            assert source[field] == values['after']
-            source[field] = values['before']
+    for receipt in sorted(Path('data/corrections').glob('livebench-source-links-*.json'), reverse=True):
+        correction = json.loads(receipt.read_text())
+        for change in correction['corrections']:
+            source = sources[change['source_id']]
+            assert source['content_sha256'] == change['content_sha256']
+            for field, values in change['fields'].items():
+                assert source[field] == values['after']
+                source[field] = values['before']
     assert merge_fragments(historical, fragments, reviewed=True) == historical

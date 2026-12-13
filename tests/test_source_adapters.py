@@ -120,9 +120,14 @@ def test_livebench_relocated_release_keeps_reviewed_metric_ids(tmp_path):
         lb.V1_CATEGORIES_URL: (capture / "categories_v1_2026_06_25.json").read_bytes(),
     })
     fragment, coverage = adapters.collect_and_parse("livebench", archive, "now", dataset)
-    observations = {row["benchmark_id"]: row for row in fragment["observations"] if row["source_id"] == "livebench_v2_20260902"}
+    v2_source = coverage["captures"][1]["source_id"]
+    assert v2_source.startswith("livebench_v2_20260902_capture_")
+    assert not coverage["captures"][1]["source_reused"]
+    observations = {row["benchmark_id"]: row for row in fragment["observations"] if row["source_id"] == v2_source}
     design = observations["livebench_v2_20260902_design_layout"]
     assert design["value"] == 75.1 and "column=design;" in design["locator"]
+    assert design["series_id"] != design["benchmark_id"] + "_series"
+    assert design["reported_at"] is None
     assert design["setup"]["effort_metadata_source"] == bundle_url
     assert observations["livebench_v2_20260902_long_horizon"]["value"] == 53.2
     assert "livebench_v2_20260902_long_agentic" not in observations

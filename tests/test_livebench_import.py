@@ -5,7 +5,9 @@ from decimal import Decimal
 from hashlib import sha256
 from pathlib import Path
 
+from pipeline.automation import assess
 from pipeline.livebench_import import V2_RELEASE_URLS, build
+from pipeline.merge_expansions import merge_fragments
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = ROOT / "data/expansion/source-snapshots/livebench"
@@ -146,7 +148,9 @@ def test_december_livebench_exact_rows_and_replay(tmp_path):
     # Replay the reviewed identities against the same two tables. Breakdown
     # descriptions are unnecessary for deciding whether a score is a duplicate.
     metadata = tmp_path / "metadata.json"
-    metadata.write_text(json.dumps({"v2_models": report["effort_metadata"]}))
+    archived_frontend = json.loads((CAPTURE / "frontend_config.json").read_text())
+    grok = archived_frontend["v2_models"]["grok-4.6"]
+    metadata.write_text(json.dumps({"v2_models": {**report["effort_metadata"], "grok-4.6": grok}}))
     breakdown = tmp_path / "breakdown.json"
     breakdown.write_text("{}")
     repeated, coverage = build(
@@ -157,3 +161,30 @@ def test_december_livebench_exact_rows_and_replay(tmp_path):
     ids = {o["id"] for o in fragment["observations"]}
     assert not {o["id"] for o in repeated["observations"]} & ids
     assert ids <= {d.get("existing_observation_id") for d in coverage["decisions"]}
+
+    assert repeated["sources"] == []
+    assert [c["source_id"] for c in coverage["captures"]] == [
+        "livebench_v1_20260625", "livebench_v2_20260902_capture_20261205",
+    ]
+    assert all(c["source_reused"] for c in coverage["captures"])
+    previous = {"reasoning": 90.5, "data_analysis": 73.9}
+    alternate = {d["column"]: d for d in coverage["decisions"] if d["status"] == "alternate_capture_review"}
+    assert {column: d["previous_value"] for column, d in alternate.items()} == previous
+    grok_scores = [o for o in repeated["observations"] if o["setup"]["upstream_model_id"] == "grok-4.6"]
+    assert len(grok_scores) == 2
+    for score in grok_scores:
+        assert score["source_id"] == "livebench_v2_20260902_capture_20261205"
+        assert score["series_id"] == score["benchmark_id"] + "_series_20261205"
+        assert score["reported_at"] is None and not score.get("supersedes")
+        assert "_snapshot_" in score["id"]
+    # The normal live capture includes the breakdown. This fixture omits it, so
+    # retain only the records whose provenance is independent of that input.
+    proposal = {**repeated, "benchmarks": []}
+    assert assess(proposal, dataset)["conflicts"] == []
+    with_both_captures = merge_fragments(dataset, [proposal], reviewed=True)
+    replay, _ = build(
+        with_both_captures, CAPTURE / "table_v1_2026_06_25.csv", DECEMBER / "table.csv",
+        CAPTURE / "categories_v1_2026_06_25.json", DECEMBER / "categories.json",
+        breakdown, metadata, v2_urls=V2_RELEASE_URLS,
+    )
+    assert not [o for o in replay["observations"] if o["setup"]["upstream_model_id"] == "grok-4.6"]

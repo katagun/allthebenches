@@ -56,8 +56,12 @@ The file records the archived `revision` and the exact `observation_ids` under
 review. Both scheduled collection and CI then replay that archive. The report
 keeps full-source coverage and records how many candidates fall outside the
 review scope or already match published observations. The candidate retains
-only in-scope rows and their dependencies. Remove the scope when opening the
-batch to a full refresh.
+only in-scope rows and their dependencies. Once every scoped ID matches an identical
+reviewed observation, the next online run collects the current Arena revision
+and removes the pin after successful validation. A failed fetch or invalid
+response preserves the pinned manifest for retry. A partial review stays pinned.
+An explicit offline replay never advances the revision or removes the scope.
+New results still require a separate review and promotion.
 
 ## Approval and publication
 

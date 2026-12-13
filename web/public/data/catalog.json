@@ -29067,6 +29067,38 @@
       "evidence": [
         {
           "configuration_ids": [
+            "aa_grok47_xhigh"
+          ],
+          "conservative_value": 11.4285714285714,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_terminal_science_01_baeb6964c8150b67",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
             "aa_inkling2_small_unknown"
           ],
           "conservative_value": 5.71428571428571,
@@ -83368,6 +83400,40 @@
       "evidence": [
         {
           "configuration_ids": [
+            "aa_grok47_xhigh"
+          ],
+          "conservative_value": 1719.17,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_gdpval_v21_baeb6964c8150b67",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "aa_gdpval_v21",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
             "aa_inkling2_small_unknown"
           ],
           "conservative_value": 1630.23,
@@ -92496,6 +92562,38 @@
       "evidence": [
         {
           "configuration_ids": [
+            "aa_claude_opus55_max"
+          ],
+          "conservative_value": 27.7777777777778,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "o_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_claude_opus55_aa-claude-opus55-max_claude-opus-5-5_aa_mlcr_hard_baeb6964c8150b67",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
             "aa_claude_opus5_high"
           ],
           "conservative_value": 59.4444444444444,
@@ -93124,6 +93222,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "aa_grok47_xhigh"
+          ],
+          "conservative_value": 20.0,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "o_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_baeb6964c8150b67"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "series_aa_grok47_aa-grok47-xhigh_grok-4-7_aa_mlcr_hard_baeb6964c8150b67",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"

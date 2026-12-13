@@ -1,0 +1,23 @@
+{
+  "https://artificialanalysis.ai/models/claude-opus-5-5": {
+    "bytes": 1166692,
+    "content_type": "text/html",
+    "retrieved_at": "2026-12-13T17:39:23.791631+00:00",
+    "sha256": "35e869ef9d5bab96640c7452f5f23970db7bdff4ee177b798563a4bb83e85e17",
+    "url": "https://artificialanalysis.ai/models/claude-opus-5-5"
+  },
+  "https://artificialanalysis.ai/models/grok-4-7": {
+    "bytes": 1129634,
+    "content_type": "text/html",
+    "retrieved_at": "2026-12-13T17:39:25.747332+00:00",
+    "sha256": "87179a209e105a78b49e828ab2b9d9b26f239e445b7bc34411b688eeb099a309",
+    "url": "https://artificialanalysis.ai/models/grok-4-7"
+  },
+  "https://artificialanalysis.ai/models/mistral-large-4": {
+    "bytes": 1177815,
+    "content_type": "text/html; charset=utf-8",
+    "retrieved_at": "2026-12-13T07:28:43.774573+00:00",
+    "sha256": "baeb6964c8150b670dcbb47383d52e96f04cb40791480d17e44cc882e3e980fb",
+    "url": "https://artificialanalysis.ai/models/mistral-large-4"
+  }
+}

@@ -740,7 +740,16 @@
     "aa_omniscience_index_v11",
     "arena_hf_webdev_webdev_20261204",
     "arena_hf_vision_captioning_20261125",
-    "arena_hf_vision_style_control_captioning_20261125"
+    "arena_hf_vision_style_control_captioning_20261125",
+    "arena_hf_agent_overall_20261212",
+    "arena_hf_agent_bash_reliability_overall_20261212",
+    "arena_hf_agent_praise_complaint_overall_20261212",
+    "arena_hf_agent_steerability_overall_20261212",
+    "arena_hf_agent_task_outcome_explicit_overall_20261212",
+    "arena_hf_webdev_overall_20261210",
+    "arena_hf_webdev_webdev_20261210",
+    "arena_hf_webdev_webdev_html_20261210",
+    "arena_hf_webdev_webdev_react_20261210"
   ],
   "id": "all_models_oct2026",
   "model_configuration_ids": [

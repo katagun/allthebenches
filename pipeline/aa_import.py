@@ -60,6 +60,19 @@ BENCHMARKS: dict[str, dict[str, Any]] = {
     "aa_livecodebench": dict(family_id="livecodebench", name="LiveCodeBench", version="unversioned-as-reported", category="coding", modality="text", metric_name="pass@1", unit="%", lower_bound=0, upper_bound=100, direction="higher", documentation_url="https://artificialanalysis.ai/evaluations/livecodebench", owner="LiveCodeBench / Artificial Analysis"),
 }
 
+# The chart reuses three field names after shrinking the question set.
+# Keep the archived, unversioned series intact.
+OMNISCIENCE_V11 = {
+    "aa_omniscience_index": "Net score",
+    "aa_omniscience_accuracy": "Accuracy",
+    "aa_omniscience_hallucination": "Hallucination rate",
+}
+for _legacy, _metric in OMNISCIENCE_V11.items():
+    BENCHMARKS[_legacy + "_v11"] = dict(
+        BENCHMARKS[_legacy], version="v1.1", subset=_metric,
+        metric_name=_metric, task="AA-Omniscience v1.1, 3,000 questions.",
+    )
+
 # (source key, benchmark id, scale, citation/evidence). Only verified contracts
 # are mapped. Potentially ambiguous standalone fields are accounted as excluded
 # in the audit instead of being guessed into this list.
@@ -202,7 +215,8 @@ def _observation(row: dict[str, Any], canonical_model: str, config_id: str,
     value = raw_value * scale
     provider_key = _slugify(str(row.get("slug", row.get("id", "provider-model"))))
     series_id = f"series_aa_{canonical_model}_{config_key}_{provider_key}_{bench_id}"
-    observation_id = f"o_aa_{canonical_model}_{config_key}_{provider_key}_{bench_id}_20261018"
+    capture = source_id.removeprefix("aa_chart_") if model_array == "initialModels" else "20261018"
+    observation_id = f"o_aa_{canonical_model}_{config_key}_{provider_key}_{bench_id}_{capture}"
     series = {
         "id": series_id, "benchmark_id": bench_id,
         "protocol": "Artificial Analysis public model-page result",
@@ -257,9 +271,14 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
         "locator": "Serialized models array and currentModel; field-level locators are recorded on each observation.",
         "excerpt": None,
     }]
-    if model_array == "initialModels":
-        sources[0].update(title="Artificial Analysis public model-page chart data",
+    chart = model_array == "initialModels"
+    if chart:
+        source_id = f"aa_chart_{digest[:16]}"
+        sources[0].update(id=source_id, title="Artificial Analysis public model-page chart data",
                           version="Public initialModels capture", locator="Public initialModels array; field-level locators on observations.")
+        # The evidence record for these exact bytes has already been reviewed.
+        if any(s["id"] == source_id and s["content_sha256"] == digest for s in _CANONICAL.get("sources", [])):
+            sources = []
     observations: list[dict[str, Any]] = []
     series_by_id: dict[str, dict[str, Any]] = {}
     configurations: dict[str, dict[str, Any]] = {}
@@ -268,6 +287,20 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
     # Use the explicit benchmark component records when present. They retain
     # their protocol identity instead of treating cost/time fields as results.
     field_map = list(FIELD_MAP)
+    existing = {}
+    if chart:
+        # The release label must occur in the captured chart description. A
+        # field name alone does not identify a version or a question set.
+        versions = set(re.findall(rb"AA-Omniscience v([0-9]+(?:\.[0-9]+)+)", raw_bytes))
+        if versions == {b"1.1"}:
+            field_map = [(field, bid + "_v11" if bid in OMNISCIENCE_V11 else bid, scale, desc)
+                         for field, bid, scale, desc in field_map]
+        else:
+            field_map = [entry for entry in field_map if entry[1] not in OMNISCIENCE_V11]
+        for published in _CANONICAL.get("observations", []):
+            model_uuid = (published.get("setup") or {}).get("aa_model_id")
+            if model_uuid and published.get("review_state") == "reviewed":
+                existing[model_uuid, published["configuration_id"], published["benchmark_id"]] = published
     for row in models:
         canonical_model = _resolve_model(row)
         if canonical_model is None:
@@ -291,6 +324,19 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
             if not isinstance(raw_value, (int, float)):
                 continue
             obs, series = _observation(row, canonical_model, config_id, bench_id, field, float(raw_value), scale, source_id, config_key, model_array)
+            if chart:
+                prior = existing.get((str(row["id"]), config_id, bench_id))
+                if prior:
+                    # Locators changed from models to initialModels. Never
+                    # silently replace a different measurement for the same ID.
+                    if prior["unit"] == obs["unit"] and prior["value"] == obs["value"] and all(
+                        prior["setup"].get(key) == obs["setup"].get(key)
+                        for key in ("aa_release_slug", "aa_effort_slug", "source_field_value", "source_field_unit")
+                    ):
+                        continue
+                    obs["id"] = prior["id"]
+                obs["setup"].update(aa_model_slug=row["slug"], aa_model_name=row.get("name"),
+                                    aa_release_date=row.get("releaseDate"), aa_suffix=row.get("suffix"))
             observations.append(obs)
             series_by_id[series["id"]] = series
 
@@ -312,13 +358,14 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
 
     # Add configurations only when the matching row publishes the setting.
     # Build these deterministically as part of the fragment, never as aliases.
+    used_configurations = {o["configuration_id"] for o in observations}
     existing_benchmarks = {b["id"] for b in _CANONICAL["benchmarks"]}
     used_benchmarks = {o["benchmark_id"] for o in observations}
     benchmarks = [_bench_entity(bid) for bid in sorted(used_benchmarks - existing_benchmarks)]
     return {
         "sources": sources if observations else [],
         "benchmarks": benchmarks,
-        "configurations": list(configurations.values()),
+        "configurations": [c for c in configurations.values() if c["id"] in used_configurations],
         "series": list(series_by_id.values()),
         "observations": observations,
     }

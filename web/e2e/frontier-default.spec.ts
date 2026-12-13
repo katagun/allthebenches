@@ -78,3 +78,13 @@ test('mobile Frontier opens the LiveBench configuration for a category', async (
   await score.click();
   await expect(page.locator('[data-evaluation-series="livebench_v2_20260902_coding_series_20261205"]')).toContainText('kimi-k3.1-pro');
 });
+
+test('mobile benchmark picker distinguishes AA-Omniscience v1.1 and opens the exact report', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  await page.getByRole('button', { name: 'Choose benchmark', exact: true }).click();
+  await page.getByRole('option').filter({ hasText: 'AA-Omniscience' }).filter({ hasText: 'Net score' }).click();
+  await expect(page.getByRole('button', { name: 'Choose benchmark', exact: true })).toContainText('v1.1');
+  await page.getByRole('button', { name: /Claude Fable 5\.2, AA-Omniscience: 66\.76/ }).click();
+  await expect(page.locator('[data-evaluation-series="aa_omniscience_index_v11_20261212"]')).toContainText('Max, Default Fallback');
+});

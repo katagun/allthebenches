@@ -123,3 +123,44 @@ def test_redirect_cannot_escape_approved_hosts(tmp_path):
         with pytest.raises(ValueError, match='Unapproved source redirect'):
             archive.fetch('https://epoch.ai/x')
         assert calls == ['https://epoch.ai/x']
+
+
+def test_completed_arena_scope_advances_only_after_a_successful_online_refresh(tmp_path, monkeypatch):
+    from pipeline.automation import run, write_json
+
+    url = "https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset"
+    catalog = Path("data/curated/dataset.json")
+    output = tmp_path / "arena"
+    scope = output / "scope.json"
+    manifest = output / "captures.json"
+    revisions = iter([b"old", b"broken", b"current"])
+    monkeypatch.setattr(Archive, "_download", lambda self, url: (next(revisions), {}))
+
+    def collect(source, archive, retrieved_at, dataset):
+        revision = archive.fetch(url).read_text()
+        if revision == "broken":
+            raise ValueError("invalid new partition")
+        fragment = {table: [] for table in (
+            "benchmarks", "configurations", "series", "sources", "external_mappings", "observations"
+        )}
+        return fragment, {
+            "revision": revision,
+            "counts": {"duplicate_identical": 1},
+            "decisions": [{"status": "duplicate_identical", "existing_observation_id": "published"}],
+        }
+
+    monkeypatch.setattr("pipeline.source_adapters.collect_and_parse", collect)
+    run("arena", output, catalog)
+    write_json(scope, {"revision": "old", "observation_ids": ["published"]})
+    pinned = run("arena", output, catalog, offline=True)
+    assert pinned["review_scope"]["already_published_in_scope"] == 1
+    previous = manifest.read_bytes()
+    with pytest.raises(ValueError, match="invalid new partition"):
+        run("arena", output, catalog)
+    assert scope.exists() and manifest.read_bytes() == previous
+    assert run("arena", output, catalog, offline=True) == pinned
+
+    refreshed = run("arena", output, catalog)
+    assert not scope.exists() and "review_scope" not in refreshed
+    assert refreshed["coverage"]["revision"] == "current"
+    assert run("arena", output, catalog, offline=True) == refreshed

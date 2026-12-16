@@ -14249,6 +14249,63 @@
       "unit": "Arena rating points",
       "upper_bound": null,
       "version": "Leaderboard published 2026-12-10; pinned source revision 59bcb8b"
+    },
+    {
+      "category": "reasoning",
+      "direction": "higher",
+      "documentation_url": "https://epoch.ai/benchmarks/use-this-data",
+      "family_id": "epoch_critpt_v2",
+      "id": "epoch_critpt_v2_external",
+      "lower_bound": null,
+      "metric_name": "Accuracy",
+      "modality": "text",
+      "name": "CritPt v2 (Epoch)",
+      "owner": "Original publisher (via Epoch AI)",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "source score",
+      "upper_bound": null,
+      "version": "archive variant: critpt_v2_external"
+    },
+    {
+      "category": "multimodal",
+      "direction": "higher",
+      "documentation_url": "https://epoch.ai/benchmarks/use-this-data",
+      "family_id": "epoch_geobench",
+      "id": "epoch_geobench_external",
+      "lower_bound": null,
+      "metric_name": "ACW Country %",
+      "modality": "multimodal",
+      "name": "GeoBench (Epoch)",
+      "owner": "Original publisher (via Epoch AI)",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "source score",
+      "upper_bound": null,
+      "version": "archive variant: geobench_external"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "documentation_url": "https://epoch.ai/benchmarks/use-this-data",
+      "family_id": "epoch_weirdml_v3_external_max_performance",
+      "id": "epoch_weirdml_v3_external_max_performance",
+      "lower_bound": null,
+      "metric_name": "Max performance",
+      "modality": "text",
+      "name": "WeirdML v3 · Max performance (Epoch)",
+      "owner": "Original publisher (via Epoch AI)",
+      "scorer_version": null,
+      "split": null,
+      "subset": null,
+      "task": null,
+      "unit": "source score",
+      "upper_bound": null,
+      "version": "archive variant: weirdml_v3_external"
     }
   ],
   "configurations": [
@@ -17859,6 +17916,22 @@
       "precision": null,
       "reasoning_budget_tokens": null,
       "reasoning_label": "max"
+    },
+    {
+      "id": "epoch_config_muse_wonder_1_0_high",
+      "mode": "enabled",
+      "model_id": "muse_wonder",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "high"
+    },
+    {
+      "id": "epoch_config_muse_wonder_1_0_xhigh",
+      "mode": "enabled",
+      "model_id": "muse_wonder",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "xhigh"
     }
   ],
   "coverage_gaps": [
@@ -20922,6 +20995,7 @@
         "epoch_cad_eval_external",
         "epoch_chess_puzzles",
         "epoch_critpt_external",
+        "epoch_critpt_v2_external",
         "epoch_cursorbench_external",
         "epoch_cybench_external",
         "epoch_deepswe_external",
@@ -20939,6 +21013,7 @@
         "epoch_furniture_assembly",
         "epoch_gbaeval_external",
         "epoch_gdp_pdf_external",
+        "epoch_geobench_external",
         "epoch_gpqa_diamond",
         "epoch_gsm8k_external",
         "epoch_gso_external",
@@ -20975,6 +21050,7 @@
         "epoch_webdev_arena_external",
         "epoch_weirdml_external",
         "epoch_weirdml_v3_external",
+        "epoch_weirdml_v3_external_max_performance",
         "epoch_wino_grande_external",
         "frontiercode_v11",
         "frontierswe_v2",
@@ -21666,8 +21742,10 @@
         "epoch_config_muse_spark_1_3_minimal",
         "epoch_config_muse_spark_1_3_unknown",
         "epoch_config_muse_spark_1_3_xhigh",
+        "epoch_config_muse_wonder_1_0_high",
         "epoch_config_muse_wonder_1_0_max",
         "epoch_config_muse_wonder_1_0_unknown",
+        "epoch_config_muse_wonder_1_0_xhigh",
         "epoch_config_qwen2_5_72b_instruct",
         "epoch_config_qwen3_8_27b",
         "epoch_config_qwen3_8_27b_low",
@@ -50345,6 +50423,55 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_ale_bench_external",
+      "distinct_lab_count": 2,
+      "distinct_model_count": 2,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high",
+            "epoch_config_gemini_4_argon_low"
+          ],
+          "conservative_value": 1705.4,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_ale_bench_external_rec1zj9nnhzwnpewx_2a27e85b68ccf71e",
+            "epoch_ale_bench_external_rechu0ezo7d9e7amz_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_xhigh"
+          ],
+          "conservative_value": 1545.85,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_ale_bench_external_rec9scyoicbuv06tg_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_ale_bench_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_algotune_external",
       "distinct_lab_count": 1,
       "distinct_model_count": 1,
@@ -50609,6 +50736,79 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_apex_agents_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_apex_agents_external",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 4,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_unknown"
+          ],
+          "conservative_value": 0.7000000000000001,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_apex_agents_external_recmu2uhbejh8ive8_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_mistral_large_4_0_high"
+          ],
+          "conservative_value": 0.516,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "epoch_apex_agents_external_recudfi77fvgk9jhw_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_unknown"
+          ],
+          "conservative_value": 0.5860000000000001,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_apex_agents_external_reczj4ogicoiocuwt_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_max"
+          ],
+          "conservative_value": 0.6609999999999999,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_apex_agents_external_recj1szsqwfwfdlz4_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_apex_agents_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -50898,6 +51098,44 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_arc_agi_2_external",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high",
+            "epoch_config_gemini_4_argon_low",
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 0.4208333333333334,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_arc_agi_2_external_rec9xepwuqctzx5yy_2a27e85b68ccf71e",
+            "epoch_arc_agi_2_external_rechhe5adommk7wyx_2a27e85b68ccf71e",
+            "epoch_arc_agi_2_external_recoa2kl6gflzaubk_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_arc_agi_2_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_arc_agi_external",
       "distinct_lab_count": 7,
       "distinct_model_count": 14,
@@ -51180,6 +51418,44 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_arc_agi_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_arc_agi_external",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high",
+            "epoch_config_gemini_4_argon_low",
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 0.765,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_arc_agi_external_rece0czhrjwwrmdm5_2a27e85b68ccf71e",
+            "epoch_arc_agi_external_recguyghyw2l1k4gz_2a27e85b68ccf71e",
+            "epoch_arc_agi_external_recpkijjhebxehboy_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_arc_agi_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -51483,6 +51759,53 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_blueprint_bench_2_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_blueprint_bench_2_external",
+      "distinct_lab_count": 2,
+      "distinct_model_count": 2,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_unknown"
+          ],
+          "conservative_value": 0.43167028199566154,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_blueprint_bench_2_external_5374a2b38936c3232215_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_unknown"
+          ],
+          "conservative_value": 0.31670281995661614,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_blueprint_bench_2_external_0f5bab93ba5b8af3c240_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_blueprint_bench_2_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -51927,6 +52250,64 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_chess_puzzles",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_3_opus_20240229"
+          ],
+          "conservative_value": 4.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude3_opus",
+          "observation_ids": [
+            "epoch_chess_puzzles_wabi8szpynazonn3gmg22y_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_max"
+          ],
+          "conservative_value": 52.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_chess_puzzles_n5cf5v8kzhhpuzuuevveue_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b_xhigh"
+          ],
+          "conservative_value": 18.0,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_chess_puzzles_trhpu77kzfqdsi5qyq5wvx_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_chess_puzzles_archive_series_2a27e85b68ccf71e",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_critpt_external",
       "distinct_lab_count": 10,
       "distinct_model_count": 21,
@@ -52299,6 +52680,66 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_critpt_external",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": 0.18571428571428603,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "epoch_critpt_external_recx6p4kca9tnptgm_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 0.231428571428571,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_critpt_external_recylz8nzp5ljfpft_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_llama_3_1_405b_instruct"
+          ],
+          "conservative_value": 0.0,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "llama31_405b_instruct",
+          "observation_ids": [
+            "epoch_critpt_external_reccxjg6wwhelrqe6_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_critpt_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_cursorbench_external",
       "distinct_lab_count": 6,
       "distinct_model_count": 10,
@@ -52513,6 +52954,147 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_cursorbench_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_cursorbench_external",
+      "distinct_lab_count": 5,
+      "distinct_model_count": 6,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_high",
+            "epoch_config_claude_opus_5_5_low",
+            "epoch_config_claude_opus_5_5_max",
+            "epoch_config_claude_opus_5_5_medium",
+            "epoch_config_claude_opus_5_5_xhigh"
+          ],
+          "conservative_value": 0.42700000000000005,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_cursorbench_external_229025689321788bd079_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_39878736e0b864371c05_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_5c59c30b71c46a9bc5a1_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_c7b85f8f3c458c5e6a7b_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_e82b6bb6bc39e83c08e4_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high",
+            "epoch_config_gemini_4_argon_low",
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 0.479,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_cursorbench_external_4c108fc7bb671e12a6c2_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_b401d7f35456290e46d6_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_c871138b7276dce9be11_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_5_6_sol_high",
+            "epoch_config_gpt_5_6_sol_low",
+            "epoch_config_gpt_5_6_sol_max",
+            "epoch_config_gpt_5_6_sol_medium",
+            "epoch_config_gpt_5_6_sol_xhigh"
+          ],
+          "conservative_value": 0.23,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "epoch_cursorbench_external_362efb8e0eedf33aa7bc_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_67a071ec2d6559d0610c_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_9ba1049db85d38f3167f_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_ab0d3d7993792a0a68c1_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_f63a7900d9258974b97b_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_6_high",
+            "epoch_config_grok_4_6_low",
+            "epoch_config_grok_4_6_medium",
+            "epoch_config_grok_4_6_xhigh"
+          ],
+          "conservative_value": 0.331,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "epoch_cursorbench_external_1a8fb83deae19775f41c_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_b6695b3b89cf2cb04db6_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_d5ca6de5de4f4dd9d43b_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_f36d72671b46bce817cd_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_high",
+            "epoch_config_grok_4_7_low",
+            "epoch_config_grok_4_7_medium",
+            "epoch_config_grok_4_7_xhigh"
+          ],
+          "conservative_value": 0.315,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_cursorbench_external_102557a49c582ad484b4_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_7ce0557e02d8dd3d9724_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_be231fbd01a36a456ef5_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_e5ad1b36d5a7feec5bae_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_high",
+            "epoch_config_muse_spark_1_3_low",
+            "epoch_config_muse_spark_1_3_max",
+            "epoch_config_muse_spark_1_3_medium",
+            "epoch_config_muse_spark_1_3_minimal",
+            "epoch_config_muse_spark_1_3_xhigh"
+          ],
+          "conservative_value": 0.21300000000000002,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_cursorbench_external_442afbd76e108789434c_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_46eb46430f89ba391d39_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_4a12804ac6168e405ac8_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_818959d9d384e08fccfd_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_8be63f7230291063f52e_2a27e85b68ccf71e",
+            "epoch_cursorbench_external_b5318c13c8f78b57f14d_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_cursorbench_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -53087,6 +53669,102 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_dtbench_external",
+      "distinct_lab_count": 5,
+      "distinct_model_count": 5,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_high",
+            "epoch_config_claude_opus_5_5_low",
+            "epoch_config_claude_opus_5_5_medium",
+            "epoch_config_claude_opus_5_5_xhigh"
+          ],
+          "conservative_value": 0.9547,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_dtbench_external_3141693e51ee02e35a90_2a27e85b68ccf71e",
+            "epoch_dtbench_external_353350d9dbdf61b07be3_2a27e85b68ccf71e",
+            "epoch_dtbench_external_357041af15a03b163c02_2a27e85b68ccf71e",
+            "epoch_dtbench_external_6d36ee946d76cf13e6c7_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high",
+            "epoch_config_gemini_4_argon_low",
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 0.9733,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_dtbench_external_8325d54c633efc0b793e_2a27e85b68ccf71e",
+            "epoch_dtbench_external_af07b7350012cc8ff66b_2a27e85b68ccf71e",
+            "epoch_dtbench_external_fcbd19107e95eceb2489_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 0.9653,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_dtbench_external_003c18c7ea3ea364bb3b_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_mistral_large_4_0_unknown"
+          ],
+          "conservative_value": 0.8824,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "epoch_dtbench_external_88ff109d81267691c8ce_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_unknown"
+          ],
+          "conservative_value": 0.9520000000000001,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_dtbench_external_40c17db26dfcf57e5020_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_dtbench_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_ebr_bench",
       "distinct_lab_count": 5,
       "distinct_model_count": 9,
@@ -53507,6 +54185,66 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_frontiercode_external",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 3,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_deepseek_v4_pro_0813_high"
+          ],
+          "conservative_value": 0.2855,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "epoch_frontiercode_external_554948fac4cc408be7ea_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 0.4755,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_frontiercode_external_a68fcca7bf96cd741df4_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_glm_5_3_max"
+          ],
+          "conservative_value": 0.40140000000000003,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "epoch_frontiercode_external_0c400e3ddcd5a6c22002_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_frontiercode_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_frontiermath",
       "distinct_lab_count": 1,
       "distinct_model_count": 1,
@@ -53605,6 +54343,77 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_frontiermath_erdos_archive_series",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_frontiermath_erdos",
+      "distinct_lab_count": 4,
+      "distinct_model_count": 4,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_max"
+          ],
+          "conservative_value": 0.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "epoch_frontiermath_erdos_bloom68_opus5_2joaoeymbc8dk6j4_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 1.4705882352941175,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_frontiermath_erdos_bloom68_nhb6jkzaqrdr7pf8_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 4.411764705882353,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_frontiermath_erdos_bloom68_alv3junt54xqrybd_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_xhigh"
+          ],
+          "conservative_value": 0.0,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_frontiermath_erdos_bloom68_grok47_c934xdlxd6komspn_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_frontiermath_erdos_archive_series_2a27e85b68ccf71e",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -54358,6 +55167,40 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_frontierswe_external",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_max"
+          ],
+          "conservative_value": 0.40244164705882357,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_frontierswe_external_ee497035967397163c92_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_frontierswe_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_furniture_assembly",
       "distinct_lab_count": 8,
       "distinct_model_count": 13,
@@ -54546,6 +55389,38 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_furniture_assembly",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b_xhigh"
+          ],
+          "conservative_value": 15.0,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_furniture_assembly_lv2z7ynmmdoadrkuabqdik_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_furniture_assembly_archive_series_2a27e85b68ccf71e",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_gbaeval_external",
       "distinct_lab_count": 3,
       "distinct_model_count": 3,
@@ -54601,6 +55476,79 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_gbaeval_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_gbaeval_external",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 4,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_unknown"
+          ],
+          "conservative_value": 0.9055509777352332,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_gbaeval_external_4d04c18a505a0c65e399_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_unknown"
+          ],
+          "conservative_value": 0.7868224953778462,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_gbaeval_external_7bab8d89a3541203934e_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_unknown"
+          ],
+          "conservative_value": 0.8191067113363777,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_gbaeval_external_35df7bf30fd5b0cfcd41_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_unknown"
+          ],
+          "conservative_value": 0.8705341296926582,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_gbaeval_external_ac251071be13d774ace0_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_gbaeval_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -54825,6 +55773,157 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_gdp_pdf_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_gdp_pdf_external",
+      "distinct_lab_count": 7,
+      "distinct_model_count": 10,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_max"
+          ],
+          "conservative_value": 0.494,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_reco8tp1wdvqj3mzv_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_max"
+          ],
+          "conservative_value": 0.488,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_recib7wdxojascszk_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 0.536,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_reclikt4nhcphlrwp_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_glm_5_3_max"
+          ],
+          "conservative_value": 0.36600000000000005,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_recv7gjssnvpdjq7q_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 0.516,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_recb7cidvlfxpmlqe_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_max"
+          ],
+          "conservative_value": 0.504,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_recacki7jyrtivize_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_xhigh"
+          ],
+          "conservative_value": 0.488,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_rec1y6msqquvhsbj6_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_mistral_large_4_0_high"
+          ],
+          "conservative_value": 0.32799999999999996,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_recipy4fohamhpy5b_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_max"
+          ],
+          "conservative_value": 0.53,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_rectci8zhpczpinma_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_max"
+          ],
+          "conservative_value": 0.5479999999999999,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_gdp_pdf_external_rec5owsiayfq5a92l_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_gdp_pdf_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -55229,6 +56328,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_gpqa_diamond_archive_series",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_gpqa_diamond",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b_xhigh"
+          ],
+          "conservative_value": 89.20454545454545,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_gpqa_diamond_dahsik6jevjxki5zroyufg_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_gpqa_diamond_archive_series_2a27e85b68ccf71e",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -55844,6 +56975,102 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_lmca_external",
+      "distinct_lab_count": 5,
+      "distinct_model_count": 5,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_high",
+            "epoch_config_claude_opus_5_5_low",
+            "epoch_config_claude_opus_5_5_medium",
+            "epoch_config_claude_opus_5_5_xhigh"
+          ],
+          "conservative_value": 64.92,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_lmca_external_30dc21362e7eacdf540e_2a27e85b68ccf71e",
+            "epoch_lmca_external_67902a1a67888755d75c_2a27e85b68ccf71e",
+            "epoch_lmca_external_9a77152a5dd086989623_2a27e85b68ccf71e",
+            "epoch_lmca_external_e2ee7971efda91bd570c_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high",
+            "epoch_config_gemini_4_argon_low",
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 62.85,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_lmca_external_0d0b233072e3ca023a54_2a27e85b68ccf71e",
+            "epoch_lmca_external_4f04b1cbf79d70249e43_2a27e85b68ccf71e",
+            "epoch_lmca_external_ae81360b906ef91bab26_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 62.78,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_lmca_external_03c2ed8b1a6a00b2f041_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_mistral_large_4_0_unknown"
+          ],
+          "conservative_value": 35.79,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "epoch_lmca_external_e30cb6620e61c5e79699_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_unknown"
+          ],
+          "conservative_value": 56.84,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_lmca_external_a2fd025749690f229ef9_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_lmca_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_math_level_5",
       "distinct_lab_count": 6,
       "distinct_model_count": 11,
@@ -56145,6 +57372,198 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_mirrorcode_archive_series",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_mirrorcode",
+      "distinct_lab_count": 7,
+      "distinct_model_count": 13,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_max"
+          ],
+          "conservative_value": 93.33333333333333,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_mirrorcode_j3qzf2qvnnghvyfneqeuiu_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_max"
+          ],
+          "conservative_value": 87.77777777777777,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "epoch_mirrorcode_mnbppj3qigsknpqrsbxekv_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_max"
+          ],
+          "conservative_value": 95.55555555555556,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_mirrorcode_m2dkpvsr5evderxzknsecn_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_deepseek_v4_pro_0813_max"
+          ],
+          "conservative_value": 33.33333333333333,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "epoch_mirrorcode_4ssmlxwlpihkzsufvujwth_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 58.88888888888889,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_mirrorcode_h7xmzfutmgsgquskupxkuw_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_5_6_sol_max"
+          ],
+          "conservative_value": 55.55555555555556,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "epoch_mirrorcode_vagigfdl5scnj72pgvwpih_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 61.111111111111114,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_mirrorcode_jgpepcbgj4gakldxgaqbr8_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_max"
+          ],
+          "conservative_value": 60.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_mirrorcode_fgzutmnqzpztk8ft5ucjka_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_6_xhigh"
+          ],
+          "conservative_value": 41.11111111111111,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "epoch_mirrorcode_hoz4uioui4gnzald6fiavd_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_xhigh"
+          ],
+          "conservative_value": 54.44444444444444,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_mirrorcode_2cp56mmaktefxxt8psgre4_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_mistral_large_4_0_high"
+          ],
+          "conservative_value": 40.0,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "epoch_mirrorcode_pgm9qfj5jahdssft5bgvsa_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_max"
+          ],
+          "conservative_value": 54.44444444444444,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_mirrorcode_hqrqaqzvkv2xzwm3kq98ta_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_max"
+          ],
+          "conservative_value": 45.55555555555556,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_mirrorcode_4sf6nvujows76zkypdwf3b_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 1,
+      "high_lab_ids": [
+        "anthropic"
+      ],
+      "ineligible_reasons": [],
+      "models_at_threshold": [
+        "claude_opus55"
+      ],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_mirrorcode_archive_series_2a27e85b68ccf71e",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -56546,6 +57965,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_mystery_game_puzzles_archive_series",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_mystery_game_puzzles",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b_xhigh"
+          ],
+          "conservative_value": 17.0,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_mystery_game_puzzles_6lrygtbpswzbvx6afbwkdm_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_mystery_game_puzzles_archive_series_2a27e85b68ccf71e",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -57099,6 +58550,38 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_otis_mock_aime_2024_2025",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b_xhigh"
+          ],
+          "conservative_value": 88.33333333333333,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_otis_mock_aime_2024_2025_s3hzjptpphnq6lzegvhsbc_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_otis_mock_aime_2024_2025_archive_series_2a27e85b68ccf71e",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_piqa_external",
       "distinct_lab_count": 2,
       "distinct_model_count": 2,
@@ -57201,6 +58684,144 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_posttrainbench_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_posttrainbench_external",
+      "distinct_lab_count": 5,
+      "distinct_model_count": 9,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_max"
+          ],
+          "conservative_value": 0.4465,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_posttrainbench_external_rec1kqtnnvacehsjr_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_unknown"
+          ],
+          "conservative_value": 0.3566,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "epoch_posttrainbench_external_recxqr2bwuwattqi2_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_max"
+          ],
+          "conservative_value": 0.438,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_posttrainbench_external_reclah1cj5eejhupm_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 0.4044,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_posttrainbench_external_recy0gqmfrc5z14ye_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_glm_5_3_max"
+          ],
+          "conservative_value": 0.34520000000000006,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "epoch_posttrainbench_external_recb09qvr1v9pl4ab_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_5_6_sol_max"
+          ],
+          "conservative_value": 0.31010000000000004,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "epoch_posttrainbench_external_rec563gdcdzdgwynr_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 0.3879,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_posttrainbench_external_recjmrif9m9c55oxo_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_max"
+          ],
+          "conservative_value": 0.41880000000000006,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_posttrainbench_external_recelnewesfudcutj_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_xhigh"
+          ],
+          "conservative_value": 0.24190000000000003,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_posttrainbench_external_rec7gmed5hka8tws3_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_posttrainbench_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -57476,6 +59097,40 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_proofbench_external",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_unknown"
+          ],
+          "conservative_value": 0.26,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_proofbench_external_48c63426bf8c1cd6cbbe_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_proofbench_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_rli_external",
       "distinct_lab_count": 2,
       "distinct_model_count": 3,
@@ -57531,6 +59186,40 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_rli_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_rli_external",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_unknown"
+          ],
+          "conservative_value": 0.17079999999999998,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_rli_external_recn7rynmvwhrvyku_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_rli_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -58058,6 +59747,131 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_simplebench_external",
+      "distinct_lab_count": 6,
+      "distinct_model_count": 8,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_unknown"
+          ],
+          "conservative_value": 0.866,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_simplebench_external_recbheicsjfr8h2d0_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_unknown"
+          ],
+          "conservative_value": 0.8840000000000001,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_simplebench_external_recublieejqdq4tym_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_unknown"
+          ],
+          "conservative_value": 0.917,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_simplebench_external_rech0ifvxmo0dbpea_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_glm_5_3_unknown"
+          ],
+          "conservative_value": 0.662,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "epoch_simplebench_external_recmryrxueqp4iohc_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_unknown"
+          ],
+          "conservative_value": 0.8290000000000001,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_simplebench_external_recbu1fgnsvzbdma4_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_unknown"
+          ],
+          "conservative_value": 0.836,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_simplebench_external_recnthge8izapgig4_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_unknown"
+          ],
+          "conservative_value": 0.818,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_simplebench_external_reclm8rih7et2fdn3_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b"
+          ],
+          "conservative_value": 0.6020000000000001,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_simplebench_external_recgkd5af4hpjhl72_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_simplebench_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_simpleqa_verified",
       "distinct_lab_count": 9,
       "distinct_model_count": 16,
@@ -58287,6 +60101,38 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_simpleqa_verified",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b_xhigh"
+          ],
+          "conservative_value": 9.700000000000001,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_simpleqa_verified_mm5ycjddbsj22vmf54bvcy_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_simpleqa_verified_archive_series_2a27e85b68ccf71e",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_spireclimb",
       "distinct_lab_count": 2,
       "distinct_model_count": 4,
@@ -58353,6 +60199,90 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_spireclimb_archive_series",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_spireclimb",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 5,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_max"
+          ],
+          "conservative_value": 2.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_spireclimb_steambench_sts1_a20h_2057a494867d184c_steambench_sts2_a10_413d1cc930f6d4c6_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_max"
+          ],
+          "conservative_value": 5.833333333333333,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_spireclimb_steambench_sts1_a20h_789f946c67a789f5_steambench_sts2_a10_9e1b6c3dac713992_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 16.666666666666668,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_spireclimb_steambench_sts1_a20h_21986d9aacca92b8_steambench_sts2_a10_e3e17d749bc7b148_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 23.833333333333336,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_spireclimb_steambench_sts1_a20h_e795fd781f73bd66_steambench_sts2_a10_9a23c8dea53b6755_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_max"
+          ],
+          "conservative_value": 34.0,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_spireclimb_steambench_sts1_a20h_cd6cd8bb290a7ae3_steambench_sts2_a10_cdf1c9fa85cb6300_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_spireclimb_archive_series_2a27e85b68ccf71e",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -58429,6 +60359,90 @@
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
     },
     {
+      "benchmark_id": "epoch_spireclimb_sts1_a20_heart",
+      "distinct_lab_count": 3,
+      "distinct_model_count": 5,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_max"
+          ],
+          "conservative_value": 0.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_2057a494867d184c_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_max"
+          ],
+          "conservative_value": 5.0,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_789f946c67a789f5_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 13.333333333333334,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_21986d9aacca92b8_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_max"
+          ],
+          "conservative_value": 18.333333333333332,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_e795fd781f73bd66_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_max"
+          ],
+          "conservative_value": 33.33333333333333,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_cd6cd8bb290a7ae3_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_spireclimb_sts1_a20_heart_archive_series_2a27e85b68ccf71e",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
       "benchmark_id": "epoch_spireclimb_sts2_a10",
       "distinct_lab_count": 2,
       "distinct_model_count": 4,
@@ -58495,6 +60509,38 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_spireclimb_sts2_a10_archive_series",
+      "state": "unknown",
+      "threshold": 95.0,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_spireclimb_sts2_a10",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": true,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 20.0,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_spireclimb_sts2_a10_steambench_sts2_a10_e3e17d749bc7b148_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_spireclimb_sts2_a10_archive_series_2a27e85b68ccf71e",
       "state": "unknown",
       "threshold": 95.0,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -58841,6 +60887,40 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_vending_bench_2_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_vending_bench_2_external",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_unknown"
+          ],
+          "conservative_value": 12860.61166666667,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_vending_bench_2_external_recwytvhjoxdwlmmd_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_vending_bench_2_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -59407,6 +61487,40 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "epoch_weirdml_external_archive_series",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_weirdml_external",
+      "distinct_lab_count": 1,
+      "distinct_model_count": 1,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_max"
+          ],
+          "conservative_value": 0.9326000000000001,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_weirdml_external_rec133xekkfnga36k_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_weirdml_external_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
@@ -203986,6 +206100,524 @@
       "required_labs": 2,
       "required_models": 3,
       "series_id": "arena_hf_webdev_webdev_react_20261210_hf_webdev_59bcb8bdf6ec",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_critpt_v2_external",
+      "distinct_lab_count": 9,
+      "distinct_model_count": 15,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_high",
+            "epoch_config_claude_fable_5_1_low",
+            "epoch_config_claude_fable_5_1_max",
+            "epoch_config_claude_fable_5_1_medium",
+            "epoch_config_claude_fable_5_1_xhigh"
+          ],
+          "conservative_value": 0.6714285714285712,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_critpt_v2_external_recastzdqlr8cryi7_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recel3y0m7uemjknt_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recjwcjg0ys3hxkyr_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_reckjvcridrf0ufnq_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_reckrffzjblwgyj6u_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_max"
+          ],
+          "conservative_value": 0.7142857142857141,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "epoch_critpt_v2_external_recjrr4gen5txq1hv_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_high",
+            "epoch_config_claude_opus_5_5_low",
+            "epoch_config_claude_opus_5_5_max",
+            "epoch_config_claude_opus_5_5_medium",
+            "epoch_config_claude_opus_5_5_xhigh"
+          ],
+          "conservative_value": 0.582857142857143,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_critpt_v2_external_rec0wxcljkj1pvqag_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recitwlqoy1ketl0r_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recmsakrgkcqqzyku_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recucsluh69grlr74_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_reczaspjtoq8cudvh_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_deepseek_v4_pro_0813_high",
+            "epoch_config_deepseek_v4_pro_0813_max",
+            "epoch_config_deepseek_v4_pro_0813_none"
+          ],
+          "conservative_value": 0.257142857142857,
+          "lab_ids": [
+            "deepseek"
+          ],
+          "model_id": "deepseek_v4_pro_0813",
+          "observation_ids": [
+            "epoch_critpt_v2_external_rec1tkj14a8atporf_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recb5zzj9csseqal1_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recnun1uhxlxz6n9x_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high",
+            "epoch_config_gemini_4_argon_medium"
+          ],
+          "conservative_value": 0.717142857142857,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_critpt_v2_external_recqu9kmk6zxz2kbf_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recznzdbvtnkxtblt_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_glm_5_3_low",
+            "epoch_config_glm_5_3_max"
+          ],
+          "conservative_value": 0.457142857142857,
+          "lab_ids": [
+            "zai"
+          ],
+          "model_id": "glm53",
+          "observation_ids": [
+            "epoch_critpt_v2_external_rec6gprpbab0ra87a_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_reckyuzhejqbmqtz0_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_5_6_sol_max"
+          ],
+          "conservative_value": 0.771428571428571,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "epoch_critpt_v2_external_recoq7egb5bposiny_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_high",
+            "epoch_config_gpt_6_1_sol_low",
+            "epoch_config_gpt_6_1_sol_max",
+            "epoch_config_gpt_6_1_sol_medium",
+            "epoch_config_gpt_6_1_sol_xhigh"
+          ],
+          "conservative_value": 0.785714285714286,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_critpt_v2_external_rec22yq85hulxlgo8_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_rec4dnyrcsd3hn3n1_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recbzrkd3kgh5q58e_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_reczan8ijjpidwkfj_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_reczljqrttjjo2slx_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_high",
+            "epoch_config_gpt_6_astra_low",
+            "epoch_config_gpt_6_astra_max",
+            "epoch_config_gpt_6_astra_medium",
+            "epoch_config_gpt_6_astra_xhigh"
+          ],
+          "conservative_value": 0.788571428571429,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_critpt_v2_external_receprdresptptxwp_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recfbxbg4kfejy1do_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recgzymz1rhnzab5l_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recmwaexhoyxzsqne_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_reczc3stzcfe8j25y_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_6_xhigh"
+          ],
+          "conservative_value": 0.622857142857143,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok46",
+          "observation_ids": [
+            "epoch_critpt_v2_external_reckueayto7tmqqyx_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_high",
+            "epoch_config_grok_4_7_low",
+            "epoch_config_grok_4_7_xhigh"
+          ],
+          "conservative_value": 0.514285714285714,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_critpt_v2_external_rec2cz325ygiwqrxj_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_rec9aub3q97zaw9xl_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_rece3hpqlrhctdjds_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_mistral_large_4_0_unknown"
+          ],
+          "conservative_value": 0.437142857142857,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "epoch_critpt_v2_external_reccnrclrfoh0j9yx_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_max"
+          ],
+          "conservative_value": 0.68,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_critpt_v2_external_recgrez7ibaqbrwra_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_high",
+            "epoch_config_muse_wonder_1_0_max"
+          ],
+          "conservative_value": 0.708571428571429,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_critpt_v2_external_recalus7byocylwrz_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recfgfyqzytng3y59_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b_low",
+            "epoch_config_qwen3_8_27b_medium",
+            "epoch_config_qwen3_8_27b_none",
+            "epoch_config_qwen3_8_27b_xhigh"
+          ],
+          "conservative_value": 0.0371428571428571,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_critpt_v2_external_rec0sy0chpjcgftuu_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_rec8eucjidr5owxth_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recoacaktmqz5f06b_2a27e85b68ccf71e",
+            "epoch_critpt_v2_external_recpm4ddmtrqartoo_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_critpt_v2_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_geobench_external",
+      "distinct_lab_count": 5,
+      "distinct_model_count": 5,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_high"
+          ],
+          "conservative_value": 0.84,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_geobench_external_recq8geochi91tlep_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_5_6_sol_high"
+          ],
+          "conservative_value": 0.73,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "epoch_geobench_external_recw0laehjot9ab4z_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_unknown"
+          ],
+          "conservative_value": 0.61,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_geobench_external_reccmbnae964eohjc_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_unknown"
+          ],
+          "conservative_value": 0.86,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_geobench_external_rechrutdkq2jsacdm_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_qwen3_8_27b"
+          ],
+          "conservative_value": 0.38,
+          "lab_ids": [
+            "qwen"
+          ],
+          "model_id": "qwen38_27b",
+          "observation_ids": [
+            "epoch_geobench_external_recjwvdlzs6w2tnaz_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_geobench_external_archive_series_2a27e85b68ccf71e",
+      "state": "ineligible",
+      "threshold": null,
+      "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"
+    },
+    {
+      "benchmark_id": "epoch_weirdml_v3_external_max_performance",
+      "distinct_lab_count": 6,
+      "distinct_model_count": 11,
+      "eligible": false,
+      "evidence": [
+        {
+          "configuration_ids": [
+            "epoch_config_claude_fable_5_1_xhigh"
+          ],
+          "conservative_value": 0.4352721909090909,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_fable51",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_3664de0e471825cbc260_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_xhigh"
+          ],
+          "conservative_value": 0.32538207196969704,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus5",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_99f37a6e17d619e71190_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_claude_opus_5_5_xhigh"
+          ],
+          "conservative_value": 0.49830967402597404,
+          "lab_ids": [
+            "anthropic"
+          ],
+          "model_id": "claude_opus55",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_08082ddee180191d2f2d_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gemini_4_argon_high"
+          ],
+          "conservative_value": 0.41378376363636366,
+          "lab_ids": [
+            "google_deepmind"
+          ],
+          "model_id": "gemini4_argon",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_b3d1fd70df3621946f34_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_5_6_sol_xhigh"
+          ],
+          "conservative_value": 0.21448963636363638,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt56_sol",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_5cb28d86f56680a249f9_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_1_sol_xhigh"
+          ],
+          "conservative_value": 0.5060326727272727,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt61_sol",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_857d7b2798bb90fbbebc_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_gpt_6_astra_xhigh"
+          ],
+          "conservative_value": 0.5404530212121212,
+          "lab_ids": [
+            "openai"
+          ],
+          "model_id": "gpt6_astra",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_889109b74ff38bad1222_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_grok_4_7_xhigh"
+          ],
+          "conservative_value": 0.18726676666666667,
+          "lab_ids": [
+            "xai"
+          ],
+          "model_id": "grok47",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_08a22f8a2a6a05a63daa_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_mistral_large_4_0_high"
+          ],
+          "conservative_value": 0.11777955000000001,
+          "lab_ids": [
+            "mistral"
+          ],
+          "model_id": "mistral_large4",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_5403b6dbcfc806650889_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_spark_1_3_xhigh"
+          ],
+          "conservative_value": 0.12129429318181818,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_spark13",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_38cce31ce5c3ddc3055e_2a27e85b68ccf71e"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "epoch_config_muse_wonder_1_0_xhigh"
+          ],
+          "conservative_value": 0.2490326810064935,
+          "lab_ids": [
+            "meta"
+          ],
+          "model_id": "muse_wonder",
+          "observation_ids": [
+            "epoch_weirdml_v3_external_max_performance_86644af2100523e76760_2a27e85b68ccf71e"
+          ]
+        }
+      ],
+      "high_lab_count": 0,
+      "high_lab_ids": [],
+      "ineligible_reasons": [
+        "metric is not bounded"
+      ],
+      "models_at_threshold": [],
+      "policy_version": "capability-saturation-1.0",
+      "required_labs": 2,
+      "required_models": 3,
+      "series_id": "epoch_weirdml_v3_external_max_performance_archive_series_2a27e85b68ccf71e",
       "state": "ineligible",
       "threshold": null,
       "threshold_formula": "lower_bound + 0.95 × (upper_bound - lower_bound)"

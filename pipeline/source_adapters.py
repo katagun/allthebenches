@@ -194,7 +194,7 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
     if source == "epoch":
         from pipeline.epoch_import import URL, stage
         mappings = json.loads((ROOT / "data/mappings/epoch_models.json").read_text())
-        return stage(archive.fetch(URL).read_bytes(), mappings, retrieved_at)
+        return stage(archive.fetch(URL).read_bytes(), mappings, retrieved_at, dataset)
     if source == "vals":
         return _vals(archive, retrieved_at, dataset)
     if source == "aa":

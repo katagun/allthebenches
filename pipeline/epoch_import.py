@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter, defaultdict
 import csv
 import hashlib
 import io
@@ -63,7 +64,7 @@ def csv_rows(archive: zipfile.ZipFile, filename: str) -> list[dict[str, str]]:
     return list(csv.DictReader(io.StringIO(archive.read(filename).decode('utf-8-sig'))))
 
 
-def stage(archive_bytes: bytes, mappings: dict, retrieved_at: str) -> tuple[dict, dict]:
+def stage(archive_bytes: bytes, mappings: dict, retrieved_at: str, dataset: dict | None = None) -> tuple[dict, dict]:
     archive = zipfile.ZipFile(io.BytesIO(archive_bytes))
     archive_hash = hashlib.sha256(archive_bytes).hexdigest()
     definitions = {r['source_file']: r for r in csv_rows(archive, 'benchmark_metadata.csv') if r['source_file']}
@@ -83,8 +84,12 @@ def stage(archive_bytes: bytes, mappings: dict, retrieved_at: str) -> tuple[dict
         if internal and definition is None:
             definition = {'benchmark': filename.removesuffix('.csv').replace('_', ' '), 'score_column': 'mean_score', 'release_date': ''}
         field = 'mean_score' if internal else (definition or {}).get('score_column')
-        source_id = 'epoch_20261018_' + filename.removesuffix('.csv')
         benchmark_id = 'epoch_' + filename.removesuffix('.csv')
+        source_id = f'epoch_{archive_hash[:16]}_{filename.removesuffix(".csv")}'
+        if filename == 'weirdml_v3_external.csv' and field == 'Max performance':
+            # Both columns exist. Epoch changed the primary metric in the new archive.
+            benchmark_id += '_max_performance'
+            definition = dict(definition, benchmark='WeirdML v3 · Max performance')
         used = False
         for index, row in enumerate(rows):
             external = row.get('Model version', '')
@@ -126,7 +131,7 @@ def stage(archive_bytes: bytes, mappings: dict, retrieved_at: str) -> tuple[dict
             if observation_id in observation_ids:
                 records.append({**item, 'status': 'duplicate_run', 'observation_id': observation_id}); continue
             observation_ids.add(observation_id)
-            series_id = benchmark_id + '_archive_series'
+            series_id = f'{benchmark_id}_archive_series_{archive_hash[:16]}'
             if series_id not in series_ids:
                 fragment['series'].append({'id': series_id, 'benchmark_id': benchmark_id,
                     'evaluator': 'Epoch AI' if internal else 'External evaluator via Epoch AI',
@@ -168,10 +173,90 @@ def stage(archive_bytes: bytes, mappings: dict, retrieved_at: str) -> tuple[dict
                 'lower_bound': 0 if internal else None, 'upper_bound': 100 if internal else None,
                 'owner': 'Epoch AI' if internal else 'Original publisher (via Epoch AI)',
                 'documentation_url': 'https://epoch.ai/benchmarks/use-this-data'})
-    from collections import Counter
     report = {'source': URL, 'archive_sha256': archive_hash, 'retrieved_at': retrieved_at,
               'scope': 'Primary score column per top-level benchmark CSV; exact reviewed model versions only. Metadata and processed ECI duplicates excluded.',
               'counts': dict(Counter(r['status'] for r in records)), 'records': records}
+    if dataset is not None:
+        return reconcile_refresh(fragment, report, dataset)
+    return fragment, report
+
+
+def _measurement(row: dict) -> tuple:
+    """Ignore changing archive provenance, rank, prices and ancillary metadata."""
+    setup = row['setup']
+    source = setup['source_row']
+    return (row['benchmark_id'], row['configuration_id'], setup['source_model_version'],
+            setup['source_score_column'], row['unit'], row['value'],
+            (row.get('uncertainty') or {}).get('standard_error'),
+            tuple(source.get(k) or '' for k in ('Harness', 'Harness version', 'Tools', 'Agent',
+                                                 'Provider', 'Provider slug', 'AA model slug',
+                                                 'Reasoning', 'Reasoning level', 'Reasoning effort')))
+
+
+def _same_run(row: dict, prior: dict) -> bool:
+    current = row['setup']['source_row']
+    previous = prior['setup']['source_row']
+    # An anonymous external result has no publisher ID. Internal run names can
+    # change after publication, so retain an identical timestamped run just once.
+    if current.get('id') == previous.get('id'):
+        return current.get('Started at') == previous.get('Started at')
+    if not current.get('Started at') or current['Started at'] != previous.get('Started at'):
+        return False
+    # SpireClimb rewrote IDs with every other run field identical. FrontierMath
+    # also renamed an alias but retained the unique run suffix.
+    if current == dict(previous, id=current.get('id')):
+        return True
+    suffix = current.get('id', '').split('-')[-1]
+    return len(suffix) >= 16 and previous.get('id', '').endswith('-' + suffix)
+
+
+def reconcile_refresh(fragment: dict, report: dict, dataset: dict) -> tuple[dict, dict]:
+    """Stage only unpublished measurements. Preserve prior evidence and ambiguous revisions."""
+    by_measurement = defaultdict(list)
+    by_run = defaultdict(list)
+    by_cell = defaultdict(list)
+    for old in dataset['observations']:
+        setup = old.get('setup') or {}
+        if (old.get('review_state') != 'reviewed' or 'source_model_version' not in setup
+                or 'archive_sha256' not in setup or 'source_row' not in setup):
+            continue
+        by_measurement[_measurement(old)].append(old)
+        by_cell[old['benchmark_id'], old['configuration_id']].append(old)
+        run_id = setup['source_row'].get('id')
+        if run_id:
+            by_run[old['benchmark_id'], run_id].append(old)
+
+    archive = report['archive_sha256'][:16]
+    rows = {o['id']: o for o in fragment['observations']}
+    selected = []
+    for record in report['records']:
+        if record['status'] != 'staged':
+            continue
+        row = rows[record['observation_id']]
+        matches = by_measurement[_measurement(row)]
+        existing = next((p for p in matches if _same_run(row, p)), None)
+        if existing:
+            record.update(status='already_reviewed', observation_id=existing['id'])
+            continue
+        run_id = row['setup']['source_row'].get('id')
+        previous = (by_run[row['benchmark_id'], run_id] if run_id
+                    else by_cell[row['benchmark_id'], row['configuration_id']])
+        if previous:
+            row['setup']['prior_observation_ids'] = sorted(p['id'] for p in previous)
+            if any(p['configuration_id'] != row['configuration_id'] for p in previous):
+                record['identity_review'] = 'publisher_run_changed_configuration'
+        # The archive identifies the report. Neither a reused run ID nor a
+        # changed CSV row is authority to supersede a reviewed measurement.
+        row['id'] += '_' + archive
+        record['observation_id'] = row['id']
+        selected.append(row)
+
+    fragment['observations'] = selected
+    for table, field in (('sources', 'source_id'), ('series', 'series_id'),
+                         ('configurations', 'configuration_id'), ('benchmarks', 'benchmark_id')):
+        used = {row[field] for row in selected}
+        fragment[table] = [entry for entry in fragment[table] if entry['id'] in used]
+    report['counts'] = dict(Counter(record['status'] for record in report['records']))
     return fragment, report
 
 

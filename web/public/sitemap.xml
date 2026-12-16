@@ -390,6 +390,7 @@
   <url><loc>https://allthebenches.com/benchmarks/epoch_capabilities_index_20261205/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_chess_puzzles/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_critpt_external/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/epoch_critpt_v2_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_cursorbench_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_cybench_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_deepswe_external/</loc></url>
@@ -407,6 +408,7 @@
   <url><loc>https://allthebenches.com/benchmarks/epoch_furniture_assembly/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_gbaeval_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_gdp_pdf_external/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/epoch_geobench_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_gpqa_diamond/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_gsm8k_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_gso_external/</loc></url>
@@ -443,6 +445,7 @@
   <url><loc>https://allthebenches.com/benchmarks/epoch_webdev_arena_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_weirdml_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_weirdml_v3_external/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/epoch_weirdml_v3_external_max_performance/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/epoch_wino_grande_external/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/frontiercode_v11/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/frontierswe_v2/</loc></url>

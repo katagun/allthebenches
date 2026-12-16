@@ -1,7 +1,7 @@
 {
   "adapter_sha256": "3ea8b4c21c93746c965f20b1af5b24c30923d3a936481725ccb23a4b3a973f50",
-  "candidate_observations": 222,
-  "candidate_sha256": "a833f15aafdb4682bf04353d15fd689f77e76c52b3421701d6e1ddb9aa4e85bc",
+  "candidate_observations": 25,
+  "candidate_sha256": "f756a78589534f88e0cb5e758a6e7f5a3955a387f824fc3b05984e57e2dbc430",
   "conflicts": [],
   "contract": {
     "adapter": "epoch",
@@ -11,10 +11,10 @@
   "coverage": {
     "archive_sha256": "2a27e85b68ccf71e7ea4a15419e8c897a129acde71dafcb9340cbbe2f88dd5a7",
     "counts": {
-      "already_reviewed": 799,
+      "already_reviewed": 996,
       "excluded_conflicting_reasoning_settings": 1,
       "excluded_unreviewed_metric_contract": 42,
-      "staged": 222,
+      "staged": 25,
       "unresolved_model": 6854
     },
     "records": [
@@ -696,7 +696,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_ale_bench_external_rec1zj9nnhzwnpewx_2a27e85b68ccf71e",
         "row": 15,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5_high",
@@ -746,7 +746,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_ale_bench_external_rechu0ezo7d9e7amz_2a27e85b68ccf71e",
         "row": 23,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_xhigh",
@@ -822,7 +822,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_ale_bench_external_rec9scyoicbuv06tg_2a27e85b68ccf71e",
         "row": 35,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "kimi-k3_max",
@@ -1702,7 +1702,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_apex_agents_external_recmu2uhbejh8ive8_2a27e85b68ccf71e",
         "row": 12,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "deepseek-v4.1-flash-1017_max",
@@ -1748,7 +1748,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_apex_agents_external_recj1szsqwfwfdlz4_2a27e85b68ccf71e",
         "row": 19,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5_max",
@@ -1828,7 +1828,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_apex_agents_external_reczj4ogicoiocuwt_2a27e85b68ccf71e",
         "row": 30,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-terra_max",
@@ -1908,7 +1908,7 @@
         "model_id": "mistral_large4",
         "observation_id": "epoch_apex_agents_external_recudfi77fvgk9jhw_2a27e85b68ccf71e",
         "row": 42,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-sol_promax",
@@ -2278,7 +2278,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_arc_agi_2_external_rec9xepwuqctzx5yy_2a27e85b68ccf71e",
         "row": 25,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-neon_high",
@@ -2418,7 +2418,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_arc_agi_2_external_recoa2kl6gflzaubk_2a27e85b68ccf71e",
         "row": 45,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_medium",
@@ -3134,7 +3134,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_arc_agi_2_external_rechhe5adommk7wyx_2a27e85b68ccf71e",
         "row": 155,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-luna_xhigh",
@@ -4198,7 +4198,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_arc_agi_external_rece0czhrjwwrmdm5_2a27e85b68ccf71e",
         "row": 10,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_high",
@@ -4206,7 +4206,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_arc_agi_external_recguyghyw2l1k4gz_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-2_xhigh",
@@ -5272,7 +5272,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_arc_agi_external_recpkijjhebxehboy_2a27e85b68ccf71e",
         "row": 175,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.5_low",
@@ -8222,7 +8222,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_blueprint_bench_2_external_5374a2b38936c3232215_2a27e85b68ccf71e",
         "row": 37,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-wonder-1.0_unknown",
@@ -8230,7 +8230,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_blueprint_bench_2_external_0f5bab93ba5b8af3c240_2a27e85b68ccf71e",
         "row": 38,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-2_unknown",
@@ -9744,7 +9744,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_chess_puzzles_trhpu77kzfqdsi5qyq5wvx_2a27e85b68ccf71e",
         "row": 9,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_max",
@@ -9872,7 +9872,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_chess_puzzles_n5cf5v8kzhhpuzuuevveue_2a27e85b68ccf71e",
         "row": 30,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "mistral-large-4-0_high",
@@ -10380,7 +10380,7 @@
         "model_id": "claude3_opus",
         "observation_id": "epoch_chess_puzzles_wabi8szpynazonn3gmg22y_2a27e85b68ccf71e",
         "row": 111,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-4-5-20250929_32K",
@@ -11572,7 +11572,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_critpt_external_recylz8nzp5ljfpft_2a27e85b68ccf71e",
         "row": 62,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-terra_high",
@@ -11692,7 +11692,7 @@
         "model_id": "deepseek_v4_pro_0813",
         "observation_id": "epoch_critpt_external_recx6p4kca9tnptgm_2a27e85b68ccf71e",
         "row": 80,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-3.8-flash_high",
@@ -12876,7 +12876,7 @@
         "model_id": "llama31_405b_instruct",
         "observation_id": "epoch_critpt_external_reccxjg6wwhelrqe6_2a27e85b68ccf71e",
         "row": 269,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "qwen3.5-0.8b_none",
@@ -12920,7 +12920,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_critpt_v2_external_recfbxbg4kfejy1do_2a27e85b68ccf71e",
         "row": 4,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.3-astra_max",
@@ -12946,7 +12946,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_critpt_v2_external_recgzymz1rhnzab5l_2a27e85b68ccf71e",
         "row": 8,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-astra_high",
@@ -12960,7 +12960,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_critpt_v2_external_recmwaexhoyxzsqne_2a27e85b68ccf71e",
         "row": 10,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.3-astra_xhigh",
@@ -12980,7 +12980,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_critpt_v2_external_reczc3stzcfe8j25y_2a27e85b68ccf71e",
         "row": 13,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.3-astra_high",
@@ -12994,7 +12994,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_critpt_v2_external_reczljqrttjjo2slx_2a27e85b68ccf71e",
         "row": 15,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_xhigh",
@@ -13002,7 +13002,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_critpt_v2_external_reczan8ijjpidwkfj_2a27e85b68ccf71e",
         "row": 16,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-carbon_high",
@@ -13022,7 +13022,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_critpt_v2_external_rec22yq85hulxlgo8_2a27e85b68ccf71e",
         "row": 19,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5-5_max",
@@ -13030,7 +13030,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_critpt_v2_external_recucsluh69grlr74_2a27e85b68ccf71e",
         "row": 20,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5-5_xhigh",
@@ -13038,7 +13038,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_critpt_v2_external_rec0wxcljkj1pvqag_2a27e85b68ccf71e",
         "row": 21,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-terra_max",
@@ -13058,7 +13058,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_critpt_v2_external_rec4dnyrcsd3hn3n1_2a27e85b68ccf71e",
         "row": 24,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-sol_max",
@@ -13090,7 +13090,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_critpt_v2_external_receprdresptptxwp_2a27e85b68ccf71e",
         "row": 29,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_max",
@@ -13104,7 +13104,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_critpt_v2_external_recbzrkd3kgh5q58e_2a27e85b68ccf71e",
         "row": 31,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_xhigh",
@@ -13154,7 +13154,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_critpt_v2_external_recastzdqlr8cryi7_2a27e85b68ccf71e",
         "row": 39,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-hydrogen_medium",
@@ -13186,7 +13186,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_critpt_v2_external_recoq7egb5bposiny_2a27e85b68ccf71e",
         "row": 44,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-terra_high",
@@ -13206,7 +13206,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_critpt_v2_external_reckrffzjblwgyj6u_2a27e85b68ccf71e",
         "row": 47,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-2_low",
@@ -13220,7 +13220,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_critpt_v2_external_reczaspjtoq8cudvh_2a27e85b68ccf71e",
         "row": 49,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_max",
@@ -13252,7 +13252,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_critpt_v2_external_recjwcjg0ys3hxkyr_2a27e85b68ccf71e",
         "row": 54,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-1_max",
@@ -13260,7 +13260,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_critpt_v2_external_reckjvcridrf0ufnq_2a27e85b68ccf71e",
         "row": 55,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_high",
@@ -13268,7 +13268,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_critpt_v2_external_recznzdbvtnkxtblt_2a27e85b68ccf71e",
         "row": 56,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5-5_medium",
@@ -13276,7 +13276,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_critpt_v2_external_recitwlqoy1ketl0r_2a27e85b68ccf71e",
         "row": 57,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_medium",
@@ -13284,7 +13284,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_critpt_v2_external_recqu9kmk6zxz2kbf_2a27e85b68ccf71e",
         "row": 58,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5_max",
@@ -13292,7 +13292,7 @@
         "model_id": "claude_opus5",
         "observation_id": "epoch_critpt_v2_external_recjrr4gen5txq1hv_2a27e85b68ccf71e",
         "row": 59,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_low",
@@ -13306,7 +13306,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_critpt_v2_external_recfgfyqzytng3y59_2a27e85b68ccf71e",
         "row": 61,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-wonder-1.0_high",
@@ -13314,7 +13314,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_critpt_v2_external_recalus7byocylwrz_2a27e85b68ccf71e",
         "row": 62,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "kimi-k3.1-pro_unknown",
@@ -13358,7 +13358,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_critpt_v2_external_recgrez7ibaqbrwra_2a27e85b68ccf71e",
         "row": 69,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-1_low",
@@ -13366,7 +13366,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_critpt_v2_external_recel3y0m7uemjknt_2a27e85b68ccf71e",
         "row": 70,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "glm-5.4_low",
@@ -13434,7 +13434,7 @@
         "model_id": "grok46",
         "observation_id": "epoch_critpt_v2_external_reckueayto7tmqqyx_2a27e85b68ccf71e",
         "row": 81,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "grok-4.7_low",
@@ -13442,7 +13442,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_critpt_v2_external_rece3hpqlrhctdjds_2a27e85b68ccf71e",
         "row": 82,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "kimi-k3_max",
@@ -13476,7 +13476,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_critpt_v2_external_recmsakrgkcqqzyku_2a27e85b68ccf71e",
         "row": 87,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "glm-5.3_max",
@@ -13484,7 +13484,7 @@
         "model_id": "glm53",
         "observation_id": "epoch_critpt_v2_external_reckyuzhejqbmqtz0_2a27e85b68ccf71e",
         "row": 88,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "mimo-v2.6-pro",
@@ -13504,7 +13504,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_critpt_v2_external_rec9aub3q97zaw9xl_2a27e85b68ccf71e",
         "row": 91,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "inkling-2-small_unknown",
@@ -13560,7 +13560,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_critpt_v2_external_rec2cz325ygiwqrxj_2a27e85b68ccf71e",
         "row": 100,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "qwen3.8-max-0902_unknown",
@@ -13574,7 +13574,7 @@
         "model_id": "deepseek_v4_pro_0813",
         "observation_id": "epoch_critpt_v2_external_recnun1uhxlxz6n9x_2a27e85b68ccf71e",
         "row": 102,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "deepseek-v4.1-flash-1017_max",
@@ -13620,7 +13620,7 @@
         "model_id": "deepseek_v4_pro_0813",
         "observation_id": "epoch_critpt_v2_external_rec1tkj14a8atporf_2a27e85b68ccf71e",
         "row": 109,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "glm-5.3_low",
@@ -13628,7 +13628,7 @@
         "model_id": "glm53",
         "observation_id": "epoch_critpt_v2_external_rec6gprpbab0ra87a_2a27e85b68ccf71e",
         "row": 110,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "MiniMax-M3",
@@ -13648,7 +13648,7 @@
         "model_id": "mistral_large4",
         "observation_id": "epoch_critpt_v2_external_reccnrclrfoh0j9yx_2a27e85b68ccf71e",
         "row": 113,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "mistral-large-4-0-oss_medium",
@@ -13722,7 +13722,7 @@
         "model_id": "deepseek_v4_pro_0813",
         "observation_id": "epoch_critpt_v2_external_recb5zzj9csseqal1_2a27e85b68ccf71e",
         "row": 125,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "inkling-small_high",
@@ -13742,7 +13742,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_critpt_v2_external_rec8eucjidr5owxth_2a27e85b68ccf71e",
         "row": 128,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "Inkling_high",
@@ -13768,7 +13768,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_critpt_v2_external_rec0sy0chpjcgftuu_2a27e85b68ccf71e",
         "row": 132,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemma-4-26b-a4b",
@@ -13808,7 +13808,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_critpt_v2_external_recpm4ddmtrqartoo_2a27e85b68ccf71e",
         "row": 138,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "openai/gpt-oss-120b_high",
@@ -13846,7 +13846,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_critpt_v2_external_recoacaktmqz5f06b_2a27e85b68ccf71e",
         "row": 144,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-4-5-20251001_unknown",
@@ -13902,7 +13902,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_cursorbench_external_229025689321788bd079_2a27e85b68ccf71e",
         "row": 9,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-neon_medium",
@@ -13922,7 +13922,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_cursorbench_external_c7b85f8f3c458c5e6a7b_2a27e85b68ccf71e",
         "row": 12,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-2_high",
@@ -13936,7 +13936,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_cursorbench_external_b401d7f35456290e46d6_2a27e85b68ccf71e",
         "row": 14,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_medium",
@@ -13944,7 +13944,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_cursorbench_external_4c108fc7bb671e12a6c2_2a27e85b68ccf71e",
         "row": 15,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-carbon_low",
@@ -13958,7 +13958,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_cursorbench_external_39878736e0b864371c05_2a27e85b68ccf71e",
         "row": 17,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_max",
@@ -13984,7 +13984,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_cursorbench_external_e82b6bb6bc39e83c08e4_2a27e85b68ccf71e",
         "row": 21,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_xhigh",
@@ -13998,7 +13998,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_cursorbench_external_7ce0557e02d8dd3d9724_2a27e85b68ccf71e",
         "row": 23,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_max",
@@ -14012,7 +14012,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_cursorbench_external_c871138b7276dce9be11_2a27e85b68ccf71e",
         "row": 25,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-hydrogen_medium",
@@ -14026,7 +14026,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_cursorbench_external_102557a49c582ad484b4_2a27e85b68ccf71e",
         "row": 27,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-neon_low",
@@ -14046,7 +14046,7 @@
         "model_id": "grok46",
         "observation_id": "epoch_cursorbench_external_f36d72671b46bce817cd_2a27e85b68ccf71e",
         "row": 30,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_high",
@@ -14060,7 +14060,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_cursorbench_external_5c59c30b71c46a9bc5a1_2a27e85b68ccf71e",
         "row": 32,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "grok-4.7_medium",
@@ -14068,7 +14068,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_cursorbench_external_e5ad1b36d5a7feec5bae_2a27e85b68ccf71e",
         "row": 33,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_max",
@@ -14076,7 +14076,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_cursorbench_external_4a12804ac6168e405ac8_2a27e85b68ccf71e",
         "row": 34,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "grok-4.6_high",
@@ -14084,7 +14084,7 @@
         "model_id": "grok46",
         "observation_id": "epoch_cursorbench_external_1a8fb83deae19775f41c_2a27e85b68ccf71e",
         "row": 35,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-sol_max",
@@ -14092,7 +14092,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_cursorbench_external_ab0d3d7993792a0a68c1_2a27e85b68ccf71e",
         "row": 36,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "grok-4.6_medium",
@@ -14100,7 +14100,7 @@
         "model_id": "grok46",
         "observation_id": "epoch_cursorbench_external_b6695b3b89cf2cb04db6_2a27e85b68ccf71e",
         "row": 37,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_high",
@@ -14114,7 +14114,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_cursorbench_external_67a071ec2d6559d0610c_2a27e85b68ccf71e",
         "row": 39,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_xhigh",
@@ -14122,7 +14122,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_cursorbench_external_46eb46430f89ba391d39_2a27e85b68ccf71e",
         "row": 40,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_medium",
@@ -14142,7 +14142,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_cursorbench_external_362efb8e0eedf33aa7bc_2a27e85b68ccf71e",
         "row": 43,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "grok-4.6_low",
@@ -14150,7 +14150,7 @@
         "model_id": "grok46",
         "observation_id": "epoch_cursorbench_external_d5ca6de5de4f4dd9d43b_2a27e85b68ccf71e",
         "row": 44,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_high",
@@ -14158,7 +14158,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_cursorbench_external_8be63f7230291063f52e_2a27e85b68ccf71e",
         "row": 45,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_low",
@@ -14172,7 +14172,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_cursorbench_external_be231fbd01a36a456ef5_2a27e85b68ccf71e",
         "row": 47,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_medium",
@@ -14180,7 +14180,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_cursorbench_external_b5318c13c8f78b57f14d_2a27e85b68ccf71e",
         "row": 48,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-sol_medium",
@@ -14188,7 +14188,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_cursorbench_external_f63a7900d9258974b97b_2a27e85b68ccf71e",
         "row": 49,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_low",
@@ -14202,7 +14202,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_cursorbench_external_442afbd76e108789434c_2a27e85b68ccf71e",
         "row": 51,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-hydrogen_low",
@@ -14216,7 +14216,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_cursorbench_external_9ba1049db85d38f3167f_2a27e85b68ccf71e",
         "row": 53,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_minimal",
@@ -14224,7 +14224,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_cursorbench_external_818959d9d384e08fccfd_2a27e85b68ccf71e",
         "row": 54,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.3-astra_max",
@@ -16453,7 +16453,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_dtbench_external_6d36ee946d76cf13e6c7_2a27e85b68ccf71e",
         "row": 217,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5-5_xhigh",
@@ -16461,7 +16461,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_dtbench_external_357041af15a03b163c02_2a27e85b68ccf71e",
         "row": 218,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_xhigh",
@@ -16475,7 +16475,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_dtbench_external_3141693e51ee02e35a90_2a27e85b68ccf71e",
         "row": 220,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5-5_low",
@@ -16483,7 +16483,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_dtbench_external_353350d9dbdf61b07be3_2a27e85b68ccf71e",
         "row": 221,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_medium",
@@ -16509,7 +16509,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_dtbench_external_003c18c7ea3ea364bb3b_2a27e85b68ccf71e",
         "row": 225,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_low",
@@ -16517,7 +16517,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_dtbench_external_fcbd19107e95eceb2489_2a27e85b68ccf71e",
         "row": 226,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_high",
@@ -16525,7 +16525,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_dtbench_external_af07b7350012cc8ff66b_2a27e85b68ccf71e",
         "row": 227,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_medium",
@@ -16533,7 +16533,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_dtbench_external_8325d54c633efc0b793e_2a27e85b68ccf71e",
         "row": 228,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-wonder-1.0_unknown",
@@ -16541,7 +16541,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_dtbench_external_40c17db26dfcf57e5020_2a27e85b68ccf71e",
         "row": 229,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_max",
@@ -16579,7 +16579,7 @@
         "model_id": "mistral_large4",
         "observation_id": "epoch_dtbench_external_88ff109d81267691c8ce_2a27e85b68ccf71e",
         "row": 235,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_none",
@@ -18445,7 +18445,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_frontiercode_external_a68fcca7bf96cd741df4_2a27e85b68ccf71e",
         "row": 13,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-sol_unknown",
@@ -18543,7 +18543,7 @@
         "model_id": "glm53",
         "observation_id": "epoch_frontiercode_external_0c400e3ddcd5a6c22002_2a27e85b68ccf71e",
         "row": 28,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-luna_unknown",
@@ -18591,7 +18591,7 @@
         "model_id": "deepseek_v4_pro_0813",
         "observation_id": "epoch_frontiercode_external_554948fac4cc408be7ea_2a27e85b68ccf71e",
         "row": 35,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.4-mini-2026-03-17_unknown",
@@ -19357,7 +19357,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_frontiermath_erdos_bloom68_nhb6jkzaqrdr7pf8_2a27e85b68ccf71e",
         "row": 10,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_max",
@@ -19371,7 +19371,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_frontiermath_erdos_bloom68_alv3junt54xqrybd_2a27e85b68ccf71e",
         "row": 12,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-sol_max",
@@ -19393,7 +19393,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_frontiermath_erdos_bloom68_grok47_c934xdlxd6komspn_2a27e85b68ccf71e",
         "row": 15,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-3.8-flash_high",
@@ -19429,7 +19429,7 @@
         "model_id": "claude_opus5",
         "observation_id": "epoch_frontiermath_erdos_bloom68_opus5_2joaoeymbc8dk6j4_2a27e85b68ccf71e",
         "row": 20,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-astra_max",
@@ -21447,7 +21447,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_frontierswe_external_ee497035967397163c92_2a27e85b68ccf71e",
         "row": 14,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-sol_max",
@@ -21591,7 +21591,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_furniture_assembly_lv2z7ynmmdoadrkuabqdik_2a27e85b68ccf71e",
         "row": 8,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "inkling-2-mini_xhigh",
@@ -21901,7 +21901,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_gbaeval_external_4d04c18a505a0c65e399_2a27e85b68ccf71e",
         "row": 2,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-astra_unknown",
@@ -21909,7 +21909,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_gbaeval_external_ac251071be13d774ace0_2a27e85b68ccf71e",
         "row": 3,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-2_unknown",
@@ -21923,7 +21923,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_gbaeval_external_35df7bf30fd5b0cfcd41_2a27e85b68ccf71e",
         "row": 5,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5_unknown",
@@ -21939,7 +21939,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_gbaeval_external_7bab8d89a3541203934e_2a27e85b68ccf71e",
         "row": 7,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5_unknown",
@@ -22089,7 +22089,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_gdp_pdf_external_rec5owsiayfq5a92l_2a27e85b68ccf71e",
         "row": 3,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_high",
@@ -22097,7 +22097,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_gdp_pdf_external_reclikt4nhcphlrwp_2a27e85b68ccf71e",
         "row": 4,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_max",
@@ -22105,7 +22105,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_gdp_pdf_external_rectci8zhpczpinma_2a27e85b68ccf71e",
         "row": 5,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_max",
@@ -22113,7 +22113,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_gdp_pdf_external_recb7cidvlfxpmlqe_2a27e85b68ccf71e",
         "row": 6,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_max",
@@ -22127,7 +22127,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_gdp_pdf_external_recacki7jyrtivize_2a27e85b68ccf71e",
         "row": 8,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-1_max",
@@ -22135,7 +22135,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_gdp_pdf_external_reco8tp1wdvqj3mzv_2a27e85b68ccf71e",
         "row": 9,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-ember-1.0_max",
@@ -22149,7 +22149,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_gdp_pdf_external_recib7wdxojascszk_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "grok-4.7_xhigh",
@@ -22157,7 +22157,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_gdp_pdf_external_rec1y6msqquvhsbj6_2a27e85b68ccf71e",
         "row": 12,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "kimi-k3.1-pro_max",
@@ -22199,7 +22199,7 @@
         "model_id": "glm53",
         "observation_id": "epoch_gdp_pdf_external_recv7gjssnvpdjq7q_2a27e85b68ccf71e",
         "row": 18,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "hy4-preview_unknown",
@@ -22213,7 +22213,7 @@
         "model_id": "mistral_large4",
         "observation_id": "epoch_gdp_pdf_external_recipy4fohamhpy5b_2a27e85b68ccf71e",
         "row": 20,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-hydrogen_xhigh",
@@ -22341,7 +22341,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_geobench_external_recq8geochi91tlep_2a27e85b68ccf71e",
         "row": 5,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-3.5-flash_unknown",
@@ -22379,7 +22379,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_geobench_external_rechrutdkq2jsacdm_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-2.5-pro-exp-03-25",
@@ -22483,7 +22483,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_geobench_external_recw0laehjot9ab4z_2a27e85b68ccf71e",
         "row": 28,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-4.1-2025-04-14",
@@ -22539,7 +22539,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_geobench_external_reccmbnae964eohjc_2a27e85b68ccf71e",
         "row": 37,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "Qwen2.5-VL-72B-Instruct",
@@ -22619,7 +22619,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_geobench_external_recjwvdlzs6w2tnaz_2a27e85b68ccf71e",
         "row": 50,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-4-20250514_32K",
@@ -22693,7 +22693,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_gpqa_diamond_dahsik6jevjxki5zroyufg_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_max",
@@ -29986,7 +29986,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_lmca_external_30dc21362e7eacdf540e_2a27e85b68ccf71e",
         "row": 179,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5-5_xhigh",
@@ -29994,7 +29994,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_lmca_external_67902a1a67888755d75c_2a27e85b68ccf71e",
         "row": 180,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_xhigh",
@@ -30008,7 +30008,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_lmca_external_e2ee7971efda91bd570c_2a27e85b68ccf71e",
         "row": 182,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5-5_low",
@@ -30016,7 +30016,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_lmca_external_9a77152a5dd086989623_2a27e85b68ccf71e",
         "row": 183,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_medium",
@@ -30042,7 +30042,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_lmca_external_03c2ed8b1a6a00b2f041_2a27e85b68ccf71e",
         "row": 187,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_low",
@@ -30050,7 +30050,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_lmca_external_ae81360b906ef91bab26_2a27e85b68ccf71e",
         "row": 188,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_high",
@@ -30058,7 +30058,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_lmca_external_0d0b233072e3ca023a54_2a27e85b68ccf71e",
         "row": 189,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_medium",
@@ -30066,7 +30066,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_lmca_external_4f04b1cbf79d70249e43_2a27e85b68ccf71e",
         "row": 190,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-wonder-1.0_unknown",
@@ -30074,7 +30074,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_lmca_external_a2fd025749690f229ef9_2a27e85b68ccf71e",
         "row": 191,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_max",
@@ -30112,7 +30112,7 @@
         "model_id": "mistral_large4",
         "observation_id": "epoch_lmca_external_e30cb6620e61c5e79699_2a27e85b68ccf71e",
         "row": 197,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_none",
@@ -31306,7 +31306,7 @@
         "model_id": "mistral_large4",
         "observation_id": "epoch_mirrorcode_pgm9qfj5jahdssft5bgvsa_2a27e85b68ccf71e",
         "row": 8,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5_max",
@@ -31326,7 +31326,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_mirrorcode_m2dkpvsr5evderxzknsecn_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-terra_max",
@@ -31352,7 +31352,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_mirrorcode_vagigfdl5scnj72pgvwpih_2a27e85b68ccf71e",
         "row": 15,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "grok-4.7_xhigh",
@@ -31360,7 +31360,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_mirrorcode_2cp56mmaktefxxt8psgre4_2a27e85b68ccf71e",
         "row": 16,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.4-2026-03-05_xhigh",
@@ -31374,7 +31374,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_mirrorcode_fgzutmnqzpztk8ft5ucjka_2a27e85b68ccf71e",
         "row": 18,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.5_xhigh",
@@ -31450,7 +31450,7 @@
         "model_id": "grok46",
         "observation_id": "epoch_mirrorcode_hoz4uioui4gnzald6fiavd_2a27e85b68ccf71e",
         "row": 30,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-4-6_max",
@@ -31496,7 +31496,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_mirrorcode_hqrqaqzvkv2xzwm3kq98ta_2a27e85b68ccf71e",
         "row": 37,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.6-terra_max",
@@ -31510,7 +31510,7 @@
         "model_id": "claude_opus5",
         "observation_id": "epoch_mirrorcode_mnbppj3qigsknpqrsbxekv_2a27e85b68ccf71e",
         "row": 39,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "deepseek-v4-pro-0813_max",
@@ -31518,7 +31518,7 @@
         "model_id": "deepseek_v4_pro_0813",
         "observation_id": "epoch_mirrorcode_4ssmlxwlpihkzsufvujwth_2a27e85b68ccf71e",
         "row": 40,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-wonder-1.0_max",
@@ -31526,7 +31526,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_mirrorcode_4sf6nvujows76zkypdwf3b_2a27e85b68ccf71e",
         "row": 41,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_high",
@@ -31534,7 +31534,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_mirrorcode_h7xmzfutmgsgquskupxkuw_2a27e85b68ccf71e",
         "row": 42,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_max",
@@ -31542,7 +31542,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_mirrorcode_jgpepcbgj4gakldxgaqbr8_2a27e85b68ccf71e",
         "row": 43,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_max",
@@ -31573,7 +31573,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_mirrorcode_j3qzf2qvnnghvyfneqeuiu_2a27e85b68ccf71e",
         "row": 47,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-3.8-flash_high",
@@ -33215,7 +33215,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_mystery_game_puzzles_6lrygtbpswzbvx6afbwkdm_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_max",
@@ -35127,7 +35127,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_otis_mock_aime_2024_2025_s3hzjptpphnq6lzegvhsbc_2a27e85b68ccf71e",
         "row": 12,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_max",
@@ -37995,7 +37995,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_posttrainbench_external_rec1kqtnnvacehsjr_2a27e85b68ccf71e",
         "row": 2,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-2_max",
@@ -38009,7 +38009,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_posttrainbench_external_reclah1cj5eejhupm_2a27e85b68ccf71e",
         "row": 4,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-astra_max",
@@ -38023,7 +38023,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_posttrainbench_external_recelnewesfudcutj_2a27e85b68ccf71e",
         "row": 6,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-carbon_high",
@@ -38043,7 +38043,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_posttrainbench_external_recy0gqmfrc5z14ye_2a27e85b68ccf71e",
         "row": 9,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_max",
@@ -38051,7 +38051,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_posttrainbench_external_recjmrif9m9c55oxo_2a27e85b68ccf71e",
         "row": 10,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5_max",
@@ -38079,7 +38079,7 @@
         "model_id": "claude_opus5",
         "observation_id": "epoch_posttrainbench_external_recxqr2bwuwattqi2_2a27e85b68ccf71e",
         "row": 14,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "glm-5.3_max",
@@ -38087,7 +38087,7 @@
         "model_id": "glm53",
         "observation_id": "epoch_posttrainbench_external_recb09qvr1v9pl4ab_2a27e85b68ccf71e",
         "row": 15,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "kimi-k3_unknown",
@@ -38103,7 +38103,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_posttrainbench_external_rec563gdcdzdgwynr_2a27e85b68ccf71e",
         "row": 17,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-4-8_max",
@@ -38135,7 +38135,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_posttrainbench_external_rec7gmed5hka8tws3_2a27e85b68ccf71e",
         "row": 22,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-5.5_xhigh",
@@ -38487,7 +38487,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_proofbench_external_48c63426bf8c1cd6cbbe_2a27e85b68ccf71e",
         "row": 50,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "glm-5.1",
@@ -38753,7 +38753,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_rli_external_recn7rynmvwhrvyku_2a27e85b68ccf71e",
         "row": 7,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5",
@@ -41102,7 +41102,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_simplebench_external_rech0ifvxmo0dbpea_2a27e85b68ccf71e",
         "row": 5,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-hydrogen_unknown",
@@ -41116,7 +41116,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_simplebench_external_recublieejqdq4tym_2a27e85b68ccf71e",
         "row": 7,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-1_unknown",
@@ -41124,7 +41124,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_simplebench_external_recbheicsjfr8h2d0_2a27e85b68ccf71e",
         "row": 8,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-astra_promax",
@@ -41138,7 +41138,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_simplebench_external_recnthge8izapgig4_2a27e85b68ccf71e",
         "row": 10,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_unknown",
@@ -41146,7 +41146,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_simplebench_external_recbu1fgnsvzbdma4_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-3.8-flash_unknown",
@@ -41166,7 +41166,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_simplebench_external_reclm8rih7et2fdn3_2a27e85b68ccf71e",
         "row": 14,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5_unknown",
@@ -41318,7 +41318,7 @@
         "model_id": "glm53",
         "observation_id": "epoch_simplebench_external_recmryrxueqp4iohc_2a27e85b68ccf71e",
         "row": 38,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-4-8_unknown",
@@ -41422,7 +41422,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_simplebench_external_recgkd5af4hpjhl72_2a27e85b68ccf71e",
         "row": 54,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-4-1-20250805",
@@ -41966,7 +41966,7 @@
         "model_id": "qwen38_27b",
         "observation_id": "epoch_simpleqa_verified_mm5ycjddbsj22vmf54bvcy_2a27e85b68ccf71e",
         "row": 11,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.2-sol_max",
@@ -42734,7 +42734,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_spireclimb_steambench_sts1_a20h_21986d9aacca92b8_steambench_sts2_a10_e3e17d749bc7b148_2a27e85b68ccf71e",
         "row": 6,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-carbon_high",
@@ -42778,7 +42778,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_spireclimb_steambench_sts1_a20h_2057a494867d184c_steambench_sts2_a10_413d1cc930f6d4c6_2a27e85b68ccf71e",
         "row": 13,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_max",
@@ -42798,7 +42798,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_spireclimb_steambench_sts1_a20h_789f946c67a789f5_steambench_sts2_a10_9e1b6c3dac713992_2a27e85b68ccf71e",
         "row": 16,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_max",
@@ -42806,7 +42806,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_spireclimb_steambench_sts1_a20h_e795fd781f73bd66_steambench_sts2_a10_9a23c8dea53b6755_2a27e85b68ccf71e",
         "row": 17,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-astra_max",
@@ -42814,7 +42814,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_spireclimb_steambench_sts1_a20h_cd6cd8bb290a7ae3_steambench_sts2_a10_cdf1c9fa85cb6300_2a27e85b68ccf71e",
         "row": 18,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-terra_max",
@@ -42858,7 +42858,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_21986d9aacca92b8_2a27e85b68ccf71e",
         "row": 7,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-carbon_high",
@@ -42902,7 +42902,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_2057a494867d184c_2a27e85b68ccf71e",
         "row": 14,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_max",
@@ -42922,7 +42922,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_789f946c67a789f5_2a27e85b68ccf71e",
         "row": 17,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-sol_max",
@@ -42930,7 +42930,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_e795fd781f73bd66_2a27e85b68ccf71e",
         "row": 18,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-astra_max",
@@ -42938,7 +42938,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_spireclimb_sts1_a20_heart_steambench_sts1_a20h_cd6cd8bb290a7ae3_2a27e85b68ccf71e",
         "row": 19,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6.1-terra_max",
@@ -42976,7 +42976,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_spireclimb_sts2_a10_steambench_sts2_a10_e3e17d749bc7b148_2a27e85b68ccf71e",
         "row": 6,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-carbon_high",
@@ -45598,7 +45598,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_vending_bench_2_external_recwytvhjoxdwlmmd_2a27e85b68ccf71e",
         "row": 8,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5_unknown",
@@ -47454,7 +47454,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_weirdml_external_rec133xekkfnga36k_2a27e85b68ccf71e",
         "row": 3,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-1_max",
@@ -48536,7 +48536,7 @@
         "model_id": "gpt6_astra",
         "observation_id": "epoch_weirdml_v3_external_max_performance_889109b74ff38bad1222_2a27e85b68ccf71e",
         "row": 2,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5-1_xhigh",
@@ -48544,7 +48544,7 @@
         "model_id": "claude_fable51",
         "observation_id": "epoch_weirdml_v3_external_max_performance_3664de0e471825cbc260_2a27e85b68ccf71e",
         "row": 3,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-opus-5_xhigh",
@@ -48552,7 +48552,7 @@
         "model_id": "claude_opus5",
         "observation_id": "epoch_weirdml_v3_external_max_performance_99f37a6e17d619e71190_2a27e85b68ccf71e",
         "row": 4,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-fable-5_xhigh",
@@ -48566,7 +48566,7 @@
         "model_id": "gpt56_sol",
         "observation_id": "epoch_weirdml_v3_external_max_performance_5cb28d86f56680a249f9_2a27e85b68ccf71e",
         "row": 6,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "kimi-k3_high",
@@ -48608,7 +48608,7 @@
         "model_id": "claude_opus55",
         "observation_id": "epoch_weirdml_v3_external_max_performance_08082ddee180191d2f2d_2a27e85b68ccf71e",
         "row": 12,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gpt-6-sol_xhigh",
@@ -48628,7 +48628,7 @@
         "model_id": "gpt61_sol",
         "observation_id": "epoch_weirdml_v3_external_max_performance_857d7b2798bb90fbbebc_2a27e85b68ccf71e",
         "row": 15,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-sonnet-5-5_xhigh",
@@ -48642,7 +48642,7 @@
         "model_id": "grok47",
         "observation_id": "epoch_weirdml_v3_external_max_performance_08a22f8a2a6a05a63daa_2a27e85b68ccf71e",
         "row": 17,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-spark-1.3_xhigh",
@@ -48650,7 +48650,7 @@
         "model_id": "muse_spark13",
         "observation_id": "epoch_weirdml_v3_external_max_performance_38cce31ce5c3ddc3055e_2a27e85b68ccf71e",
         "row": 18,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "gemini-4-argon_high",
@@ -48658,7 +48658,7 @@
         "model_id": "gemini4_argon",
         "observation_id": "epoch_weirdml_v3_external_max_performance_b3d1fd70df3621946f34_2a27e85b68ccf71e",
         "row": 19,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "muse-wonder-1.0_xhigh",
@@ -48666,7 +48666,7 @@
         "model_id": "muse_wonder",
         "observation_id": "epoch_weirdml_v3_external_max_performance_86644af2100523e76760_2a27e85b68ccf71e",
         "row": 20,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "claude-haiku-5-5_xhigh",
@@ -48686,7 +48686,7 @@
         "model_id": "mistral_large4",
         "observation_id": "epoch_weirdml_v3_external_max_performance_5403b6dbcfc806650889_2a27e85b68ccf71e",
         "row": 23,
-        "status": "staged"
+        "status": "already_reviewed"
       },
       {
         "external_model": "Inkling_xhigh",
@@ -49617,12 +49617,12 @@
     "scope": "Primary score column per top-level benchmark CSV; exact reviewed model versions only. Metadata and processed ECI duplicates excluded.",
     "source": "https://epoch.ai/data/benchmark_data.zip"
   },
-  "dataset_sha256": "f71e43963052ba666254035b72e2c941d1078f3accee4442d94074f2051272a2",
+  "dataset_sha256": "90cdca34e65ac7799752d6101a443b9dadb6b47e1b626772d7893f514cc1ac40",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 295,
-    "unchanged": 109
+    "new": 27,
+    "unchanged": 49
   },
   "evidence_sha256": "82c69a7cab411883eeff894e635689aca944338a4b19b0fe703bde1cc1ab4267",
   "latency_policy": "source_reported_only",

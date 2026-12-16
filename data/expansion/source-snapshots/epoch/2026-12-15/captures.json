@@ -1,0 +1,26 @@
+{
+  "fable_notes": {
+    "bytes": 233832,
+    "retrieved_at": "2026-12-16T01:31:59.234251+00:00",
+    "sha256": "c10a674975c90d596b8787ccb5cc317eba903d6240038efb18c33daddede169a",
+    "url": "https://www.anthropic.com/claude/fable"
+  },
+  "grok": {
+    "bytes": 217431,
+    "retrieved_at": "2026-12-16T01:31:33.033855+00:00",
+    "sha256": "e91e0d3e0a8351c3240b944a73650d4f83a9a61069b9140f7a8e671107a2f13b",
+    "url": "https://x.ai/news/grok-4-6"
+  },
+  "mistral": {
+    "bytes": 53156,
+    "retrieved_at": "2026-12-16T01:31:30.945297+00:00",
+    "sha256": "08dde0e1dd66a0272f6ac7ea5f99912175eb00859d70394966bbeb6bcd96e3a1",
+    "url": "https://legal.mistral.ai/ai-governance/models/mistral-large-4/"
+  },
+  "scicode": {
+    "bytes": 991629,
+    "retrieved_at": "2026-12-16T01:31:33.479482+00:00",
+    "sha256": "a0ab834c68817026facb5bdc03d2bf544e830a4968995a5d0f897a3dbe82f5c9",
+    "url": "https://artificialanalysis.ai/evaluations/scicode"
+  }
+}

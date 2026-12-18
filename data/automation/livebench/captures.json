@@ -2,8 +2,8 @@
   "https://livebench.ai/": {
     "bytes": 889,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-12T07:28:34.199952+00:00",
-    "sha256": "91d4412d6ad88373619d848d0b1d5863a9e1d901bf144601ceabc74f927eb9b5",
+    "retrieved_at": "2026-12-18T07:27:21.880922+00:00",
+    "sha256": "44739b9ff80014e721aa87a0602a00fc06b3a2fd2e0f54d12d23cf09883fc33a",
     "url": "https://livebench.ai/"
   },
   "https://livebench.ai/breakdown_2026_09_02.json": {
@@ -41,6 +41,13 @@
     "sha256": "f2f686ada64729800685c42c3c14c3fb1713585132d99f5149748ffb7472ca8c",
     "url": "https://livebench.ai/data/20261014/table.csv"
   },
+  "https://livebench.ai/static/js/main.384a6c5b.js": {
+    "bytes": 392614,
+    "content_type": "application/javascript; charset=utf-8",
+    "retrieved_at": "2026-12-18T07:27:21.960843+00:00",
+    "sha256": "a52ef7763f67d868c10863b51e9ae06767e118be0a1af3a12d048d2ee80e1cb2",
+    "url": "https://livebench.ai/static/js/main.384a6c5b.js"
+  },
   "https://livebench.ai/static/js/main.38b3cf3c.js": {
     "bytes": 359617,
     "content_type": "application/javascript; charset=utf-8",
@@ -54,6 +61,13 @@
     "retrieved_at": "2026-12-10T07:30:57.444901+00:00",
     "sha256": "d817831132246014af1e0a8ec0c34a94ed7a4f53dcfa710adf0ad52f82bc6183",
     "url": "https://livebench.ai/static/js/main.38e8e20d.js"
+  },
+  "https://livebench.ai/static/js/main.66801f8e.js": {
+    "bytes": 392125,
+    "content_type": "application/javascript; charset=utf-8",
+    "retrieved_at": "2026-12-17T07:25:31.784893+00:00",
+    "sha256": "e97bed84b0dc6c4f71b442561cc8b37db66d20bf1c69b464b0672ea0924baa30",
+    "url": "https://livebench.ai/static/js/main.66801f8e.js"
   },
   "https://livebench.ai/static/js/main.971fc673.js": {
     "bytes": 437959,
@@ -75,6 +89,13 @@
     "retrieved_at": "2026-12-12T07:28:34.689729+00:00",
     "sha256": "03e615c6c049089b9a42c4ed233d2bcf2bf021766a2da515d57e190a07cfcd5a",
     "url": "https://livebench.ai/static/js/main.cc7b26fc.js"
+  },
+  "https://livebench.ai/static/js/main.e1431949.js": {
+    "bytes": 392091,
+    "content_type": "application/javascript; charset=utf-8",
+    "retrieved_at": "2026-12-15T07:31:13.917304+00:00",
+    "sha256": "dcc7c5b7341475983d7025f00ae1726685fa4f9fa0ff06d78dace05df747b572",
+    "url": "https://livebench.ai/static/js/main.e1431949.js"
   },
   "https://livebench.ai/static/js/main.e53534c2.js": {
     "bytes": 437003,

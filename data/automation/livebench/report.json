@@ -1,5 +1,5 @@
 {
-  "adapter_sha256": "5ed169bb088bb419fe5493d6a8f91451710c9e7ef1af36e1bac18b846c9f6cfd",
+  "adapter_sha256": "3ea8b4c21c93746c965f20b1af5b24c30923d3a936481725ccb23a4b3a973f50",
   "candidate_observations": 0,
   "candidate_sha256": "798a3f3de8b28812b83ed18401f008ea334c4bfba59714782740ea0458a4ba85",
   "conflicts": [],
@@ -17,7 +17,7 @@
         "categories_url": "https://livebench.ai/v1/categories_2026_06_25.json",
         "columns": 23,
         "display_date": "2026-06-25",
-        "frontend_config_sha256": "6be1b6f23fa69901844ea71ef045dcc0ae739654f8f130b3e45daa4aa9b1e8ad",
+        "frontend_config_sha256": "736f9d0495b236a8b13d341aae187d7ede8ef38ce3b55fe4f552619d17e17e32",
         "generation": "v1",
         "numeric_cells": 1633,
         "release_key": "2026-06-25",
@@ -33,7 +33,7 @@
         "categories_url": "https://livebench.ai/data/20261014/categories.json",
         "columns": 7,
         "display_date": "2026-10-14",
-        "frontend_config_sha256": "6be1b6f23fa69901844ea71ef045dcc0ae739654f8f130b3e45daa4aa9b1e8ad",
+        "frontend_config_sha256": "736f9d0495b236a8b13d341aae187d7ede8ef38ce3b55fe4f552619d17e17e32",
         "generation": "v2",
         "numeric_cells": 385,
         "release_key": "2026-09-02",
@@ -5289,7 +5289,7 @@
       }
     },
     "discovered_frontend_assets": [
-      "./static/js/main.cc7b26fc.js"
+      "./static/js/main.384a6c5b.js"
     ],
     "explicit_source_aliases": [
       {
@@ -5306,7 +5306,7 @@
     "release_policy": "Keep v1 and v2 as distinct suites; v2 release key 2026-09-02 is reported with frontend display date 2026-10-14.",
     "scope": "Reviewed v1/v2 releases and live frontend metadata; new releases require contract review.",
     "snapshot": {
-      "retrieved_at": "2026-12-12T07:28:34.689729+00:00",
+      "retrieved_at": "2026-12-18T07:27:21.960843+00:00",
       "v1_key": "2026-06-25",
       "v2_display_date": "2026-10-14",
       "v2_key": "2026-09-02"
@@ -7355,14 +7355,14 @@
     ],
     "unresolved_configurations": []
   },
-  "dataset_sha256": "84b709e9c7003e25789f3dcd98a8cf42f5454be6cf8c269b7660fcb8256a202e",
+  "dataset_sha256": "90cdca34e65ac7799752d6101a443b9dadb6b47e1b626772d7893f514cc1ac40",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
     "new": 0,
     "unchanged": 30
   },
-  "evidence_sha256": "37012f14019e54b74ba1f9885687094adc1de1870cbdbff45b4587147ac3d144",
+  "evidence_sha256": "5c39248a59eb50e77f5240d232fe5560f07d70ead2cc626ff5b0b1a3c3fe9bd9",
   "latency_policy": "source_reported_only",
   "mapping_contract_sha256": "96170c95a488663db1eb5213bd17a76489b081979593e0d7fbaa17f41ddd1304",
   "publication": "review_required",

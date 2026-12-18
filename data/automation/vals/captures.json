@@ -1,317 +1,317 @@
 {
   "https://www.vals.ai/benchmarks/aime": {
-    "bytes": 158431,
+    "bytes": 188186,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:22.217431+00:00",
-    "sha256": "3c8eb7cf99cf42392225a0dc6fd2e1a6c2dccfd1543b669f886fe50a79b3b24c",
+    "retrieved_at": "2026-12-18T07:27:29.845028+00:00",
+    "sha256": "4e2dd305b8c72d1ab14c42e81280d442cea62c9e7f23a37c482e222773d0d083",
     "url": "https://www.vals.ai/benchmarks/aime"
   },
   "https://www.vals.ai/benchmarks/biomysterybench": {
-    "bytes": 232392,
+    "bytes": 261620,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:22.305862+00:00",
-    "sha256": "a693f1b6902635ec5b20c9fc96e063d307f4ee7131d6820aec34bbfd59217554",
+    "retrieved_at": "2026-12-18T07:27:29.918106+00:00",
+    "sha256": "5a324ae5b1399993b1e9f3dfe817dba2f474cd3810be4153a25f22dd82407763",
     "url": "https://www.vals.ai/benchmarks/biomysterybench"
   },
   "https://www.vals.ai/benchmarks/case_law_v2": {
-    "bytes": 130896,
+    "bytes": 160677,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:22.404847+00:00",
-    "sha256": "32711f909d597541ef01fe1af23d16597d5065ac39142b08e41ba303c88aa510",
+    "retrieved_at": "2026-12-18T07:27:30.034711+00:00",
+    "sha256": "0e9602255e8a8120444da5242eab2cea23328b5151202ccc18e0eda785a56863",
     "url": "https://www.vals.ai/benchmarks/case_law_v2"
   },
   "https://www.vals.ai/benchmarks/code-migration": {
-    "bytes": 963792,
+    "bytes": 991861,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:22.503788+00:00",
-    "sha256": "d84644abf55045995203f875ac4a9c710e3790eadd58d86c1744c590147cf931",
+    "retrieved_at": "2026-12-18T07:27:30.156805+00:00",
+    "sha256": "c5866255cfed01fd8927c10f65a8e299317d99011c70a59ded006127ee542901",
     "url": "https://www.vals.ai/benchmarks/code-migration"
   },
   "https://www.vals.ai/benchmarks/corp_fin_v2": {
-    "bytes": 681776,
+    "bytes": 711356,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:22.652151+00:00",
-    "sha256": "55c28bd934c130ba268007fd9708348e9b88226d39bd633a86238b224a313e4b",
+    "retrieved_at": "2026-12-18T07:27:30.383592+00:00",
+    "sha256": "195ef817a2edeb5ae26052cd15b48bdf4d53e8f1902efd293a86d37d25a23080",
     "url": "https://www.vals.ai/benchmarks/corp_fin_v2"
   },
   "https://www.vals.ai/benchmarks/cua_bench": {
-    "bytes": 391816,
+    "bytes": 418347,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:22.761800+00:00",
-    "sha256": "25c632f42f756da69732abb4919b434bd6d7c49cfd9eaa15335124db296d9017",
+    "retrieved_at": "2026-12-18T07:27:30.560212+00:00",
+    "sha256": "8bcffcb8fc1d20cf14ed57ea73e73e217d8e6303a5a8236b37fa0cee7f4c2053",
     "url": "https://www.vals.ai/benchmarks/cua_bench"
   },
   "https://www.vals.ai/benchmarks/cyber": {
-    "bytes": 345988,
+    "bytes": 375605,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:22.896053+00:00",
-    "sha256": "3e0203a9b3bf0e5ba9bd92b79d07dd9026ca4bcd9d2cadf66ccef23439cc8bfa",
+    "retrieved_at": "2026-12-18T07:27:30.749339+00:00",
+    "sha256": "3d0446e555f15c3bfe5180e8eb9c079f7f1c420f4d3cb610cbde1dede3065615",
     "url": "https://www.vals.ai/benchmarks/cyber"
   },
   "https://www.vals.ai/benchmarks/emb": {
-    "bytes": 821806,
+    "bytes": 850611,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.010837+00:00",
-    "sha256": "4fb741cff42c34fcb7f1c27b412511145a34647a1831cf57513d310c3a472793",
+    "retrieved_at": "2026-12-18T07:27:30.888233+00:00",
+    "sha256": "1299ad0033a2b1eeee7e73addf6b0cf7a79afc1d7b0146b614d2c5b52f9465c0",
     "url": "https://www.vals.ai/benchmarks/emb"
   },
   "https://www.vals.ai/benchmarks/fabv2": {
-    "bytes": 815207,
+    "bytes": 844705,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.149461+00:00",
-    "sha256": "f84b981f238ca93ff010d0ce0853311e2ce4dd533fe3b46df1d6f13815ef1fff",
+    "retrieved_at": "2026-12-18T07:27:31.093787+00:00",
+    "sha256": "f8643939de36a05b168b331ef8816f35fbd6931b36228c745396dd1d079d4e41",
     "url": "https://www.vals.ai/benchmarks/fabv2"
   },
   "https://www.vals.ai/benchmarks/gpqa": {
-    "bytes": 580539,
+    "bytes": 610216,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.287706+00:00",
-    "sha256": "8dbc60a970f6a15da853c9bcb7a21a451cf8dc0d2a91f010f5d015998486832e",
+    "retrieved_at": "2026-12-18T07:27:31.286389+00:00",
+    "sha256": "0bbecb6c0e22f4f83ae8604387e3d3af5e0e7a510d98a6aad2f992dfb6f8c711",
     "url": "https://www.vals.ai/benchmarks/gpqa"
   },
   "https://www.vals.ai/benchmarks/hlab": {
-    "bytes": 709131,
+    "bytes": 761507,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.389423+00:00",
-    "sha256": "356332dacdad4abb9fb86fa8f1b0aff54e3e27e58f181a1bf9a3ffb1341f5019",
+    "retrieved_at": "2026-12-18T07:27:31.394506+00:00",
+    "sha256": "f8cece1a0c2cdb120837beea71dcdc09319eed7e9b9285a3d009140a5def19b8",
     "url": "https://www.vals.ai/benchmarks/hlab"
   },
   "https://www.vals.ai/benchmarks/ioi": {
-    "bytes": 127988,
+    "bytes": 157687,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.491295+00:00",
-    "sha256": "178f646347960670ad0f4e1d29408b256ab3fe6a658a5b6722c10bdf46f704b9",
+    "retrieved_at": "2026-12-18T07:27:31.551847+00:00",
+    "sha256": "563d259351c67f0bbf96e26750e4b0d5bdd73d95f21ed677c795ba9927b6120f",
     "url": "https://www.vals.ai/benchmarks/ioi"
   },
   "https://www.vals.ai/benchmarks/lcb": {
-    "bytes": 714223,
+    "bytes": 743954,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.573708+00:00",
-    "sha256": "863db6ed49a9cd365ee2146400162e98dff3f822214dac78260f7028c2280922",
+    "retrieved_at": "2026-12-18T07:27:31.671864+00:00",
+    "sha256": "84df613d882b04a22c32b0b3ea643d0da33767b9fb129320bcaf96a83edba0d4",
     "url": "https://www.vals.ai/benchmarks/lcb"
   },
   "https://www.vals.ai/benchmarks/legal_bench": {
-    "bytes": 1019235,
+    "bytes": 1048799,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.687150+00:00",
-    "sha256": "e7fa51851ec7aca8e5a51359a73a923f0de291a1f59f73660bf9c5ed8f2e8948",
+    "retrieved_at": "2026-12-18T07:27:31.845483+00:00",
+    "sha256": "cb3d457da22c4db6f9716b40367baf3d95d5d1e45b1b5c1c080bfe6ac1e4c3c0",
     "url": "https://www.vals.ai/benchmarks/legal_bench"
   },
   "https://www.vals.ai/benchmarks/legal_research": {
-    "bytes": 481841,
+    "bytes": 535882,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.842763+00:00",
-    "sha256": "c89a3e72d84870e354871a9e060cef08572ce19845d3fcddc37cc14d92932ee3",
+    "retrieved_at": "2026-12-18T07:27:31.995488+00:00",
+    "sha256": "0a60d90ca5ea018625f92d2e4ff4e88c49850f8283b429897dc85d08b7ba2975",
     "url": "https://www.vals.ai/benchmarks/legal_research"
   },
   "https://www.vals.ai/benchmarks/math500": {
-    "bytes": 116128,
+    "bytes": 145790,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:23.973376+00:00",
-    "sha256": "65ccbb917d002c14b7163277e472eb90f818e323a4a7fd2d456ec1a4383c651b",
+    "retrieved_at": "2026-12-18T07:27:32.143971+00:00",
+    "sha256": "7c8ad24597b5172b79f459d1ba604266aaaf384aefc3897b1d25d61298411c42",
     "url": "https://www.vals.ai/benchmarks/math500"
   },
   "https://www.vals.ai/benchmarks/medcode": {
-    "bytes": 1065681,
+    "bytes": 1095424,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.082396+00:00",
-    "sha256": "5c7c7d19f535cfeb224a65ee84a88193881715e37ba2a021f141849e98c022af",
+    "retrieved_at": "2026-12-18T07:27:32.212196+00:00",
+    "sha256": "26ee42749b84863dfec8b74da1d291bc5b1b23be81311d90bd856ee175da3bee",
     "url": "https://www.vals.ai/benchmarks/medcode"
   },
   "https://www.vals.ai/benchmarks/medqa": {
-    "bytes": 456341,
+    "bytes": 485965,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.216224+00:00",
-    "sha256": "8303717634309140f45aa299758a09a72143e2fdec8f48ad523012873689d9fb",
+    "retrieved_at": "2026-12-18T07:27:32.454785+00:00",
+    "sha256": "08c27be93a88ab471be889d0b95c7516a9c2be0d6eafbcb462e543a440f996cc",
     "url": "https://www.vals.ai/benchmarks/medqa"
   },
   "https://www.vals.ai/benchmarks/medscribe": {
-    "bytes": 1414444,
+    "bytes": 1471913,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.328799+00:00",
-    "sha256": "4829541654b37d5b8f1c3ac279a8ac1c32e024d48cb5b2df73c3992e1096e807",
+    "retrieved_at": "2026-12-18T07:27:32.796315+00:00",
+    "sha256": "ed461d36e47ab06498cc525864f486fe53bf6a46a9d33cbb747ed57c7e93d4a9",
     "url": "https://www.vals.ai/benchmarks/medscribe"
   },
   "https://www.vals.ai/benchmarks/mgsm": {
-    "bytes": 112839,
+    "bytes": 142608,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.477522+00:00",
-    "sha256": "7a1560d374fea71cf7eaf5b18ab6d9fd5d306a7363082af1307db74d2950a13f",
+    "retrieved_at": "2026-12-18T07:27:33.010315+00:00",
+    "sha256": "d808bba21d76eeeea2365ff15375a4a01e30ef8c4e3faba2022b7cf973d79f75",
     "url": "https://www.vals.ai/benchmarks/mgsm"
   },
   "https://www.vals.ai/benchmarks/mmlu_pro": {
-    "bytes": 1312576,
+    "bytes": 1342318,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.584568+00:00",
-    "sha256": "b023bdd92aa66f072b3fff5cdc063b90af569523196ff60fef663cda127e9f67",
+    "retrieved_at": "2026-12-18T07:27:33.131827+00:00",
+    "sha256": "6caaa87ab57fe5721bd74de82564839c0c9f957e2db7d38a4428f7370e9d6e1e",
     "url": "https://www.vals.ai/benchmarks/mmlu_pro"
   },
   "https://www.vals.ai/benchmarks/mmmu": {
-    "bytes": 162147,
+    "bytes": 191826,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.731263+00:00",
-    "sha256": "9a21acd88dd715c9438f9f0f3b2e08ba4aea3b24e0780d594da09ca4611ccc15",
+    "retrieved_at": "2026-12-18T07:27:33.334999+00:00",
+    "sha256": "97ca904db6e8cd9cb7c059bd05a7afafbc7decf734c7bf8890e951b4f4e75167",
     "url": "https://www.vals.ai/benchmarks/mmmu"
   },
   "https://www.vals.ai/benchmarks/mortgage_tax": {
-    "bytes": 171300,
+    "bytes": 201077,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.806070+00:00",
-    "sha256": "4353a13270eba7d77b83d6ea52b23eb8bb505132f9a559b7203aac97a4e15298",
+    "retrieved_at": "2026-12-18T07:27:33.445128+00:00",
+    "sha256": "146988aede3da36bfb71f4178473a118f6e2d5a1ff53addd2ebf2d2c10e8ec95",
     "url": "https://www.vals.ai/benchmarks/mortgage_tax"
   },
   "https://www.vals.ai/benchmarks/mysterymechanism": {
-    "bytes": 141633,
+    "bytes": 171068,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.877179+00:00",
-    "sha256": "2461fe7d1f4b2bf501c68559b30a55dc408471b2317bb9636b475ab341b1451a",
+    "retrieved_at": "2026-12-18T07:27:33.532372+00:00",
+    "sha256": "80f623381502d95a13e63c86a07686d45f74b4c004d730c8115bc32a0037b310",
     "url": "https://www.vals.ai/benchmarks/mysterymechanism"
   },
   "https://www.vals.ai/benchmarks/poker_agent": {
-    "bytes": 355528,
+    "bytes": 385228,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:24.956347+00:00",
-    "sha256": "f8eae0f6b201f258f199fb2a8bc9c2779514816f23b0c5e12f38900b552cfc69",
+    "retrieved_at": "2026-12-18T07:27:33.654369+00:00",
+    "sha256": "c2461f33d5baee4e61667e777ffdf3869fe5c26ebfdd0475f49e8eef6f08a242",
     "url": "https://www.vals.ai/benchmarks/poker_agent"
   },
   "https://www.vals.ai/benchmarks/programbench": {
-    "bytes": 130017,
+    "bytes": 159722,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.040558+00:00",
-    "sha256": "8ed7b522372a064af8cd3743cdcc9c7deda48d9688e417c481bb49de2c8c40eb",
+    "retrieved_at": "2026-12-18T07:27:33.746361+00:00",
+    "sha256": "644783322b84557d44f84b840abfc198893770862d5b76db787f69c80fa829ac",
     "url": "https://www.vals.ai/benchmarks/programbench"
   },
   "https://www.vals.ai/benchmarks/proof_bench": {
-    "bytes": 478886,
+    "bytes": 508275,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.119299+00:00",
-    "sha256": "9a8cd34ab8eb5c0041ed35f595abdcc525038c04b696d4bb14690e3053a8ca77",
+    "retrieved_at": "2026-12-18T07:27:33.858971+00:00",
+    "sha256": "8bea7d4820281d034521f7b0d61ec9e7fd4ac90cdc2d78acf9bfee8713a5f447",
     "url": "https://www.vals.ai/benchmarks/proof_bench"
   },
   "https://www.vals.ai/benchmarks/public-benefits-bench": {
-    "bytes": 440368,
+    "bytes": 459102,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.232368+00:00",
-    "sha256": "522be3cff026002d082aa90a894e925222a511ab17f4eea30b615d8f6d6330ad",
+    "retrieved_at": "2026-12-18T07:27:34.110010+00:00",
+    "sha256": "9c3f87976aeefe96ff24dfb012321a99dd4511b7c92c08bcd8e97e07d7a3b0b6",
     "url": "https://www.vals.ai/benchmarks/public-benefits-bench"
   },
   "https://www.vals.ai/benchmarks/sage": {
-    "bytes": 501594,
+    "bytes": 531193,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.336954+00:00",
-    "sha256": "c1af5bb8aeb1e91d8421d5647c470c28534dce7c2586cef5ff9d9f74c535134f",
+    "retrieved_at": "2026-12-18T07:27:34.263485+00:00",
+    "sha256": "f7f4f6335d30352c71180152c35828e8fb9f68d9eebe1ecd2caf7176d7a835ab",
     "url": "https://www.vals.ai/benchmarks/sage"
   },
   "https://www.vals.ai/benchmarks/skillsbench": {
-    "bytes": 588771,
+    "bytes": 618459,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.430695+00:00",
-    "sha256": "93ac45da01e8b9d983e2513443bb58e15fdbd198869ada22b155c5a56fa24ee9",
+    "retrieved_at": "2026-12-18T07:27:34.427016+00:00",
+    "sha256": "7be3fa208d9387be003bab80b7b0a0fb5208104ae54a7a5b307e53af8ef95a53",
     "url": "https://www.vals.ai/benchmarks/skillsbench"
   },
   "https://www.vals.ai/benchmarks/srebench": {
-    "bytes": 556165,
+    "bytes": 585725,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.678801+00:00",
-    "sha256": "5b7dad4e6f935abd29a9a55360913a45a8127362df332d8a6e09ca7e265d40d5",
+    "retrieved_at": "2026-12-18T07:27:34.531730+00:00",
+    "sha256": "c7747a829a0b84179542ea63d70724f3e125dedf1d519c9f303c6bfeadf00deb",
     "url": "https://www.vals.ai/benchmarks/srebench"
   },
   "https://www.vals.ai/benchmarks/swebench": {
-    "bytes": 611603,
+    "bytes": 641252,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.784337+00:00",
-    "sha256": "c69adf2fcd852b1476de6daeec131badd15144eb58949bfc214f56a30bf0da0a",
+    "retrieved_at": "2026-12-18T07:27:34.686146+00:00",
+    "sha256": "4fd23109f056a753d12e1eb7cd36e3f15e9708ce080e3dff57c7e7863eb9b984",
     "url": "https://www.vals.ai/benchmarks/swebench"
   },
   "https://www.vals.ai/benchmarks/tax_agent_bench": {
-    "bytes": 1264413,
+    "bytes": 1309275,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:25.905754+00:00",
-    "sha256": "66f1c322db4fdac5c04cdd48de3d0bcb9da43ca0f62b60cc418a7aef9e93313b",
+    "retrieved_at": "2026-12-18T07:27:34.855625+00:00",
+    "sha256": "c3fc9fd0c38fa3e5980f3e6d8467a59086f434d0c7a7942d3424e24308aa7307",
     "url": "https://www.vals.ai/benchmarks/tax_agent_bench"
   },
   "https://www.vals.ai/benchmarks/tax_eval_v2": {
-    "bytes": 606693,
+    "bytes": 636303,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.057261+00:00",
-    "sha256": "a2f267d5c5dfec2c6a01956543f880ba57d908dc434fb266b9ec5299c19a181c",
+    "retrieved_at": "2026-12-18T07:27:35.101896+00:00",
+    "sha256": "26879b73e8fc0709452c18919ae00f57431cfcfe3ad1694338246b0e456037d9",
     "url": "https://www.vals.ai/benchmarks/tax_eval_v2"
   },
   "https://www.vals.ai/benchmarks/terminal-bench-2": {
-    "bytes": 135835,
+    "bytes": 165566,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.166635+00:00",
-    "sha256": "3bb47e13d87f1be4dd964e633edf4f5a4a846827410581e5201c58050fe8a5f1",
+    "retrieved_at": "2026-12-18T07:27:35.277303+00:00",
+    "sha256": "e9afc772e1039c3418722bbc4a74ea495adaf8653094e22176d63ddf731eadec",
     "url": "https://www.vals.ai/benchmarks/terminal-bench-2"
   },
   "https://www.vals.ai/benchmarks/terminal-bench-2-1": {
-    "bytes": 162045,
+    "bytes": 191691,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.239728+00:00",
-    "sha256": "086d263d00c60bf344ece15897a82a0889bdd77d240f34474a89bb9aa3343eb5",
+    "retrieved_at": "2026-12-18T07:27:35.416063+00:00",
+    "sha256": "9459272ffdb9926cd9004697fe1c7d25ba6db3b1b996decf4b907553dcf39b2b",
     "url": "https://www.vals.ai/benchmarks/terminal-bench-2-1"
   },
   "https://www.vals.ai/benchmarks/terminal-bench-4": {
-    "bytes": 205410,
+    "bytes": 235037,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.325425+00:00",
-    "sha256": "cb84beef47914afb669269363bbdee8621123612db04bca88dc0f8b154d62097",
+    "retrieved_at": "2026-12-18T07:27:35.525798+00:00",
+    "sha256": "273f09e73ea6eba910a2e1c2aa6b836d4323eb17ef9297f7f3eb2f1d02a3646a",
     "url": "https://www.vals.ai/benchmarks/terminal-bench-4"
   },
   "https://www.vals.ai/benchmarks/terminal-bench-science": {
-    "bytes": 146224,
+    "bytes": 175941,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.415314+00:00",
-    "sha256": "6c50bcd01b66deda77395411f36b83416181f873ac6a9e2905ca4d128473b04d",
+    "retrieved_at": "2026-12-18T07:27:35.598205+00:00",
+    "sha256": "6849c948ae83869d2c12736469e0afff162a37dad994f61e14030facf8f0481f",
     "url": "https://www.vals.ai/benchmarks/terminal-bench-science"
   },
   "https://www.vals.ai/benchmarks/time_horizon_index": {
-    "bytes": 104830,
+    "bytes": 134571,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.489993+00:00",
-    "sha256": "6bb61aa40ce9f02c81cebda6b7655eb437ded11bd73b2422b358b4eb2d7a3486",
+    "retrieved_at": "2026-12-18T07:27:35.703410+00:00",
+    "sha256": "f80c4056e25350605a500a2a1c44b2d4889ae9e5159033b1d4b12fa101928f71",
     "url": "https://www.vals.ai/benchmarks/time_horizon_index"
   },
   "https://www.vals.ai/benchmarks/vals_index": {
-    "bytes": 690220,
+    "bytes": 758506,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.577226+00:00",
-    "sha256": "60153ab5df9d20d7b336eed549d066fb3b7266487ff708313ffa06b35cd6d5be",
+    "retrieved_at": "2026-12-18T07:27:35.777065+00:00",
+    "sha256": "ee525cf8be57753365c027d41f6f72ddee3bcac1b23b88888e2a0c8bf12df67d",
     "url": "https://www.vals.ai/benchmarks/vals_index"
   },
   "https://www.vals.ai/benchmarks/vals_multimodal_index": {
-    "bytes": 240310,
+    "bytes": 269980,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.686397+00:00",
-    "sha256": "259b094b3d4b90a14108bf0b14d0412173ba4c46417f935266226fbe49732df7",
+    "retrieved_at": "2026-12-18T07:27:35.929889+00:00",
+    "sha256": "a101c060d76da99c0b43f65cb44244ad8a4fc9ae4e6590f742e12dc4233c7661",
     "url": "https://www.vals.ai/benchmarks/vals_multimodal_index"
   },
   "https://www.vals.ai/benchmarks/vcb-1-100": {
-    "bytes": 748359,
+    "bytes": 778088,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:26.778094+00:00",
-    "sha256": "a86d4dc6a937f61a1bd245b4d994bc491ee462027ab0f00914031fbe5fe489c9",
+    "retrieved_at": "2026-12-18T07:27:36.047638+00:00",
+    "sha256": "1c4a87ca494bc775d15fddecae314af08341bb5576c647c6882633e580d18cf6",
     "url": "https://www.vals.ai/benchmarks/vcb-1-100"
   },
   "https://www.vals.ai/benchmarks/vibe-code": {
-    "bytes": 848745,
+    "bytes": 885658,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:27.057629+00:00",
-    "sha256": "7fb43236ae430593b66b697ddcfe18345044c610a852f213afdb6f289af81559",
+    "retrieved_at": "2026-12-18T07:27:36.272159+00:00",
+    "sha256": "80de10b70c3043a8a89cd279a492d55e36380cf71debe1f0456bda071d375f2a",
     "url": "https://www.vals.ai/benchmarks/vibe-code"
   },
   "https://www.vals.ai/benchmarks/voice-code-bench": {
-    "bytes": 282181,
+    "bytes": 312685,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:27.165418+00:00",
-    "sha256": "3b7a8f04430f2d4cc186e6d4ccf5d0ced10f94633fb6475aef82a21332f799be",
+    "retrieved_at": "2026-12-18T07:27:36.500632+00:00",
+    "sha256": "b3d674fc0b7d546977d45eb388b893d7a94dbd55515323c3c7d8ca26703370d7",
     "url": "https://www.vals.ai/benchmarks/voice-code-bench"
   },
   "https://www.vals.ai/benchmarks/web_search": {
-    "bytes": 407407,
+    "bytes": 430794,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T16:46:27.260447+00:00",
-    "sha256": "520a9c23668609ee1f09f67a4ff9072591232a0900596bcff3aa3377f12c3d9c",
+    "retrieved_at": "2026-12-18T07:27:36.616864+00:00",
+    "sha256": "48338df3306eb034570b16ebc5d2083cc9539b686e79de2e2af11d64327840da",
     "url": "https://www.vals.ai/benchmarks/web_search"
   }
 }

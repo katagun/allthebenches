@@ -1,9 +1,9 @@
 {
   "https://artificialanalysis.ai/models/mistral-large-4": {
-    "bytes": 1177815,
+    "bytes": 991703,
     "content_type": "text/html; charset=utf-8",
-    "retrieved_at": "2026-12-13T07:28:43.774573+00:00",
-    "sha256": "baeb6964c8150b670dcbb47383d52e96f04cb40791480d17e44cc882e3e980fb",
+    "retrieved_at": "2026-12-18T07:27:29.557736+00:00",
+    "sha256": "6be6f7793eb85f27cd0cb12738094903b509c2948409586400e26e9ec65f90b1",
     "url": "https://artificialanalysis.ai/models/mistral-large-4"
   }
 }

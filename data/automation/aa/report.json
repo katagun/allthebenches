@@ -1,7 +1,7 @@
 {
-  "adapter_sha256": "5ed169bb088bb419fe5493d6a8f91451710c9e7ef1af36e1bac18b846c9f6cfd",
+  "adapter_sha256": "3ea8b4c21c93746c965f20b1af5b24c30923d3a936481725ccb23a4b3a973f50",
   "candidate_observations": 40,
-  "candidate_sha256": "017ee87b3c6d3659b47a3a7701c64abafc613dbae70b8239413eb5e4dd0d380d",
+  "candidate_sha256": "93d09bd36cdd8178b8f4ccd15cf46cc3ba794b1b48c6f5b30cb8ae6122233554",
   "conflicts": [],
   "contract": {
     "adapter": "aa",
@@ -12,7 +12,7 @@
     "alternate_capture_candidates": [],
     "counts": {
       "candidate_observations": 40,
-      "source_models": 31
+      "source_models": 32
     },
     "decisions": [
       {
@@ -39,6 +39,11 @@
         "model_id": "claude_opus55",
         "source_model": "claude-opus-5-5",
         "status": "mapped"
+      },
+      {
+        "model_id": null,
+        "source_model": "mistral-5-0-flash",
+        "status": "unresolved_identity_or_configuration"
       },
       {
         "model_id": "claude_fable52",
@@ -84,6 +89,11 @@
         "model_id": null,
         "source_model": "claude-haiku-5-5",
         "status": "unresolved_identity_or_configuration"
+      },
+      {
+        "model_id": "deepseek_v4_1_flash",
+        "source_model": "deepseek-v4-1-flash",
+        "status": "mapped"
       },
       {
         "model_id": "gemini4_carbon",
@@ -151,11 +161,6 @@
         "status": "mapped"
       },
       {
-        "model_id": "deepseek_v41_flash_1017",
-        "source_model": "deepseek-v4-1-flash-1017",
-        "status": "mapped"
-      },
-      {
         "model_id": "glm54",
         "source_model": "glm-5-4",
         "status": "mapped"
@@ -175,14 +180,14 @@
     "source": "Artificial Analysis",
     "source_array": "initialModels"
   },
-  "dataset_sha256": "23b8f648869b5edac19f55c61e96e51bb366d5de387224cc9ce380006aeaf56d",
+  "dataset_sha256": "90cdca34e65ac7799752d6101a443b9dadb6b47e1b626772d7893f514cc1ac40",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 84,
-    "unchanged": 0
+    "new": 82,
+    "unchanged": 3
   },
-  "evidence_sha256": "3e4a9b01c3cdbc26bb0b023efe0ee4f651e249c4d80ab7bd3f0f2bfeda1347bd",
+  "evidence_sha256": "2f0b251c5718fb0695b0cf14c3622bde589e216bef2f1c36252affc597d65725",
   "latency_policy": "source_reported_only",
   "mapping_contract_sha256": "96170c95a488663db1eb5213bd17a76489b081979593e0d7fbaa17f41ddd1304",
   "publication": "review_required",

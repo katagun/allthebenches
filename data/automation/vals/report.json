@@ -1,7 +1,7 @@
 {
-  "adapter_sha256": "d883cb9ddafd843295ba94f3e36e4427b7f97b370520d794912dc1aec7494c5b",
+  "adapter_sha256": "3ea8b4c21c93746c965f20b1af5b24c30923d3a936481725ccb23a4b3a973f50",
   "candidate_observations": 19,
-  "candidate_sha256": "7861b5e3a37aaa1b47044988496c1995d6b6051674dec5b67464080672a780b4",
+  "candidate_sha256": "a1faef42f16d33814ff7970cb650cc31851bbe2865b29c4b194a86973184a3c8",
   "conflicts": [],
   "contract": {
     "adapter": "vals",
@@ -12,7 +12,7 @@
     "counts": {
       "already_reviewed": 457,
       "candidate_observations": 19,
-      "rows_seen": 3117
+      "rows_seen": 3130
     },
     "decisions": [
       {
@@ -10160,11 +10160,11 @@
       {
         "cells": [
           "16",
-          "Qwen 3.8 Max 0902",
-          "15.42%",
-          "$3.36",
-          "7.91m",
-          "49m11s"
+          "DeepSeek V4.1 Flash 1214",
+          "15.83%",
+          "$0.58",
+          "39.22m",
+          "17m58s"
         ],
         "page": "hlab",
         "row": 16,
@@ -10173,38 +10173,38 @@
       {
         "cells": [
           "17",
+          "Qwen 3.8 Max 0902",
+          "15.42%",
+          "$3.36",
+          "7.91m",
+          "49m11s"
+        ],
+        "page": "hlab",
+        "row": 17,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "18",
           "GLM 5.3",
           "14.58%",
           "$3.99",
           "11.60m",
           "31m51s"
         ],
-        "observation_id": "o_vals_hlab_glm53_27_356332dacdad4abb",
+        "observation_id": "o_vals_hlab_glm53_27_f8cece1a0c2cdb12",
         "page": "hlab",
-        "row": 17,
+        "row": 18,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "18",
+          "19",
           "DeepSeek V4.1 Flash 1017",
           "14.17%",
           "$0.61",
           "46.25m",
           "22m08s"
-        ],
-        "page": "hlab",
-        "row": 18,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "19",
-          "MiMo V2.6 Pro",
-          "13.75%",
-          "$0.22",
-          "5.35m",
-          "31m02s"
         ],
         "page": "hlab",
         "row": 19,
@@ -10213,11 +10213,11 @@
       {
         "cells": [
           "20",
-          "MiMo V2.6 Flash",
-          "13.33%",
-          "$0.09",
-          "8.09m",
-          "22m23s"
+          "Astra for Law",
+          "14.17%",
+          "$17.06",
+          "14.33m",
+          "42m27s"
         ],
         "page": "hlab",
         "row": 20,
@@ -10226,11 +10226,11 @@
       {
         "cells": [
           "21",
-          "Step 5 Preview",
-          "12.92%",
-          "$1.13",
-          "12.90m",
-          "16m33s"
+          "MiMo V2.6 Pro",
+          "13.75%",
+          "$0.22",
+          "5.35m",
+          "31m02s"
         ],
         "page": "hlab",
         "row": 21,
@@ -10239,25 +10239,24 @@
       {
         "cells": [
           "22",
-          "Kimi K3",
-          "12.92%",
-          "$4.14",
-          "7.48m",
-          "42m36s"
+          "MiMo V2.6 Flash",
+          "13.33%",
+          "$0.09",
+          "8.09m",
+          "22m23s"
         ],
-        "observation_id": "o_vals_hlab_kimi_k3_13",
         "page": "hlab",
         "row": 22,
-        "status": "already_reviewed"
+        "status": "unresolved_identity"
       },
       {
         "cells": [
           "23",
-          "Hy4",
-          "12.50%",
-          "$1.04",
-          "10.01m",
-          "19m27s"
+          "Step 5 Preview",
+          "12.92%",
+          "$1.13",
+          "12.90m",
+          "16m33s"
         ],
         "page": "hlab",
         "row": 23,
@@ -10266,24 +10265,25 @@
       {
         "cells": [
           "24",
-          "Ergo 1.0 (12/11/26)",
-          "12.50%",
-          "$1.30",
-          "15.01m",
-          "23m03s"
+          "Kimi K3",
+          "12.92%",
+          "$4.14",
+          "7.48m",
+          "42m36s"
         ],
+        "observation_id": "o_vals_hlab_kimi_k3_13",
         "page": "hlab",
         "row": 24,
-        "status": "unresolved_identity"
+        "status": "already_reviewed"
       },
       {
         "cells": [
           "25",
-          "Gemini 3.8 Flash",
-          "12.08%",
-          "$3.66",
-          "10.87m",
-          "19m22s"
+          "Hy4",
+          "12.50%",
+          "$1.04",
+          "10.01m",
+          "19m27s"
         ],
         "page": "hlab",
         "row": 25,
@@ -10292,11 +10292,11 @@
       {
         "cells": [
           "26",
-          "GPT-6.2 Sol",
-          "12.08%",
-          "$2.25",
-          "5.69m",
-          "27m00s"
+          "Ergo 1.0 (12/11/26)",
+          "12.50%",
+          "$1.30",
+          "15.01m",
+          "23m03s"
         ],
         "page": "hlab",
         "row": 26,
@@ -10305,11 +10305,11 @@
       {
         "cells": [
           "27",
-          "MiniMax-M4",
+          "Gemini 3.8 Flash",
           "12.08%",
-          "$2.52",
-          "32.48m",
-          "44m57s"
+          "$3.66",
+          "10.87m",
+          "19m22s"
         ],
         "page": "hlab",
         "row": 27,
@@ -10318,11 +10318,11 @@
       {
         "cells": [
           "28",
-          "Ergo 1.0",
+          "GPT-6.2 Sol",
           "12.08%",
-          "$1.33",
-          "13.78m",
-          "49m53s"
+          "$2.25",
+          "5.69m",
+          "27m00s"
         ],
         "page": "hlab",
         "row": 28,
@@ -10331,11 +10331,11 @@
       {
         "cells": [
           "29",
-          "Kimi K3.1 Pro",
-          "11.67%",
-          "$9.00",
-          "32.06m",
-          "1h13m"
+          "MiniMax-M4",
+          "12.08%",
+          "$2.52",
+          "32.48m",
+          "44m57s"
         ],
         "page": "hlab",
         "row": 29,
@@ -10344,11 +10344,11 @@
       {
         "cells": [
           "30",
-          "Gemini 4 Hydrogen",
-          "11.25%",
-          "$3.28",
-          "10.46m",
-          "12m23s"
+          "Ergo 1.0",
+          "12.08%",
+          "$1.33",
+          "13.78m",
+          "49m53s"
         ],
         "page": "hlab",
         "row": 30,
@@ -10357,6 +10357,32 @@
       {
         "cells": [
           "31",
+          "Kimi K3.1 Pro",
+          "11.67%",
+          "$9.00",
+          "32.06m",
+          "1h13m"
+        ],
+        "page": "hlab",
+        "row": 31,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "32",
+          "Gemini 4 Hydrogen",
+          "11.25%",
+          "$3.28",
+          "10.46m",
+          "12m23s"
+        ],
+        "page": "hlab",
+        "row": 32,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "33",
           "DeepSeek V4 Pro 0813",
           "10.83%",
           "$0.80",
@@ -10365,12 +10391,12 @@
         ],
         "observation_id": "o_vals_hlab_deepseek_v4_pro_0813_28",
         "page": "hlab",
-        "row": 31,
+        "row": 33,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "32",
+          "34",
           "GLM 5.3 Flash",
           "10.42%",
           "$0.32",
@@ -10379,12 +10405,12 @@
         ],
         "observation_id": "o_vals_hlab_glm53_flash_32",
         "page": "hlab",
-        "row": 32,
+        "row": 34,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "33",
+          "35",
           "Claude Sonnet 5.5",
           "10.42%",
           "$17.71",
@@ -10392,44 +10418,17 @@
           "1h13m"
         ],
         "page": "hlab",
-        "row": 33,
+        "row": 35,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "34",
+          "36",
           "GLM 5.4",
           "10.00%",
           "$8.30",
           "27.44m",
           "30m18s"
-        ],
-        "page": "hlab",
-        "row": 34,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "35",
-          "Claude Opus 5.5",
-          "9.17%",
-          "$21.81",
-          "31.62m",
-          "58m27s"
-        ],
-        "observation_id": "o_vals_hlab_claude_opus55_42",
-        "page": "hlab",
-        "row": 35,
-        "status": "already_reviewed"
-      },
-      {
-        "cells": [
-          "36",
-          "Hy4 Preview",
-          "8.75%",
-          "$0.98",
-          "11.55m",
-          "33m09s"
         ],
         "page": "hlab",
         "row": 36,
@@ -10438,6 +10437,33 @@
       {
         "cells": [
           "37",
+          "Claude Opus 5.5",
+          "9.17%",
+          "$21.81",
+          "31.62m",
+          "58m27s"
+        ],
+        "observation_id": "o_vals_hlab_claude_opus55_42",
+        "page": "hlab",
+        "row": 37,
+        "status": "already_reviewed"
+      },
+      {
+        "cells": [
+          "38",
+          "Hy4 Preview",
+          "8.75%",
+          "$0.98",
+          "11.55m",
+          "33m09s"
+        ],
+        "page": "hlab",
+        "row": 38,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "39",
           "MiniMax-M3.1-Flash",
           "7.50%",
           "$0.47",
@@ -10445,12 +10471,12 @@
           "24m58s"
         ],
         "page": "hlab",
-        "row": 37,
+        "row": 39,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "38",
+          "40",
           "GPT-6 Astra",
           "7.08%",
           "$25.46",
@@ -10459,12 +10485,12 @@
         ],
         "observation_id": "o_vals_hlab_gpt6_astra_35",
         "page": "hlab",
-        "row": 38,
+        "row": 40,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "39",
+          "41",
           "GPT-6.1 Sol",
           "6.25%",
           "$3.54",
@@ -10473,43 +10499,17 @@
         ],
         "observation_id": "o_vals_hlab_gpt61_sol_36",
         "page": "hlab",
-        "row": 39,
+        "row": 41,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "40",
+          "42",
           "Hy4 Flash",
           "5.42%",
           "$0.06",
           "5.80m",
           "6m45s"
-        ],
-        "page": "hlab",
-        "row": 40,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "41",
-          "Mercury 3",
-          "5.00%",
-          "$0.19",
-          "5.54m",
-          "14m47s"
-        ],
-        "page": "hlab",
-        "row": 41,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "42",
-          "Inkling 2 Mini",
-          "5.00%",
-          "$1.30",
-          "39.61m",
-          "20m19s"
         ],
         "page": "hlab",
         "row": 42,
@@ -10518,11 +10518,11 @@
       {
         "cells": [
           "43",
-          "Claude Fable 5.2",
+          "Mercury 3",
           "5.00%",
-          "$19.37",
-          "15.58m",
-          "32m34s"
+          "$0.19",
+          "5.54m",
+          "14m47s"
         ],
         "page": "hlab",
         "row": 43,
@@ -10531,11 +10531,11 @@
       {
         "cells": [
           "44",
-          "Beam 1.0",
-          "4.58%",
-          "-",
-          "4.54m",
-          "116.88s"
+          "Inkling 2 Mini",
+          "5.00%",
+          "$1.30",
+          "39.61m",
+          "20m19s"
         ],
         "page": "hlab",
         "row": 44,
@@ -10544,11 +10544,11 @@
       {
         "cells": [
           "45",
-          "GPT-6 Luna",
-          "4.17%",
-          "$0.30",
-          "11.12m",
-          "21m45s"
+          "Claude Fable 5.2",
+          "5.00%",
+          "$19.37",
+          "15.58m",
+          "32m34s"
         ],
         "page": "hlab",
         "row": 45,
@@ -10557,11 +10557,11 @@
       {
         "cells": [
           "46",
-          "Claude Haiku 5.5",
-          "4.17%",
-          "$4.26",
-          "41.45m",
-          "43m41s"
+          "Beam 1.0",
+          "4.58%",
+          "-",
+          "4.54m",
+          "116.88s"
         ],
         "page": "hlab",
         "row": 46,
@@ -10570,11 +10570,11 @@
       {
         "cells": [
           "47",
-          "Nemotron 3.5 Super VL",
-          "3.75%",
-          "$0.37",
-          "5.03m",
-          "2m52s"
+          "GPT-6 Luna",
+          "4.17%",
+          "$0.30",
+          "11.12m",
+          "21m45s"
         ],
         "page": "hlab",
         "row": 47,
@@ -10583,11 +10583,11 @@
       {
         "cells": [
           "48",
-          "Inkling",
-          "3.75%",
-          "$1.25",
-          "4.55m",
-          "8m50s"
+          "Claude Haiku 5.5",
+          "4.17%",
+          "$4.26",
+          "41.45m",
+          "43m41s"
         ],
         "page": "hlab",
         "row": 48,
@@ -10596,11 +10596,11 @@
       {
         "cells": [
           "49",
-          "Inkling Small",
-          "2.92%",
-          "$0.18",
-          "1.72m",
-          "7m35s"
+          "Nemotron 3.5 Super VL",
+          "3.75%",
+          "$0.37",
+          "5.03m",
+          "2m52s"
         ],
         "page": "hlab",
         "row": 49,
@@ -10609,6 +10609,32 @@
       {
         "cells": [
           "50",
+          "Inkling",
+          "3.75%",
+          "$1.25",
+          "4.55m",
+          "8m50s"
+        ],
+        "page": "hlab",
+        "row": 50,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "51",
+          "Inkling Small",
+          "2.92%",
+          "$0.18",
+          "1.72m",
+          "7m35s"
+        ],
+        "page": "hlab",
+        "row": 51,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "52",
           "GPT-6.1 Terra",
           "1.67%",
           "$1.48",
@@ -10616,7 +10642,7 @@
           "13m42s"
         ],
         "page": "hlab",
-        "row": 50,
+        "row": 52,
         "status": "unresolved_identity"
       },
       {
@@ -15152,11 +15178,11 @@
       {
         "cells": [
           "1",
-          "Gemini 4 Carbon",
-          "63.94%",
-          "$8.72",
-          "5.26m",
-          "52m04s"
+          "Astra for Law",
+          "66.83%",
+          "$23.45",
+          "1.82m",
+          "51m31s"
         ],
         "page": "legal_research",
         "row": 1,
@@ -15165,11 +15191,11 @@
       {
         "cells": [
           "2",
-          "Gemini 4 Neon",
-          "63.46%",
-          "$7.04",
-          "5.09m",
-          "34m41s"
+          "Gemini 4 Carbon",
+          "63.94%",
+          "$8.72",
+          "5.26m",
+          "52m04s"
         ],
         "page": "legal_research",
         "row": 2,
@@ -15178,6 +15204,19 @@
       {
         "cells": [
           "3",
+          "Gemini 4 Neon",
+          "63.46%",
+          "$7.04",
+          "5.09m",
+          "34m41s"
+        ],
+        "page": "legal_research",
+        "row": 3,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "4",
           "Gemini 4 Argon",
           "62.98%",
           "$3.11",
@@ -15186,26 +15225,26 @@
         ],
         "observation_id": "o_vals_legal_research_gemini4_argon_4",
         "page": "legal_research",
-        "row": 3,
+        "row": 4,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "4",
+          "5",
           "Claude Opus 5",
           "61.06%",
           "$6.59",
           "3.09m",
           "30m18s"
         ],
-        "observation_id": "o_vals_legal_research_claude_opus5_2_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_claude_opus5_2_0a60d90ca5ea0186",
         "page": "legal_research",
-        "row": 4,
+        "row": 5,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "5",
+          "6",
           "Gemini 4 Hydrogen",
           "61.06%",
           "$5.78",
@@ -15213,26 +15252,26 @@
           "33m32s"
         ],
         "page": "legal_research",
-        "row": 5,
+        "row": 6,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "6",
+          "7",
           "Muse Spark 1.3 Max",
           "59.62%",
           "$0.58",
           "1.22m",
           "5m18s"
         ],
-        "observation_id": "o_vals_legal_research_muse_spark13_1_c89a3e72d84870e3",
+        "observation_id": "o_vals_legal_research_muse_spark13_1_0a60d90ca5ea0186",
         "page": "legal_research",
-        "row": 6,
+        "row": 7,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "7",
+          "8",
           "GPT-6.3 Astra",
           "58.17%",
           "$21.64",
@@ -15240,12 +15279,12 @@
           "1h31m"
         ],
         "page": "legal_research",
-        "row": 7,
+        "row": 8,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "8",
+          "9",
           "Claude Opus 5.5",
           "57.21%",
           "$23.45",
@@ -15254,12 +15293,12 @@
         ],
         "observation_id": "o_vals_legal_research_claude_opus55_7",
         "page": "legal_research",
-        "row": 8,
+        "row": 9,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "9",
+          "10",
           "Wonder",
           "56.25%",
           "$3.89",
@@ -15267,31 +15306,17 @@
           "15m16s"
         ],
         "page": "legal_research",
-        "row": 9,
+        "row": 10,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "10",
-          "GLM 5.3",
-          "55.29%",
-          "$2.21",
-          "2.41m",
-          "51m32s"
-        ],
-        "observation_id": "o_vals_legal_research_glm53_9_c89a3e72d84870e3",
-        "page": "legal_research",
-        "row": 10,
-        "status": "candidate_import"
-      },
-      {
-        "cells": [
           "11",
-          "Claude Sonnet 5.5",
-          "55.29%",
-          "$13.55",
-          "13.94m",
-          "1h32m"
+          "Perplexity Hydra 1 Flash",
+          "55.77%",
+          "$0.09",
+          "1.43m",
+          "4m41s"
         ],
         "page": "legal_research",
         "row": 11,
@@ -15300,25 +15325,25 @@
       {
         "cells": [
           "12",
-          "Grok 4.7",
-          "53.85%",
-          "$2.53",
-          "2.33m",
-          "20m28s"
+          "GLM 5.3",
+          "55.29%",
+          "$2.21",
+          "2.41m",
+          "51m32s"
         ],
-        "observation_id": "o_vals_legal_research_grok47_14",
+        "observation_id": "o_vals_legal_research_glm53_9_0a60d90ca5ea0186",
         "page": "legal_research",
         "row": 12,
-        "status": "already_reviewed"
+        "status": "candidate_import"
       },
       {
         "cells": [
           "13",
-          "GLM 5.4",
-          "53.37%",
-          "$1.99",
-          "3.28m",
-          "22m06s"
+          "Claude Sonnet 5.5",
+          "55.29%",
+          "$13.55",
+          "13.94m",
+          "1h32m"
         ],
         "page": "legal_research",
         "row": 13,
@@ -15327,38 +15352,38 @@
       {
         "cells": [
           "14",
+          "Grok 4.7",
+          "53.85%",
+          "$2.53",
+          "2.33m",
+          "20m28s"
+        ],
+        "observation_id": "o_vals_legal_research_grok47_14",
+        "page": "legal_research",
+        "row": 14,
+        "status": "already_reviewed"
+      },
+      {
+        "cells": [
+          "15",
+          "GLM 5.4",
+          "53.37%",
+          "$1.99",
+          "3.28m",
+          "22m06s"
+        ],
+        "page": "legal_research",
+        "row": 15,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "16",
           "MiMo V2.6 Pro",
           "53.37%",
           "$0.18",
           "1.30m",
           "29m41s"
-        ],
-        "page": "legal_research",
-        "row": 14,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "15",
-          "Kimi K3",
-          "52.88%",
-          "$1.85",
-          "3.42m",
-          "14m22s"
-        ],
-        "observation_id": "o_vals_legal_research_kimi_k3_16_c89a3e72d84870e3",
-        "page": "legal_research",
-        "row": 15,
-        "status": "candidate_import"
-      },
-      {
-        "cells": [
-          "16",
-          "Muse Ember",
-          "51.44%",
-          "$0.05",
-          "1.80m",
-          "3m28s"
         ],
         "page": "legal_research",
         "row": 16,
@@ -15367,24 +15392,25 @@
       {
         "cells": [
           "17",
-          "Inkling 2 Small",
-          "50.96%",
-          "$0.29",
-          "3.55m",
-          "12m33s"
+          "Kimi K3",
+          "52.88%",
+          "$1.85",
+          "3.42m",
+          "14m22s"
         ],
+        "observation_id": "o_vals_legal_research_kimi_k3_16_0a60d90ca5ea0186",
         "page": "legal_research",
         "row": 17,
-        "status": "unresolved_identity"
+        "status": "candidate_import"
       },
       {
         "cells": [
           "18",
-          "DeepSeek V4.1 Flash 1017",
-          "50.96%",
-          "$0.68",
-          "9.99m",
-          "34m33s"
+          "Muse Ember",
+          "51.44%",
+          "$0.05",
+          "1.80m",
+          "3m28s"
         ],
         "page": "legal_research",
         "row": 18,
@@ -15393,11 +15419,11 @@
       {
         "cells": [
           "19",
-          "Claude Fable 5.2",
-          "50.48%",
-          "$3.85",
-          "718.61k",
-          "6m55s"
+          "Inkling 2 Small",
+          "50.96%",
+          "$0.29",
+          "3.55m",
+          "12m33s"
         ],
         "page": "legal_research",
         "row": 19,
@@ -15406,11 +15432,11 @@
       {
         "cells": [
           "20",
-          "GPT-6.2 Astra",
-          "49.04%",
-          "$12.67",
-          "2.65m",
-          "1h18m"
+          "DeepSeek V4.1 Flash 1017",
+          "50.96%",
+          "$0.68",
+          "9.99m",
+          "34m33s"
         ],
         "page": "legal_research",
         "row": 20,
@@ -15419,11 +15445,11 @@
       {
         "cells": [
           "21",
-          "Claude Haiku 5.5",
-          "49.04%",
-          "$1.64",
-          "9.24m",
-          "1h24m"
+          "Claude Fable 5.2",
+          "50.48%",
+          "$3.85",
+          "718.61k",
+          "6m55s"
         ],
         "page": "legal_research",
         "row": 21,
@@ -15432,11 +15458,11 @@
       {
         "cells": [
           "22",
-          "MiniMax-M4",
-          "49.04%",
-          "$2.07",
-          "7.35m",
-          "1h27m"
+          "Muse Ember 1.1",
+          "50.00%",
+          "$0.04",
+          "2.22m",
+          "8m12s"
         ],
         "page": "legal_research",
         "row": 22,
@@ -15445,11 +15471,11 @@
       {
         "cells": [
           "23",
-          "Step 5 Preview",
-          "47.60%",
-          "$0.97",
-          "3.37m",
-          "35m44s"
+          "GPT-6.2 Astra",
+          "49.04%",
+          "$12.67",
+          "2.65m",
+          "1h18m"
         ],
         "page": "legal_research",
         "row": 23,
@@ -15458,6 +15484,45 @@
       {
         "cells": [
           "24",
+          "Claude Haiku 5.5",
+          "49.04%",
+          "$1.64",
+          "9.24m",
+          "1h24m"
+        ],
+        "page": "legal_research",
+        "row": 24,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "25",
+          "MiniMax-M4",
+          "49.04%",
+          "$2.07",
+          "7.35m",
+          "1h27m"
+        ],
+        "page": "legal_research",
+        "row": 25,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "26",
+          "Step 5 Preview",
+          "47.60%",
+          "$0.97",
+          "3.37m",
+          "35m44s"
+        ],
+        "page": "legal_research",
+        "row": 26,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "27",
           "GLM 5.3 Flash",
           "47.60%",
           "$0.23",
@@ -15466,12 +15531,12 @@
         ],
         "observation_id": "o_vals_legal_research_glm53_flash_17",
         "page": "legal_research",
-        "row": 24,
+        "row": 27,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "25",
+          "28",
           "GPT-6 Astra",
           "47.12%",
           "$10.43",
@@ -15480,12 +15545,12 @@
         ],
         "observation_id": "o_vals_legal_research_gpt6_astra_31",
         "page": "legal_research",
-        "row": 25,
+        "row": 28,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "26",
+          "29",
           "DeepSeek V4 Pro 0813",
           "46.63%",
           "$1.08",
@@ -15494,57 +15559,17 @@
         ],
         "observation_id": "o_vals_legal_research_deepseek_v4_pro_0813_28",
         "page": "legal_research",
-        "row": 26,
+        "row": 29,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "27",
+          "30",
           "Gemini 3.8 Flash",
           "46.15%",
           "$1.60",
           "2.84m",
           "5m45s"
-        ],
-        "page": "legal_research",
-        "row": 27,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "28",
-          "GPT-6.1 Sol",
-          "44.23%",
-          "$2.06",
-          "1.67m",
-          "34m27s"
-        ],
-        "observation_id": "o_vals_legal_research_gpt61_sol_36",
-        "page": "legal_research",
-        "row": 28,
-        "status": "already_reviewed"
-      },
-      {
-        "cells": [
-          "29",
-          "GPT-6.2 Sol",
-          "43.27%",
-          "$3.71",
-          "2.35m",
-          "1h08m"
-        ],
-        "page": "legal_research",
-        "row": 29,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "30",
-          "Kimi K3.1 Pro",
-          "42.79%",
-          "$7.07",
-          "6.61m",
-          "1h45m"
         ],
         "page": "legal_research",
         "row": 30,
@@ -15553,11 +15578,11 @@
       {
         "cells": [
           "31",
-          "Mistral Large 4",
-          "41.35%",
-          "$1.06",
-          "3.93m",
-          "27m42s"
+          "DeepSeek V4.1 Flash 1214",
+          "44.23%",
+          "$0.37",
+          "7.57m",
+          "15m29s"
         ],
         "page": "legal_research",
         "row": 31,
@@ -15566,24 +15591,25 @@
       {
         "cells": [
           "32",
-          "MiMo V2.6 Flash",
-          "39.90%",
-          "$0.07",
-          "1.79m",
-          "17m08s"
+          "GPT-6.1 Sol",
+          "44.23%",
+          "$2.06",
+          "1.67m",
+          "34m27s"
         ],
+        "observation_id": "o_vals_legal_research_gpt61_sol_36",
         "page": "legal_research",
         "row": 32,
-        "status": "unresolved_identity"
+        "status": "already_reviewed"
       },
       {
         "cells": [
           "33",
-          "Ergo 1.0",
-          "39.42%",
-          "$1.11",
-          "3.89m",
-          "27m04s"
+          "GPT-6.2 Sol",
+          "43.27%",
+          "$3.71",
+          "2.35m",
+          "1h08m"
         ],
         "page": "legal_research",
         "row": 33,
@@ -15592,11 +15618,11 @@
       {
         "cells": [
           "34",
-          "Ergo 1.0 (12/11/26)",
-          "38.94%",
-          "$1.05",
-          "3.67m",
-          "22m05s"
+          "Kimi K3.1 Pro",
+          "42.79%",
+          "$7.07",
+          "6.61m",
+          "1h45m"
         ],
         "page": "legal_research",
         "row": 34,
@@ -15605,11 +15631,11 @@
       {
         "cells": [
           "35",
-          "MiniMax-M3.1-Flash",
-          "36.06%",
-          "$0.45",
-          "6.54m",
-          "51m07s"
+          "Muse Spark Open",
+          "42.31%",
+          "$1.78",
+          "8.14m",
+          "27m44s"
         ],
         "page": "legal_research",
         "row": 35,
@@ -15618,11 +15644,11 @@
       {
         "cells": [
           "36",
-          "GPT-6 Luna",
-          "35.58%",
-          "$0.29",
-          "5.72m",
-          "41m51s"
+          "Mistral Large 4",
+          "41.35%",
+          "$1.06",
+          "3.93m",
+          "27m42s"
         ],
         "page": "legal_research",
         "row": 36,
@@ -15631,11 +15657,11 @@
       {
         "cells": [
           "37",
-          "Mercury 3",
-          "33.65%",
+          "MiMo V2.6 Flash",
+          "39.90%",
           "$0.07",
-          "1.40m",
-          "7m10s"
+          "1.79m",
+          "17m08s"
         ],
         "page": "legal_research",
         "row": 37,
@@ -15644,11 +15670,11 @@
       {
         "cells": [
           "38",
-          "Inkling",
-          "33.17%",
-          "$0.49",
-          "1.34m",
-          "14m15s"
+          "Ergo 1.0",
+          "39.42%",
+          "$1.11",
+          "3.89m",
+          "27m04s"
         ],
         "page": "legal_research",
         "row": 38,
@@ -15657,11 +15683,11 @@
       {
         "cells": [
           "39",
-          "Beam 1.0",
-          "30.29%",
-          "-",
-          "1.88m",
-          "105.51s"
+          "Ergo 1.0 (12/11/26)",
+          "38.94%",
+          "$1.05",
+          "3.67m",
+          "22m05s"
         ],
         "page": "legal_research",
         "row": 39,
@@ -15670,11 +15696,11 @@
       {
         "cells": [
           "40",
-          "GPT-6.1 Terra",
-          "29.81%",
-          "$3.18",
-          "7.17m",
-          "1h10m"
+          "MiniMax-M3.1-Flash",
+          "36.06%",
+          "$0.45",
+          "6.54m",
+          "51m07s"
         ],
         "page": "legal_research",
         "row": 40,
@@ -15683,11 +15709,11 @@
       {
         "cells": [
           "41",
-          "Inkling Small",
-          "25.48%",
-          "$0.14",
-          "1.06m",
-          "12m28s"
+          "GPT-6 Luna",
+          "35.58%",
+          "$0.29",
+          "5.72m",
+          "41m51s"
         ],
         "page": "legal_research",
         "row": 41,
@@ -15696,11 +15722,11 @@
       {
         "cells": [
           "42",
-          "Inkling 2 Mini",
-          "19.71%",
-          "$0.17",
-          "3.52m",
-          "8m53s"
+          "Mercury 3",
+          "33.65%",
+          "$0.07",
+          "1.40m",
+          "7m10s"
         ],
         "page": "legal_research",
         "row": 42,
@@ -15709,6 +15735,71 @@
       {
         "cells": [
           "43",
+          "Inkling",
+          "33.17%",
+          "$0.49",
+          "1.34m",
+          "14m15s"
+        ],
+        "page": "legal_research",
+        "row": 43,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "44",
+          "Beam 1.0",
+          "30.29%",
+          "-",
+          "1.88m",
+          "105.51s"
+        ],
+        "page": "legal_research",
+        "row": 44,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "45",
+          "GPT-6.1 Terra",
+          "29.81%",
+          "$3.18",
+          "7.17m",
+          "1h10m"
+        ],
+        "page": "legal_research",
+        "row": 45,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "46",
+          "Inkling Small",
+          "25.48%",
+          "$0.14",
+          "1.06m",
+          "12m28s"
+        ],
+        "page": "legal_research",
+        "row": 46,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "47",
+          "Inkling 2 Mini",
+          "19.71%",
+          "$0.17",
+          "3.52m",
+          "8m53s"
+        ],
+        "page": "legal_research",
+        "row": 47,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "48",
           "Nemotron 3.5 Super VL",
           "9.62%",
           "$0.06",
@@ -15716,7 +15807,7 @@
           "82.73s"
         ],
         "page": "legal_research",
-        "row": 43,
+        "row": 48,
         "status": "unresolved_identity"
       },
       {
@@ -28975,7 +29066,7 @@
           "51.71k",
           "2m25s"
         ],
-        "observation_id": "o_vals_sage_kimi_k3_5_c1af5bb8aeb1e91d",
+        "observation_id": "o_vals_sage_kimi_k3_5_f7f4f6335d30352c",
         "page": "sage",
         "row": 13,
         "status": "candidate_import"
@@ -29172,7 +29263,7 @@
           "30.63k",
           "112.40s"
         ],
-        "observation_id": "o_vals_sage_qwen38_max_14_c1af5bb8aeb1e91d",
+        "observation_id": "o_vals_sage_qwen38_max_14_f7f4f6335d30352c",
         "page": "sage",
         "row": 28,
         "status": "candidate_import"
@@ -31580,7 +31671,7 @@
           "2.47m",
           "28m34s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_claude_fable51_1_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_claude_fable51_1_c3fc9fd0c38fa3e5",
         "page": "tax_agent_bench",
         "row": 4,
         "status": "candidate_import"
@@ -31621,7 +31712,7 @@
           "1.76m",
           "16m48s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_claude_opus5_3_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_claude_opus5_3_c3fc9fd0c38fa3e5",
         "page": "tax_agent_bench",
         "row": 7,
         "status": "candidate_import"
@@ -31675,7 +31766,7 @@
           "1.43m",
           "50m53s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_glm53_8_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_glm53_8_c3fc9fd0c38fa3e5",
         "page": "tax_agent_bench",
         "row": 11,
         "status": "candidate_import"
@@ -31697,6 +31788,19 @@
       {
         "cells": [
           "13",
+          "Astra for Law",
+          "42.46%",
+          "$29.17",
+          "4.92m",
+          "1h15m"
+        ],
+        "page": "tax_agent_bench",
+        "row": 13,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "14",
           "Muse Spark 1.3 Max",
           "42.44%",
           "$0.39",
@@ -31705,30 +31809,17 @@
         ],
         "observation_id": "o_vals_tax_agent_bench_muse_spark13_6",
         "page": "tax_agent_bench",
-        "row": 13,
+        "row": 14,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "14",
+          "15",
           "GLM 5.4",
           "42.16%",
           "$2.97",
           "5.23m",
           "33m33s"
-        ],
-        "page": "tax_agent_bench",
-        "row": 14,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "15",
-          "Claude Sonnet 5.5",
-          "41.96%",
-          "$8.73",
-          "6.59m",
-          "59m21s"
         ],
         "page": "tax_agent_bench",
         "row": 15,
@@ -31737,11 +31828,11 @@
       {
         "cells": [
           "16",
-          "Qwen 4 Max",
-          "40.35%",
-          "$1.03",
-          "2.06m",
-          "24m33s"
+          "Claude Sonnet 5.5",
+          "41.96%",
+          "$8.73",
+          "6.59m",
+          "59m21s"
         ],
         "page": "tax_agent_bench",
         "row": 16,
@@ -31750,11 +31841,11 @@
       {
         "cells": [
           "17",
-          "Inkling 2 Small",
-          "38.91%",
-          "$0.14",
-          "1.08m",
-          "6m54s"
+          "DeepSeek V4.1 Flash 1214",
+          "41.77%",
+          "$0.31",
+          "2.99m",
+          "11m01s"
         ],
         "page": "tax_agent_bench",
         "row": 17,
@@ -31763,11 +31854,11 @@
       {
         "cells": [
           "18",
-          "Claude Fable 5",
-          "38.28%",
-          "$6.70",
-          "612.92k",
-          "14m27s"
+          "Qwen 4 Max",
+          "40.35%",
+          "$1.03",
+          "2.06m",
+          "24m33s"
         ],
         "page": "tax_agent_bench",
         "row": 18,
@@ -31776,11 +31867,11 @@
       {
         "cells": [
           "19",
-          "Muse Ember",
-          "38.23%",
-          "$0.03",
-          "722.75k",
-          "90.13s"
+          "Inkling 2 Small",
+          "38.91%",
+          "$0.14",
+          "1.08m",
+          "6m54s"
         ],
         "page": "tax_agent_bench",
         "row": 19,
@@ -31789,25 +31880,24 @@
       {
         "cells": [
           "20",
-          "Muse Spark 1.3",
-          "37.89%",
-          "$0.32",
-          "519.24k",
-          "8m25s"
+          "Claude Fable 5",
+          "38.28%",
+          "$6.70",
+          "612.92k",
+          "14m27s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_muse_spark13_11",
         "page": "tax_agent_bench",
         "row": 20,
-        "status": "already_reviewed"
+        "status": "unresolved_identity"
       },
       {
         "cells": [
           "21",
-          "Wonder",
-          "36.27%",
-          "$1.88",
-          "1.21m",
-          "8m13s"
+          "Muse Ember",
+          "38.23%",
+          "$0.03",
+          "722.75k",
+          "90.13s"
         ],
         "page": "tax_agent_bench",
         "row": 21,
@@ -31816,13 +31906,13 @@
       {
         "cells": [
           "22",
-          "Grok 4.7",
-          "35.75%",
-          "$1.80",
-          "1.51m",
-          "16m36s"
+          "Muse Spark 1.3",
+          "37.89%",
+          "$0.32",
+          "519.24k",
+          "8m25s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_grok47_12",
+        "observation_id": "o_vals_tax_agent_bench_muse_spark13_11",
         "page": "tax_agent_bench",
         "row": 22,
         "status": "already_reviewed"
@@ -31830,11 +31920,11 @@
       {
         "cells": [
           "23",
-          "Hy4",
-          "34.40%",
-          "$1.69",
-          "4.87m",
-          "1h03m"
+          "Wonder",
+          "36.27%",
+          "$1.88",
+          "1.21m",
+          "8m13s"
         ],
         "page": "tax_agent_bench",
         "row": 23,
@@ -31843,6 +31933,33 @@
       {
         "cells": [
           "24",
+          "Grok 4.7",
+          "35.75%",
+          "$1.80",
+          "1.51m",
+          "16m36s"
+        ],
+        "observation_id": "o_vals_tax_agent_bench_grok47_12",
+        "page": "tax_agent_bench",
+        "row": 24,
+        "status": "already_reviewed"
+      },
+      {
+        "cells": [
+          "25",
+          "Hy4",
+          "34.40%",
+          "$1.69",
+          "4.87m",
+          "1h03m"
+        ],
+        "page": "tax_agent_bench",
+        "row": 25,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "26",
           "Muse Ember 1.1",
           "34.13%",
           "$0.03",
@@ -31850,26 +31967,26 @@
           "3m20s"
         ],
         "page": "tax_agent_bench",
-        "row": 24,
+        "row": 26,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "25",
+          "27",
           "Grok 4.6",
           "33.66%",
           "$0.98",
           "760.20k",
           "10m58s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_grok46_14_66f1c322db4fdac5",
+        "observation_id": "o_vals_tax_agent_bench_grok46_14_c3fc9fd0c38fa3e5",
         "page": "tax_agent_bench",
-        "row": 25,
+        "row": 27,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "26",
+          "28",
           "Kimi K3",
           "33.37%",
           "$2.79",
@@ -31878,43 +31995,17 @@
         ],
         "observation_id": "o_vals_tax_agent_bench_kimi_k3_13",
         "page": "tax_agent_bench",
-        "row": 26,
+        "row": 28,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "27",
+          "29",
           "Muse Spark 1.2",
           "32.80%",
           "$0.27",
           "455.52k",
           "119.91s"
-        ],
-        "page": "tax_agent_bench",
-        "row": 27,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "28",
-          "Hy4 Preview",
-          "32.62%",
-          "$0.59",
-          "1.09m",
-          "41m04s"
-        ],
-        "page": "tax_agent_bench",
-        "row": 28,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "29",
-          "MiMo V2.6 Pro",
-          "32.39%",
-          "$0.13",
-          "772.59k",
-          "25m48s"
         ],
         "page": "tax_agent_bench",
         "row": 29,
@@ -31923,11 +32014,11 @@
       {
         "cells": [
           "30",
-          "MiniMax-M3.1-Flash",
-          "32.14%",
-          "$0.32",
-          "3.22m",
-          "32m43s"
+          "Hy4 Preview",
+          "32.62%",
+          "$0.59",
+          "1.09m",
+          "41m04s"
         ],
         "page": "tax_agent_bench",
         "row": 30,
@@ -31936,11 +32027,11 @@
       {
         "cells": [
           "31",
-          "Gemini 3.8 Flash",
-          "32.12%",
-          "$0.86",
-          "1.40m",
-          "2m58s"
+          "MiMo V2.6 Pro",
+          "32.39%",
+          "$0.13",
+          "772.59k",
+          "25m48s"
         ],
         "page": "tax_agent_bench",
         "row": 31,
@@ -31949,25 +32040,24 @@
       {
         "cells": [
           "32",
-          "Qwen 3.8 Max",
-          "32.09%",
-          "$1.55",
-          "1.16m",
-          "40m36s"
+          "MiniMax-M3.1-Flash",
+          "32.14%",
+          "$0.32",
+          "3.22m",
+          "32m43s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_qwen38_max_19",
         "page": "tax_agent_bench",
         "row": 32,
-        "status": "already_reviewed"
+        "status": "unresolved_identity"
       },
       {
         "cells": [
           "33",
-          "Claude Fable 5.2",
-          "32.09%",
-          "$3.31",
-          "477.55k",
-          "5m00s"
+          "Gemini 3.8 Flash",
+          "32.12%",
+          "$0.86",
+          "1.40m",
+          "2m58s"
         ],
         "page": "tax_agent_bench",
         "row": 33,
@@ -31976,6 +32066,33 @@
       {
         "cells": [
           "34",
+          "Qwen 3.8 Max",
+          "32.09%",
+          "$1.55",
+          "1.16m",
+          "40m36s"
+        ],
+        "observation_id": "o_vals_tax_agent_bench_qwen38_max_19",
+        "page": "tax_agent_bench",
+        "row": 34,
+        "status": "already_reviewed"
+      },
+      {
+        "cells": [
+          "35",
+          "Claude Fable 5.2",
+          "32.09%",
+          "$3.31",
+          "477.55k",
+          "5m00s"
+        ],
+        "page": "tax_agent_bench",
+        "row": 35,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "36",
           "Claude Haiku 5.5",
           "31.92%",
           "$1.16",
@@ -31983,12 +32100,12 @@
           "49m34s"
         ],
         "page": "tax_agent_bench",
-        "row": 34,
+        "row": 36,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "35",
+          "37",
           "GLM 5.3 Flash",
           "31.55%",
           "$0.14",
@@ -31997,12 +32114,12 @@
         ],
         "observation_id": "o_vals_tax_agent_bench_glm53_flash_21",
         "page": "tax_agent_bench",
-        "row": 35,
+        "row": 37,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "36",
+          "38",
           "GPT-5.6 Sol",
           "31.09%",
           "$7.51",
@@ -32011,12 +32128,12 @@
         ],
         "observation_id": "o_vals_tax_agent_bench_gpt56_sol_22",
         "page": "tax_agent_bench",
-        "row": 36,
+        "row": 38,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "37",
+          "39",
           "Ember-1",
           "31.08%",
           "$2.97",
@@ -32024,44 +32141,17 @@
           "30m46s"
         ],
         "page": "tax_agent_bench",
-        "row": 37,
+        "row": 39,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "38",
+          "40",
           "GPT-6.3 Astra",
           "31.03%",
           "$13.15",
           "2.74m",
           "54m21s"
-        ],
-        "page": "tax_agent_bench",
-        "row": 38,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "39",
-          "Qwen 3.8 27B",
-          "30.89%",
-          "$0.82",
-          "2.16m",
-          "22m14s"
-        ],
-        "observation_id": "o_vals_tax_agent_bench_qwen38_27b_24",
-        "page": "tax_agent_bench",
-        "row": 39,
-        "status": "already_reviewed"
-      },
-      {
-        "cells": [
-          "40",
-          "Mistral Large 4",
-          "30.67%",
-          "$0.50",
-          "1.31m",
-          "17m03s"
         ],
         "page": "tax_agent_bench",
         "row": 40,
@@ -32070,24 +32160,25 @@
       {
         "cells": [
           "41",
-          "Mistral Large 4 Preview",
-          "30.39%",
-          "$1.39",
-          "3.05m",
-          "57m18s"
+          "Qwen 3.8 27B",
+          "30.89%",
+          "$0.82",
+          "2.16m",
+          "22m14s"
         ],
+        "observation_id": "o_vals_tax_agent_bench_qwen38_27b_24",
         "page": "tax_agent_bench",
         "row": 41,
-        "status": "unresolved_identity"
+        "status": "already_reviewed"
       },
       {
         "cells": [
           "42",
-          "GPT-5.6 Terra",
-          "30.04%",
-          "$4.83",
-          "3.74m",
-          "1h01m"
+          "Mistral Large 4",
+          "30.67%",
+          "$0.50",
+          "1.31m",
+          "17m03s"
         ],
         "page": "tax_agent_bench",
         "row": 42,
@@ -32096,11 +32187,11 @@
       {
         "cells": [
           "43",
-          "Claude Opus 4.8",
-          "30.00%",
-          "$1.69",
-          "342.22k",
-          "7m59s"
+          "Mistral Large 4 Preview",
+          "30.39%",
+          "$1.39",
+          "3.05m",
+          "57m18s"
         ],
         "page": "tax_agent_bench",
         "row": 43,
@@ -32109,11 +32200,11 @@
       {
         "cells": [
           "44",
-          "Claude Sonnet 5",
-          "29.37%",
-          "$1.79",
-          "1.08m",
-          "19m19s"
+          "GPT-5.6 Terra",
+          "30.04%",
+          "$4.83",
+          "3.74m",
+          "1h01m"
         ],
         "page": "tax_agent_bench",
         "row": 44,
@@ -32122,11 +32213,11 @@
       {
         "cells": [
           "45",
-          "MiMo V2.6 Flash",
-          "28.51%",
-          "$0.05",
-          "939.73k",
-          "17m19s"
+          "Claude Opus 4.8",
+          "30.00%",
+          "$1.69",
+          "342.22k",
+          "7m59s"
         ],
         "page": "tax_agent_bench",
         "row": 45,
@@ -32135,11 +32226,11 @@
       {
         "cells": [
           "46",
-          "DeepSeek V4 Flash 0731",
-          "28.07%",
-          "$0.16",
-          "690.81k",
-          "5m37s"
+          "Claude Sonnet 5",
+          "29.37%",
+          "$1.79",
+          "1.08m",
+          "19m19s"
         ],
         "page": "tax_agent_bench",
         "row": 46,
@@ -32148,11 +32239,11 @@
       {
         "cells": [
           "47",
-          "Step 5 Preview",
-          "27.27%",
-          "$0.55",
-          "1.70m",
-          "21m29s"
+          "MiMo V2.6 Flash",
+          "28.51%",
+          "$0.05",
+          "939.73k",
+          "17m19s"
         ],
         "page": "tax_agent_bench",
         "row": 47,
@@ -32161,6 +32252,32 @@
       {
         "cells": [
           "48",
+          "DeepSeek V4 Flash 0731",
+          "28.07%",
+          "$0.16",
+          "690.81k",
+          "5m37s"
+        ],
+        "page": "tax_agent_bench",
+        "row": 48,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "49",
+          "Step 5 Preview",
+          "27.27%",
+          "$0.55",
+          "1.70m",
+          "21m29s"
+        ],
+        "page": "tax_agent_bench",
+        "row": 49,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "50",
           "DeepSeek V4 Pro 0813",
           "26.76%",
           "$0.73",
@@ -32169,12 +32286,12 @@
         ],
         "observation_id": "o_vals_tax_agent_bench_deepseek_v4_pro_0813_32",
         "page": "tax_agent_bench",
-        "row": 48,
+        "row": 50,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "49",
+          "51",
           "DeepSeek V4.1 Flash",
           "26.63%",
           "$0.13",
@@ -32183,43 +32300,17 @@
         ],
         "observation_id": "o_vals_tax_agent_bench_deepseek_v4_1_flash_33",
         "page": "tax_agent_bench",
-        "row": 49,
+        "row": 51,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "50",
+          "52",
           "Muse Spark Open",
           "26.32%",
           "$0.88",
           "2.17m",
           "11m42s"
-        ],
-        "page": "tax_agent_bench",
-        "row": 50,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "51",
-          "Claude Sonnet 4.6",
-          "25.84%",
-          "$1.19",
-          "640.75k",
-          "11m47s"
-        ],
-        "page": "tax_agent_bench",
-        "row": 51,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "52",
-          "DeepSeek V4",
-          "25.17%",
-          "$0.72",
-          "996.95k",
-          "20m45s"
         ],
         "page": "tax_agent_bench",
         "row": 52,
@@ -32228,11 +32319,11 @@
       {
         "cells": [
           "53",
-          "Kimi K3.1 Pro",
-          "24.87%",
-          "$3.64",
-          "2.35m",
-          "58m39s"
+          "Claude Sonnet 4.6",
+          "25.84%",
+          "$1.19",
+          "640.75k",
+          "11m47s"
         ],
         "page": "tax_agent_bench",
         "row": 53,
@@ -32241,11 +32332,11 @@
       {
         "cells": [
           "54",
-          "Grok 4.5",
-          "24.86%",
-          "$0.47",
-          "455.82k",
-          "4m44s"
+          "DeepSeek V4",
+          "25.17%",
+          "$0.72",
+          "996.95k",
+          "20m45s"
         ],
         "page": "tax_agent_bench",
         "row": 54,
@@ -32254,11 +32345,11 @@
       {
         "cells": [
           "55",
-          "GPT-6.2 Sol",
-          "24.84%",
-          "$2.40",
-          "1.23m",
-          "43m37s"
+          "Kimi K3.1 Pro",
+          "24.87%",
+          "$3.64",
+          "2.35m",
+          "58m39s"
         ],
         "page": "tax_agent_bench",
         "row": 55,
@@ -32267,11 +32358,11 @@
       {
         "cells": [
           "56",
-          "GPT-5.6 Luna",
-          "24.82%",
+          "Grok 4.5",
+          "24.86%",
           "$0.47",
-          "3.44m",
-          "42m46s"
+          "455.82k",
+          "4m44s"
         ],
         "page": "tax_agent_bench",
         "row": 56,
@@ -32280,11 +32371,11 @@
       {
         "cells": [
           "57",
-          "GPT-6.2 Astra",
-          "24.33%",
-          "$7.90",
-          "1.17m",
-          "1h02m"
+          "GPT-6.2 Sol",
+          "24.84%",
+          "$2.40",
+          "1.23m",
+          "43m37s"
         ],
         "page": "tax_agent_bench",
         "row": 57,
@@ -32293,11 +32384,11 @@
       {
         "cells": [
           "58",
-          "Ergo 1.0 (12/11/26)",
-          "23.75%",
-          "$0.75",
-          "1.59m",
-          "14m07s"
+          "GPT-5.6 Luna",
+          "24.82%",
+          "$0.47",
+          "3.44m",
+          "42m46s"
         ],
         "page": "tax_agent_bench",
         "row": 58,
@@ -32306,11 +32397,11 @@
       {
         "cells": [
           "59",
-          "Claude Opus 4.7",
-          "23.74%",
-          "$1.27",
-          "450.81k",
-          "4m39s"
+          "GPT-6.2 Astra",
+          "24.33%",
+          "$7.90",
+          "1.17m",
+          "1h02m"
         ],
         "page": "tax_agent_bench",
         "row": 59,
@@ -32319,11 +32410,11 @@
       {
         "cells": [
           "60",
-          "Ergo 1.0",
-          "23.73%",
-          "$0.82",
-          "1.73m",
-          "18m48s"
+          "Ergo 1.0 (12/11/26)",
+          "23.75%",
+          "$0.75",
+          "1.59m",
+          "14m07s"
         ],
         "page": "tax_agent_bench",
         "row": 60,
@@ -32332,11 +32423,11 @@
       {
         "cells": [
           "61",
-          "Hy4 Flash",
-          "23.25%",
-          "$0.03",
-          "978.08k",
-          "6m12s"
+          "Claude Opus 4.7",
+          "23.74%",
+          "$1.27",
+          "450.81k",
+          "4m39s"
         ],
         "page": "tax_agent_bench",
         "row": 61,
@@ -32345,11 +32436,11 @@
       {
         "cells": [
           "62",
-          "Gemini 3.7 Flash",
-          "22.80%",
-          "$0.48",
-          "561.74k",
-          "87.24s"
+          "Ergo 1.0",
+          "23.73%",
+          "$0.82",
+          "1.73m",
+          "18m48s"
         ],
         "page": "tax_agent_bench",
         "row": 62,
@@ -32358,11 +32449,11 @@
       {
         "cells": [
           "63",
-          "GPT 5.5",
-          "21.76%",
-          "$4.07",
-          "1.88m",
-          "15m52s"
+          "Hy4 Flash",
+          "23.25%",
+          "$0.03",
+          "978.08k",
+          "6m12s"
         ],
         "page": "tax_agent_bench",
         "row": 63,
@@ -32371,25 +32462,24 @@
       {
         "cells": [
           "64",
-          "GPT-6.1 Sol",
-          "21.75%",
-          "$1.32",
-          "839.51k",
-          "20m14s"
+          "Gemini 3.7 Flash",
+          "22.80%",
+          "$0.48",
+          "561.74k",
+          "87.24s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_gpt61_sol_42",
         "page": "tax_agent_bench",
         "row": 64,
-        "status": "already_reviewed"
+        "status": "unresolved_identity"
       },
       {
         "cells": [
           "65",
-          "Gemini 3.5 Flash",
-          "21.65%",
-          "$0.86",
-          "1.77m",
-          "3m53s"
+          "GPT 5.5",
+          "21.76%",
+          "$4.07",
+          "1.88m",
+          "15m52s"
         ],
         "page": "tax_agent_bench",
         "row": 65,
@@ -32398,13 +32488,13 @@
       {
         "cells": [
           "66",
-          "GPT-6 Astra",
-          "20.72%",
-          "$5.80",
-          "662.41k",
-          "15m01s"
+          "GPT-6.1 Sol",
+          "21.75%",
+          "$1.32",
+          "839.51k",
+          "20m14s"
         ],
-        "observation_id": "o_vals_tax_agent_bench_gpt6_astra_44",
+        "observation_id": "o_vals_tax_agent_bench_gpt61_sol_42",
         "page": "tax_agent_bench",
         "row": 66,
         "status": "already_reviewed"
@@ -32412,11 +32502,11 @@
       {
         "cells": [
           "67",
-          "Ling 3.0 Flash Fin",
-          "20.60%",
-          "$0.03",
-          "779.85k",
-          "5m34s"
+          "Gemini 3.5 Flash",
+          "21.65%",
+          "$0.86",
+          "1.77m",
+          "3m53s"
         ],
         "page": "tax_agent_bench",
         "row": 67,
@@ -32425,24 +32515,25 @@
       {
         "cells": [
           "68",
-          "MiniMax-M3",
-          "20.59%",
-          "$0.16",
-          "466.27k",
-          "5m15s"
+          "GPT-6 Astra",
+          "20.72%",
+          "$5.80",
+          "662.41k",
+          "15m01s"
         ],
+        "observation_id": "o_vals_tax_agent_bench_gpt6_astra_44",
         "page": "tax_agent_bench",
         "row": 68,
-        "status": "unresolved_identity"
+        "status": "already_reviewed"
       },
       {
         "cells": [
           "69",
-          "GPT-6 Luna",
-          "19.95%",
-          "$0.19",
-          "2.58m",
-          "33m16s"
+          "Ling 3.0 Flash Fin",
+          "20.60%",
+          "$0.03",
+          "779.85k",
+          "5m34s"
         ],
         "page": "tax_agent_bench",
         "row": 69,
@@ -32451,11 +32542,11 @@
       {
         "cells": [
           "70",
-          "Mercury 3",
-          "18.17%",
-          "$0.05",
-          "631.97k",
-          "4m29s"
+          "MiniMax-M3",
+          "20.59%",
+          "$0.16",
+          "466.27k",
+          "5m15s"
         ],
         "page": "tax_agent_bench",
         "row": 70,
@@ -32464,11 +32555,11 @@
       {
         "cells": [
           "71",
-          "Gemini 3.6 Flash",
-          "18.04%",
-          "$0.36",
-          "366.55k",
-          "105.32s"
+          "GPT-6 Luna",
+          "19.95%",
+          "$0.19",
+          "2.58m",
+          "33m16s"
         ],
         "page": "tax_agent_bench",
         "row": 71,
@@ -32477,11 +32568,11 @@
       {
         "cells": [
           "72",
-          "GPT-6.1 Terra",
-          "17.08%",
-          "$2.16",
-          "3.42m",
-          "45m51s"
+          "Mercury 3",
+          "18.17%",
+          "$0.05",
+          "631.97k",
+          "4m29s"
         ],
         "page": "tax_agent_bench",
         "row": 72,
@@ -32490,11 +32581,11 @@
       {
         "cells": [
           "73",
-          "Qwen 3.7 Max",
-          "15.83%",
-          "$0.44",
-          "364.52k",
-          "3m30s"
+          "Gemini 3.6 Flash",
+          "18.04%",
+          "$0.36",
+          "366.55k",
+          "105.32s"
         ],
         "page": "tax_agent_bench",
         "row": 73,
@@ -32503,11 +32594,11 @@
       {
         "cells": [
           "74",
-          "Inkling Small",
-          "15.39%",
-          "$0.09",
-          "597.71k",
-          "6m25s"
+          "GPT-6.1 Terra",
+          "17.08%",
+          "$2.16",
+          "3.42m",
+          "45m51s"
         ],
         "page": "tax_agent_bench",
         "row": 74,
@@ -32516,11 +32607,11 @@
       {
         "cells": [
           "75",
-          "Inkling",
-          "15.29%",
-          "$0.35",
-          "801.71k",
-          "13m31s"
+          "Qwen 3.7 Max",
+          "15.83%",
+          "$0.44",
+          "364.52k",
+          "3m30s"
         ],
         "page": "tax_agent_bench",
         "row": 75,
@@ -32529,11 +32620,11 @@
       {
         "cells": [
           "76",
-          "GPT-6 Sol",
-          "15.00%",
-          "$2.28",
-          "2.10m",
-          "17m32s"
+          "Inkling Small",
+          "15.39%",
+          "$0.09",
+          "597.71k",
+          "6m25s"
         ],
         "page": "tax_agent_bench",
         "row": 76,
@@ -32542,11 +32633,11 @@
       {
         "cells": [
           "77",
-          "Inkling 2 Mini",
-          "14.12%",
-          "$0.11",
-          "2.05m",
-          "6m40s"
+          "Inkling",
+          "15.29%",
+          "$0.35",
+          "801.71k",
+          "13m31s"
         ],
         "page": "tax_agent_bench",
         "row": 77,
@@ -32555,11 +32646,11 @@
       {
         "cells": [
           "78",
-          "Kimi K2.6",
-          "12.40%",
-          "$0.57",
-          "1.33m",
-          "15m24s"
+          "GPT-6 Sol",
+          "15.00%",
+          "$2.28",
+          "2.10m",
+          "17m32s"
         ],
         "page": "tax_agent_bench",
         "row": 78,
@@ -32568,11 +32659,11 @@
       {
         "cells": [
           "79",
-          "Gemini 3 Flash (12/25)",
-          "11.84%",
-          "$0.10",
-          "219.53k",
-          "100.62s"
+          "Inkling 2 Mini",
+          "14.12%",
+          "$0.11",
+          "2.05m",
+          "6m40s"
         ],
         "page": "tax_agent_bench",
         "row": 79,
@@ -32581,11 +32672,11 @@
       {
         "cells": [
           "80",
-          "Nemotron 3.5 Super VL",
-          "11.55%",
-          "$0.05",
-          "275.16k",
-          "72.66s"
+          "Kimi K2.6",
+          "12.40%",
+          "$0.57",
+          "1.33m",
+          "15m24s"
         ],
         "page": "tax_agent_bench",
         "row": 80,
@@ -32594,11 +32685,11 @@
       {
         "cells": [
           "81",
-          "MiMo V2.5 Pro",
-          "11.50%",
-          "$0.04",
-          "356.76k",
-          "6m17s"
+          "Gemini 3 Flash (12/25)",
+          "11.84%",
+          "$0.10",
+          "219.53k",
+          "100.62s"
         ],
         "page": "tax_agent_bench",
         "row": 81,
@@ -32607,11 +32698,11 @@
       {
         "cells": [
           "82",
-          "Qwen 3.7 Plus",
-          "10.47%",
-          "$0.09",
-          "452.91k",
-          "5m10s"
+          "Nemotron 3.5 Super VL",
+          "11.55%",
+          "$0.05",
+          "275.16k",
+          "72.66s"
         ],
         "page": "tax_agent_bench",
         "row": 82,
@@ -32620,11 +32711,11 @@
       {
         "cells": [
           "83",
-          "Gemini 3.1 Pro Preview (02/26)",
-          "9.29%",
-          "$0.30",
-          "182.81k",
-          "100.96s"
+          "MiMo V2.5 Pro",
+          "11.50%",
+          "$0.04",
+          "356.76k",
+          "6m17s"
         ],
         "page": "tax_agent_bench",
         "row": 83,
@@ -32633,11 +32724,11 @@
       {
         "cells": [
           "84",
-          "Beam 1.0",
-          "8.81%",
-          "-",
-          "592.15k",
-          "57.99s"
+          "Qwen 3.7 Plus",
+          "10.47%",
+          "$0.09",
+          "452.91k",
+          "5m10s"
         ],
         "page": "tax_agent_bench",
         "row": 84,
@@ -32646,11 +32737,11 @@
       {
         "cells": [
           "85",
-          "GPT 5.4 Mini",
-          "8.81%",
-          "$0.81",
-          "1.18m",
-          "16m46s"
+          "Gemini 3.1 Pro Preview (02/26)",
+          "9.29%",
+          "$0.30",
+          "182.81k",
+          "100.96s"
         ],
         "page": "tax_agent_bench",
         "row": 85,
@@ -32659,11 +32750,11 @@
       {
         "cells": [
           "86",
-          "MiMo V2.5",
-          "7.77%",
-          "$0.02",
-          "606.40k",
-          "8m21s"
+          "Beam 1.0",
+          "8.81%",
+          "-",
+          "592.15k",
+          "57.99s"
         ],
         "page": "tax_agent_bench",
         "row": 86,
@@ -32672,11 +32763,11 @@
       {
         "cells": [
           "87",
-          "Qwen 3.6 Plus",
-          "7.68%",
-          "$0.30",
-          "508.38k",
-          "6m18s"
+          "GPT 5.4 Mini",
+          "8.81%",
+          "$0.81",
+          "1.18m",
+          "16m46s"
         ],
         "page": "tax_agent_bench",
         "row": 87,
@@ -32685,11 +32776,11 @@
       {
         "cells": [
           "88",
-          "Gemini 3.5 Flash Lite",
-          "7.25%",
-          "$0.08",
-          "397.63k",
-          "47.46s"
+          "MiMo V2.5",
+          "7.77%",
+          "$0.02",
+          "606.40k",
+          "8m21s"
         ],
         "page": "tax_agent_bench",
         "row": 88,
@@ -32698,11 +32789,11 @@
       {
         "cells": [
           "89",
-          "Grok 4.20 (Reasoning)",
-          "6.95%",
-          "$0.12",
-          "111.79k",
-          "89.26s"
+          "Qwen 3.6 Plus",
+          "7.68%",
+          "$0.30",
+          "508.38k",
+          "6m18s"
         ],
         "page": "tax_agent_bench",
         "row": 89,
@@ -32711,11 +32802,11 @@
       {
         "cells": [
           "90",
-          "MiniMax-M2.7",
-          "6.87%",
-          "$0.12",
-          "401.06k",
-          "5m03s"
+          "Gemini 3.5 Flash Lite",
+          "7.25%",
+          "$0.08",
+          "397.63k",
+          "47.46s"
         ],
         "page": "tax_agent_bench",
         "row": 90,
@@ -32724,11 +32815,11 @@
       {
         "cells": [
           "91",
-          "Grok 4.3",
-          "6.18%",
+          "Grok 4.20 (Reasoning)",
+          "6.95%",
           "$0.12",
-          "204.28k",
-          "97.52s"
+          "111.79k",
+          "89.26s"
         ],
         "page": "tax_agent_bench",
         "row": 91,
@@ -32737,11 +32828,11 @@
       {
         "cells": [
           "92",
-          "Claude Haiku 4.5 (Thinking)",
-          "5.86%",
-          "$0.23",
-          "394.78k",
-          "2m35s"
+          "MiniMax-M2.7",
+          "6.87%",
+          "$0.12",
+          "401.06k",
+          "5m03s"
         ],
         "page": "tax_agent_bench",
         "row": 92,
@@ -32750,11 +32841,11 @@
       {
         "cells": [
           "93",
-          "GPT 5.4 Nano",
-          "4.97%",
-          "$0.07",
-          "824.85k",
-          "3m40s"
+          "Grok 4.3",
+          "6.18%",
+          "$0.12",
+          "204.28k",
+          "97.52s"
         ],
         "page": "tax_agent_bench",
         "row": 93,
@@ -32763,11 +32854,11 @@
       {
         "cells": [
           "94",
-          "Mistral Medium 3.5",
-          "4.48%",
-          "$1.44",
-          "817.11k",
-          "7m11s"
+          "Claude Haiku 4.5 (Thinking)",
+          "5.86%",
+          "$0.23",
+          "394.78k",
+          "2m35s"
         ],
         "page": "tax_agent_bench",
         "row": 94,
@@ -32776,11 +32867,11 @@
       {
         "cells": [
           "95",
-          "Gemini 3.1 Flash Lite Preview",
-          "3.11%",
-          "$0.01",
-          "39.71k",
-          "18.74s"
+          "GPT 5.4 Nano",
+          "4.97%",
+          "$0.07",
+          "824.85k",
+          "3m40s"
         ],
         "page": "tax_agent_bench",
         "row": 95,
@@ -32789,11 +32880,11 @@
       {
         "cells": [
           "96",
-          "Nemotron 3.5 Lightning",
-          "2.59%",
-          "$0.03",
-          "476.81k",
-          "19m40s"
+          "Mistral Medium 3.5",
+          "4.48%",
+          "$1.44",
+          "817.11k",
+          "7m11s"
         ],
         "page": "tax_agent_bench",
         "row": 96,
@@ -32802,6 +32893,32 @@
       {
         "cells": [
           "97",
+          "Gemini 3.1 Flash Lite Preview",
+          "3.11%",
+          "$0.01",
+          "39.71k",
+          "18.74s"
+        ],
+        "page": "tax_agent_bench",
+        "row": 97,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "98",
+          "Nemotron 3.5 Lightning",
+          "2.59%",
+          "$0.03",
+          "476.81k",
+          "19m40s"
+        ],
+        "page": "tax_agent_bench",
+        "row": 98,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "99",
           "Mercury 2.5",
           "2.49%",
           "$0.02",
@@ -32809,7 +32926,7 @@
           "29.67s"
         ],
         "page": "tax_agent_bench",
-        "row": 97,
+        "row": 99,
         "status": "unresolved_identity"
       },
       {
@@ -38107,7 +38224,7 @@
           "55.24m",
           "3h24m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_qwen38_max_13_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_qwen38_max_13_6849c948ae83869d",
         "page": "terminal-bench-science",
         "row": 22,
         "status": "candidate_import"
@@ -38122,7 +38239,7 @@
           "7.53m",
           "1h18m"
         ],
-        "observation_id": "o_vals_terminal-bench-science_grok46_14_6c50bcd01b66deda",
+        "observation_id": "o_vals_terminal-bench-science_grok46_14_6849c948ae83869d",
         "page": "terminal-bench-science",
         "row": 23,
         "status": "candidate_import"
@@ -38880,11 +38997,11 @@
       {
         "cells": [
           "13",
-          "Kimi K3.1 Pro",
-          "61.15%",
-          "$6.42",
-          "20.12m",
-          "1h04m"
+          "Muse Ember 1.1",
+          "61.72%",
+          "$0.14",
+          "39.25m",
+          "29m11s"
         ],
         "page": "vals_index",
         "row": 13,
@@ -38893,11 +39010,11 @@
       {
         "cells": [
           "14",
-          "GPT-6.1 Terra",
-          "59.84%",
-          "$2.93",
-          "17.58m",
-          "39m46s"
+          "DeepSeek V4.1 Flash 1214",
+          "61.46%",
+          "$0.87",
+          "70.06m",
+          "37m52s"
         ],
         "page": "vals_index",
         "row": 14,
@@ -38906,11 +39023,11 @@
       {
         "cells": [
           "15",
-          "DeepSeek V4.1 Flash 1017",
-          "59.70%",
-          "$0.66",
-          "43.89m",
-          "39m51s"
+          "Kimi K3.1 Pro",
+          "61.15%",
+          "$6.42",
+          "20.12m",
+          "1h04m"
         ],
         "page": "vals_index",
         "row": 15,
@@ -38919,11 +39036,11 @@
       {
         "cells": [
           "16",
-          "Muse Ember",
-          "58.41%",
-          "$0.15",
-          "23.13m",
-          "15m02s"
+          "GPT-6.1 Terra",
+          "59.84%",
+          "$2.93",
+          "17.58m",
+          "39m46s"
         ],
         "page": "vals_index",
         "row": 16,
@@ -38932,11 +39049,11 @@
       {
         "cells": [
           "17",
-          "Ergo 1.0 (12/11/26)",
-          "57.48%",
-          "$2.43",
-          "49.05m",
-          "43m39s"
+          "DeepSeek V4.1 Flash 1017",
+          "59.70%",
+          "$0.66",
+          "43.89m",
+          "39m51s"
         ],
         "page": "vals_index",
         "row": 17,
@@ -38945,11 +39062,11 @@
       {
         "cells": [
           "18",
-          "Claude Haiku 5.5",
-          "57.18%",
-          "$3.17",
-          "38.13m",
-          "50m03s"
+          "Muse Ember",
+          "58.41%",
+          "$0.15",
+          "23.13m",
+          "15m02s"
         ],
         "page": "vals_index",
         "row": 18,
@@ -38958,11 +39075,11 @@
       {
         "cells": [
           "19",
-          "Ergo 1.0",
-          "56.59%",
-          "$2.18",
-          "39.35m",
-          "57m51s"
+          "Ergo 1.0 (12/11/26)",
+          "57.48%",
+          "$2.43",
+          "49.05m",
+          "43m39s"
         ],
         "page": "vals_index",
         "row": 19,
@@ -38971,11 +39088,11 @@
       {
         "cells": [
           "20",
-          "GLM 5.4",
-          "56.09%",
-          "$6.39",
-          "23.94m",
-          "39m44s"
+          "Claude Haiku 5.5",
+          "57.18%",
+          "$3.17",
+          "38.13m",
+          "50m03s"
         ],
         "page": "vals_index",
         "row": 20,
@@ -38984,11 +39101,11 @@
       {
         "cells": [
           "21",
-          "Mistral Large 4",
-          "54.58%",
-          "$3.71",
-          "23.42m",
-          "47m43s"
+          "Ergo 1.0",
+          "56.59%",
+          "$2.18",
+          "39.35m",
+          "57m51s"
         ],
         "page": "vals_index",
         "row": 21,
@@ -38997,11 +39114,11 @@
       {
         "cells": [
           "22",
-          "Inkling 2 Small",
-          "54.39%",
-          "$3.51",
-          "108.42m",
-          "50m37s"
+          "GLM 5.4",
+          "56.09%",
+          "$6.39",
+          "23.94m",
+          "39m44s"
         ],
         "page": "vals_index",
         "row": 22,
@@ -39010,11 +39127,11 @@
       {
         "cells": [
           "23",
-          "Step 5 Preview",
-          "53.28%",
-          "$3.59",
-          "33.65m",
-          "1h05m"
+          "Mistral Large 4",
+          "54.58%",
+          "$3.71",
+          "23.42m",
+          "47m43s"
         ],
         "page": "vals_index",
         "row": 23,
@@ -39023,11 +39140,11 @@
       {
         "cells": [
           "24",
-          "MiniMax-M3.1-Flash",
-          "51.88%",
-          "$0.66",
-          "31.79m",
-          "43m37s"
+          "Inkling 2 Small",
+          "54.39%",
+          "$3.51",
+          "108.42m",
+          "50m37s"
         ],
         "page": "vals_index",
         "row": 24,
@@ -39036,20 +39153,46 @@
       {
         "cells": [
           "25",
+          "Step 5 Preview",
+          "53.28%",
+          "$3.59",
+          "33.65m",
+          "1h05m"
+        ],
+        "page": "vals_index",
+        "row": 25,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "26",
+          "MiniMax-M3.1-Flash",
+          "51.88%",
+          "$0.66",
+          "31.79m",
+          "43m37s"
+        ],
+        "page": "vals_index",
+        "row": 26,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "27",
           "Kimi K3",
           "51.15%",
           "$6.97",
           "15.32m",
           "1h15m"
         ],
-        "observation_id": "o_vals_vals_index_kimi_k3_30_60153ab5df9d20d7",
+        "observation_id": "o_vals_vals_index_kimi_k3_30_ee525cf8be577533",
         "page": "vals_index",
-        "row": 25,
+        "row": 27,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "26",
+          "28",
           "GLM 5.3 Flash",
           "49.57%",
           "$2.05",
@@ -39058,43 +39201,17 @@
         ],
         "observation_id": "o_vals_vals_index_glm53_flash_41",
         "page": "vals_index",
-        "row": 26,
+        "row": 28,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "27",
-          "Inkling 2 Mini",
-          "44.10%",
-          "$3.20",
-          "107.56m",
-          "47m14s"
-        ],
-        "page": "vals_index",
-        "row": 27,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
-          "28",
-          "Beam 1.0",
-          "41.65%",
-          "-",
-          "5.95m",
-          "7m28s"
-        ],
-        "page": "vals_index",
-        "row": 28,
-        "status": "unresolved_identity"
-      },
-      {
-        "cells": [
           "29",
-          "Mercury 3",
-          "41.57%",
-          "$0.48",
-          "20.32m",
-          "22m04s"
+          "Muse Spark Open",
+          "45.58%",
+          "$4.75",
+          "10.00m",
+          "1h22m"
         ],
         "page": "vals_index",
         "row": 29,
@@ -39103,11 +39220,11 @@
       {
         "cells": [
           "30",
-          "Nemotron 3.5 Super VL",
-          "29.68%",
-          "$0.63",
-          "10.97m",
-          "8m34s"
+          "Inkling 2 Mini",
+          "44.10%",
+          "$3.20",
+          "107.56m",
+          "47m14s"
         ],
         "page": "vals_index",
         "row": 30,
@@ -39116,11 +39233,11 @@
       {
         "cells": [
           "31",
-          "Inkling",
-          "28.31%",
-          "$1.85",
-          "7.55m",
-          "17m11s"
+          "Beam 1.0",
+          "41.65%",
+          "-",
+          "5.95m",
+          "7m28s"
         ],
         "page": "vals_index",
         "row": 31,
@@ -39129,6 +39246,45 @@
       {
         "cells": [
           "32",
+          "Mercury 3",
+          "41.57%",
+          "$0.48",
+          "20.32m",
+          "22m04s"
+        ],
+        "page": "vals_index",
+        "row": 32,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "33",
+          "Nemotron 3.5 Super VL",
+          "29.68%",
+          "$0.63",
+          "10.97m",
+          "8m34s"
+        ],
+        "page": "vals_index",
+        "row": 33,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "34",
+          "Inkling",
+          "28.31%",
+          "$1.85",
+          "7.55m",
+          "17m11s"
+        ],
+        "page": "vals_index",
+        "row": 34,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "35",
           "Inkling Small",
           "26.62%",
           "$0.40",
@@ -39136,7 +39292,7 @@
           "16m23s"
         ],
         "page": "vals_index",
-        "row": 32,
+        "row": 35,
         "status": "unresolved_identity"
       },
       {
@@ -39972,7 +40128,7 @@
           "57.39m",
           "57m40s"
         ],
-        "observation_id": "o_vals_vibe-code_claude_fable51_6_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_claude_fable51_6_80de10b70c3043a8",
         "page": "vibe-code",
         "row": 6,
         "status": "candidate_import"
@@ -40166,12 +40322,12 @@
       {
         "cells": [
           "20",
-          "GPT-6 Sol",
+          "DeepSeek V4.1 Flash 1214",
           "OpenHands",
-          "71.60%",
-          "$26.36",
-          "63.98m",
-          "38m56s"
+          "72.93%",
+          "$0.56",
+          "40.51m",
+          "12m29s"
         ],
         "page": "vibe-code",
         "row": 20,
@@ -40180,12 +40336,12 @@
       {
         "cells": [
           "21",
-          "Kimi K3.1 Pro",
+          "GPT-6 Sol",
           "OpenHands",
-          "71.46%",
-          "$7.49",
-          "28.14m",
-          "50m29s"
+          "71.60%",
+          "$26.36",
+          "63.98m",
+          "38m56s"
         ],
         "page": "vibe-code",
         "row": 21,
@@ -40194,12 +40350,12 @@
       {
         "cells": [
           "22",
-          "Muse Ember 1.1",
+          "Kimi K3.1 Pro",
           "OpenHands",
-          "70.94%",
-          "$0.05",
-          "7.95m",
-          "5m17s"
+          "71.46%",
+          "$7.49",
+          "28.14m",
+          "50m29s"
         ],
         "page": "vibe-code",
         "row": 22,
@@ -40208,6 +40364,20 @@
       {
         "cells": [
           "23",
+          "Muse Ember 1.1",
+          "OpenHands",
+          "70.94%",
+          "$0.05",
+          "7.95m",
+          "5m17s"
+        ],
+        "page": "vibe-code",
+        "row": 23,
+        "status": "unresolved_identity"
+      },
+      {
+        "cells": [
+          "24",
           "Claude Opus 5",
           "OpenHands",
           "70.41%",
@@ -40215,14 +40385,14 @@
           "50.67m",
           "1h28m"
         ],
-        "observation_id": "o_vals_vibe-code_claude_opus5_9_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_claude_opus5_9_80de10b70c3043a8",
         "page": "vibe-code",
-        "row": 23,
+        "row": 24,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "24",
+          "25",
           "Grok 4.7",
           "OpenHands",
           "69.07%",
@@ -40232,12 +40402,12 @@
         ],
         "observation_id": "o_vals_vibe-code_grok47_11",
         "page": "vibe-code",
-        "row": 24,
+        "row": 25,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "25",
+          "26",
           "Hy4",
           "OpenHands",
           "68.88%",
@@ -40246,12 +40416,12 @@
           "38m01s"
         ],
         "page": "vibe-code",
-        "row": 25,
+        "row": 26,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "26",
+          "27",
           "Wonder Full",
           "OpenHands",
           "68.64%",
@@ -40261,12 +40431,12 @@
         ],
         "observation_id": "o_vals_vibe-code_muse_wonder_full_12",
         "page": "vibe-code",
-        "row": 26,
+        "row": 27,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "27",
+          "28",
           "Ember-1",
           "OpenHands",
           "68.57%",
@@ -40275,12 +40445,12 @@
           "39m18s"
         ],
         "page": "vibe-code",
-        "row": 27,
+        "row": 28,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "28",
+          "29",
           "Ergo 1.0 (12/11/26)",
           "OpenHands",
           "68.51%",
@@ -40289,12 +40459,12 @@
           "35m05s"
         ],
         "page": "vibe-code",
-        "row": 28,
+        "row": 29,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "29",
+          "30",
           "Kimi K3",
           "OpenHands",
           "68.50%",
@@ -40302,14 +40472,14 @@
           "25.33m",
           "16m39s"
         ],
-        "observation_id": "o_vals_vibe-code_kimi_k3_15_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_kimi_k3_15_80de10b70c3043a8",
         "page": "vibe-code",
-        "row": 29,
+        "row": 30,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "30",
+          "31",
           "DeepSeek V4.1 Flash",
           "OpenHands",
           "67.42%",
@@ -40319,12 +40489,12 @@
         ],
         "observation_id": "o_vals_vibe-code_deepseek_v4_1_flash_16",
         "page": "vibe-code",
-        "row": 30,
+        "row": 31,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "31",
+          "32",
           "Wonder",
           "OpenHands",
           "67.09%",
@@ -40333,12 +40503,12 @@
           "5m50s"
         ],
         "page": "vibe-code",
-        "row": 31,
+        "row": 32,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "32",
+          "33",
           "Inkling 2 Small",
           "OpenHands",
           "66.83%",
@@ -40347,12 +40517,12 @@
           "25m37s"
         ],
         "page": "vibe-code",
-        "row": 32,
+        "row": 33,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "33",
+          "34",
           "GLM 5.3",
           "OpenHands",
           "66.27%",
@@ -40360,14 +40530,14 @@
           "39.59m",
           "1h04m"
         ],
-        "observation_id": "o_vals_vibe-code_glm53_29_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_glm53_29_80de10b70c3043a8",
         "page": "vibe-code",
-        "row": 33,
+        "row": 34,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "34",
+          "35",
           "Ergo 1.0",
           "OpenHands",
           "65.97%",
@@ -40376,12 +40546,12 @@
           "27m07s"
         ],
         "page": "vibe-code",
-        "row": 34,
+        "row": 35,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "35",
+          "36",
           "GPT-6 Luna",
           "OpenHands",
           "65.31%",
@@ -40390,12 +40560,12 @@
           "37m00s"
         ],
         "page": "vibe-code",
-        "row": 35,
+        "row": 36,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "36",
+          "37",
           "Muse Spark 1.3 Max",
           "OpenHands",
           "64.98%",
@@ -40403,14 +40573,14 @@
           "13.10m",
           "16m18s"
         ],
-        "observation_id": "o_vals_vibe-code_muse_spark13_13_7fb43236ae430593",
+        "observation_id": "o_vals_vibe-code_muse_spark13_13_80de10b70c3043a8",
         "page": "vibe-code",
-        "row": 36,
+        "row": 37,
         "status": "candidate_import"
       },
       {
         "cells": [
-          "37",
+          "38",
           "MiMo V2.6 Pro",
           "OpenHands",
           "64.78%",
@@ -40419,12 +40589,12 @@
           "1h01m"
         ],
         "page": "vibe-code",
-        "row": 37,
+        "row": 38,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "38",
+          "39",
           "DeepSeek V4 Pro 0813",
           "OpenHands",
           "64.56%",
@@ -40434,12 +40604,12 @@
         ],
         "observation_id": "o_vals_vibe-code_deepseek_v4_pro_0813_21",
         "page": "vibe-code",
-        "row": 38,
+        "row": 39,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "39",
+          "40",
           "Qwen 3.8 Max 0902",
           "OpenHands",
           "64.23%",
@@ -40448,12 +40618,12 @@
           "1h25m"
         ],
         "page": "vibe-code",
-        "row": 39,
+        "row": 40,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "40",
+          "41",
           "GLM 5.4",
           "OpenHands",
           "64.11%",
@@ -40462,12 +40632,12 @@
           "29m19s"
         ],
         "page": "vibe-code",
-        "row": 40,
+        "row": 41,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "41",
+          "42",
           "Muse Ember",
           "OpenHands",
           "63.96%",
@@ -40476,12 +40646,12 @@
           "2m48s"
         ],
         "page": "vibe-code",
-        "row": 41,
+        "row": 42,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "42",
+          "43",
           "Mistral Large 4",
           "OpenHands",
           "63.74%",
@@ -40490,12 +40660,12 @@
           "50m13s"
         ],
         "page": "vibe-code",
-        "row": 42,
+        "row": 43,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "43",
+          "44",
           "Hy4 Preview",
           "OpenHands",
           "61.71%",
@@ -40504,12 +40674,12 @@
           "41m33s"
         ],
         "page": "vibe-code",
-        "row": 43,
+        "row": 44,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "44",
+          "45",
           "Hy4 Flash",
           "OpenHands",
           "61.58%",
@@ -40518,12 +40688,12 @@
           "16m48s"
         ],
         "page": "vibe-code",
-        "row": 44,
+        "row": 45,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "45",
+          "46",
           "Muse Spark 1.3",
           "OpenHands",
           "61.20%",
@@ -40533,12 +40703,12 @@
         ],
         "observation_id": "o_vals_vibe-code_muse_spark13_19",
         "page": "vibe-code",
-        "row": 45,
+        "row": 46,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "46",
+          "47",
           "Gemini 3.8 Flash",
           "OpenHands",
           "58.88%",
@@ -40547,12 +40717,12 @@
           "8m39s"
         ],
         "page": "vibe-code",
-        "row": 46,
+        "row": 47,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "47",
+          "48",
           "Inkling 2 Mini",
           "OpenHands",
           "58.00%",
@@ -40561,12 +40731,12 @@
           "25m41s"
         ],
         "page": "vibe-code",
-        "row": 47,
+        "row": 48,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "48",
+          "49",
           "MiniMax-M3.1-Flash",
           "OpenHands",
           "57.27%",
@@ -40575,12 +40745,12 @@
           "21m04s"
         ],
         "page": "vibe-code",
-        "row": 48,
+        "row": 49,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "49",
+          "50",
           "MiMo V2.6 Flash",
           "OpenHands",
           "56.57%",
@@ -40589,12 +40759,12 @@
           "50m13s"
         ],
         "page": "vibe-code",
-        "row": 49,
+        "row": 50,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "50",
+          "51",
           "Step 5 Preview",
           "OpenHands",
           "56.44%",
@@ -40603,12 +40773,12 @@
           "1h31m"
         ],
         "page": "vibe-code",
-        "row": 50,
+        "row": 51,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "51",
+          "52",
           "Beam 1.0",
           "OpenHands",
           "51.46%",
@@ -40617,12 +40787,12 @@
           "2m25s"
         ],
         "page": "vibe-code",
-        "row": 51,
+        "row": 52,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "52",
+          "53",
           "Muse Spark Open",
           "OpenHands",
           "50.46%",
@@ -40631,12 +40801,12 @@
           "31m09s"
         ],
         "page": "vibe-code",
-        "row": 52,
+        "row": 53,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "53",
+          "54",
           "Mercury 3",
           "OpenHands",
           "42.28%",
@@ -40645,12 +40815,12 @@
           "9m27s"
         ],
         "page": "vibe-code",
-        "row": 53,
+        "row": 54,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "54",
+          "55",
           "GLM 5.3 Flash",
           "OpenHands",
           "19.42%",
@@ -40660,12 +40830,12 @@
         ],
         "observation_id": "o_vals_vibe-code_glm53_flash_72",
         "page": "vibe-code",
-        "row": 54,
+        "row": 55,
         "status": "already_reviewed"
       },
       {
         "cells": [
-          "55",
+          "56",
           "Inkling",
           "OpenHands",
           "12.35%",
@@ -40674,12 +40844,12 @@
           "18m25s"
         ],
         "page": "vibe-code",
-        "row": 55,
+        "row": 56,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "56",
+          "57",
           "Inkling Small",
           "OpenHands",
           "11.12%",
@@ -40688,12 +40858,12 @@
           "49m09s"
         ],
         "page": "vibe-code",
-        "row": 56,
+        "row": 57,
         "status": "unresolved_identity"
       },
       {
         "cells": [
-          "57",
+          "58",
           "Nemotron 3.5 Super VL",
           "OpenHands",
           "2.98%",
@@ -40702,7 +40872,7 @@
           "4m23s"
         ],
         "page": "vibe-code",
-        "row": 57,
+        "row": 58,
         "status": "unresolved_identity"
       },
       {
@@ -41156,7 +41326,7 @@
         "status": "unresolved_identity"
       }
     ],
-    "retrieved_at": "2026-12-13T16:46:27.260447+00:00",
+    "retrieved_at": "2026-12-18T07:27:36.616864+00:00",
     "scope": "Reviewed pages and exact page/model/link contracts only; new identities require review.",
     "source": "Vals",
     "table_headers": {
@@ -41567,14 +41737,14 @@
       "https://www.vals.ai/benchmarks/web_search": "1"
     }
   },
-  "dataset_sha256": "f71e43963052ba666254035b72e2c941d1078f3accee4442d94074f2051272a2",
+  "dataset_sha256": "90cdca34e65ac7799752d6101a443b9dadb6b47e1b626772d7893f514cc1ac40",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 38,
-    "unchanged": 7
+    "new": 45,
+    "unchanged": 0
   },
-  "evidence_sha256": "da3c6e9e8f1fae998f0ff70d33cb47f77da42f59a7d4c62260d560b0b2c3a524",
+  "evidence_sha256": "9299cbfc7e0ee64829298b69e6c81ecc04040af5fb0b185901c5bea15dd6653f",
   "latency_policy": "source_reported_only",
   "mapping_contract_sha256": "96170c95a488663db1eb5213bd17a76489b081979593e0d7fbaa17f41ddd1304",
   "publication": "review_required",

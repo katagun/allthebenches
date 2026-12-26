@@ -38,17 +38,29 @@ it('allows retry after failed startup or evidence requests', async () => {
   await expect(loadEvidence(data)).rejects.toThrow('503');
   expect((await loadEvidence(data)).details).toEqual(details);
 });
-it('compact data preserves every preset and evidence-sensitive filter result', async () => {
-  vi.stubGlobal('fetch',vi.fn(async () => response(comparison)));
-  const compact = await loadSnapshots('/parity/');
-  const full = {catalog,results,details,market,manifest} as unknown as AppData;
-  const filters = [{}, {comparableOnly:true}, {independentOnly:true}, {providerReportedAllowed:false}, {incompleteSetupAllowed:false}];
-  for (const preset of full.catalog.presets) for (const filter of filters) {
-    const view = {...structuredClone(DEFAULT_VIEW),presetId:preset.id,visibleColumnIds:preset.benchmark_ids ?? [],filters:{...DEFAULT_VIEW.filters,...filter}};
-    const summarize = (data: AppData) => rowsForView(data,view,new Set()).map(row => ({id:row.id,count:row.reviewedCount,cells:[...row.observations]}));
-    expect(summarize(compact)).toEqual(summarize(full));
-  }
-});
+// Exercise every preset for each filter, with a separate failure and time budget per case.
+const parityCases = {
+  default: {},
+  comparable: { comparableOnly: true },
+  independent: { independentOnly: true },
+  excludeProvider: { providerReportedAllowed: false },
+  complete: { incompleteSetupAllowed: false },
+};
+for (const [name, filter] of Object.entries(parityCases)) {
+  it(`compact data preserves every preset with the ${name} filter`, async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => response(comparison)));
+    const compact = await loadSnapshots('/parity/');
+    const full = { catalog, results, details, market, manifest } as unknown as AppData;
+    const asOf = Date.now();
+    for (const preset of full.catalog.presets) {
+      const view = { ...structuredClone(DEFAULT_VIEW), presetId: preset.id, visibleColumnIds: preset.benchmark_ids ?? [],
+        filters: { ...DEFAULT_VIEW.filters, ...filter } };
+      const summarize = (data: AppData) => rowsForView(data, view, new Set(), asOf)
+        .map(row => ({ id: row.id, count: row.reviewedCount, cells: [...row.observations] }));
+      expect(summarize(compact), preset.id).toEqual(summarize(full));
+    }
+  });
+}
 
 it('reconstructs every display cell and the exact report values before downloading evidence', async () => {
   vi.stubGlobal('fetch', vi.fn(async () => response(comparison)));

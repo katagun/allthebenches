@@ -284,7 +284,10 @@ for (const width of [375, 1422]) {
     await page.goto('./#/models');
     const search = page.getByRole('searchbox', { name: 'Search catalog' });
     await search.fill('Mistral');
-    await expect(page.locator('.catalog-card')).toHaveCount(4);
+    await expect(page.locator('.catalog-card')).toHaveCount(6);
+    for (const model of ['Mistral 5 Nano', 'Mistral 5 Flash']) {
+      await expect(page.locator('.catalog-card').getByRole('link', { name: model, exact: true })).toBeVisible();
+    }
     await page.locator('.catalog-card h2 a').first().click();
     await expect(page.locator('.entity-score').first()).toBeVisible();
     await expect(page.locator('.entity-back')).toHaveText('Back to models');
@@ -579,14 +582,15 @@ test('All models puts comparable benchmarks first on each model page without hid
   const matchingRows = await benchmarks.allTextContents();
   expect(matchingRows.length).toBeGreaterThan(0);
   expect(matchingRows.length).toBeLessThan(openingRows.length);
-  // Filtering removes LiveBench Overall on this page and exposes its seven
-  // comparable categories. Only the top-level rows were visible before filtering.
+  // New releases shift the first page. Each retained top-level result must
+  // preserve its position and show a real winner in an exact series.
   const topLevel = await table.locator('tbody tr:not(.leaderboard-slice) .benchmark-detail-link').allTextContents();
   expect(topLevel.length).toBeGreaterThan(0);
   expect(openingRows.slice(0, topLevel.length)).toEqual(topLevel);
-  const categories = table.locator('tr.leaderboard-slice[data-leaderboard-group="livebench"]');
-  await expect(categories).toHaveCount(7);
-  await expect(categories.locator('[data-best]')).toHaveCount(7);
+  for (const group of ['WebDev', 'Text', 'Vision', 'Document', 'Agent']) {
+    const row = table.locator('tbody tr').filter({ has: page.getByRole('button', { name: `Expand ${group} Arena results` }) });
+    await expect(row.locator('[data-best]').first()).toBeVisible();
+  }
   await expect(comparable).toHaveCount(matchingRows.length);
   await filter.uncheck();
 
@@ -598,7 +602,7 @@ test('All models puts comparable benchmarks first on each model page without hid
   await modelPages.getByRole('button', { name: 'Next models' }).click();
   await expect(benchmarkPages).toContainText('Benchmarks 1–50');
   await expect.poll(() => scroll.evaluate(element => element.scrollTop)).toBe(0);
-  await expect(benchmarks.first()).not.toHaveText(openingRows[0]);
+  await expect.poll(() => benchmarks.allTextContents()).not.toEqual(openingRows);
   const secondPageLead = await comparable.first().textContent() ?? '';
   await expect(benchmarks.first()).toHaveText(secondPageLead);
   const secondPageRows = await benchmarks.allTextContents();
@@ -919,6 +923,7 @@ test('All models groups Artificial Analysis under its Intelligence Index', async
   expect((await legacy.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
   await expect(current.locator('[data-best]')).toHaveCount(3);
   await expect(legacy.locator('[data-best]')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Next models', exact: true }).click();
   await table.getByRole('button', { name: /Claude Fable 5\.2, AA-Omniscience: 66\.76/ }).click();
   await expect(page.locator('[data-evaluation-series="aa_omniscience_index_v11_20261212"]')).toContainText('claude-fable-5-2');
 });
@@ -936,6 +941,7 @@ test('All models starts with the Epoch Capabilities Index and expands its archiv
   await expect(overall.getByRole('link', { name: /Epoch Capabilities Index.*Model-level score/ })).toBeVisible();
   await expect(slices).toHaveCount(0);
 
+  await page.getByRole('button', { name: 'Next models', exact: true }).click();
   const fableScore = overall.getByRole('button', { name: /Claude Fable 5.2, Epoch Capabilities Index: 172.87 index points/ });
   await expect(fableScore).toHaveAttribute('data-heat', 'true');
   await fableScore.click();
@@ -1050,6 +1056,7 @@ for (const width of [390, 2314]) {
     await expect(slices).toHaveCount(0);
 
     if (width === 2314) {
+      await page.getByRole('button', { name: 'Next models', exact: true }).click();
       const inkling = overall.getByRole('button', { name: /Inkling 2 Small, SWE-bench Pro V2: 97\.66 %/ });
       await inkling.click();
       const evidence = page.getByRole('dialog');

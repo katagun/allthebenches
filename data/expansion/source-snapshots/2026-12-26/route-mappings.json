@@ -1,0 +1,18 @@
+{
+  "claude_fable52": "anthropic/claude-fable-5.2",
+  "claude_opus56": "anthropic/claude-opus-5.6",
+  "claude_sonnet56": "anthropic/claude-sonnet-5.6",
+  "deepseek_v41_flash_1017": "deepseek/deepseek-v4.1-flash-1017",
+  "deepseek_v41_flash_1214": "deepseek/deepseek-v4.1-flash-1214",
+  "gemini4_carbon": "google/gemini-4-carbon",
+  "gemini4_hydrogen": "google/gemini-4-hydrogen",
+  "gemini4_neon": "google/gemini-4-neon",
+  "gemini_helium": "google/gemini-helium",
+  "gpt63_astra": "openai/gpt-6.3-astra",
+  "inkling2_mini": "thinkingmachines/inkling-2-mini",
+  "kimi_k31_pro": "moonshotai/kimi-k3.1-pro",
+  "kimi_k32_flash": "moonshotai/kimi-k3.2-flash",
+  "minimax_m4": "minimax/minimax-m4",
+  "mistral5_flash": "mistralai/mistral-5-flash",
+  "mistral5_nano": "mistralai/mistral-5-nano"
+}

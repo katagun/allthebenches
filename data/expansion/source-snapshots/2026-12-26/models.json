@@ -1,0 +1,186 @@
+{
+  "claude_opus56": {
+    "models.dev": {
+      "id": "anthropic/claude-opus-5-6",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "Claude Opus 5.6",
+      "open_weights": false,
+      "release_date": "2026-12-21"
+    },
+    "openrouter": {
+      "canonical_slug": "anthropic/claude-opus-5.6-20261221",
+      "id": "anthropic/claude-opus-5.6",
+      "name": "Anthropic: Claude Opus 5.6"
+    }
+  },
+  "claude_sonnet56": {
+    "models.dev": {
+      "id": "anthropic/claude-sonnet-5-6",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "Claude Sonnet 5.6",
+      "open_weights": false,
+      "release_date": "2026-12-21"
+    },
+    "openrouter": {
+      "canonical_slug": "anthropic/claude-sonnet-5.6-20261221",
+      "id": "anthropic/claude-sonnet-5.6",
+      "name": "Anthropic: Claude Sonnet 5.6"
+    }
+  },
+  "deepseek_v41_flash_1214": {
+    "models.dev": {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "DeepSeek V4.1 Flash 1214",
+      "open_weights": true,
+      "release_date": "2026-12-14"
+    },
+    "openrouter": {
+      "canonical_slug": "deepseek/deepseek-v4.1-flash-20261214",
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek: DeepSeek V4.1 Flash 1214"
+    }
+  },
+  "gemini_helium": {
+    "models.dev": {
+      "id": "google/gemini-helium",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video",
+          "audio",
+          "pdf"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "Gemini Helium",
+      "open_weights": false,
+      "release_date": "2026-12-18"
+    },
+    "openrouter": {
+      "canonical_slug": "google/gemini-helium-20261218",
+      "id": "google/gemini-helium",
+      "name": "Google: Gemini Helium"
+    }
+  },
+  "gpt63_astra": {
+    "models.dev": {
+      "id": "openai/gpt-6.3-astra",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "pdf",
+          "audio"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "GPT-6.3 Astra",
+      "open_weights": false,
+      "release_date": "2026-12-11"
+    },
+    "openrouter": {
+      "canonical_slug": "openai/gpt-6.3-astra-20261211",
+      "id": "openai/gpt-6.3-astra",
+      "name": "OpenAI: GPT-6.3 Astra"
+    }
+  },
+  "kimi_k32_flash": {
+    "models.dev": {
+      "id": "moonshotai/kimi-k3.2-flash",
+      "modalities": {
+        "input": [
+          "text",
+          "image",
+          "video"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "Kimi K3.2 Flash",
+      "open_weights": false,
+      "release_date": "2026-12-22"
+    },
+    "openrouter": {
+      "canonical_slug": "moonshotai/kimi-k3.2-flash-20261221",
+      "id": "moonshotai/kimi-k3.2-flash",
+      "name": "MoonshotAI: Kimi K3.2 Flash"
+    }
+  },
+  "mistral5_flash": {
+    "models.dev": {
+      "id": "mistral/mistral-5-flash",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "Mistral 5 Flash",
+      "open_weights": true,
+      "release_date": "2026-12-17"
+    },
+    "openrouter": {
+      "canonical_slug": "mistralai/mistral-5-flash-20261217",
+      "id": "mistralai/mistral-5-flash",
+      "name": "Mistral: Mistral 5 Flash"
+    }
+  },
+  "mistral5_nano": {
+    "models.dev": {
+      "id": "mistral/mistral-5-nano",
+      "modalities": {
+        "input": [
+          "text",
+          "image"
+        ],
+        "output": [
+          "text"
+        ]
+      },
+      "name": "Mistral 5 Nano",
+      "open_weights": true,
+      "release_date": "2026-12-17"
+    },
+    "openrouter": {
+      "canonical_slug": "mistralai/mistral-5-nano-20261217",
+      "id": "mistralai/mistral-5-nano",
+      "name": "Mistral: Mistral 5 Nano"
+    }
+  }
+}

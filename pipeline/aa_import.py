@@ -156,6 +156,11 @@ def _load_models(payload: Any) -> list[dict[str, Any]]:
 
 def _resolve_model(row: dict[str, Any]) -> str | None:
     release = row.get("release") if isinstance(row.get("release"), dict) else {}
+    # AA reuses its undated slug for successive Flash checkpoints.
+    if release.get("slug") == "deepseek-v4-1-flash" and row.get("releaseDate") == "2026-12-14":
+        if row.get("name") == "DeepSeek V4.1 Flash 1214 (Max)" and row.get("id") == "80ecf181-9035-4955-b4b1-5fe885ebeb1d":
+            return MODEL_IDS.get("deepseek-v4-1-flash-1214")
+        return None
     for slug in (release.get("slug"), row.get("slug")):
         if isinstance(slug, str) and slug in MODEL_IDS:
             return MODEL_IDS[slug]

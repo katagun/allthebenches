@@ -18,7 +18,9 @@ def test_every_reviewed_id_is_collected_without_discovery_catalogs(tmp_path):
     dataset = json.loads(path.read_text())
     ids = reviewed_ids(dataset)
     decisions = json.loads((ROOT / 'data/expansion/price-coverage-reviewed-mappings-2026-10-24.json').read_text())
-    assert len(ids) == 25
+    december = json.loads((ROOT / 'data/expansion/source-snapshots/2026-12-26/route-mappings.json').read_text())
+    assert len(december) == 16 and set(december.values()) <= set(ids)
+    assert len(ids) == 25 + len(december)
     assert set(ids) <= set(candidate_openrouter_ids(path, tmp_path))
     # Specifically cover dated GPT-4o and all newly reviewed model identities.
     assert 'openai/gpt-4o-2024-05-13' in ids
@@ -65,7 +67,10 @@ def test_refresh_replays_last_good_without_redating_or_discovering_routes(tmp_pa
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         report = refresh(path, staging, client)
     assert report['alibaba'] == 'ok'
-    assert len(seen) == 26
+    assert len(seen) == len(reviewed_ids(original)) + 1
+    assert set(seen) == {ALIBABA_URL} | {
+        f'https://openrouter.ai/api/v1/models/{mid}/endpoints' for mid in reviewed_ids(original)
+    }
     fresh = json.loads(path.read_text())
     assert fresh['routes'] == original['routes']
     assert fresh['observations'] == original['observations']
@@ -183,3 +188,19 @@ def test_recover_previous_published_quotes_only_for_exact_identity_without_false
     assert sources['original'] == base_source
     assert sources[kept['source_id']]['url'] == base_source['url']
     assert sources[kept['source_id']]['content_sha256'] is None
+
+
+def test_december_alibaba_scope_and_snapshot_boundary():
+    rows = ['parameter value):', 'qwen3.8-max', 'Model Capabilities', 'Model Price',
+            'China (Beijing)', 'Singapore', 'Deployment scope: International',
+            'Billing item', 'Price (USD)', 'Unit']
+    for label, value in [('Input', '2'), ('Output', '6'), ('Input (cache hit)', '0.25'),
+                         ('Explicit cache creation', '2.5'), ('Explicit cache hit', '0.17')]:
+        rows.extend([label, value, 'Per million tokens'])
+    rows.extend(['Germany (Frankfurt)', 'Deployment scope: Global', 'Rate limiting', 'RPM', 'Snapshot', 'qwen3.8-max-0902', 'Model Price'])
+    html = ''.join(f'<p>{row}</p>' for row in rows)
+    assert alibaba_prices(html) == alibaba_prices(HTML)
+    for old, new in [('International', 'Global'), ('USD', 'CNY'), ('million', 'thousand'),
+                     ('qwen3.8-max', 'qwen3.8-max-0902'), ('Input (cache hit)', 'Batch')]:
+        with pytest.raises(ValueError):
+            alibaba_prices(html.replace(old, new))

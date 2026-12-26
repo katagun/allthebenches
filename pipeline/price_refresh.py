@@ -42,7 +42,23 @@ def alibaba_prices(html: str) -> dict[str, str]:
     """Fail closed on changed model, section, currency, units or table shape."""
     parser = TextParser()
     parser.feed(html)
-    text = '\n'.join(parser.parts).split('Snapshot Versions')[0]
+    text = '\n'.join(parser.parts).split('Snapshot Versions')[0].split('\nSnapshot\n')[0]
+    # The Dec 9 publication changed the section, scope, and billing labels.
+    # Normalize only that reviewed layout before applying the original checks.
+    if '\nModel Price\n' in text:
+        if 'parameter value):\nqwen3.8-max\nModel Capabilities' not in text or '\nPricing\n' in text:
+            raise ValueError('Unexpected Alibaba model identity or price section')
+        _, section = text.split('\nModel Price\n')
+        section, _ = section.split('\nRate limiting\n')
+        _, international = section.split('\nSingapore\nDeployment scope: International\n')
+        table, _ = international.split('\nGermany (Frankfurt)\n')
+        cells = table.splitlines()
+        if (cells[:3] != ['Billing item', 'Price (USD)', 'Unit'] or len(cells) != 18 or
+                cells[3::3] != ['Input', 'Output', 'Input (cache hit)', 'Explicit cache creation', 'Explicit cache hit']
+                or cells[5::3] != ['Per million tokens'] * 5):
+            raise ValueError('Unexpected Alibaba pricing table')
+        return checked_prices(cells[4::3])
+
     if 'parameter):\nqwen3.8-max\nModel Capabilities' not in text:
         raise ValueError('Unexpected Alibaba model identity')
     sections = text.split('\nPricing\n')
@@ -56,11 +72,16 @@ def alibaba_prices(html: str) -> dict[str, str]:
     expected = ['Input', 'Output', 'Input(Implicit Cache)', 'Explicit Cache Creation', 'Explicit Cache Read']
     if table[:3] != ['Billing Item', 'Price (USD)', 'Unit'] or len(table) != 18:
         raise ValueError('Unexpected Alibaba pricing table')
-    values = []
     for index, label in enumerate(expected):
         name, value, unit = table[3 + index * 3:6 + index * 3]
         if name != label or unit != 'Per 1M tokens':
             raise ValueError('Unexpected Alibaba pricing unit or billing item')
+    return checked_prices(table[4::3])
+
+
+def checked_prices(raw: list[str]) -> dict[str, str]:
+    values = []
+    for value in raw:
         amount = Decimal(value)
         if not amount.is_finite() or amount < 0:
             raise ValueError('Invalid Alibaba price')
@@ -133,6 +154,12 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
                      'openrouter-price-coverage-endpoints-2026-10-24.json'):
             seeded.update(json.loads((ROOT / 'data/expansion' / name).read_text())['endpoints'])
         endpoint_path.write_text(json.dumps({'endpoints': seeded}))
+    # Warm caches created before an expansion also need the new collapse baselines.
+    baseline = json.loads((ROOT / 'data/expansion/source-snapshots/2026-12-26/openrouter-endpoints.json').read_text())
+    cached = json.loads(endpoint_path.read_text())
+    for model, record in baseline['endpoints'].items():
+        cached['endpoints'].setdefault(model, record)
+    endpoint_path.write_text(json.dumps(cached))
     with tempfile.TemporaryDirectory() as temporary:
         working = Path(temporary) / 'dataset.json'
         working.write_text(json.dumps(original))

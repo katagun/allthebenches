@@ -87,7 +87,14 @@ def test_chart_replay_leaves_only_the_unresolved_rows(monkeypatch):
     assert len(replayed["observations"]) == len(report["held"]) - len(approved)
     assert not any("prior_observation_ids" in obs["setup"] for obs in replayed["observations"])
 
-    # Restore the catalog state before the two batches were reviewed.
+    # Reconstruct the December 12 baseline without reports from later chart
+    # captures. These can legitimately add a second prior observation.
+    for batch in ("", "aa"):
+        path = ROOT / "data/expansion/source-snapshots/2026-12-26" / batch / "candidate.json"
+        for obs in json.loads(path.read_bytes())["observations"]:
+            if obs["evaluator"] == "Artificial Analysis":
+                del published[obs["id"]]
+
     for obs in approved:
         del published[obs["id"]]
     monkeypatch.setattr(aa, "_CANONICAL", dict(aa._CANONICAL, observations=list(published.values())))

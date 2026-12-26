@@ -1,5 +1,29 @@
 # Dataset audit
 
+## December 26, 2026 review
+
+The catalog contains **81 releases, 470 configurations, 775 benchmark variants and 12,101 observations**. Of those releases, 79 have scores. All 11,268 prior observations remain intact. See the [decision register](../data/expansion/source-snapshots/2026-12-26/pending.json) for the PR heads and the disposition of every pending ID.
+
+| Source | Pending | Published from queue | Additional reports | Still held from queue |
+| --- | ---: | ---: | ---: | ---: |
+| Arena #108 | 143 | 143 | 601 | 0 |
+| Epoch #112 | 34 | 9 | 4 | 25 |
+| Vals #110 | 19 | 4 | 0 | 15 |
+| Artificial Analysis #109 | 40 | 6 | 66 | 34 |
+| LiveBench #107 | 0 | 0 | 0 | 0 |
+
+[First approval](../data/expansion/source-snapshots/2026-12-26/report.json) and [second approval](../data/expansion/source-snapshots/2026-12-26/aa/report.json) identify the exact promotion inputs. Each adjacent candidate file contains source references. Raw captures use the SHA-256 of decompressed bytes in the review directory or the existing automation archive. The second AA batch was replayed after the first six reports so that the two revised DeepSeek values preserve both series.
+
+- Arena revisions 8e9e86d and 05c3ac2 supplied WebDev and selected overall, agent, vision, document and text leaderboards. Checked each selected Parquet row for unique label, category and date, organization, effort, value, interval, counts, variance and rank. The December 26 replay held 28 ambiguous Qwen rows and left 3,741 other candidates for later review. Use **More views → December releases · Arena** to inspect the newer comparisons. Dated Frontier presets keep their original memberships.
+- Epoch adds MazeBench in the source units, including three reported zeros, plus new DTBench and LMCA observations. Verified CSV rows, metric columns, model metadata, dates, publisher and effort. Prior concerns about dates, Qwen checkpoints, reused MirrorCode runs and SciCode still apply.
+- The [previous Epoch evidence](../data/expansion/source-snapshots/epoch/2026-12-15/README.md) confirms Claude Fable 5.1 and Grok 4.6 dates. Those dates resolve four Vals holds. The current values match the prior table and embedded measurement receipts. Profile settings remain separate from run settings.
+- AA reused a slug for DeepSeek V4.1 Flash 1214. Match the exact UUID, displayed release, and date. Other publication dates must agree with the catalog. Exclude SciCode. Preserve changed chart reports and their source-specific settings.
+- LiveBench replayed 653 existing scores on reviewed contracts. Its current frontend references a December 16 release. That release needs separate metric and identity review before ingestion.
+
+[Eight releases](../data/expansion/source-snapshots/2026-12-26/models.json) were checked against publisher pages and listings. Kimi K3.2 Flash uses Moonshot's December 22 announcement, distinct from the December 21 OpenRouter listing. [Sixteen price mappings](../data/expansion/source-snapshots/2026-12-26/route-mappings.json) add 223 exact routes, bringing coverage to 509 recorded routes. Live eligibility varies by timestamp and availability. The Alibaba parser recognizes the December 9 Singapore international table and keeps snapshot, batch, and explicit cache prices separate.
+
+## Historical launch audit
+
 **Snapshot reviewed:** 17 October 2026. **Curation status:** source-backed MVP seed; all observations in the curated seed are manually reviewed, but many are provider-reported and the data does not establish a common leaderboard. The canonical records are in [`data/curated/dataset.json`](../data/curated/dataset.json). Retrieved byte snapshots and hashes are retained as a local audit cache; verify source pages again before publication.
 
 ## Coverage

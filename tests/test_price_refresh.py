@@ -222,13 +222,20 @@ def test_december_alibaba_scope_and_snapshot_boundary():
             alibaba_prices(html.replace(old, new))
 
 
-@pytest.mark.parametrize('mid', REVIEWED_CHANGES)
-def test_reduction_requires_exact_reviewed_provider_sets(mid):
+@pytest.mark.parametrize('mid,baseline', [
+    (mid, baseline) for mid, change in REVIEWED_CHANGES.items() for baseline in change['before']
+])
+def test_reduction_requires_exact_reviewed_provider_sets(mid, baseline):
     new = json.loads((REVIEW / 'openrouter-endpoints.json').read_text())['endpoints'][mid]
     before = [{'model_id': mid, 'provider_name': name, 'tag': tag, 'service_tier': tier}
-              for name, tag, tier in reversed(REVIEWED_CHANGES[mid]['before'])]
+              for name, tag, tier in reversed(baseline)]
     previous = {'data': {'id': mid, 'endpoints': before}}
     assert validate_payload(new['url'], new['data'], previous) == len(REVIEWED_CHANGES[mid]['after'])
+    old_tag = before[0]['tag']
+    before[0]['tag'] = 'different'
+    with pytest.raises(FeedCollapse):
+        validate_payload(new['url'], new['data'], previous)
+    before[0]['tag'] = old_tag
     new['data']['data']['endpoints'][0]['tag'] = 'different'
     with pytest.raises(FeedCollapse):
         validate_payload(new['url'], new['data'], previous)

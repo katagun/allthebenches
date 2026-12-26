@@ -28,7 +28,7 @@ REVIEWED_CHANGES = json.loads((Path(__file__).resolve().parents[1] / "data/mappi
 
 
 def reviewed_change(model_id: str, old: dict, new: dict) -> bool:
-    """Only the two exact before/after provider sets reviewed on December 26."""
+    """Only exact reviewed provider transitions, including cold and warm baselines."""
     if model_id not in REVIEWED_CHANGES:
         return False
 
@@ -36,8 +36,10 @@ def reviewed_change(model_id: str, old: dict, new: dict) -> bool:
         return sorted(json.dumps([row["provider_name"], row.get("tag"), row.get("service_tier")])
                       for row in body["data"]["endpoints"])
 
-    return all(identities(body) == sorted(map(json.dumps, REVIEWED_CHANGES[model_id][stage]))
-               for stage, body in (("before", old), ("after", new)))
+    change = REVIEWED_CHANGES[model_id]
+    before = identities(old)
+    return (identities(new) == sorted(map(json.dumps, change["after"]))
+            and any(before == sorted(map(json.dumps, baseline)) for baseline in change["before"]))
 
 
 class FeedCollapse(ValueError):

@@ -8,7 +8,7 @@ from pipeline.reconcile import candidate_openrouter_ids, create_reconciliation_p
 
 class FailedClient:
     headers = {}
-    def get(self, url):
+    def get(self, url, **kwargs):
         request = httpx.Request("GET", url)
         return httpx.Response(503, request=request)
 
@@ -27,7 +27,7 @@ def test_all_feed_failure_preserves_previous_staged_data(tmp_path):
 def test_success_stages_raw_and_unresolved_queue(tmp_path):
     class SuccessClient:
         headers = {}
-        def get(self, url):
+        def get(self, url, **kwargs):
             return httpx.Response(200, request=httpx.Request("GET", url), json={"data":[{"id":"x/model", "name":"Model", "model_permaslug":"x/model"}]})
     result = collect("openrouter", tmp_path, SuccessClient())
     assert result["status"] == "ok"
@@ -39,7 +39,7 @@ def test_success_stages_raw_and_unresolved_queue(tmp_path):
 def test_repeated_partial_failures_keep_stale_feed_and_original_as_of(tmp_path):
     class PartialClient:
         headers = {}
-        def get(self, url):
+        def get(self, url, **kwargs):
             if url.endswith("/models"):
                 return httpx.Response(503, request=httpx.Request("GET", url))
             return httpx.Response(200, request=httpx.Request("GET", url), json={"data":[]})

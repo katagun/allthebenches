@@ -18,6 +18,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from pipeline.route_history import route_prefix  # noqa: E402
 from pipeline.schema import Dataset  # noqa: E402
 
 
@@ -186,7 +187,7 @@ def import_route_metrics(dataset_path: Path, staging_path: Path, *, pin_sources:
         for endpoint in endpoint_rows if isinstance(endpoint_rows, list) else []:
             if not isinstance(endpoint, dict):
                 continue
-            target_id = _route_id(model_id, endpoint)
+            target_id = route_prefix(model_id, envelope) + _route_id(model_id, endpoint)
             route = routes.get(target_id)
             if not route:
                 unmatched += 1

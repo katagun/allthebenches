@@ -106,8 +106,7 @@ def collect(source: str, staging: Path, client: httpx.Client | None = None) -> d
     staging.mkdir(parents=True, exist_ok=True)
     owns_client = client is None
     client = client or httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": "allthebenches/0.1 (metadata collector)"})
-    if source == "openrouter" and os.getenv("OPENROUTER_API_KEY"):
-        client.headers["Authorization"] = f"Bearer {os.environ['OPENROUTER_API_KEY']}"
+    token = os.getenv("OPENROUTER_API_KEY") if source == "openrouter" else None
     old_path = staging / f"{source}.json"
     previous = json.loads(old_path.read_text()) if old_path.exists() else None
     results = []
@@ -117,7 +116,11 @@ def collect(source: str, staging: Path, client: httpx.Client | None = None) -> d
         for url in SOURCES[source]:
             old = old_feeds.get(url, {})
             try:
-                response = client.get(url)
+                # Never attach the rankings key to the shared client or discovery catalogues.
+                if token and url == SOURCES["openrouter"][1]:
+                    response = client.get(url, headers={"Authorization": f"Bearer {token}"}, follow_redirects=False)
+                else:
+                    response = client.get(url)
                 body, count = response_payload(response, url, old.get("data"))
                 result = {"url": url, "status": "ok", "sha256": hashlib.sha256(response.content).hexdigest(),
                           "data": body, "record_count": count, "retrieved_at": now}

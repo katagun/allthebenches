@@ -1,0 +1,31 @@
+{
+  "benchmark_ids": [
+    "deepswe_v11",
+    "swe_sweep_prime",
+    "programbench_almost_prime",
+    "terminal_bench_21",
+    "automationbench_v106",
+    "pi_automationbench",
+    "enterpriseops_gym_prime",
+    "apex_agents_11_prime",
+    "gdp_pdf_10_prime",
+    "pi_officeqa_v2",
+    "hle_diamond_text_prime",
+    "runescapebench_30m",
+    "futuresim_brier_skill",
+    "gamedevbench_prime"
+  ],
+  "id": "prime_intellect_4_eval",
+  "model_configuration_ids": [
+    "prime_eval_intellect4",
+    "prime_eval_glm53_flash",
+    "prime_eval_deepseek_v4_flash_0731",
+    "prime_eval_inkling2_small",
+    "prime_eval_inkling2_mini",
+    "prime_eval_beam10"
+  ],
+  "name": "INTELLECT-4 evaluation",
+  "reason": "Prime Intellect’s reported results across six models. Each model uses its own harness at its highest reasoning setting.",
+  "reviewed_at": "2026-12-26",
+  "version": "1.0.0"
+}

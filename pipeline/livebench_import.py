@@ -319,6 +319,10 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                     else:
                         base_name = re.sub(r"[-_]", " ", base_name)
                 model_id = model_lookup.get(norm(base_name))
+                # V1 contains two distinct rows. The V2 frontend reuses the
+                # undated key for 0731, so it cannot identify V1's older row.
+                if generation == "v1" and external_name == "deepseek-v4-flash" and model_id == "deepseek_v4_flash_0731":
+                    model_id = None
                 if is_december:
                     model_id = identities[external_name]["model_id"]
                     if not any(m["id"] == model_id for m in dataset["models"]):

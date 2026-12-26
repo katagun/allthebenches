@@ -28,7 +28,9 @@ def test_every_reviewed_id_is_collected_without_discovery_catalogs(tmp_path):
     followup = json.loads((ROOT / 'data/expansion/source-snapshots/2026-12-26-followup/routes.json').read_text())
     new_ids = {route['id'] for route in followup.values()}
     assert len(new_ids) == 23 and new_ids <= set(ids)
-    assert len(ids) == 25 + len(december) + len(new_ids)
+    active = json.loads((REVIEW.parent / '2026-12-26-discovery/route-decisions.json').read_text())['active']
+    assert set(active.values()) <= set(ids)
+    assert len(ids) == 25 + len(december) + len(new_ids) + 4
     for mid, record in followup.items():
         assert {r['model_id'] for r in dataset['routes'] if r.get('upstream_model_id') == record['id']} == {mid}
     assert set(ids) <= set(candidate_openrouter_ids(path, tmp_path))
@@ -135,13 +137,13 @@ def test_partial_feed_refreshes_only_positive_route_evidence_and_preserves_its_o
     original = json.loads((ROOT / 'data/curated/dataset.json').read_text())
     path = tmp_path / 'dataset.json'
     path.write_text(json.dumps(original))
-    model = 'mistralai/mistral-large-4-0'
-    route_id = f'openrouter:{model}:Mistral:mistral/eu:default'
+    model = 'google/gemini-4-argon'
+    route_id = f'openrouter:{model}:Google:google-vertex/global:default'
 
     def collapsed(request):
         if request.url.path.endswith(f'/models/{model}/endpoints'):
             return httpx.Response(200, json={'data': {'id': model, 'endpoints': [{
-                'model_id': model, 'provider_name': 'Mistral', 'tag': 'mistral/eu', 'status': 0,
+                'model_id': model, 'provider_name': 'Google', 'tag': 'google-vertex/global', 'status': 0,
                 'pricing': {'prompt': '0.0000007', 'completion': '0.0000021'},
             }]}})
         return httpx.Response(503)
@@ -153,7 +155,7 @@ def test_partial_feed_refreshes_only_positive_route_evidence_and_preserves_its_o
     captured = json.loads((staging / 'openrouter-endpoints.json').read_text())
     old_baseline = captured['endpoints'][model]
     partial = captured['partial_endpoints'][model]
-    assert len(old_baseline['data']['data']['endpoints']) == 3
+    assert len(old_baseline['data']['data']['endpoints']) == 6
     assert partial['record_count'] == 1
     published = json.loads(path.read_text())
     before = {p['route_id']: p for p in original['prices']}

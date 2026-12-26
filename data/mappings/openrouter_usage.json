@@ -1,0 +1,262 @@
+{
+  "amazon/ergo-1.0-20261201": {
+    "model_id": "amazon_ergo",
+    "upstream": "amazon/ergo-1.0"
+  },
+  "anthropic/claude-4.1-opus-20250805": {
+    "model_id": "claude_opus41",
+    "upstream": "anthropic/claude-opus-4.1"
+  },
+  "anthropic/claude-4.5-opus-20251124": {
+    "model_id": "claude_opus45",
+    "upstream": "anthropic/claude-opus-4.5"
+  },
+  "anthropic/claude-4.6-opus-20260205": {
+    "model_id": "claude_opus46",
+    "upstream": "anthropic/claude-opus-4.6"
+  },
+  "anthropic/claude-fable-5.1-20260831": {
+    "model_id": "claude_fable51",
+    "upstream": "anthropic/claude-fable-5.1"
+  },
+  "anthropic/claude-fable-5.2-20261109": {
+    "model_id": "claude_fable52",
+    "upstream": "anthropic/claude-fable-5.2"
+  },
+  "anthropic/claude-haiku-5.5-20261007": {
+    "model_id": "claude_haiku55",
+    "upstream": "anthropic/claude-haiku-5.5"
+  },
+  "anthropic/claude-opus-5-20260723": {
+    "model_id": "claude_opus5",
+    "upstream": "anthropic/claude-opus-5"
+  },
+  "anthropic/claude-opus-5.5-20260921": {
+    "model_id": "claude_opus55",
+    "upstream": "anthropic/claude-opus-5.5"
+  },
+  "anthropic/claude-opus-5.6-20261221": {
+    "model_id": "claude_opus56",
+    "upstream": "anthropic/claude-opus-5.6"
+  },
+  "anthropic/claude-sonnet-5.5-20260928": {
+    "model_id": "claude_sonnet55",
+    "upstream": "anthropic/claude-sonnet-5.5"
+  },
+  "anthropic/claude-sonnet-5.6-20261221": {
+    "model_id": "claude_sonnet56",
+    "upstream": "anthropic/claude-sonnet-5.6"
+  },
+  "deepseek/deepseek-v4-flash-20260731": {
+    "model_id": "deepseek_v4_flash_0731",
+    "upstream": "deepseek/deepseek-v4-flash-0731"
+  },
+  "deepseek/deepseek-v4-pro-20260813": {
+    "model_id": "deepseek_v4_pro_0813",
+    "upstream": "deepseek/deepseek-v4-pro-0813"
+  },
+  "deepseek/deepseek-v4.1-flash-20260910": {
+    "model_id": "deepseek_v4_1_flash",
+    "upstream": "deepseek/deepseek-v4.1-flash"
+  },
+  "deepseek/deepseek-v4.1-flash-20261017": {
+    "model_id": "deepseek_v41_flash_1017",
+    "upstream": "deepseek/deepseek-v4.1-flash-1017"
+  },
+  "deepseek/deepseek-v4.1-flash-20261214": {
+    "model_id": "deepseek_v41_flash_1214",
+    "upstream": "deepseek/deepseek-v4.1-flash-1214"
+  },
+  "google/gemini-4-argon-20261013": {
+    "model_id": "gemini4_argon",
+    "upstream": "google/gemini-4-argon"
+  },
+  "google/gemini-4-carbon-20261110": {
+    "model_id": "gemini4_carbon",
+    "upstream": "google/gemini-4-carbon"
+  },
+  "google/gemini-4-hydrogen-20261112": {
+    "model_id": "gemini4_hydrogen",
+    "upstream": "google/gemini-4-hydrogen"
+  },
+  "google/gemini-4-neon-20261118": {
+    "model_id": "gemini4_neon",
+    "upstream": "google/gemini-4-neon"
+  },
+  "google/gemini-helium-20261218": {
+    "model_id": "gemini_helium",
+    "upstream": "google/gemini-helium"
+  },
+  "meta-llama/llama-3.1-70b-instruct": {
+    "model_id": "llama31_70b_instruct",
+    "upstream": "meta-llama/llama-3.1-70b-instruct"
+  },
+  "meta-llama/llama-3.1-8b-instruct": {
+    "model_id": "llama31_8b_instruct",
+    "upstream": "meta-llama/llama-3.1-8b-instruct"
+  },
+  "meta/muse-ember-1.1-20261208": {
+    "model_id": "muse_ember11",
+    "upstream": "meta/muse-ember-1.1"
+  },
+  "meta/muse-glimmer-1.5-20261218": {
+    "model_id": "muse_glimmer15",
+    "upstream": "meta/muse-glimmer-1.5"
+  },
+  "meta/muse-spark-1.1-20260709": {
+    "model_id": "muse_spark11",
+    "upstream": "meta/muse-spark-1.1"
+  },
+  "meta/muse-spark-1.3-20260902": {
+    "model_id": "muse_spark13",
+    "upstream": "meta/muse-spark-1.3"
+  },
+  "meta/muse-wonder-20261012": {
+    "model_id": "muse_wonder",
+    "upstream": "meta/muse-wonder"
+  },
+  "minimax/minimax-m3.1-flash-20261019": {
+    "model_id": "minimax_m31_flash",
+    "upstream": "minimax/minimax-m3.1-flash"
+  },
+  "minimax/minimax-m4-20261203": {
+    "model_id": "minimax_m4",
+    "upstream": "minimax/minimax-m4"
+  },
+  "mistralai/mistral-5-flash-20261217": {
+    "model_id": "mistral5_flash",
+    "upstream": "mistralai/mistral-5-flash"
+  },
+  "mistralai/mistral-5-nano-20261217": {
+    "model_id": "mistral5_nano",
+    "upstream": "mistralai/mistral-5-nano"
+  },
+  "mistralai/mistral-large-4-0-20261006": {
+    "model_id": "mistral_large4_1029",
+    "upstream": "mistralai/mistral-large-4-0"
+  },
+  "moonshotai/kimi-k3-20260715": {
+    "model_id": "kimi_k3",
+    "upstream": "moonshotai/kimi-k3"
+  },
+  "moonshotai/kimi-k3.1-pro-20261023": {
+    "model_id": "kimi_k31_pro",
+    "upstream": "moonshotai/kimi-k3.1-pro"
+  },
+  "moonshotai/kimi-k3.2-flash-20261221": {
+    "model_id": "kimi_k32_flash",
+    "upstream": "moonshotai/kimi-k3.2-flash"
+  },
+  "openai/gpt-4o-2024-05-13": {
+    "model_id": "gpt4o",
+    "upstream": "openai/gpt-4o-2024-05-13"
+  },
+  "openai/gpt-4o-2024-11-20": {
+    "model_id": "gpt4o_20241120",
+    "upstream": "openai/gpt-4o-2024-11-20"
+  },
+  "openai/gpt-5-2025-08-07": {
+    "model_id": "gpt5_20250807",
+    "upstream": "openai/gpt-5"
+  },
+  "openai/gpt-5.2-20251211": {
+    "model_id": "gpt52",
+    "upstream": "openai/gpt-5.2"
+  },
+  "openai/gpt-5.2-codex-20260114": {
+    "model_id": "gpt52_codex",
+    "upstream": "openai/gpt-5.2-codex"
+  },
+  "openai/gpt-5.6-sol-20260709": {
+    "model_id": "gpt56_sol",
+    "upstream": "openai/gpt-5.6-sol"
+  },
+  "openai/gpt-6-astra-20260903": {
+    "model_id": "gpt6_astra",
+    "upstream": "openai/gpt-6-astra"
+  },
+  "openai/gpt-6-luna-20260922": {
+    "model_id": "gpt6_luna",
+    "upstream": "openai/gpt-6-luna"
+  },
+  "openai/gpt-6.1-sol-20260929": {
+    "model_id": "gpt61_sol",
+    "upstream": "openai/gpt-6.1-sol"
+  },
+  "openai/gpt-6.1-terra-20261026": {
+    "model_id": "gpt61_terra",
+    "upstream": "openai/gpt-6.1-terra"
+  },
+  "openai/gpt-6.2-sol-20261117": {
+    "model_id": "gpt62_sol",
+    "upstream": "openai/gpt-6.2-sol"
+  },
+  "openai/gpt-6.3-astra-20261211": {
+    "model_id": "gpt63_astra",
+    "upstream": "openai/gpt-6.3-astra"
+  },
+  "prime-intellect/intellect-4-20261218": {
+    "model_id": "intellect4",
+    "upstream": "prime-intellect/intellect-4"
+  },
+  "qwen/qwen-2.5-72b-instruct": {
+    "model_id": "qwen25_72b_instruct",
+    "upstream": "qwen/qwen-2.5-72b-instruct"
+  },
+  "qwen/qwen3-30b-a3b-04-28": {
+    "model_id": "qwen3_30b_a3b",
+    "upstream": "qwen/qwen3-30b-a3b"
+  },
+  "qwen/qwen3.8-27b-20260814": {
+    "model_id": "qwen38_27b",
+    "upstream": "qwen/qwen3.8-27b"
+  },
+  "qwen/qwen4-35b-a3b-20261203": {
+    "model_id": "qwen4_35b_a3b",
+    "upstream": "qwen/qwen4-35b-a3b"
+  },
+  "qwen/qwen4-max-20261115": {
+    "model_id": "qwen4_max",
+    "upstream": "qwen/qwen4-max"
+  },
+  "reflection/beam-1.0-501b-a23b-20261016": {
+    "model_id": "beam10",
+    "upstream": "reflection/beam-1.0-501b-a23b"
+  },
+  "tencent/hy4.1-flash-20261224": {
+    "model_id": "tencent_hy41_flash",
+    "upstream": "tencent/hy4.1-flash"
+  },
+  "thinkingmachines/inkling-2-mini-20261120": {
+    "model_id": "inkling2_mini",
+    "upstream": "thinkingmachines/inkling-2-mini"
+  },
+  "thinkingmachines/inkling-2-small-20261107": {
+    "model_id": "inkling2_small",
+    "upstream": "thinkingmachines/inkling-2-small"
+  },
+  "x-ai/grok-4.6-20260810": {
+    "model_id": "grok46",
+    "upstream": "x-ai/grok-4.6"
+  },
+  "x-ai/grok-4.7-20260916": {
+    "model_id": "grok47",
+    "upstream": "x-ai/grok-4.7"
+  },
+  "xiaomi/mimo-v2.6-pro-20260921": {
+    "model_id": "mimo_v26_pro",
+    "upstream": "xiaomi/mimo-v2.6-pro"
+  },
+  "z-ai/glm-5.3-20260816": {
+    "model_id": "glm53",
+    "upstream": "z-ai/glm-5.3"
+  },
+  "z-ai/glm-5.3-flash-20260826": {
+    "model_id": "glm53_flash",
+    "upstream": "z-ai/glm-5.3-flash"
+  },
+  "z-ai/glm-5.4-20261202": {
+    "model_id": "glm54",
+    "upstream": "z-ai/glm-5.4"
+  }
+}

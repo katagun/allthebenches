@@ -570,5 +570,60 @@
   "qwen2.5-72b-instruct": {
     "model_id": "qwen25_72b_instruct",
     "mapping_basis": "Exact named release and base/instruct variant; no family-level alias expansion"
+  },
+  "beam-1.0_high": {
+    "model_id": "beam10",
+    "source_group": "Beam 1.0",
+    "source_display_name": "Beam 1.0 (high)"
+  },
+  "beam-1.0_low": {
+    "model_id": "beam10",
+    "source_group": "Beam 1.0",
+    "source_display_name": "Beam 1.0 (low)"
+  },
+  "beam-1.0_max": {
+    "model_id": "beam10",
+    "source_group": "Beam 1.0",
+    "source_display_name": "Beam 1.0 (max)"
+  },
+  "beam-1.0_medium": {
+    "model_id": "beam10",
+    "source_group": "Beam 1.0",
+    "source_display_name": "Beam 1.0 (medium)"
+  },
+  "beam-1.0_unknown": {
+    "model_id": "beam10",
+    "source_group": "Beam 1.0",
+    "source_display_name": "Beam 1.0 (unknown)"
+  },
+  "beam-1.0_xhigh": {
+    "model_id": "beam10",
+    "source_group": "Beam 1.0",
+    "source_display_name": "Beam 1.0 (xhigh)"
+  },
+  "deepseek-v4-flash-0731_high": {
+    "model_id": "deepseek_v4_flash_0731",
+    "source_group": "DeepSeek V4 Flash 0731",
+    "source_display_name": "DeepSeek V4 Flash 0731 (high)"
+  },
+  "deepseek-v4-flash-0731_low": {
+    "model_id": "deepseek_v4_flash_0731",
+    "source_group": "DeepSeek V4 Flash 0731",
+    "source_display_name": "DeepSeek V4 Flash 0731 (low)"
+  },
+  "deepseek-v4-flash-0731_max": {
+    "model_id": "deepseek_v4_flash_0731",
+    "source_group": "DeepSeek V4 Flash 0731",
+    "source_display_name": "DeepSeek V4 Flash 0731 (max)"
+  },
+  "deepseek-v4-flash-0731_none": {
+    "model_id": "deepseek_v4_flash_0731",
+    "source_group": "DeepSeek V4 Flash 0731",
+    "source_display_name": "DeepSeek V4 Flash 0731 (none)"
+  },
+  "deepseek-v4-flash-0731_unknown": {
+    "model_id": "deepseek_v4_flash_0731",
+    "source_group": "DeepSeek V4 Flash 0731",
+    "source_display_name": "DeepSeek V4 Flash 0731 (unknown)"
   }
 }

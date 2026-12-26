@@ -234,10 +234,18 @@ describe('table row selectors', () => {
     const [row] = queryRows(comparable, view, new Set());
     expect(exactScore(comparable, row, 'b2')).toBe(99);
   });
-  it('preserves the existing equality join for usage with missing upstream IDs', () => {
+  it('counts a reviewed variant once across providers and excludes the Other bucket', () => {
+    const routes = ['one', 'two'].map(provider => ({ id: 'openrouter:' + provider, provider, model_id: 'model', upstream_model_id: 'vendor/model' }));
+    const data = dataset({ c1: { b1: 90 } }, routes);
+    const usage = { id: 'day', platform: 'OpenRouter', upstream_route_id: 'vendor/model', total: 15 };
+    data.market.usage.push(usage as never, { ...usage, id: 'other', is_other_bucket: true } as never);
+    expect(rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0].usage).toEqual([usage]);
+  });
+
+  it('never assigns platform traffic through missing upstream IDs', () => {
     const data = dataset({ c1: { b1: 90 } }, [{ id: 'route', model_id: 'model', provider: 'Provider' }]);
     data.market.usage.push({ id: 'usage', platform: 'openrouter', upstream_route_id: undefined, total: 5 } as never);
-    expect(rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0].usage.map(item => item.id)).toEqual(['usage']);
+    expect(rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0].usage).toEqual([]);
   });
 });
 

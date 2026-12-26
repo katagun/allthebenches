@@ -92,8 +92,8 @@ def _deployed_files(raw):
     return files
 
 
-def test_deployed_mode_retries_a_mixed_snapshot_and_checks_only_prices(tmp_path, monkeypatch):
-    raw = _raw(usage_as_of="2020-01-01T00:00:00Z")
+def test_deployed_mode_retries_a_mixed_snapshot_and_checks_prices_and_usage(tmp_path, monkeypatch):
+    raw = _raw()
     raw["performance"] = [{"id": "old-perf", "observed_at": "2020-01-01T00:00:00Z"}]
     files = _deployed_files(raw)
     requests = []
@@ -113,7 +113,8 @@ def test_deployed_mode_retries_a_mixed_snapshot_and_checks_only_prices(tmp_path,
     assert requests == ["manifest.json", "market.json", "manifest.json", "market.json", "details.json"]
     assert report["deployed_snapshot"]["id"] == "deployed-test-id"
     assert report["deployed_snapshot"]["current_price_count"] == 1
-    assert report["mutable_data"]["usage"] == report["mutable_data"]["performance"] == []
+    assert len(report["mutable_data"]["usage"]) == 1
+    assert report["mutable_data"]["performance"] == []
 
 
 def test_deployed_prices_fail_if_provenance_snapshot_hash_never_matches():

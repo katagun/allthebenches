@@ -1,0 +1,48 @@
+{
+  "active": {
+    "tencent_hy41_flash": "tencent/hy4.1-flash",
+    "intellect4": "prime-intellect/intellect-4",
+    "deepseek_v4_flash_0731": "deepseek/deepseek-v4-flash-0731",
+    "beam10": "reflection/beam-1.0-501b-a23b",
+    "mistral_large4_1029": "mistralai/mistral-large-4-0"
+  },
+  "preview": {
+    "openrouter:mistralai/mistral-large-4-0:Mistral:mistral/zdr:default": "preview:openrouter:mistralai/mistral-large-4-0:Mistral:mistral/zdr:default",
+    "openrouter:mistralai/mistral-large-4-0:Mistral:mistral:default": "preview:openrouter:mistralai/mistral-large-4-0:Mistral:mistral:default",
+    "openrouter:mistralai/mistral-large-4-0:Mistral:mistral/eu:default": "preview:openrouter:mistralai/mistral-large-4-0:Mistral:mistral/eu:default"
+  },
+  "listing": {
+    "tencent/hy4.1-flash": {
+      "id": "tencent/hy4.1-flash",
+      "name": "Tencent: Hy4.1 flash",
+      "canonical_slug": "tencent/hy4.1-flash-20261224",
+      "hugging_face_id": "tencent/Hy4.1-flash"
+    },
+    "prime-intellect/intellect-4": {
+      "id": "prime-intellect/intellect-4",
+      "name": "Prime Intellect: INTELLECT-4",
+      "canonical_slug": "prime-intellect/intellect-4-20261218",
+      "hugging_face_id": "PrimeIntellect/INTELLECT-4"
+    },
+    "deepseek/deepseek-v4-flash-0731": {
+      "id": "deepseek/deepseek-v4-flash-0731",
+      "name": "DeepSeek: DeepSeek V4 Flash 0731",
+      "canonical_slug": "deepseek/deepseek-v4-flash-20260731",
+      "hugging_face_id": "deepseek-ai/DeepSeek-V4-Flash-0731"
+    },
+    "reflection/beam-1.0-501b-a23b": {
+      "id": "reflection/beam-1.0-501b-a23b",
+      "name": "Reflection: Beam 1.0 501B A23B",
+      "canonical_slug": "reflection/beam-1.0-501b-a23b-20261016",
+      "hugging_face_id": "reflection/Beam-1.0-501B-A23B"
+    },
+    "mistralai/mistral-large-4-0": {
+      "id": "mistralai/mistral-large-4-0",
+      "name": "Mistral: Mistral Large 4",
+      "canonical_slug": "mistralai/mistral-large-4-0-20261006",
+      "hugging_face_id": "mistralai/Mistral-Large-4-1T-A52B"
+    }
+  },
+  "catalogue_sha256": "00a827f6ab70ff11280b3f0bbd5987abc251df28cafb9705973828e741a1965f",
+  "retrieved_at": "2026-12-26T18:47:00.901856+00:00"
+}

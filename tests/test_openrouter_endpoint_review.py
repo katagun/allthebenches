@@ -122,3 +122,21 @@ def test_review_accepts_independent_explicitly_mapped_endpoint_batch():
     assert additions == []
     assert len(rows) == 195
     assert {r['model_id'] for r in rows} == {r['model_id'] for r in json.loads((ROOT / 'data/expansion/price-coverage-reviewed-mappings-2026-10-24.json').read_text())}
+
+
+def test_reused_mistral_slug_keeps_archived_and_active_routes_separate():
+    dataset, archive, catalog = load_inputs("openrouter-price-coverage-endpoints-2026-10-24.json")
+    current = json.loads((ROOT / "data/expansion/source-snapshots/2026-12-26-discovery/openrouter-endpoints.json").read_text())
+    slug = "mistralai/mistral-large-4-0"
+    for snapshot, model, prefix in [(archive, "mistral_large4", "preview:"), (current, "mistral_large4_1029", "")]:
+        capture = {"endpoints": {slug: snapshot["endpoints"][slug]}}
+        other = [r for r in dataset["routes"] if r.get("upstream_model_id") == slug and r["model_id"] != model]
+        before = copy.deepcopy(other)
+        additions, sources, rows = reviewer.review(dataset, capture, catalog, "catalog", refresh_existing=True)
+        assert not additions and not sources
+        assert {r["model_id"] for r in rows} == {model}
+        assert all(r["route_id"].startswith(prefix + "openrouter:") for r in rows)
+        assert other and other == before
+    capture["endpoints"][slug]["retrieved_at"] = "2026-10-29T14:00:00Z"
+    with pytest.raises(ValueError, match="transition"):
+        reviewer.review(dataset, capture, catalog, "catalog", refresh_existing=True)

@@ -153,6 +153,7 @@ function selectorIndexes(data: AppData): SelectorIndexes {
   }
   const usageByUpstreamRoute = new Map<string | null | undefined, UsageObservation[]>();
   for (const [index, usage] of list(market.usage).entries()) {
+    if (!usage.upstream_route_id || usage.is_other_bucket) continue;
     indexes.usageOrder.set(usage.id, index);
     const group = usageByUpstreamRoute.get(usage.upstream_route_id);
     if (group) group.push(usage); else usageByUpstreamRoute.set(usage.upstream_route_id, [usage]);
@@ -172,6 +173,7 @@ function selectorIndexes(data: AppData): SelectorIndexes {
     const modelUsage = new Map<string, UsageObservation>();
     for (const route of routes) {
       modelPrices.push(...list(indexes.pricesByRoute.get(route.id)));
+      if (!route.id.startsWith('openrouter:')) continue;
       for (const usage of [...list(usageByUpstreamRoute.get(route.upstream_model_id)), ...list(usageByUpstreamRoute.get(route.id))]) modelUsage.set(usage.id, usage);
     }
     indexes.pricesByModel.set(modelId, modelPrices.sort((a, b) => (indexes.priceOrder.get(a.id) ?? 0) - (indexes.priceOrder.get(b.id) ?? 0)));

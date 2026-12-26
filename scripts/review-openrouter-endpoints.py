@@ -19,6 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from pipeline.collectors import validate_payload  # noqa: E402
+from pipeline.route_history import MISTRAL_LARGE_4, route_prefix  # noqa: E402
 from pipeline.schema import ServingRoute, Source  # noqa: E402
 
 
@@ -93,9 +94,13 @@ def _map_models(dataset: dict[str, Any], snapshot: dict[str, Any], catalog_rows:
     models = {m["id"]: m for m in dataset["models"]}
     mapped: dict[str, str] = {}
     evidence: dict[str, str] = {}
+    # The preview and GA share a slug. Resolve it only within the captured release.
+    prefix = route_prefix(MISTRAL_LARGE_4, snapshot["endpoints"].get(MISTRAL_LARGE_4, {}))
     # Reuse established, exact OpenRouter IDs already attached to curated routes.
     for route in dataset["routes"]:
         upstream = route.get("upstream_model_id")
+        if upstream == MISTRAL_LARGE_4 and not route["id"].startswith(prefix + "openrouter:"):
+            continue
         if upstream:
             previous = mapped.setdefault(upstream, route["model_id"])
             if previous != route["model_id"]:
@@ -106,6 +111,8 @@ def _map_models(dataset: dict[str, Any], snapshot: dict[str, Any], catalog_rows:
         if row.get("status") != "reviewed" or row.get("route_id") is not None:
             continue
         extid, mid = row.get("external_id"), row.get("internal_model_id")
+        if extid == MISTRAL_LARGE_4:  # Historical external aliases predate GA.
+            continue
         if isinstance(extid, str) and isinstance(mid, str) and mid in models:
             previous = mapped.setdefault(extid, mid)
             if previous != mid:
@@ -168,7 +175,9 @@ def review(dataset: dict[str, Any], snapshot: dict[str, Any], catalog_rows: dict
             raise ValueError(f"Response ID mismatch for {upstream}")
         mid = models[upstream]
         model = next(item for item in dataset["models"] if item["id"] == mid)
-        sid = source_id(upstream)
+        prefix = route_prefix(upstream, envelope)
+        sid = ("openrouter_endpoints_20261226_mistral_large4_1029"
+               if upstream == MISTRAL_LARGE_4 and not prefix else source_id(upstream))
         url = envelope.get("url")
         digest = envelope.get("sha256")
         retrieved_at = envelope.get("retrieved_at")
@@ -201,7 +210,7 @@ def review(dataset: dict[str, Any], snapshot: dict[str, Any], catalog_rows: dict
         for endpoint in api_model.get("endpoints", []):
             if endpoint.get("model_id") != upstream:
                 raise ValueError(f"Endpoint model ID mismatch for {upstream}")
-            rid = route_id(upstream, endpoint)
+            rid = prefix + route_id(upstream, endpoint)
             if rid in seen_snapshot_routes:
                 raise ValueError(f"Duplicate endpoint route identity in snapshot: {rid}")
             seen_snapshot_routes.add(rid)
@@ -220,7 +229,7 @@ def review(dataset: dict[str, Any], snapshot: dict[str, Any], catalog_rows: dict
                 if existing.get("model_id") != mid or existing.get("upstream_model_id") != upstream:
                     raise ValueError(f"Existing route identity conflict: {rid}")
                 supported = endpoint.get("supported_parameters") or []
-                if refresh_existing:
+                if refresh_existing and not prefix:
                     existing.update({
                         "availability": "listed" if endpoint.get("status") == 0 else "unknown",
                         "capabilities": [key for key in CAPABILITY_KEYS if key in supported],
@@ -254,7 +263,9 @@ def review(dataset: dict[str, Any], snapshot: dict[str, Any], catalog_rows: dict
     if refresh_existing:
         accepted = {upstream for upstream, envelope in snapshot.get("endpoints", {}).items() if envelope.get("status") == "ok"}
         for route in dataset["routes"]:
-            if route.get("upstream_model_id") in accepted and route["id"] not in seen_snapshot_routes:
+            upstream = route.get("upstream_model_id")
+            if (upstream in accepted and route["model_id"] == models[upstream]
+                    and route["id"] not in seen_snapshot_routes):
                 # Absence from an accepted snapshot is unknown availability,
                 # not confirmation that yesterday's route still serves requests.
                 route["availability"] = "unknown"

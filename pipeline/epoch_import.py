@@ -17,6 +17,12 @@ URL = 'https://epoch.ai/data/benchmark_data.zip'
 # Public CSV primary measures missing from benchmark_metadata.source_file.
 # Values remain on the archive's original scale; no guessed percent conversion.
 EXTERNAL_MEASURES = {
+    'deepswe': ('DeepSWE', 'Pass@1', 'coding', 'higher'),
+    'hle': ('HLE', 'Accuracy', 'reasoning', 'higher'),
+    'science_qa': ('ScienceQA', 'Score', 'multimodal', 'higher'),
+    'lech_mazur_writing': ('Lech Mazur Writing', 'Mean score', 'text', 'higher'),
+    # https://forecastbench.org/baseline/ — Brier Index, not raw Brier loss.
+    'forecastbench': ('ForecastBench', 'Overall score', 'reasoning', 'higher'),
     # https://evals.futuresearch.ai/#btf3: pooled Brier scale, lower is better.
     'btf3': ('Bench to the Future 3', 'Pooled score', 'reasoning', 'lower'),
     'scicode': ('SciCode', 'Score', 'coding', 'higher'),

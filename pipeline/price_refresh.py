@@ -18,6 +18,7 @@ from .catalog_prices import refresh_listings
 from .collectors import HISTORICAL_IDS, SOURCES, collect_openrouter_endpoints, response_payload
 from .freshness import check_published_prices, load_deployed_prices
 from .schema import Dataset
+from .usage import refresh_usage
 
 ROOT = Path(__file__).resolve().parents[1]
 ALIBABA_ROUTE = 'alibaba:qwen3.8-max:singapore:international'
@@ -181,7 +182,7 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
         endpoint_path.write_text(json.dumps({'endpoints': seeded}))
     # Warm caches created before an expansion also need the new collapse baselines.
     cached = json.loads(endpoint_path.read_text())
-    for review in ('2026-12-26', '2026-12-26-followup'):
+    for review in ('2026-12-26', '2026-12-26-followup', '2026-12-26-discovery'):
         path = ROOT / 'data/expansion/source-snapshots' / review / 'openrouter-endpoints.json'
         for model, record in json.loads(path.read_text())['endpoints'].items():
             cached['endpoints'].setdefault(model, record)
@@ -267,7 +268,12 @@ def main():
         from .feed_health import feed_health
         manifest = json.loads((args.output / 'manifest.json').read_text())
         price_feeds = ('openrouter-endpoints', 'alibaba', 'models-dev-prices')
-        feeds = [f for f in manifest['feeds'] if f['source_id'] not in price_feeds]
+        updated = json.loads(args.dataset.read_text())
+        usage = refresh_usage(updated, args.staging)
+        report['usage'] = usage
+        args.dataset.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + '\n')
+        feeds = [f for f in manifest['feeds'] if f['source_id'] not in price_feeds and f.get('url') != usage['url']]
+        feeds.append(usage)
         feeds += [f for f in feed_health(args.staging) if f['source_id'] in price_feeds]
         as_of = datetime.now(timezone.utc)
         build(load_dataset(args.dataset), args.output, feeds, price_as_of=as_of)

@@ -1,0 +1,2695 @@
+{
+  "benchmarks": [
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "swe_sweep_prime",
+      "id": "swe_sweep_prime",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "SWE-sweep",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "programbench_almost_prime",
+      "id": "programbench_almost_prime",
+      "lower_bound": 0,
+      "metric_name": "almost resolved",
+      "modality": "text",
+      "name": "ProgramBench (alm. res.)",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "pi_automationbench",
+      "id": "pi_automationbench",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "PI-AutomationBench",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "enterpriseops_gym_prime",
+      "id": "enterpriseops_gym_prime",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "EnterpriseOps-Gym",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "apex_agents_11_prime",
+      "id": "apex_agents_11_prime",
+      "lower_bound": 0,
+      "metric_name": "pass@1",
+      "modality": "text",
+      "name": "APEX-Agents 1.1 (pass@1)",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "gdp_pdf_10_prime",
+      "id": "gdp_pdf_10_prime",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "GDP.pdf 1.0",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "pi_officeqa_v2",
+      "id": "pi_officeqa_v2",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "PI-OfficeQA v2",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "reasoning",
+      "direction": "higher",
+      "family_id": "hle_diamond_text_prime",
+      "id": "hle_diamond_text_prime",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "HLE-Diamond (text only)",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "runescapebench_30m",
+      "id": "runescapebench_30m",
+      "lower_bound": null,
+      "metric_name": "30-minute log-skill",
+      "modality": "text",
+      "name": "RuneScapeBench (30m log-skill)",
+      "owner": "Prime Intellect",
+      "unit": "log-skill",
+      "upper_bound": null,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "reasoning",
+      "direction": "higher",
+      "family_id": "futuresim_brier_skill",
+      "id": "futuresim_brier_skill",
+      "lower_bound": null,
+      "metric_name": "Brier skill",
+      "modality": "text",
+      "name": "FutureSim (Brier Skill)",
+      "owner": "Prime Intellect",
+      "unit": "Brier skill",
+      "upper_bound": null,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "gamedevbench_prime",
+      "id": "gamedevbench_prime",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "GameDevBench",
+      "owner": "Prime Intellect",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Prime Intellect"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "osworld_21_tencent",
+      "id": "osworld_21_tencent",
+      "lower_bound": 0,
+      "metric_name": "task success rate",
+      "modality": "multimodal",
+      "name": "OSWorld 2.1",
+      "owner": "Tencent",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "2.1 · Tencent report"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "prime_eval_intellect4",
+      "mode": "enabled",
+      "model_id": "intellect4",
+      "reasoning_label": "max"
+    },
+    {
+      "id": "prime_eval_glm53_flash",
+      "mode": "enabled",
+      "model_id": "glm53_flash",
+      "reasoning_label": "highest reported"
+    },
+    {
+      "id": "prime_eval_deepseek_v4_flash_0731",
+      "mode": "enabled",
+      "model_id": "deepseek_v4_flash_0731",
+      "reasoning_label": "highest reported"
+    },
+    {
+      "id": "prime_eval_inkling2_small",
+      "mode": "enabled",
+      "model_id": "inkling2_small",
+      "reasoning_label": "highest reported"
+    },
+    {
+      "id": "prime_eval_inkling2_mini",
+      "mode": "enabled",
+      "model_id": "inkling2_mini",
+      "reasoning_label": "highest reported"
+    },
+    {
+      "id": "prime_eval_beam10",
+      "mode": "enabled",
+      "model_id": "beam10",
+      "reasoning_label": "highest reported"
+    },
+    {
+      "id": "hy41_flash_workbuddy",
+      "mode": "unknown",
+      "model_id": "tencent_hy41_flash",
+      "reasoning_label": "not stated"
+    }
+  ],
+  "observations": [
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_deepswe_v11_prime_eval_intellect4",
+      "locator": "Evaluation table, DeepSWE 1.1, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_deepswe_v11",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "58.0",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "DeepSWE 1.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 58.0
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_deepswe_v11_prime_eval_glm53_flash",
+      "locator": "Evaluation table, DeepSWE 1.1, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_deepswe_v11",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "63.7",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "DeepSWE 1.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 63.7
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_deepswe_v11_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, DeepSWE 1.1, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_deepswe_v11",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "54.4",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "DeepSWE 1.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 54.4
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_deepswe_v11_prime_eval_inkling2_small",
+      "locator": "Evaluation table, DeepSWE 1.1, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_deepswe_v11",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "72.1",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "DeepSWE 1.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 72.1
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_deepswe_v11_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, DeepSWE 1.1, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_deepswe_v11",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "48.2",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "DeepSWE 1.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 48.2
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_deepswe_v11_prime_eval_beam10",
+      "locator": "Evaluation table, DeepSWE 1.1, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_deepswe_v11",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "44.4",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "DeepSWE 1.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 44.4
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_swe_sweep_prime_prime_eval_intellect4",
+      "locator": "Evaluation table, SWE-sweep, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_swe_sweep_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "2.35",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "SWE-sweep"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 2.35
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_swe_sweep_prime_prime_eval_glm53_flash",
+      "locator": "Evaluation table, SWE-sweep, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_swe_sweep_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "0.76",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "SWE-sweep"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 0.76
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_swe_sweep_prime_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, SWE-sweep, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_swe_sweep_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "0.47",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "SWE-sweep"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 0.47
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_swe_sweep_prime_prime_eval_inkling2_small",
+      "locator": "Evaluation table, SWE-sweep, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_swe_sweep_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "2.24",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "SWE-sweep"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 2.24
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_swe_sweep_prime_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, SWE-sweep, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_swe_sweep_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "0.54",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "SWE-sweep"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 0.54
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_swe_sweep_prime_prime_eval_beam10",
+      "locator": "Evaluation table, SWE-sweep, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_swe_sweep_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "0.47",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "SWE-sweep"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 0.47
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_programbench_almost_prime_prime_eval_intellect4",
+      "locator": "Evaluation table, ProgramBench (alm. res.), INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_programbench_almost_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "16.5",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "ProgramBench (alm. res.)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 16.5
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_programbench_almost_prime_prime_eval_glm53_flash",
+      "locator": "Evaluation table, ProgramBench (alm. res.), GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_programbench_almost_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "16.0",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "ProgramBench (alm. res.)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 16.0
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_programbench_almost_prime_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, ProgramBench (alm. res.), DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_programbench_almost_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "6.5",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "ProgramBench (alm. res.)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 6.5
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_programbench_almost_prime_prime_eval_inkling2_small",
+      "locator": "Evaluation table, ProgramBench (alm. res.), Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_programbench_almost_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "14.5",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "ProgramBench (alm. res.)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 14.5
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_programbench_almost_prime_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, ProgramBench (alm. res.), Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_programbench_almost_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "1.0",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "ProgramBench (alm. res.)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 1.0
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_programbench_almost_prime_prime_eval_beam10",
+      "locator": "Evaluation table, ProgramBench (alm. res.), Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_programbench_almost_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "2.0",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "ProgramBench (alm. res.)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 2.0
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_terminal_bench_21_prime_eval_intellect4",
+      "locator": "Evaluation table, Terminal-Bench 2.1, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_terminal_bench_21",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "81.0",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "Terminal-Bench 2.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 81.0
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_terminal_bench_21_prime_eval_glm53_flash",
+      "locator": "Evaluation table, Terminal-Bench 2.1, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_terminal_bench_21",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "84.3",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "Terminal-Bench 2.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 84.3
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_terminal_bench_21_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, Terminal-Bench 2.1, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_terminal_bench_21",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "82.7",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "Terminal-Bench 2.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 82.7
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_terminal_bench_21_prime_eval_inkling2_small",
+      "locator": "Evaluation table, Terminal-Bench 2.1, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_terminal_bench_21",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "81.3",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "Terminal-Bench 2.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 81.3
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_terminal_bench_21_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, Terminal-Bench 2.1, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_terminal_bench_21",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "71.6",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "Terminal-Bench 2.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 71.6
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_terminal_bench_21_prime_eval_beam10",
+      "locator": "Evaluation table, Terminal-Bench 2.1, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_terminal_bench_21",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "80.2",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "Terminal-Bench 2.1"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 80.2
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_automationbench_v106_prime_eval_intellect4",
+      "locator": "Evaluation table, AutomationBench v1.0.6, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_automationbench_v106",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "74.5",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "AutomationBench v1.0.6"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 74.5
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_automationbench_v106_prime_eval_glm53_flash",
+      "locator": "Evaluation table, AutomationBench v1.0.6, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_automationbench_v106",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "70.0",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "AutomationBench v1.0.6"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 70.0
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_automationbench_v106_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, AutomationBench v1.0.6, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_automationbench_v106",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "65.3",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "AutomationBench v1.0.6"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 65.3
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_automationbench_v106_prime_eval_inkling2_small",
+      "locator": "Evaluation table, AutomationBench v1.0.6, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_automationbench_v106",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "64.1",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "AutomationBench v1.0.6"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 64.1
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_automationbench_v106_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, AutomationBench v1.0.6, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_automationbench_v106",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "60.0",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "AutomationBench v1.0.6"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 60.0
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_automationbench_v106_prime_eval_beam10",
+      "locator": "Evaluation table, AutomationBench v1.0.6, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_automationbench_v106",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "64.9",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "AutomationBench v1.0.6"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 64.9
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_automationbench_prime_eval_intellect4",
+      "locator": "Evaluation table, PI-AutomationBench, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_pi_automationbench",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "89.5",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "PI-AutomationBench",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 89.5
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_automationbench_prime_eval_glm53_flash",
+      "locator": "Evaluation table, PI-AutomationBench, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_pi_automationbench",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "87.6",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "PI-AutomationBench",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 87.6
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_automationbench_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, PI-AutomationBench, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_pi_automationbench",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "86.9",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "PI-AutomationBench",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 86.9
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_automationbench_prime_eval_inkling2_small",
+      "locator": "Evaluation table, PI-AutomationBench, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_pi_automationbench",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "85.8",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "PI-AutomationBench",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 85.8
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_automationbench_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, PI-AutomationBench, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_pi_automationbench",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "83.9",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "PI-AutomationBench",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 83.9
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_automationbench_prime_eval_beam10",
+      "locator": "Evaluation table, PI-AutomationBench, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_pi_automationbench",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "82.8",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "PI-AutomationBench",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 82.8
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_enterpriseops_gym_prime_prime_eval_intellect4",
+      "locator": "Evaluation table, EnterpriseOps-Gym, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_enterpriseops_gym_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "45.0",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "EnterpriseOps-Gym"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 45.0
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_enterpriseops_gym_prime_prime_eval_glm53_flash",
+      "locator": "Evaluation table, EnterpriseOps-Gym, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_enterpriseops_gym_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "39.9",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "EnterpriseOps-Gym"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 39.9
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_enterpriseops_gym_prime_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, EnterpriseOps-Gym, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_enterpriseops_gym_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "42.7",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "EnterpriseOps-Gym"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 42.7
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_enterpriseops_gym_prime_prime_eval_inkling2_small",
+      "locator": "Evaluation table, EnterpriseOps-Gym, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_enterpriseops_gym_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "46.8",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "EnterpriseOps-Gym"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 46.8
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_enterpriseops_gym_prime_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, EnterpriseOps-Gym, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_enterpriseops_gym_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "42.0",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "EnterpriseOps-Gym"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 42.0
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_enterpriseops_gym_prime_prime_eval_beam10",
+      "locator": "Evaluation table, EnterpriseOps-Gym, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_enterpriseops_gym_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "43.3",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "EnterpriseOps-Gym"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 43.3
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_apex_agents_11_prime_prime_eval_intellect4",
+      "locator": "Evaluation table, APEX-Agents 1.1 (pass@1), INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_apex_agents_11_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "64.3",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "APEX-Agents 1.1 (pass@1)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 64.3
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_apex_agents_11_prime_prime_eval_glm53_flash",
+      "locator": "Evaluation table, APEX-Agents 1.1 (pass@1), GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_apex_agents_11_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "52.8",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "APEX-Agents 1.1 (pass@1)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 52.8
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_apex_agents_11_prime_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, APEX-Agents 1.1 (pass@1), DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_apex_agents_11_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "55.3",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "APEX-Agents 1.1 (pass@1)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 55.3
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_apex_agents_11_prime_prime_eval_inkling2_small",
+      "locator": "Evaluation table, APEX-Agents 1.1 (pass@1), Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_apex_agents_11_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "56.2",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "APEX-Agents 1.1 (pass@1)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 56.2
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_apex_agents_11_prime_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, APEX-Agents 1.1 (pass@1), Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_apex_agents_11_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "51.9",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "APEX-Agents 1.1 (pass@1)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 51.9
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_apex_agents_11_prime_prime_eval_beam10",
+      "locator": "Evaluation table, APEX-Agents 1.1 (pass@1), Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_apex_agents_11_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "48.8",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "APEX-Agents 1.1 (pass@1)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 48.8
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_gdp_pdf_10_prime_prime_eval_intellect4",
+      "locator": "Evaluation table, GDP.pdf 1.0, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_gdp_pdf_10_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "pdf_input": "Text extracted with LiteParse",
+        "raw_score": "16.3",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "GDP.pdf 1.0"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 16.3
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_gdp_pdf_10_prime_prime_eval_glm53_flash",
+      "locator": "Evaluation table, GDP.pdf 1.0, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_gdp_pdf_10_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "15.4",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "GDP.pdf 1.0"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 15.4
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_gdp_pdf_10_prime_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, GDP.pdf 1.0, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_gdp_pdf_10_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "11.0",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "GDP.pdf 1.0"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 11.0
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_gdp_pdf_10_prime_prime_eval_inkling2_small",
+      "locator": "Evaluation table, GDP.pdf 1.0, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_gdp_pdf_10_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "25.2",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "GDP.pdf 1.0"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 25.2
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_gdp_pdf_10_prime_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, GDP.pdf 1.0, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_gdp_pdf_10_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "10.5",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "GDP.pdf 1.0"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 10.5
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_gdp_pdf_10_prime_prime_eval_beam10",
+      "locator": "Evaluation table, GDP.pdf 1.0, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_gdp_pdf_10_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "11.6",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "GDP.pdf 1.0"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 11.6
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_officeqa_v2_prime_eval_intellect4",
+      "locator": "Evaluation table, PI-OfficeQA v2, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_pi_officeqa_v2",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "76.3",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "PI-OfficeQA v2",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 76.3
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_officeqa_v2_prime_eval_glm53_flash",
+      "locator": "Evaluation table, PI-OfficeQA v2, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_pi_officeqa_v2",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "73.1",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "PI-OfficeQA v2",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 73.1
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_officeqa_v2_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, PI-OfficeQA v2, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_pi_officeqa_v2",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "70.8",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "PI-OfficeQA v2",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 70.8
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_officeqa_v2_prime_eval_inkling2_small",
+      "locator": "Evaluation table, PI-OfficeQA v2, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_pi_officeqa_v2",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "76.3",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "PI-OfficeQA v2",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 76.3
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_officeqa_v2_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, PI-OfficeQA v2, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_pi_officeqa_v2",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "49.0",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "PI-OfficeQA v2",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 49.0
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_pi_officeqa_v2_prime_eval_beam10",
+      "locator": "Evaluation table, PI-OfficeQA v2, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_pi_officeqa_v2",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "58.7",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "PI-OfficeQA v2",
+        "variant": "Prime Intellect audited tasks with corrected specifications"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 58.7
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_hle_diamond_text_prime_prime_eval_intellect4",
+      "locator": "Evaluation table, HLE-Diamond (text only), INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_hle_diamond_text_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "68.3",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "HLE-Diamond (text only)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 68.3
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_hle_diamond_text_prime_prime_eval_glm53_flash",
+      "locator": "Evaluation table, HLE-Diamond (text only), GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_hle_diamond_text_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "42.9",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "HLE-Diamond (text only)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 42.9
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_hle_diamond_text_prime_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, HLE-Diamond (text only), DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_hle_diamond_text_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "63.9",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "HLE-Diamond (text only)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 63.9
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_hle_diamond_text_prime_prime_eval_inkling2_small",
+      "locator": "Evaluation table, HLE-Diamond (text only), Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_hle_diamond_text_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "64.3",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "HLE-Diamond (text only)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 64.3
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_hle_diamond_text_prime_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, HLE-Diamond (text only), Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_hle_diamond_text_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "42.9",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "HLE-Diamond (text only)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 42.9
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_hle_diamond_text_prime_prime_eval_beam10",
+      "locator": "Evaluation table, HLE-Diamond (text only), Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_hle_diamond_text_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "40.3",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "HLE-Diamond (text only)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 40.3
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_runescapebench_30m_prime_eval_intellect4",
+      "locator": "Evaluation table, RuneScapeBench (30m log-skill), INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_runescapebench_30m",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "5.19",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "RuneScapeBench (30m log-skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "log-skill",
+      "value": 5.19
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_runescapebench_30m_prime_eval_glm53_flash",
+      "locator": "Evaluation table, RuneScapeBench (30m log-skill), GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_runescapebench_30m",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "3.83",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "RuneScapeBench (30m log-skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "log-skill",
+      "value": 3.83
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_runescapebench_30m_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, RuneScapeBench (30m log-skill), DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_runescapebench_30m",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "4.20",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "RuneScapeBench (30m log-skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "log-skill",
+      "value": 4.2
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_runescapebench_30m_prime_eval_inkling2_small",
+      "locator": "Evaluation table, RuneScapeBench (30m log-skill), Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_runescapebench_30m",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "5.01",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "RuneScapeBench (30m log-skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "log-skill",
+      "value": 5.01
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_runescapebench_30m_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, RuneScapeBench (30m log-skill), Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_runescapebench_30m",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "3.93",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "RuneScapeBench (30m log-skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "log-skill",
+      "value": 3.93
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_runescapebench_30m_prime_eval_beam10",
+      "locator": "Evaluation table, RuneScapeBench (30m log-skill), Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_runescapebench_30m",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "5.26",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "RuneScapeBench (30m log-skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "log-skill",
+      "value": 5.26
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_futuresim_brier_skill_prime_eval_intellect4",
+      "locator": "Evaluation table, FutureSim (Brier Skill), INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_futuresim_brier_skill",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "0.117",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "FutureSim (Brier Skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "Brier skill",
+      "value": 0.117
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_futuresim_brier_skill_prime_eval_glm53_flash",
+      "locator": "Evaluation table, FutureSim (Brier Skill), GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_futuresim_brier_skill",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "0.111",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "FutureSim (Brier Skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "Brier skill",
+      "value": 0.111
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_futuresim_brier_skill_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, FutureSim (Brier Skill), DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_futuresim_brier_skill",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "0.074",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "FutureSim (Brier Skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "Brier skill",
+      "value": 0.074
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_futuresim_brier_skill_prime_eval_inkling2_small",
+      "locator": "Evaluation table, FutureSim (Brier Skill), Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_futuresim_brier_skill",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "0.126",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "FutureSim (Brier Skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "Brier skill",
+      "value": 0.126
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_futuresim_brier_skill_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, FutureSim (Brier Skill), Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_futuresim_brier_skill",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "0.024",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "FutureSim (Brier Skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "Brier skill",
+      "value": 0.024
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_futuresim_brier_skill_prime_eval_beam10",
+      "locator": "Evaluation table, FutureSim (Brier Skill), Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_futuresim_brier_skill",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "0.111",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "FutureSim (Brier Skill)"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "Brier skill",
+      "value": 0.111
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "configuration_id": "prime_eval_intellect4",
+      "evaluator": "Prime Intellect",
+      "id": "o_gamedevbench_prime_prime_eval_intellect4",
+      "locator": "Evaluation table, GameDevBench, INTELLECT-4",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_intellect4_gamedevbench_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Prime Agent (native RLM)",
+        "raw_score": "58.1",
+        "sampling": "recommended per model",
+        "table_column": "INTELLECT-4",
+        "table_row": "GameDevBench"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 58.1
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "configuration_id": "prime_eval_glm53_flash",
+      "evaluator": "Prime Intellect",
+      "id": "o_gamedevbench_prime_prime_eval_glm53_flash",
+      "locator": "Evaluation table, GameDevBench, GLM-5.3 Flash",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_glm53_flash_gamedevbench_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Claude Code",
+        "raw_score": "60.4",
+        "sampling": "recommended per model",
+        "table_column": "GLM-5.3 Flash",
+        "table_row": "GameDevBench"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 60.4
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "configuration_id": "prime_eval_deepseek_v4_flash_0731",
+      "evaluator": "Prime Intellect",
+      "id": "o_gamedevbench_prime_prime_eval_deepseek_v4_flash_0731",
+      "locator": "Evaluation table, GameDevBench, DS-V4 Flash-0731",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_deepseek_v4_flash_0731_gamedevbench_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "DeepSeek Harness",
+        "raw_score": "44.7",
+        "sampling": "recommended per model",
+        "table_column": "DS-V4 Flash-0731",
+        "table_row": "GameDevBench"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 44.7
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "configuration_id": "prime_eval_inkling2_small",
+      "evaluator": "Prime Intellect",
+      "id": "o_gamedevbench_prime_prime_eval_inkling2_small",
+      "locator": "Evaluation table, GameDevBench, Inkling 2 Small",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_small_gamedevbench_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "58.9",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Small",
+        "table_row": "GameDevBench"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 58.9
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "configuration_id": "prime_eval_inkling2_mini",
+      "evaluator": "Prime Intellect",
+      "id": "o_gamedevbench_prime_prime_eval_inkling2_mini",
+      "locator": "Evaluation table, GameDevBench, Inkling 2 Mini",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_inkling2_mini_gamedevbench_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "33.9",
+        "sampling": "recommended per model",
+        "table_column": "Inkling 2 Mini",
+        "table_row": "GameDevBench"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 33.9
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "configuration_id": "prime_eval_beam10",
+      "evaluator": "Prime Intellect",
+      "id": "o_gamedevbench_prime_prime_eval_beam10",
+      "locator": "Evaluation table, GameDevBench, Beam 1.0",
+      "reporting_relationship": "quoted_result",
+      "review_state": "candidate",
+      "series_id": "series_prime_eval_beam10_gamedevbench_prime",
+      "setup": {
+        "effort": "highest per model",
+        "harness": "Pi",
+        "raw_score": "45.9",
+        "sampling": "recommended per model",
+        "table_column": "Beam 1.0",
+        "table_row": "GameDevBench"
+      },
+      "source_id": "review_20261226_prime",
+      "unit": "%",
+      "value": 45.9
+    },
+    {
+      "benchmark_id": "osworld_21_tencent",
+      "configuration_id": "hy41_flash_workbuddy",
+      "evaluator": "Tencent",
+      "id": "o_osworld_21_tencent_hy41_flash_workbuddy",
+      "locator": "Key Improvements, Computer use",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "series_hy41_flash_workbuddy_osworld_21_tencent",
+      "setup": {
+        "effort": "not reported",
+        "model": "Hy4.1 flash",
+        "raw_score": "74.9%"
+      },
+      "source_id": "review_20261226_hy",
+      "unit": "%",
+      "value": 74.9
+    }
+  ],
+  "series": [
+    {
+      "benchmark_id": "deepswe_v11",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_deepswe_v11",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_deepswe_v11",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_deepswe_v11",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_deepswe_v11",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_deepswe_v11",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_deepswe_v11",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_swe_sweep_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_swe_sweep_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_swe_sweep_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_swe_sweep_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_swe_sweep_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "swe_sweep_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_swe_sweep_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_programbench_almost_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_programbench_almost_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_programbench_almost_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_programbench_almost_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_programbench_almost_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "programbench_almost_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_programbench_almost_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_terminal_bench_21",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_terminal_bench_21",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_terminal_bench_21",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_terminal_bench_21",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_terminal_bench_21",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_terminal_bench_21",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_automationbench_v106",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_automationbench_v106",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_automationbench_v106",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_automationbench_v106",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_automationbench_v106",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_automationbench_v106",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_pi_automationbench",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_pi_automationbench",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_pi_automationbench",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_pi_automationbench",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_pi_automationbench",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "pi_automationbench",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_pi_automationbench",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_enterpriseops_gym_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_enterpriseops_gym_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_enterpriseops_gym_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_enterpriseops_gym_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_enterpriseops_gym_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "enterpriseops_gym_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_enterpriseops_gym_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_apex_agents_11_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_apex_agents_11_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_apex_agents_11_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_apex_agents_11_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_apex_agents_11_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "apex_agents_11_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_apex_agents_11_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_gdp_pdf_10_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_gdp_pdf_10_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_gdp_pdf_10_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_gdp_pdf_10_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_gdp_pdf_10_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "gdp_pdf_10_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_gdp_pdf_10_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_pi_officeqa_v2",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_pi_officeqa_v2",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_pi_officeqa_v2",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_pi_officeqa_v2",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_pi_officeqa_v2",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "pi_officeqa_v2",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_pi_officeqa_v2",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_hle_diamond_text_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_hle_diamond_text_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_hle_diamond_text_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_hle_diamond_text_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_hle_diamond_text_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "hle_diamond_text_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_hle_diamond_text_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_runescapebench_30m",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_runescapebench_30m",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_runescapebench_30m",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_runescapebench_30m",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_runescapebench_30m",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "runescapebench_30m",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_runescapebench_30m",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_futuresim_brier_skill",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_futuresim_brier_skill",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_futuresim_brier_skill",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_futuresim_brier_skill",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_futuresim_brier_skill",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "futuresim_brier_skill",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_futuresim_brier_skill",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_intellect4_gamedevbench_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Prime Agent (native RLM)"
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_glm53_flash_gamedevbench_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Claude Code"
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_deepseek_v4_flash_0731_gamedevbench_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, DeepSeek Harness"
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_small_gamedevbench_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_inkling2_mini_gamedevbench_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "gamedevbench_prime",
+      "comparability": "Harnesses and sampling differ by model. Results are source specific.",
+      "comparability_status": "heterogeneous",
+      "evaluator": "Prime Intellect",
+      "id": "series_prime_eval_beam10_gamedevbench_prime",
+      "protocol": "INTELLECT-4 model card, highest reasoning per model, Pi"
+    },
+    {
+      "benchmark_id": "osworld_21_tencent",
+      "comparability": "Publisher report. Effort and full setup are unspecified.",
+      "comparability_status": "unknown",
+      "evaluator": "Tencent",
+      "id": "series_hy41_flash_workbuddy_osworld_21_tencent",
+      "protocol": "Computer use, OSWorld 2.1 task success rate. Partial credit policy unspecified."
+    }
+  ]
+}

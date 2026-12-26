@@ -89,8 +89,16 @@ it('round-trips large ordered selections with unknown IDs and rejects invalid pr
   const visibleColumnIds = Array.from({ length: 480 }, (_, index) => `arena_reconciled_view_with_long_shared_benchmark_prefix_and_unresolved_id_${index}`);
   const view = { ...DEFAULT_VIEW, visibleColumnIds, selectedConfigurationIds: ['known', 'future-model'], search: '評価' };
   const encoded = encodeViewState(view);
-  expect(encoded).toMatch(/^b2\./);
+  expect(encoded).toMatch(/^b3\./);
   expect(decodeViewState(encoded)).toEqual({ ok: true, value: view, unresolved: [] });
   const invalid = btoa(JSON.stringify({ ...DEFAULT_VIEW, visibleColumnIds: [[500, 'bad']] })).replace(/=+$/, '');
   expect(decodeViewState(`b2.${invalid}`).ok).toBe(false);
+});
+
+it('reads existing tuple links and bounds compact prefix references', () => {
+  const link = (ids: unknown[]) => btoa(JSON.stringify({ ...DEFAULT_VIEW, visibleColumnIds: ids })).replace(/=+$/, '');
+  expect(decodeViewState('b2.' + link(['abc', [2, 'x']]))).toMatchObject({ ok: true, value: { visibleColumnIds: ['abc', 'abx'] } });
+  for (const ids of [['Bbad'], ['@bad'], [''], ['Aabc', 'Ebad'], [[1, 'x']]]) {
+    expect(decodeViewState('b3.' + link(ids)).ok).toBe(false);
+  }
 });

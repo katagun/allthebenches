@@ -922,10 +922,15 @@ test('All models groups Artificial Analysis under its Intelligence Index', async
   const legacy = slices.filter({ hasNotText: 'v1.1' });
   expect((await current.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Net score']);
   expect((await legacy.locator('.benchmark-variant-label').allTextContents()).sort()).toEqual(['Accuracy', 'Hallucination rate', 'Index']);
+  // New releases may have scores from different runs. Check the page with
+  // the reviewed December cohort before asserting best-in-series markers.
+  const fable = table.getByRole('button', { name: /Claude Fable 5\.2, AA-Omniscience: 66\.76/ });
+  const next = page.getByRole('button', { name: 'Next models', exact: true });
+  while (!await fable.count() && await next.isEnabled()) await next.click();
+  await expect(fable).toBeVisible();
   await expect(current.locator('[data-best]')).toHaveCount(3);
   await expect(legacy.locator('[data-best]')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Next models', exact: true }).click();
-  await table.getByRole('button', { name: /Claude Fable 5\.2, AA-Omniscience: 66\.76/ }).click();
+  await fable.click();
   await expect(page.locator('[data-evaluation-series="aa_omniscience_index_v11_20261212"]')).toContainText('claude-fable-5-2');
 });
 

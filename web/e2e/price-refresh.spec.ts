@@ -86,3 +86,26 @@ test('published market and comparison prices agree', async ({ request }) => {
   }
   expect(market.routes.length).toBeGreaterThan(0);
 });
+
+test('OpenRouter daily totals stay scoped to reviewed variants', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  const { data } = await publication(page);
+  const usage = data.market.usage;
+  const market = await (await page.request.get('data/market.json')).json();
+  expect(usage).toEqual(market.usage);
+  await page.getByRole('button', { name: 'Choose benchmarks', exact: true }).click();
+  await page.getByRole('checkbox', { name: /OpenRouter public token volume/ }).check();
+  await page.getByRole('button', { name: 'Done', exact: true }).click();
+  if (!usage.length) {
+    await expect(page.getByText('Outside published top 50 / unavailable', { exact: true }).first()).toBeVisible();
+    return;
+  }
+  expect(usage).toHaveLength(51);
+  expect(new Set(usage.map(u => u.platform_variant_id)).size).toBe(51);
+  expect(usage.filter(u => u.is_other_bucket)).toHaveLength(1);
+  expect(usage.find(u => u.is_other_bucket)?.upstream_route_id).toBeFalsy();
+  await expect(page.locator('.market-cell').filter({ hasText: 'all settings' }).first()).toBeVisible();
+  await page.locator('.feed-health summary').click();
+  await expect(page.locator('.feed-health')).toContainText(usage[0].period_start);
+  await expect(page.locator('.feed-health')).toContainText(usage[0].source_as_of!);
+});

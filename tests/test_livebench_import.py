@@ -19,7 +19,8 @@ def dataset_before_staged_import(dataset):
     """Remove integrated LiveBench records to make importer coverage deterministic."""
     base = deepcopy(dataset)
     for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json", DECEMBER / "candidate.json",
-                 REVISED / "candidate.json", CAPTURE.parent / "2026-12-26-followup/livebench/candidate.json"):
+                 REVISED / "candidate.json", CAPTURE.parent / "2026-12-26-followup/livebench/candidate.json",
+                 CAPTURE.parent / "2026-12-26-discovery/livebench.json"):
         fragment = json.loads(path.read_text())
         for table, records in fragment.items():
             ids = {item["id"] for item in records}

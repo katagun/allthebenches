@@ -103,32 +103,39 @@ export function parseViewState(raw: unknown, ctx: ValidationContext = {}): Parse
   checkIds('benchmark', [...cleanFilters.benchmarkIds, ...cleanFilters.scoreConditions.map(x => x.benchmarkId)], ctx.knownBenchmarkIds);
   return { ok: true, value, unresolved };
 }
-// Both formats are UTF-8 base64url. b2 also shares adjacent ID prefixes.
+// All formats use UTF-8 base64url. b2 and b3 share adjacent ID prefixes.
 const URL_PREFIX = 'b1.';
-const COMPACT_URL_PREFIX = 'b2.';
+const LEGACY_COMPACT_PREFIX = 'b2.';
+const COMPACT_URL_PREFIX = 'b3.';
 const MAX_STATE_BYTES = 32768;
 const MAX_EXPANDED_STATE_BYTES = 65536;
-type EncodedId = string | [prefixLength: number, suffix: string];
+// One printable code unit per ID replaces the JSON tuple overhead of b2.
+// ID lengths are bounded at 300 UTF-16 units, well below the surrogate range.
+const PREFIX_OFFSET = 'A'.charCodeAt(0);
 
-function encodeIds(ids: string[]): EncodedId[] {
+function encodeIds(ids: string[]): string[] {
   let prior = '';
   return ids.map(id => {
     let length = 0;
     while (length < id.length && id[length] === prior[length]) length += 1;
-    const packed: EncodedId = length > 6 ? [length, id.slice(length)] : id;
+    const packed = String.fromCharCode(PREFIX_OFFSET + length) + id.slice(length);
     prior = id;
     return packed;
   });
 }
 
-function decodeIds(encoded: unknown): string[] {
+function decodeIds(encoded: unknown, legacy: boolean): string[] {
   if (!Array.isArray(encoded) || encoded.length > MAX_ID_COUNT) throw new Error('Invalid shared IDs');
   let prior = '';
   return encoded.map(item => {
+    if (!legacy) {
+      if (typeof item !== 'string' || !item.length) throw new Error('Invalid shared ID');
+      item = [item.charCodeAt(0) - PREFIX_OFFSET, item.slice(1)];
+    }
     let id = item;
     if (Array.isArray(item)) {
       const [length, suffix] = item;
-      if (item.length !== 2 || !Number.isInteger(length) || length < 1 || length > prior.length
+      if (item.length !== 2 || !Number.isInteger(length) || length < (legacy ? 1 : 0) || length > prior.length
         || typeof suffix !== 'string' || suffix.length + length > 300) throw new Error('Invalid shared ID prefix');
       id = prior.slice(0, length) + suffix;
     }
@@ -158,8 +165,9 @@ export function encodeViewState(view: ViewState): string {
 }
 export function decodeViewState(encoded: string, ctx?: ValidationContext): ParseResult {
   try {
-    const compact = encoded.startsWith(COMPACT_URL_PREFIX);
-    const prefix = compact ? COMPACT_URL_PREFIX : URL_PREFIX;
+    const legacy = encoded.startsWith(LEGACY_COMPACT_PREFIX);
+    const compact = legacy || encoded.startsWith(COMPACT_URL_PREFIX);
+    const prefix = legacy ? LEGACY_COMPACT_PREFIX : compact ? COMPACT_URL_PREFIX : URL_PREFIX;
     let json: string;
     if (encoded.startsWith(prefix)) {
       if (encoded.length > prefix.length + Math.ceil(MAX_STATE_BYTES * 4 / 3)) return { ok: false, reason: 'Shared view is too large' };
@@ -178,8 +186,8 @@ export function decodeViewState(encoded: string, ctx?: ValidationContext): Parse
     if (!object(parsed)) throw new Error('Invalid compact view');
     const expanded = {
       ...parsed,
-      visibleColumnIds: decodeIds(parsed.visibleColumnIds),
-      selectedConfigurationIds: decodeIds(parsed.selectedConfigurationIds),
+      visibleColumnIds: decodeIds(parsed.visibleColumnIds, legacy),
+      selectedConfigurationIds: decodeIds(parsed.selectedConfigurationIds, legacy),
     };
     if (new TextEncoder().encode(JSON.stringify(expanded)).length > MAX_EXPANDED_STATE_BYTES) return { ok: false, reason: 'Shared view is too large' };
     return parseViewState(expanded, ctx);

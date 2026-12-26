@@ -1,4 +1,4 @@
-"""Read-only freshness and provenance reports for curated data and published prices."""
+"""Read-only freshness and provenance reports for curated data, published prices and usage."""
 from __future__ import annotations
 
 import argparse
@@ -158,7 +158,7 @@ def published_prices(market: dict, sources: list) -> dict:
     ids = [row["id"] for row in prices + last_known]
     if len(set(ids)) != len(ids):
         raise ValueError("Published price observations must appear exactly once")
-    return {"prices": prices, "last_known_prices": last_known, "sources": sources}
+    return {"prices": prices, "last_known_prices": last_known, "sources": sources, "usage": market.get("usage", [])}
 
 
 def check_published_prices(market: dict, sources: list, as_of: datetime) -> dict:
@@ -174,7 +174,7 @@ def load_deployed_prices(client: httpx.Client, data_url: str) -> tuple[dict, str
         return response
 
     # A deployment can replace the files after we read the manifest. Retry the
-    # whole snapshot, and only report prices and provenance from matching bytes.
+    # whole snapshot, and only report prices, usage and provenance from matching bytes.
     for attempt in range(2):
         try:
             manifest = fetch("manifest.json").json()
@@ -200,7 +200,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     inputs = parser.add_mutually_exclusive_group()
     inputs.add_argument("--input", type=Path, default=DEFAULT_DATASET)
-    inputs.add_argument("--deployed-data-url", help="Published data directory to check for price freshness only")
+    inputs.add_argument("--deployed-data-url", help="Published data directory to check for price and usage freshness")
     parser.add_argument("--report", type=Path, default=DEFAULT_REPORT)
     parser.add_argument("--as-of", help="UTC instant for deterministic checks (ISO 8601)")
     args = parser.parse_args(argv)

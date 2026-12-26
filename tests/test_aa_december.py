@@ -83,6 +83,12 @@ def test_chart_replay_leaves_only_the_unresolved_rows(monkeypatch):
     published = {obs["id"]: obs for obs in aa._CANONICAL["observations"]}
     for obs in approved:
         assert published[obs["id"]] == dict(obs, review_state="reviewed")
+    # Reconstruct the identity mapping and publication cutoff of this archived replay.
+    later = ROOT / "data/expansion/source-snapshots/2026-12-26-review/candidate.json"
+    for obs in json.loads(later.read_bytes())["observations"]:
+        del published[obs["id"]]
+    monkeypatch.setattr(aa, "_CANONICAL", dict(aa._CANONICAL, observations=list(published.values())))
+    monkeypatch.setitem(aa.MODEL_IDS, "mistral-large-4-1029", aa.MODEL_IDS["mistral-large-4"])
     replayed = aa.build_fragment(rows, chart, "2026-12-13T00:00:00Z", model_array="initialModels")
     assert len(replayed["observations"]) == len(report["held"]) - len(approved)
     assert not any("prior_observation_ids" in obs["setup"] for obs in replayed["observations"])

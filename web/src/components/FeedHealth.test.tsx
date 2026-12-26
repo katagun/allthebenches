@@ -11,11 +11,11 @@ it('separates failed attempts from retained data and counts only fresh available
     } } as unknown as AppData;
   const { rerender } = render(<FeedHealth data={data} asOf={Date.parse('2026-10-24T13:00:00Z')}/>);
   expect(screen.getByText(/1 feed needs attention/)).toBeTruthy();
-  expect(screen.getByText(/Fresh available prices: 1 of 2 releases · 1 routes/)).toBeTruthy();
+  expect(screen.getByText(/Fresh listed prices · 1 of 2 releases · 1 routes/)).toBeTruthy();
   expect(screen.getByText('Last attempt: 2026-10-24 12:00:00 UTC')).toBeTruthy();
   expect(screen.getByText('Last accepted: 2026-10-18 12:00:00 UTC')).toBeTruthy();
   rerender(<FeedHealth data={data} asOf={Date.parse('2026-10-26T12:00:00Z')}/>);
-  expect(screen.getByText(/Fresh available prices: 0 of 2/)).toBeTruthy();
+  expect(screen.getByText(/Fresh listed prices · 0 of 2/)).toBeTruthy();
 });
 
 it('does not label absent collection metadata healthy', () => {

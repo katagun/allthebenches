@@ -78,7 +78,9 @@ def _prune_stale_pages(directory: Path, current_slugs: set[str]) -> None:
                 pass
 
 
-def _cell_status(state: str) -> str:
+def _cell_status(state: str, note: str | None = None) -> str:
+    if note:
+        return _e(note)
     return {"disputed": "Disputed reports", "agreed": "Agreed reports"}.get(state, "Reviewed report")
 
 
@@ -153,7 +155,7 @@ def build_static_pages(dataset: Dataset, output: Path) -> None:
             source = sources.get(obs.source_id)
             source_label = source.title if source else obs.source_id
             score_cards.append(f'<article class="card"><h3>{_e(name)}</h3><p><strong title="Source value: {_e(obs.value)}">{_e(_score(obs.value))} {_e(obs.unit)}</strong></p>'
-                f'<p class="muted">{_cell_status(state)}</p>'
+                f'<p class="muted">{_cell_status(state, obs.setup.get("review_note"))}</p>'
                 f'<dl><dt>Variant and metric</dt><dd>{variant}</dd><dt>Configuration</dt><dd>{_config_label(config)}</dd>'
                 f'<dt>Evaluator</dt><dd>{_e(obs.evaluator)}</dd><dt>Source</dt><dd>{_link(source.url if source else None, source_label)}</dd>'
                 f'<dt>Reported location</dt><dd>{_e(obs.locator or "Not specified")}</dd></dl></article>')
@@ -189,7 +191,7 @@ def build_static_pages(dataset: Dataset, output: Path) -> None:
                 source = sources.get(obs.source_id)
                 rows.append((model.name, model.id, config, obs, source, cell["state"]))
         result_rows = "".join(f'<tr><td><a href="{SITE}/models/{quote(mid, safe="")}/">{_e(name)}</a></td><td>{_config_label(config)}</td>'
-            f'<td>{_cell_status(state)}</td>'
+            f'<td>{_cell_status(state, obs.setup.get("review_note"))}</td>'
             f'<td title="Source value: {_e(obs.value)}">{_e(_score(obs.value))} {_e(obs.unit)}</td><td>{_e(obs.evaluator)}</td><td>{_link(source.url if source else None, source.title if source else obs.source_id)}</td></tr>'
             for name, mid, config, obs, source, state in sorted(rows, key=lambda row: (row[0].casefold(), row[2].id, row[3].id)))
         details = [f"<dt>Version</dt><dd>{_e(benchmark.version)}</dd>", f"<dt>Metric</dt><dd>{_e(benchmark.metric_name)} ({_e(benchmark.unit)})</dd>",

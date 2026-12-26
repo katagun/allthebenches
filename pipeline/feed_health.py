@@ -10,7 +10,8 @@ from .collectors import SOURCES
 
 def feed_health(staging: Path) -> list[dict[str, Any]]:
     rows = []
-    for source in [*SOURCES, "openrouter-endpoints", *(["alibaba"] if (staging / "alibaba.json").exists() else [])]:
+    extras = [s for s in ("alibaba", "models-dev-prices") if (staging / f"{s}.json").exists()]
+    for source in [*SOURCES, "openrouter-endpoints", *extras]:
         path = staging / f"{source}.json"
         if not path.exists():
             rows.append({"source_id": source, "status": "unknown"})
@@ -39,7 +40,7 @@ def feed_health(staging: Path) -> list[dict[str, Any]]:
                              "attempted_at": feed.get("attempted_at") or envelope.get("attempted_at") or envelope.get("last_attempt_at"),
                              "record_count": feed.get("record_count"),
                              "error": "Refresh rejected or failed; last accepted data retained." if status == "stale"
-                             else "Only exact endpoint rows in the partial response were refreshed." if status == "partial"
+                             else "Only verified listings in the partial response were refreshed." if status == "partial"
                              else "Collection failed." if status == "error" else None})
         except (OSError, ValueError, TypeError, KeyError, AttributeError):
             rows.append({"source_id": source, "status": "error", "error": "Invalid staging envelope."})

@@ -141,6 +141,7 @@ def reconcile_refresh(fragment: dict, curated: dict, versions: dict[str, str]) -
     known = {(o["setup"]["vals_original_id"], o["setup"]["vals_version"], o["value"])
              for o in published.values() if (o.get("setup") or {}).get("vals_original_id")}
     pages = {s["id"]: s for s in fragment["sources"]}
+    known_sources = {s["id"]: s for s in curated.get("sources", [])}
     sources, series, observations, candidates = {}, {}, [], {}
     for row in fragment["observations"]:
         original = row["id"]
@@ -158,7 +159,12 @@ def reconcile_refresh(fragment: dict, curated: dict, versions: dict[str, str]) -
         capture = page["content_sha256"][:16]
         source_id = f'{page["id"]}_{capture}'
         if source_id not in sources:
-            sources[source_id] = dict(page, id=source_id)
+            proposed = dict(page, id=source_id)
+            previous = known_sources.get(source_id)
+            # A repeat download of the identical page is not new evidence.
+            # Retain the original timestamp. Other changes still go to review.
+            if not previous or previous != dict(proposed, retrieved_at=previous["retrieved_at"]):
+                sources[source_id] = proposed
         setup = row["setup"]
         setup.update(vals_original_id=original, vals_version=version, prior_observation_ids=[original])
         protocol = setup["protocol_cells"]

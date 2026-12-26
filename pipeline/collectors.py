@@ -23,6 +23,23 @@ SOURCES = {
 }
 
 
+HISTORICAL_IDS = {"deepseek/deepseek-r1", "dots-studio/dots-3-note-preview:free", "openai/gpt-4"}
+REVIEWED_CHANGES = json.loads((Path(__file__).resolve().parents[1] / "data/mappings/reviewed_endpoint_changes.json").read_text())
+
+
+def reviewed_change(model_id: str, old: dict, new: dict) -> bool:
+    """Only the two exact before/after provider sets reviewed on December 26."""
+    if model_id not in REVIEWED_CHANGES:
+        return False
+
+    def identities(body):
+        return sorted(json.dumps([row["provider_name"], row.get("tag"), row.get("service_tier")])
+                      for row in body["data"]["endpoints"])
+
+    return all(identities(body) == sorted(map(json.dumps, REVIEWED_CHANGES[model_id][stage]))
+               for stage, body in (("before", old), ("after", new)))
+
+
 class FeedCollapse(ValueError):
     """A valid response contains too few rows to accept as a complete feed."""
 
@@ -66,7 +83,7 @@ def validate_payload(url: str, body: Any, previous: Any = None) -> int:
             old_count = validate_payload(url, previous)
         except ValueError:
             old_count = 0
-        if len(rows) * 2 < old_count:
+        if len(rows) * 2 < old_count and not (url.endswith("/endpoints") and reviewed_change(model_id, previous, body)):
             raise FeedCollapse(f"suspicious feed collapse: {len(rows)} records, previously {old_count}")
     return len(rows)
 

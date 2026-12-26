@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from .build import build, export_schema, load_dataset
-from .collectors import SOURCES, collect, collect_openrouter_endpoints
+from .collectors import HISTORICAL_IDS, SOURCES, collect, collect_openrouter_endpoints
 from .feed_health import feed_health
 from .reconcile import candidate_openrouter_ids, write_reconciliation_proposal
 
@@ -36,7 +36,6 @@ def endpoints_ok(result: dict, staging: Path) -> bool:
     listed = {row["id"] for row in catalog["data"]["data"]}
     # Only the reviewed historical IDs confirmed absent from the live catalog
     # may return a missing endpoint. Keep attempting them and retain timestamps.
-    historical = {"deepseek/deepseek-r1", "dots-studio/dots-3-note-preview:free", "openai/gpt-4"}
     good = True
     for attempt in result["attempts"]:
         if attempt["status"] == "ok":
@@ -47,7 +46,7 @@ def endpoints_ok(result: dict, staging: Path) -> bool:
             row.get("refresh_error", row.get("error")) == "empty or invalid feed collection")
         if attempt["status"] == "partial":
             print(f"::warning::Reduced endpoint coverage for {mid}. Retained the complete baseline.")
-        elif mid in historical and mid not in listed and missing:
+        elif mid in HISTORICAL_IDS and mid not in listed and missing:
             print(f"::warning::No current listing or endpoints for {mid}.")
         else:
             print(f"Endpoint collection failed for {mid}.")

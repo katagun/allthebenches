@@ -166,3 +166,46 @@ def test_completed_arena_scope_advances_only_after_a_successful_online_refresh(t
     assert not scope.exists() and "review_scope" not in refreshed
     assert refreshed["coverage"]["revision"] == "current"
     assert run("arena", output, catalog, offline=True) == refreshed
+
+
+def test_completed_review_requires_accounted_results(tmp_path, monkeypatch):
+    from pipeline.automation import run
+
+    counts = {'already_reviewed': 1}
+
+    def collect(source, archive, retrieved_at, dataset):
+        archive.fetch("https://epoch.ai/data/example")
+        return {"observations": []}, {"counts": counts}
+
+    monkeypatch.setattr(Archive, "_download", lambda self, url: (b"capture", {}))
+    monkeypatch.setattr("pipeline.source_adapters.collect_and_parse", collect)
+    path = Path("data/curated/dataset.json")
+    assert run("epoch", tmp_path, path)["candidate_observations"] == 0
+    counts.clear()
+    with pytest.raises(ValueError, match="No candidate or accounted"):
+        run("epoch", tmp_path, path, offline=True)
+
+
+def test_december_review_decisions_match_published_evidence():
+    from pipeline.aa_import import _CANONICAL
+
+    folder = Path("data/expansion/source-snapshots/2026-12-26-review")
+    raw = (folder / "candidate.json").read_bytes()
+    report = json.loads((folder / "report.json").read_text())
+    assert digest(raw) == report["candidate_sha256"] and report["conflicts"] == []
+    decisions = json.loads((folder / "decisions.json").read_text())
+    assert {k: len(r["decisions"]) for k, r in decisions.items()} == {"aa": 107, "epoch": 28, "vals": 15}
+    ids = {row["published_id"]: row["model_id"] for r in decisions.values() for row in r["decisions"].values()}
+    assert len(ids) == len(json.loads(raw)["observations"]) == 150
+    published = {o["id"]: o for o in _CANONICAL["observations"]}
+    models = {c["id"]: c["model_id"] for c in _CANONICAL["configurations"]}
+    series = {s["id"]: s for s in _CANONICAL["series"]}
+    qualified = []
+    for obs in json.loads(raw)["observations"]:
+        assert published[obs["id"]] == dict(obs, review_state="reviewed")
+        assert ids[obs["id"]] == models[obs["configuration_id"]]
+        if note := obs["setup"].get("review_note"):
+            assert series[obs["series_id"]]["comparability_status"] == "unknown"
+            qualified.append(note)
+    assert sum(mid == "mistral_large4_1029" for mid in ids.values()) == 15
+    assert len(qualified) == 16 and sum("SciCode" in s for s in qualified) == 15

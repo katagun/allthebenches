@@ -14,7 +14,8 @@ import tempfile
 
 import httpx
 
-from .collectors import collect_openrouter_endpoints
+from .catalog_prices import refresh_listings
+from .collectors import HISTORICAL_IDS, SOURCES, collect_openrouter_endpoints, response_payload
 from .freshness import check_published_prices, load_deployed_prices
 from .schema import Dataset
 
@@ -138,6 +139,30 @@ def retain_published_quotes(dataset: dict, previous: dict) -> int:
     return retained
 
 
+def confirm_unlisted(result: dict, client: httpx.Client | None) -> None:
+    """Distinguish missing historical listings from request failures. Keep probing both."""
+    missing = [a for a in result["attempts"] if a["model_id"] in HISTORICAL_IDS
+               and result["endpoints"][a["model_id"]].get("http_status") in (404, 410)]
+    if not missing:
+        return
+    url = SOURCES["openrouter"][0]
+    try:
+        response = client.get(url) if client else httpx.get(url, timeout=30, follow_redirects=True)
+        body, _ = response_payload(response, url)
+    except (httpx.HTTPError, ValueError):
+        return
+    listed = {row["id"] for row in body["data"]}
+    active = {a["model_id"] for a in result["attempts"] if a["status"] == "ok"}
+    if not active or not active <= listed:
+        return
+    for attempt in missing:
+        mid = attempt["model_id"]
+        if mid not in listed:
+            result["endpoints"][mid]["status"] = attempt["status"] = "unlisted"
+    if all(a["status"] in ("ok", "unlisted") for a in result["attempts"]):
+        result["status"] = "ok"
+
+
 def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = None,
             *, previous_publication: dict | None = None) -> dict:
     """Replay last accepted evidence, fetch again, and publish validated data."""
@@ -179,12 +204,15 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
                 replay_path.write_text(json.dumps({'endpoints': old['partial_endpoints']}))
                 importer(working, replay_path, pin_sources=True)
         result = collect_openrouter_endpoints(reviewed_ids(original), staging, client, retain_partial=True)
+        confirm_unlisted(result, client)
+        endpoint_path.write_text(json.dumps(result))
         importer(working, endpoint_path, pin_sources=True)
         if result.get('partial_endpoints'):
             partial_path = Path(temporary) / 'partial.json'
             partial_path.write_text(json.dumps({'endpoints': result['partial_endpoints']}))
             importer(working, partial_path, pin_sources=True)
         updated = json.loads(working.read_text())
+        listings = refresh_listings(updated, staging, client)
         baseline_quote = next(p for p in original['prices'] if p.get('route_id') == ALIBABA_ROUTE)
         previous = json.loads(alibaba_path.read_text()) if alibaba_path.exists() else {
             'url': ALIBABA_URL, 'retrieved_at': baseline_quote['observed_at']}
@@ -217,7 +245,7 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
         Dataset.model_validate(updated)
         dataset_path.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + '\n')
     report = {'reviewed_openrouter_ids': reviewed_ids(original), 'attempts': result['attempts'],
-              'alibaba': evidence['status'], 'recovered_published_quotes': retained}
+              'models_dev': listings, 'alibaba': evidence['status'], 'recovered_published_quotes': retained}
     (staging / 'price-refresh-report.json').write_text(json.dumps(report, indent=2) + '\n')
     return report
 
@@ -238,8 +266,9 @@ def main():
         from .build import build, load_dataset
         from .feed_health import feed_health
         manifest = json.loads((args.output / 'manifest.json').read_text())
-        feeds = [f for f in manifest['feeds'] if f['source_id'] not in ('openrouter-endpoints', 'alibaba')]
-        feeds += [f for f in feed_health(args.staging) if f['source_id'] in ('openrouter-endpoints', 'alibaba')]
+        price_feeds = ('openrouter-endpoints', 'alibaba', 'models-dev-prices')
+        feeds = [f for f in manifest['feeds'] if f['source_id'] not in price_feeds]
+        feeds += [f for f in feed_health(args.staging) if f['source_id'] in price_feeds]
         as_of = datetime.now(timezone.utc)
         build(load_dataset(args.dataset), args.output, feeds, price_as_of=as_of)
         current = json.loads((args.output / 'market.json').read_text())

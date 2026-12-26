@@ -225,7 +225,9 @@ def run(source: str, output: Path, dataset_path: Path, *, offline=False) -> dict
             report = assess(fragment, dataset)
             if review_scope is not None:
                 report['review_scope'] = review_scope
-            if not fragment.get('observations') and not (coverage.get('counts', {}).get('duplicate_existing') or coverage.get('counts', {}).get('duplicate_identical')):
+            counts = coverage.get('counts', {})
+            if not fragment.get('observations') and not any(
+                    counts.get(key, 0) > 0 for key in ('duplicate_existing', 'duplicate_identical', 'already_reviewed')):
                 raise ValueError('No candidate or accounted existing observations; source requires investigation')
             report.update({'source': source, 'coverage': coverage, 'contract': REGISTRY['sources'][source],
                            'dataset_sha256': digest(dataset_path.read_bytes()),

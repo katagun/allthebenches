@@ -1,0 +1,200 @@
+{
+  "deepseek/deepseek-v4-pro-0813": {
+    "model_id": "deepseek_v4_pro_0813",
+    "name": "DeepSeek: DeepSeek V4 Pro 0813",
+    "prior_route": "openrouter:deepseek/deepseek-v4-pro-0813:Relace:relace/fp4:default",
+    "new_routes": [
+      "openrouter:deepseek/deepseek-v4-pro-0813:Wafer:wafer/us:default",
+      "openrouter:deepseek/deepseek-v4-pro-0813:DeepInfra:deepinfra/fp8/flex:flex",
+      "openrouter:deepseek/deepseek-v4-pro-0813:Pearl Research:pearl-research/fp8:default",
+      "openrouter:deepseek/deepseek-v4-pro-0813:Inworld:inworld/us:default",
+      "openrouter:deepseek/deepseek-v4-pro-0813:BaseTen:baseten/fp4:default",
+      "openrouter:deepseek/deepseek-v4-pro-0813:DeepInfra:deepinfra/fp8/priority:priority",
+      "openrouter:deepseek/deepseek-v4-pro-0813:Parasail:parasail/fast:priority"
+    ]
+  },
+  "deepseek/deepseek-v4.1-flash": {
+    "model_id": "deepseek_v4_1_flash",
+    "name": "DeepSeek: DeepSeek V4.1 Flash",
+    "prior_route": "openrouter:deepseek/deepseek-v4.1-flash:OpenInference:open-inference/fp4:default",
+    "new_routes": [
+      "openrouter:deepseek/deepseek-v4.1-flash:Wafer:wafer/us:default",
+      "openrouter:deepseek/deepseek-v4.1-flash:River:river:default",
+      "openrouter:deepseek/deepseek-v4.1-flash:Relace:relace/fp8:default",
+      "openrouter:deepseek/deepseek-v4.1-flash:Cohere:cohere/fp8:default",
+      "openrouter:deepseek/deepseek-v4.1-flash:Fireworks:fireworks/us/spot:default",
+      "openrouter:deepseek/deepseek-v4.1-flash:Together:together/us:default",
+      "openrouter:deepseek/deepseek-v4.1-flash:Parasail:parasail/fast:priority",
+      "openrouter:deepseek/deepseek-v4.1-flash:Crusoe:crusoe/fp8/fast:priority"
+    ]
+  },
+  "meta-llama/llama-3.1-8b-instruct": {
+    "model_id": "llama31_8b_instruct",
+    "name": "Meta: Llama 3.1 8B Instruct",
+    "prior_route": "openrouter:meta-llama/llama-3.1-8b-instruct:DeepInfra:deepinfra/fp8:default",
+    "new_routes": [
+      "openrouter:meta-llama/llama-3.1-8b-instruct:Amazon Bedrock:amazon-bedrock/us-east-1:default"
+    ]
+  },
+  "meta/muse-spark-1.3": {
+    "model_id": "muse_spark13",
+    "name": "Meta: Muse Spark 1.3",
+    "prior_route": "openrouter:meta/muse-spark-1.3:Meta:meta:default",
+    "new_routes": [
+      "openrouter:meta/muse-spark-1.3:Azure:azure:default",
+      "openrouter:meta/muse-spark-1.3:Google:google-vertex/global:default"
+    ]
+  },
+  "meta/muse-wonder": {
+    "model_id": "muse_wonder",
+    "name": "Meta: Muse Wonder",
+    "prior_route": "openrouter:meta/muse-wonder:Meta:meta:default",
+    "new_routes": [
+      "openrouter:meta/muse-wonder:Azure:azure:default",
+      "openrouter:meta/muse-wonder:Google:google-vertex/global:default"
+    ]
+  },
+  "moonshotai/kimi-k3": {
+    "model_id": "kimi_k3",
+    "name": "MoonshotAI: Kimi K3",
+    "prior_route": "openrouter:moonshotai/kimi-k3:Relace:relace/fp4:default",
+    "new_routes": [
+      "openrouter:moonshotai/kimi-k3:Wafer:wafer/fast:priority",
+      "openrouter:moonshotai/kimi-k3:Inferact vLLM:inferact-vllm/us:default",
+      "openrouter:moonshotai/kimi-k3:KT:kt/nvfp4:default",
+      "openrouter:moonshotai/kimi-k3:Particle AI:particle-ai/mxfp4:default",
+      "openrouter:moonshotai/kimi-k3:River:river:default",
+      "openrouter:moonshotai/kimi-k3:Moonshot AI:moonshotai:default",
+      "openrouter:moonshotai/kimi-k3:Amazon Bedrock:amazon-bedrock/us-east-1:default",
+      "openrouter:moonshotai/kimi-k3:Together:together/us:default"
+    ]
+  },
+  "moonshotai/kimi-k3.1-pro": {
+    "model_id": "kimi_k31_pro",
+    "name": "MoonshotAI: Kimi K3.1 Pro",
+    "prior_route": "openrouter:moonshotai/kimi-k3.1-pro:KT:kt/mxfp4:default",
+    "new_routes": [
+      "openrouter:moonshotai/kimi-k3.1-pro:Inferact vLLM:inferact-vllm/openrouter:default"
+    ]
+  },
+  "openai/gpt-5.6-sol": {
+    "model_id": "gpt56_sol",
+    "name": "OpenAI: GPT-5.6 Sol",
+    "prior_route": "openrouter:openai/gpt-5.6-sol:Amazon Bedrock:amazon-bedrock/us-east-1:default",
+    "new_routes": [
+      "openrouter:openai/gpt-5.6-sol:Amazon Bedrock:amazon-bedrock/global:default"
+    ]
+  },
+  "openai/gpt-6-astra": {
+    "model_id": "gpt6_astra",
+    "name": "OpenAI: GPT-6 Astra",
+    "prior_route": "openrouter:openai/gpt-6-astra:Amazon Bedrock:amazon-bedrock/us-west-2:default",
+    "new_routes": [
+      "openrouter:openai/gpt-6-astra:Amazon Bedrock:amazon-bedrock/global:default"
+    ]
+  },
+  "openai/gpt-6.1-sol": {
+    "model_id": "gpt61_sol",
+    "name": "OpenAI: GPT-6.1 Sol",
+    "prior_route": "openrouter:openai/gpt-6.1-sol:Amazon Bedrock:amazon-bedrock/us-east-1:default",
+    "new_routes": [
+      "openrouter:openai/gpt-6.1-sol:Amazon Bedrock:amazon-bedrock/global:default"
+    ]
+  },
+  "qwen/qwen-2.5-72b-instruct": {
+    "model_id": "qwen25_72b_instruct",
+    "name": "Qwen2.5 72B Instruct",
+    "prior_route": "openrouter:qwen/qwen-2.5-72b-instruct:DeepInfra:deepinfra/fp8:default",
+    "new_routes": [
+      "openrouter:qwen/qwen-2.5-72b-instruct:DeepInfra:deepinfra/fp8/flex:flex"
+    ]
+  },
+  "qwen/qwen3.8-27b": {
+    "model_id": "qwen38_27b",
+    "name": "Qwen: Qwen3.8 27B",
+    "prior_route": "openrouter:qwen/qwen3.8-27b:Tenstorrent:tenstorrent/fp4:default",
+    "new_routes": [
+      "openrouter:qwen/qwen3.8-27b:PrimeIntellect:primeintellect/flex:flex",
+      "openrouter:qwen/qwen3.8-27b:River:river:default",
+      "openrouter:qwen/qwen3.8-27b:Tenstorrent:tenstorrent/fp8:default",
+      "openrouter:qwen/qwen3.8-27b:Inferact vLLM:inferact-vllm/nvfp4:default",
+      "openrouter:qwen/qwen3.8-27b:DeepInfra:deepinfra/fp8:default",
+      "openrouter:qwen/qwen3.8-27b:StreamLake:streamlake:default",
+      "openrouter:qwen/qwen3.8-27b:PrimeIntellect:primeintellect/fp8:default",
+      "openrouter:qwen/qwen3.8-27b:Crusoe:crusoe/bf16:default",
+      "openrouter:qwen/qwen3.8-27b:SiliconFlow:siliconflow/fp8:default",
+      "openrouter:qwen/qwen3.8-27b:PrimeIntellect:primeintellect/fast:priority"
+    ]
+  },
+  "x-ai/grok-4.7": {
+    "model_id": "grok47",
+    "name": "SpaceXSI: Grok 4.7",
+    "prior_route": "openrouter:x-ai/grok-4.7:xAI:xai/zdr:default",
+    "new_routes": [
+      "openrouter:x-ai/grok-4.7:Google:google-vertex/global:default",
+      "openrouter:x-ai/grok-4.7:Amazon Bedrock:amazon-bedrock/global:default"
+    ]
+  },
+  "z-ai/glm-5.3": {
+    "model_id": "glm53",
+    "name": "Z.ai: GLM 5.3",
+    "prior_route": "openrouter:z-ai/glm-5.3:Relace:relace:default",
+    "new_routes": [
+      "openrouter:z-ai/glm-5.3:AkashML:akashml/fp4:default",
+      "openrouter:z-ai/glm-5.3:Fireworks:fireworks/spot/flex:flex",
+      "openrouter:z-ai/glm-5.3:DeepInfra:deepinfra/fp4/flex:flex",
+      "openrouter:z-ai/glm-5.3:Pearl Research:pearl-research/fp4:default",
+      "openrouter:z-ai/glm-5.3:Cohere:cohere/nvfp4:default",
+      "openrouter:z-ai/glm-5.3:Doubleword:doubleword/nvfp4/eu:default",
+      "openrouter:z-ai/glm-5.3:Doubleword:doubleword/nvfp4:default",
+      "openrouter:z-ai/glm-5.3:Fireworks:fireworks/flex:flex",
+      "openrouter:z-ai/glm-5.3:Relace:relace/fp4:default",
+      "openrouter:z-ai/glm-5.3:CoreWeave:coreweave/nvfp4:default",
+      "openrouter:z-ai/glm-5.3:Fireworks:fireworks/us/spot:default",
+      "openrouter:z-ai/glm-5.3:SambaNova:sambanova:default",
+      "openrouter:z-ai/glm-5.3:Parasail:parasail/fp4:default",
+      "openrouter:z-ai/glm-5.3:Together:together/us:default",
+      "openrouter:z-ai/glm-5.3:Parasail:parasail/fast:priority"
+    ]
+  },
+  "z-ai/glm-5.3-flash": {
+    "model_id": "glm53_flash",
+    "name": "Z.ai: GLM 5.3 Flash",
+    "prior_route": "openrouter:z-ai/glm-5.3-flash:Relace:relace:default",
+    "new_routes": [
+      "openrouter:z-ai/glm-5.3-flash:Fireworks:fireworks/spot/flex:flex",
+      "openrouter:z-ai/glm-5.3-flash:Wafer:wafer/us:default",
+      "openrouter:z-ai/glm-5.3-flash:Pareto Inference:pareto-inference/nvfp4:default",
+      "openrouter:z-ai/glm-5.3-flash:Pearl Research:pearl-research/fp4:default",
+      "openrouter:z-ai/glm-5.3-flash:Cohere:cohere/nvfp4:default",
+      "openrouter:z-ai/glm-5.3-flash:Fireworks:fireworks/spot:default",
+      "openrouter:z-ai/glm-5.3-flash:Fireworks:fireworks/flex:flex",
+      "openrouter:z-ai/glm-5.3-flash:KT:kt/fp8:default",
+      "openrouter:z-ai/glm-5.3-flash:Doubleword:doubleword/fp4:default",
+      "openrouter:z-ai/glm-5.3-flash:DekaLLM:dekallm:default",
+      "openrouter:z-ai/glm-5.3-flash:Particle AI:particle-ai/nvfp4/us:default",
+      "openrouter:z-ai/glm-5.3-flash:Fireworks:fireworks/us/spot:default",
+      "openrouter:z-ai/glm-5.3-flash:Hyperbolic:hyperbolic/zdr/bf16:default",
+      "openrouter:z-ai/glm-5.3-flash:River:river:default",
+      "openrouter:z-ai/glm-5.3-flash:Inworld:inworld/us:default",
+      "openrouter:z-ai/glm-5.3-flash:Ionstream:ionstream/nvfp4:default",
+      "openrouter:z-ai/glm-5.3-flash:Makora:makora/fp4:default",
+      "openrouter:z-ai/glm-5.3-flash:ModelRun:modelrun/fp4:default",
+      "openrouter:z-ai/glm-5.3-flash:Baidu:baidu/fp8:default",
+      "openrouter:z-ai/glm-5.3-flash:Mistral:mistral/fp8:default",
+      "openrouter:z-ai/glm-5.3-flash:Modal:modal/fp4:default",
+      "openrouter:z-ai/glm-5.3-flash:Parasail:parasail/fp8:default",
+      "openrouter:z-ai/glm-5.3-flash:Together:together/us:default",
+      "openrouter:z-ai/glm-5.3-flash:Parasail:parasail/fast:priority",
+      "openrouter:z-ai/glm-5.3-flash:Particle AI:particle-ai/nvfp4/fast:priority"
+    ]
+  },
+  "z-ai/glm-5.4": {
+    "model_id": "glm54",
+    "name": "Z.ai: GLM 5.4",
+    "prior_route": "openrouter:z-ai/glm-5.4:Thinking Machines:thinkingmachines/fp4:default",
+    "new_routes": [
+      "openrouter:z-ai/glm-5.4:Ornn:ornn/fp8:default"
+    ]
+  }
+}

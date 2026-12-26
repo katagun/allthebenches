@@ -1,5 +1,23 @@
 # Dataset audit
 
+## December 26 · Artificial Analysis, Epoch, Vals and price coverage
+
+The catalogue contains **17,068 observations, 525 configurations, 94 releases and 884 benchmark variants**. The [review decisions](../data/expansion/source-snapshots/2026-12-26-review/decisions.json) map all 150 submitted records to their published IDs. [Reviewed fragment and evidence](../data/expansion/source-snapshots/2026-12-26-review/) include the pre-promotion assessment. Captures already archived under data/automation or the earlier December 26 review are referenced by their decompressed SHA-256. All earlier observations remain intact. Replaying the three submission archives accounts for 257, 1,025 and 475 published reports respectively with no remaining candidates.
+
+- **Artificial Analysis** · [107 reports](https://github.com/katagun/allthebenches/pull/109) checked against chart IDs, effort, field and units. Fifteen are for the [October 29 Mistral release](https://mistral.ai/news/mistral-large-4-oss/). Source-specific dates for Carbon and GLM-5.4 remain in the evidence.
+- **Epoch** · [28 reports](https://github.com/katagun/allthebenches/pull/112) checked against the benchmark archive. The MirrorCode Claude Opus 5.5 run has the same ID and start time under both Max and High with different scores. Its new High report is separated and unranked. Provider and harness changes are preserved as alternate evidence. Six Artificial Analysis reports and nine Epoch reports carry the [SciCode review warning](https://artificialanalysis.ai/evaluations/scicode) and remain outside comparisons.
+- **Vals** · [15 reports](https://github.com/katagun/allthebenches/pull/110) checked against embedded scores, profiles, harness and versions. Identical archived page content retains its original capture date.
+- **Prices** · [86 additional routes](../data/expansion/source-snapshots/2026-12-26-review/route-review.json) match 16 reviewed OpenRouter model IDs. [Eight provider listings](../data/mappings/models_dev_prices.json) use [models.dev provider rates](https://models.dev/api.json?type=all) in USD per million tokens. Retrieval dates establish when the catalogue was read. Availability and exact evaluation costs remain unverified. Eden AI lists the standard 8K GPT-4 API without a checkpoint guarantee. Helicone lists Gemini 3 Pro Preview even though direct access is marked unavailable. Only exact reviewed identities, contexts and flat price fields can refresh. Prices expire independently after 48 hours.
+- **Feed review** · Gemini 4 Argon and Mistral Large 4 returned smaller provider sets on repeated checks. Only the [reviewed changes](../data/mappings/reviewed_endpoint_changes.json) pass the collapse guard. DeepSeek R1, GPT-4 and Dots3 Note Preview Free were missing from both OpenRouter APIs. Daily probes continue and old quotes retain their original dates.
+
+At review time 70 releases had eligible fresh quotes. The following 24 remain unknown across the reviewed sources.
+
+| Reason | Releases |
+| --- | --- |
+| No verified serving match for the exact weights or research system | Qwen AgentWorld 35B A3B, Qwen3 Base (30B A3B, 14B, 8B), DeepSeek V3 Base, DeepSeek R1 Distill Qwen 7B, Llama 3.1 405B Instruct, Mistral 7B, Mixtral 8x7B, Gemini Decision 1, TML d24-varloop |
+| Other editions or ambiguous listings | Muse Wonder Full, Mistral Large 4 1029, Grok 3, Claude Sonnet 4 (dated checkpoint) |
+| No current matching quote for historical or preview releases | Claude 3 Opus and Sonnet, Claude 3.5 Sonnet June, Gemini 1.0 Ultra and Pro, Gemini 1.5 Pro and Flash May, Gemini 2.5 Pro Preview June 5, Dots3 Note Preview |
+
 ## December 26 follow-up · LiveBench, Arena and prices
 
 The catalogue now covers **94 releases, 514 configurations, 884 benchmark variants and 16,918 observations**. There are 92 scored releases. All 12,101 earlier observation records retain their IDs, values and sources.

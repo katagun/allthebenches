@@ -1,0 +1,74 @@
+{
+  "google/gemini-4-argon": {
+    "before": [
+      [
+        "Google",
+        "google-vertex/global",
+        null
+      ],
+      [
+        "Google",
+        "google-vertex/global/priority",
+        "priority"
+      ],
+      [
+        "Google",
+        "google-vertex/us",
+        null
+      ],
+      [
+        "Google AI Studio",
+        "google-ai-studio",
+        null
+      ],
+      [
+        "Google AI Studio",
+        "google-ai-studio/flex",
+        "flex"
+      ],
+      [
+        "Google AI Studio",
+        "google-ai-studio/priority",
+        "priority"
+      ]
+    ],
+    "after": [
+      [
+        "Google",
+        "google-vertex/global",
+        null
+      ],
+      [
+        "Google",
+        "google-vertex/global/priority",
+        "priority"
+      ]
+    ]
+  },
+  "mistralai/mistral-large-4-0": {
+    "before": [
+      [
+        "Mistral",
+        "mistral",
+        null
+      ],
+      [
+        "Mistral",
+        "mistral/eu",
+        null
+      ],
+      [
+        "Mistral",
+        "mistral/zdr",
+        null
+      ]
+    ],
+    "after": [
+      [
+        "Mistral",
+        "mistral/zdr",
+        null
+      ]
+    ]
+  }
+}

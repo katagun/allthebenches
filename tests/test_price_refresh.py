@@ -5,12 +5,17 @@ from pathlib import Path
 import httpx
 import pytest
 
-from pipeline.price_refresh import ALIBABA_URL, alibaba_prices, refresh, retain_published_quotes, reviewed_ids
+from pipeline.catalog_prices import MAPPINGS, URL, listing
+from pipeline.collectors import REVIEWED_CHANGES, validate_payload, FeedCollapse
+from pipeline.price_refresh import confirm_unlisted, ALIBABA_URL, alibaba_prices, refresh, retain_published_quotes, reviewed_ids
 from pipeline.reconcile import candidate_openrouter_ids
 from pipeline.feed_health import feed_health
 
 ROOT = Path(__file__).parents[1]
 HTML = (ROOT / 'tests/fixtures/alibaba-qwen38-pricing.html').read_text()
+
+
+REVIEW = ROOT / 'data/expansion/source-snapshots/2026-12-26-review'
 
 
 def test_every_reviewed_id_is_collected_without_discovery_catalogs(tmp_path):
@@ -58,12 +63,14 @@ def test_refresh_replays_last_good_without_redating_or_discovering_routes(tmp_pa
     seen = []
     def handler(request):
         seen.append(str(request.url))
+        if str(request.url) == URL:
+            return httpx.Response(200, json=json.loads((REVIEW / 'models-dev-prices.json').read_text())['data'])
         if str(request.url) == ALIBABA_URL:
             return httpx.Response(200, text=HTML)
         model = str(request.url).split('/models/')[1].removesuffix('/endpoints')
         endpoints = []
         for route in original['routes']:
-            if route.get('upstream_model_id') == model:
+            if route['id'].startswith('openrouter:') and route.get('upstream_model_id') == model:
                 endpoints.append({'model_id': model, 'provider_name': route['provider'],
                                   'tag': route['id'].split(':')[-2], 'status': 0,
                                   'pricing': {'prompt': '0.000003', 'completion': '0.000004'}})
@@ -72,8 +79,9 @@ def test_refresh_replays_last_good_without_redating_or_discovering_routes(tmp_pa
     with httpx.Client(transport=httpx.MockTransport(handler)) as client:
         report = refresh(path, staging, client)
     assert report['alibaba'] == 'ok'
-    assert len(seen) == len(reviewed_ids(original)) + 1
-    assert set(seen) == {ALIBABA_URL} | {
+    assert report['models_dev']['status'] == 'ok'
+    assert len(seen) == len(reviewed_ids(original)) + 2
+    assert set(seen) == {ALIBABA_URL, URL} | {
         f'https://openrouter.ai/api/v1/models/{mid}/endpoints' for mid in reviewed_ids(original)
     }
     fresh = json.loads(path.read_text())
@@ -86,11 +94,14 @@ def test_refresh_replays_last_good_without_redating_or_discovering_routes(tmp_pa
         report = refresh(path, staging, client)
     retained = json.loads(path.read_text())
     assert retained['prices'] == fresh['prices']
+    assert report['models_dev']['status'] == 'stale'
     assert report['alibaba'] == 'stale'
     assert all(row['status'] == 'stale' for row in report['attempts'])
     assert all(f['status'] == 'stale' for f in feed_health(staging) if f['source_id'] in ('alibaba', 'openrouter-endpoints'))
     # Changed table or empty endpoints also cannot advance observation dates.
     def rejected(request):
+        if str(request.url) == URL:
+            return httpx.Response(200, json={'error': 'unavailable'})
         if str(request.url) == ALIBABA_URL:
             return httpx.Response(200, text=HTML.replace('Price (USD)', 'Price (CNY)'))
         model = str(request.url).split('/models/')[1].removesuffix('/endpoints')
@@ -125,12 +136,12 @@ def test_partial_feed_refreshes_only_positive_route_evidence_and_preserves_its_o
     path = tmp_path / 'dataset.json'
     path.write_text(json.dumps(original))
     model = 'mistralai/mistral-large-4-0'
-    route_id = f'openrouter:{model}:Mistral:mistral/zdr:default'
+    route_id = f'openrouter:{model}:Mistral:mistral/eu:default'
 
     def collapsed(request):
         if request.url.path.endswith(f'/models/{model}/endpoints'):
             return httpx.Response(200, json={'data': {'id': model, 'endpoints': [{
-                'model_id': model, 'provider_name': 'Mistral', 'tag': 'mistral/zdr', 'status': 0,
+                'model_id': model, 'provider_name': 'Mistral', 'tag': 'mistral/eu', 'status': 0,
                 'pricing': {'prompt': '0.0000007', 'completion': '0.0000021'},
             }]}})
         return httpx.Response(503)
@@ -209,3 +220,44 @@ def test_december_alibaba_scope_and_snapshot_boundary():
                      ('qwen3.8-max', 'qwen3.8-max-0902'), ('Input (cache hit)', 'Batch')]:
         with pytest.raises(ValueError):
             alibaba_prices(html.replace(old, new))
+
+
+@pytest.mark.parametrize('mid', REVIEWED_CHANGES)
+def test_reduction_requires_exact_reviewed_provider_sets(mid):
+    new = json.loads((REVIEW / 'openrouter-endpoints.json').read_text())['endpoints'][mid]
+    before = [{'model_id': mid, 'provider_name': name, 'tag': tag, 'service_tier': tier}
+              for name, tag, tier in reversed(REVIEWED_CHANGES[mid]['before'])]
+    previous = {'data': {'id': mid, 'endpoints': before}}
+    assert validate_payload(new['url'], new['data'], previous) == len(REVIEWED_CHANGES[mid]['after'])
+    new['data']['data']['endpoints'][0]['tag'] = 'different'
+    with pytest.raises(FeedCollapse):
+        validate_payload(new['url'], new['data'], previous)
+
+
+@pytest.mark.parametrize('status,listed,expected', [
+    (404, ['active'], 'unlisted'), (404, ['other'], 'stale'),
+    (404, ['active', 'openai/gpt-4'], 'stale'), (503, ['active'], 'stale'),
+])
+def test_missing_historical_listing_needs_catalog_confirmation(status, listed, expected):
+    mid = 'openai/gpt-4'
+    result = {'attempts': [{'model_id': mid, 'status': 'stale'}, {'model_id': 'active', 'status': 'ok'}],
+              'endpoints': {mid: {'status': 'stale', 'http_status': status, 'retrieved_at': 'old'}}}
+    with httpx.Client(transport=httpx.MockTransport(lambda _: httpx.Response(
+            200, json={'data': [{'id': i} for i in listed]}))) as client:
+        confirm_unlisted(result, client)
+    assert result['endpoints'][mid]['status'] == result['attempts'][0]['status'] == expected
+    assert result['endpoints'][mid]['retrieved_at'] == 'old'
+
+
+@pytest.mark.parametrize('change', [
+    {'canonical_model_id': 'different'}, {'id': 'other'}, {'status': 'deprecated'},
+    {'cost': {'input': 2, 'output': -1}}, {'cost': {'input': 1, 'output': float('inf')}},
+    {'cost': {'input': 2, 'output': 1, 'tiers': []}}, {'cost': {'input': False, 'output': 1}},
+])
+def test_changed_catalog_listing_rejected(change):
+    data = json.loads((REVIEW / 'models-dev-prices.json').read_text())['data']
+    mapping = MAPPINGS['nemotron35_super_vl_bf16']
+    listing(data, mapping)
+    data[mapping['provider']]['models'][mapping['upstream']].update(change)
+    with pytest.raises(ValueError):
+        listing(data, mapping)

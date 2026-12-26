@@ -156,6 +156,16 @@ def _load_models(payload: Any) -> list[dict[str, Any]]:
 
 def _resolve_model(row: dict[str, Any]) -> str | None:
     release = row.get("release") if isinstance(row.get("release"), dict) else {}
+    # The October 29 weights are distinct from the October 6 preview.
+    if release.get("slug") == "mistral-large-4" and row.get("releaseDate") == "2026-10-29":
+        reviewed = {
+            "mistral-large-4": ("ea5019ae-b0b7-49a5-80b3-0e584807af0f", "high"),
+            "mistral-large-4-medium": ("27b24366-fd1a-44b7-8011-e24d7501318d", "medium"),
+        }
+        identity = (row.get("id"), (row.get("effort") or {}).get("slug"))
+        if reviewed.get(row.get("slug")) != identity:
+            return None
+        return MODEL_IDS.get("mistral-large-4-1029")
     # AA reuses its undated slug for successive Flash checkpoints.
     if release.get("slug") == "deepseek-v4-1-flash" and row.get("releaseDate") == "2026-12-14":
         if row.get("name") == "DeepSeek V4.1 Flash 1214 (Max)" and row.get("id") == "80ecf181-9035-4955-b4b1-5fe885ebeb1d":
@@ -260,7 +270,8 @@ def _observation(row: dict[str, Any], canonical_model: str, config_id: str,
     return obs, series
 
 
-def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_array: str = "models") -> dict[str, Any]:
+def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_array: str = "models",
+                   reviewed_ids: list[str] | None = None) -> dict[str, Any]:
     digest = hashlib.sha256(raw_bytes).hexdigest()
     models = _load_models(payload)
     source_id = "aa_public_pages_20261018"
@@ -335,10 +346,14 @@ def build_fragment(payload: Any, raw_bytes: bytes, retrieved_at: str, *, model_a
                 same_capture = next((prior for prior in prior_reports if prior["source_id"] == source_id), None)
                 # A published match from any capture can account for an unchanged
                 # score, unless the catalog has its own record for these exact bytes.
-                if any(prior["unit"] == obs["unit"] and prior["value"] == obs["value"] and all(
+                matched = next((prior for prior in ([same_capture] if same_capture else prior_reports)
+                                if prior["unit"] == obs["unit"] and prior["value"] == obs["value"] and all(
                     prior["setup"].get(key) == obs["setup"].get(key)
                     for key in ("aa_release_slug", "aa_effort_slug", "source_field_value", "source_field_unit")
-                ) for prior in ([same_capture] if same_capture else prior_reports)):
+                )), None)
+                if matched:
+                    if reviewed_ids is not None:
+                        reviewed_ids.append(matched["id"])
                     continue
                 if same_capture:
                     obs["id"] = same_capture["id"]

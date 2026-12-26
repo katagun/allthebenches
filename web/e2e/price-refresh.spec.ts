@@ -48,7 +48,7 @@ for (const width of [1440, 390]) {
     const routeIds = new Set(fresh.map(quote => quote.route_id));
     const modelIds = new Set(data.market.routes.filter(route => routeIds.has(route.id)).map(route => route.model_id));
     await page.locator('.feed-health summary').click();
-    await expect(page.getByText(`Fresh available prices: ${modelIds.size} of ${data.catalog.models.length} releases · ${routeIds.size} routes.`, { exact: false })).toBeVisible();
+    await expect(page.getByText(`Fresh listed prices · ${modelIds.size} of ${data.catalog.models.length} releases · ${routeIds.size} routes.`, { exact: false })).toBeVisible();
     const rows = page.locator('.feed-health li');
     await expect(rows).toHaveCount(data.manifest.feeds.length);
     for (const [index, feed] of data.manifest.feeds.entries()) {
@@ -56,6 +56,7 @@ for (const width of [1440, 390]) {
       const stamp = (value?: string | null) => value ? new Date(value).toISOString().replace('T', ' ').replace(/\.\d{3}Z$/, ' UTC') : 'Unknown';
       await expect(row).toContainText(`Last accepted: ${stamp(feed.as_of)}`);
       await expect(row).toContainText(`Last attempt: ${stamp(feed.attempted_at)}`);
+      if (feed.status === 'unlisted') await expect(row).toContainText('Unlisted · historical only');
       if (feed.status === 'stale') await expect(row).toContainText('Refresh failed · retained data');
       if (feed.status === 'ok') await expect(row).toContainText('Accepted');
     }

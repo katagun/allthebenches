@@ -203,7 +203,8 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
             raise ValueError("AA adapter requires the current canonical dataset; custom identity contracts need review")
         raw = archive.fetch("https://artificialanalysis.ai/models/mistral-large-4").read_bytes()
         payload, model_array = aa.load_payload(raw)
-        fragment = aa.build_fragment(payload, raw, retrieved_at, model_array=model_array)
+        reviewed_ids = []
+        fragment = aa.build_fragment(payload, raw, retrieved_at, model_array=model_array, reviewed_ids=reviewed_ids)
         models = aa._load_models(payload)
         decisions = []
         for row in models:
@@ -215,7 +216,8 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
                               for obs in fragment["observations"] if "prior_observation_ids" in obs["setup"]]
         return fragment, {"source": "Artificial Analysis", "decisions": decisions, "source_array": model_array,
                           "alternate_capture_candidates": alternate_captures,
-                          "counts": {"source_models": len(models), "candidate_observations": len(fragment["observations"])},
+                          "already_reviewed_ids": reviewed_ids,
+                          "counts": {"source_models": len(models), "already_reviewed": len(reviewed_ids), "candidate_observations": len(fragment["observations"])},
                           "scope": "Reviewed metrics from public model records. The initialModels layout covers only the chart's initial selection and does not establish an Intelligence Index version."}
     if source == "arena":
         from pipeline import arena_import as arena

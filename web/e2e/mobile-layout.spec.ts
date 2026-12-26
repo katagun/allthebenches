@@ -29,6 +29,8 @@ async function showMatrix(page: Page) {
 async function control(page: Page, name: string) {
   if (page.viewportSize()!.width <= 1100 && !await page.locator('.mobile-settings[data-state=open]').count()) await options(page);
   await page.getByRole('button', { name, exact: true }).click();
+  // The new headers can appear while the worker still shows the previous model page.
+  if (name === 'All models') await expect(page.getByText('Updating comparison…', { exact: false })).toHaveCount(0);
 }
 
 async function noOverflow(page: Page) {

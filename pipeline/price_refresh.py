@@ -14,6 +14,7 @@ import tempfile
 
 import httpx
 
+from .aihubmix_prices import refresh_gateway
 from .catalog_prices import refresh_listings
 from .collectors import HISTORICAL_IDS, SOURCES, collect_openrouter_endpoints, response_payload
 from .freshness import check_published_prices, load_deployed_prices
@@ -187,7 +188,7 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
         endpoint_path.write_text(json.dumps({'endpoints': seeded}))
     # Warm caches created before an expansion also need the new collapse baselines.
     cached = json.loads(endpoint_path.read_text())
-    for review in ('2026-12-26', '2026-12-26-followup', '2026-12-26-discovery', '2026-12-26-usage'):
+    for review in ('2026-12-26', '2026-12-26-followup', '2026-12-26-discovery', '2026-12-26-usage', '2026-12-26-decisions'):
         path = ROOT / 'data/expansion/source-snapshots' / review / 'openrouter-endpoints.json'
         for model, record in json.loads(path.read_text())['endpoints'].items():
             cached['endpoints'].setdefault(model, record)
@@ -218,6 +219,7 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
             partial_path.write_text(json.dumps({'endpoints': result['partial_endpoints']}))
             importer(working, partial_path, pin_sources=True)
         updated = json.loads(working.read_text())
+        gateway = refresh_gateway(updated, staging, client)
         listings = refresh_listings(updated, staging, client)
         baseline_quote = next(p for p in original['prices'] if p.get('route_id') == ALIBABA_ROUTE)
         previous = json.loads(alibaba_path.read_text()) if alibaba_path.exists() else {
@@ -251,7 +253,7 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
         Dataset.model_validate(updated)
         dataset_path.write_text(json.dumps(updated, ensure_ascii=False, indent=2) + '\n')
     report = {'reviewed_openrouter_ids': reviewed_ids(original), 'attempts': result['attempts'],
-              'models_dev': listings, 'alibaba': evidence['status'], 'recovered_published_quotes': retained}
+              'aihubmix': gateway, 'models_dev': listings, 'alibaba': evidence['status'], 'recovered_published_quotes': retained}
     (staging / 'price-refresh-report.json').write_text(json.dumps(report, indent=2) + '\n')
     return report
 
@@ -272,7 +274,7 @@ def main():
         from .build import build, load_dataset
         from .feed_health import feed_health
         manifest = json.loads((args.output / 'manifest.json').read_text())
-        price_feeds = ('openrouter-endpoints', 'alibaba', 'models-dev-prices')
+        price_feeds = ('openrouter-endpoints', 'alibaba', 'models-dev-prices', 'aihubmix')
         updated = json.loads(args.dataset.read_text())
         usage = refresh_usage(updated, args.staging)
         report['usage'] = usage

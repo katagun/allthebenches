@@ -1,5 +1,33 @@
 # Dataset audit
 
+## December 26 · Pricing review and first scores for seven releases
+
+**150 of 150 models scored, 665 configurations, 997 benchmark variants, 19,112 reports.** All 18,227 prior reports are unchanged. The [evidence archive](../data/expansion/source-snapshots/2026-12-26-decisions/) contains the reviewed reports and source captures. Each new comparison is available from **More model sets**.
+
+### Reviewing the 23 pricing gaps
+
+Two exact listings qualify. Each refresh checks the [AIHubMix catalog](https://aihubmix.com/api/v1/models?type=llm&sort_by=order) for a unique active model and matches both prices against the provider’s USD per million token guide. [Llama 3.1 405B Instruct](https://aihubmix.com/model/llama-3.1-405b-instruct/llms.txt) lists $4 input and $4 output. [DeepSeek R1 Distill Qwen 7B](https://aihubmix.com/model/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/llms.txt) lists $0.01 for each. These are gateway quotes. No paid inference requests were made.
+
+The rehearsal found eligible quotes for 129 releases. [Review decisions and feed hashes](../data/expansion/source-snapshots/2026-12-26-decisions/price-review.json) record the scope. The other 21 models still lack a verified current offer.
+
+| Release group | Reason for withholding current prices |
+| --- | --- |
+| Grok 3 | [xAI](https://docs.x.ai/developers/migration/may-15-retirement) redirects the retired slug to Grok 4.3. [Requesty](https://www.requesty.ai/models/xai/grok-3) still quotes the slug. A successful response does not verify the original weights. |
+| Dots3-Note Preview | The [free listing](https://aihubmix.com/model/dots-3-note-preview-free) showed 0% uptime for each of the three displayed days. The OpenRouter endpoint remains unlisted. |
+| Claude 3 Opus and Sonnet, Claude 3.5 Sonnet June, Claude Sonnet 4 | [Anthropic retired all four](https://platform.claude.com/docs/en/about-claude/model-deprecations). Legacy gateway rows for the first two do not establish continued access to those weights. |
+| Gemini 1.0 Ultra and Pro, Gemini 1.5 Pro and Flash May, Gemini 2.5 Pro Preview June 5 | No exact current checkpoint listing corroborated by the [Google lifecycle](https://docs.cloud.google.com/gemini/platform/models/model-versions) and reviewed feeds. |
+| Qwen3 Base 8B, 14B and 30B A3B, DeepSeek V3 Base, Mistral 7B, Mixtral 8x7B | No exact base-model quote found. Instruction-tuned editions are separate. |
+| Qwen AgentWorld 35B A3B, Muse Wonder Full, TML-d24-varloop-research | No separate public token price found. The [TML card](https://thinkingmachines.ai/model-card/tml-d24-varloop-research/) describes local research use. |
+| Mistral Large 4 preview | The same upstream ID now identifies the [October release](https://docs.mistral.ai/models/mistral-large-4-0). Preview quotes remain historical. |
+
+### Benchmark evidence
+
+- **DecisionBench** added 310 results for 39 decision models, including both Gemini Decision models, Jev 1.13, 1.14 and 1.16, and Decider V1.3. [DecisionBench](https://www.decisionbench.lol/) publishes the [JSON](https://www.decisionbench.lol/leaderboard.json) and [CSV](https://www.decisionbench.lol/leaderboard.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The December 22 composite is relative to that board. Seven component fractions were scaled to 100. LingDT lacks Sudoku, so both that test and its incomplete composite are omitted.
+- **SWE-Decide** added 290 measurements for 29 exact OpenRouter models. The [official API](https://swe-decide.dev/api/leaderboard) is headed v0.7.0. Each selected report identifies v0.5.0. Strict accuracy uses 702 decidable items, excluding 48 missing-context checks. The seven stages have distinct denominators. Pair consistency uses 320 pairs. Lower 10-bin calibration error is better. Reference LLMs and decision models remain in separate series. [Methodology](https://swe-decide.dev/methodology)
+- **TML Varloop** added 285 measurements across 57 [publisher charts](https://thinkingmachines.ai/model-card/tml-d24-varloop-research/). Each pass count from one to five has a separate configuration. The two fixed-pass baselines were excluded. PMPP-Hard retains its AUC unit and the five failure rates retain lower-is-better direction.
+
+The 35 new releases include 33 decision models plus Hy4 Flash and MiMo V2.6 Flash MOPD. Their first-seen dates come from listings. Launch dates remain unverified. The 44 new OpenRouter routes are restricted to matching, active endpoints. ScaleDown had no active endpoint, Solar Pro 4 Contributor had no usable endpoint payload and Parallel Decisions Fast charges by request. Those three were excluded from this token-priced expansion.
+
 ## December 26 · LiveBench identities, SciCode review and OpenRouter coverage
 
 **115 releases, 599 configurations, 922 benchmark variants and 18,227 reviewed reports.** The [review archive](../data/expansion/source-snapshots/2026-12-26-usage/) adds 909 reports. No earlier observation was replaced.

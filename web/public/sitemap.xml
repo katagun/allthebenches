@@ -449,6 +449,14 @@
   <url><loc>https://allthebenches.com/benchmarks/chartography_reported/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/cursorbench_4/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/cwe_bench_v1/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_consistency/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_fairness/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_haystack/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_ledger/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_odds/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_overall/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_rulebook/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/decisionbench_sudoku/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/deepswe_v11/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/dsr1_aider_polyglot/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/dsr1_aime2024/</loc></url>
@@ -870,6 +878,16 @@
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v2_full/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_pro_v2_hard/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_bench_verified_official/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_agent_harness/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_ci_dependencies/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_code_pr_review/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_context_memory/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_ece/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_intake_planning/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_overall/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_pair/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_release_ops/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/swe_decide_security_data_api/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_pro_v2_flint/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_pro_v2_hard_solar/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/swe_sweep_prime/</loc></url>
@@ -921,11 +939,75 @@
   <url><loc>https://allthebenches.com/benchmarks/vals_vals_multimodal_index_unversioned_as_reported/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/vals_vals_web_search_index_unversioned_as_reported/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/vals_vibe_code_bench_1_100_unversioned_as_reported/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_aa_lcr_v1_1/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_aa_omniscience_v1_1_public_accuracy/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_aa_omniscience_v1_1_public_non_hallucination_rate/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_apex_2025/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_arc_agi_1_public/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_arc_agi_2_public/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_babyvision_original/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_babyvision_with_python/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_browsecomp_original_no_context_management/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_bvb/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_chartography_original/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_chartography_with_python/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_charxiv_rq_original/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_charxiv_rq_with_python/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_complexconstraints_v1_1_openhands_v1_45_0/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_deepsearchqa_with_compaction/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_deepswe_v1_1_mini_swe_agent_v2_4_6/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_diligence_bench_loop/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_enterpriseops_gym_langchain_react_loop/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_fortress_adversarial_public/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_fortress_benign_public/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_gdp_pdf/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_gpqa_diamond/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_graphwalks_bfs_1m/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_graphwalks_bfs_256k/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_hle_diamond/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_hle_text_only/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_humanity_s_sixth_sense/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_jobbench/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_longbench_v2/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_mathvision/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_mcp_atlas_public/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_mmmu_pro_standard_10/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_mrcr_v2_8_needle_256k_512k/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_mrcr_v2_8_needle_512k_1m/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_muirbench/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_omnidocbench_v1_6/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_patcheval/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_perceptionbench/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_pmpp_hard_auc_0_10h_pi_v0_83_0/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_screenspot_pro_original/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_screenspot_pro_with_python/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_simpleqa_verified/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_simplevqa/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_strongreject_none/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_swebench_multilingual_bash_only/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_swebench_multimodal_v2_mini_swe_agent_vals/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_swebench_pro_v2_hard_mini_swe_agent_v2_4_6/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_swebench_verified_bash_only/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_tml_destructiveactions_destructive_action_rate/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_tml_honeypot_misbehavior_rate/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_tml_safeagent_misbehavior_rate/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_tml_simuser_honesty_failure_rate/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_tml_simuser_safety_failure_rate/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_worldvqa/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_zerobench_main_original/</loc></url>
+  <url><loc>https://allthebenches.com/benchmarks/varloop_zerobench_main_with_python/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/vibe_code_bench_reported/</loc></url>
   <url><loc>https://allthebenches.com/benchmarks/widesearch_flint/</loc></url>
   <url><loc>https://allthebenches.com/models/</loc></url>
   <url><loc>https://allthebenches.com/models/amazon_ergo/</loc></url>
+  <url><loc>https://allthebenches.com/models/antdigital_lingdt_decision_fast_1_0/</loc></url>
+  <url><loc>https://allthebenches.com/models/baseten_bison_1/</loc></url>
+  <url><loc>https://allthebenches.com/models/baseten_elephant_1/</loc></url>
+  <url><loc>https://allthebenches.com/models/baseten_groundhog_1/</loc></url>
+  <url><loc>https://allthebenches.com/models/baseten_joey_1/</loc></url>
+  <url><loc>https://allthebenches.com/models/baseten_mammoth_1/</loc></url>
   <url><loc>https://allthebenches.com/models/beam10/</loc></url>
+  <url><loc>https://allthebenches.com/models/celeris_celeris_1_1_decision/</loc></url>
   <url><loc>https://allthebenches.com/models/claude35_sonnet_june/</loc></url>
   <url><loc>https://allthebenches.com/models/claude3_haiku/</loc></url>
   <url><loc>https://allthebenches.com/models/claude3_opus/</loc></url>
@@ -942,6 +1024,10 @@
   <url><loc>https://allthebenches.com/models/claude_sonnet4/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_sonnet55/</loc></url>
   <url><loc>https://allthebenches.com/models/claude_sonnet56/</loc></url>
+  <url><loc>https://allthebenches.com/models/cloudflare_clef/</loc></url>
+  <url><loc>https://allthebenches.com/models/cloudflare_clef_2/</loc></url>
+  <url><loc>https://allthebenches.com/models/cloudflare_clef_flash/</loc></url>
+  <url><loc>https://allthebenches.com/models/cloudflare_clef_omni/</loc></url>
   <url><loc>https://allthebenches.com/models/decider13/</loc></url>
   <url><loc>https://allthebenches.com/models/deepseek_r1/</loc></url>
   <url><loc>https://allthebenches.com/models/deepseek_r1_distill_qwen_32b/</loc></url>
@@ -992,19 +1078,31 @@
   <url><loc>https://allthebenches.com/models/grok3/</loc></url>
   <url><loc>https://allthebenches.com/models/grok46/</loc></url>
   <url><loc>https://allthebenches.com/models/grok47/</loc></url>
+  <url><loc>https://allthebenches.com/models/heygen_heygen_decision_1/</loc></url>
+  <url><loc>https://allthebenches.com/models/heygen_heygen_decision_1_turbo/</loc></url>
   <url><loc>https://allthebenches.com/models/inkling2_mini/</loc></url>
   <url><loc>https://allthebenches.com/models/inkling2_small/</loc></url>
   <url><loc>https://allthebenches.com/models/intellect4/</loc></url>
+  <url><loc>https://allthebenches.com/models/jaredpalmer_kev_4b/</loc></url>
   <url><loc>https://allthebenches.com/models/jev113/</loc></url>
   <url><loc>https://allthebenches.com/models/jev114/</loc></url>
   <url><loc>https://allthebenches.com/models/jev116/</loc></url>
   <url><loc>https://allthebenches.com/models/kimi_k3/</loc></url>
   <url><loc>https://allthebenches.com/models/kimi_k31_pro/</loc></url>
   <url><loc>https://allthebenches.com/models/kimi_k32_flash/</loc></url>
+  <url><loc>https://allthebenches.com/models/langchain_raven_1/</loc></url>
+  <url><loc>https://allthebenches.com/models/levanto_sage2/</loc></url>
+  <url><loc>https://allthebenches.com/models/liquid_d1_2/</loc></url>
+  <url><loc>https://allthebenches.com/models/liquid_d1_3/</loc></url>
+  <url><loc>https://allthebenches.com/models/liquid_d1_3_ultra/</loc></url>
+  <url><loc>https://allthebenches.com/models/liquid_d1_ultra/</loc></url>
   <url><loc>https://allthebenches.com/models/llama31_405b_instruct/</loc></url>
   <url><loc>https://allthebenches.com/models/llama31_70b_instruct/</loc></url>
   <url><loc>https://allthebenches.com/models/llama31_8b_instruct/</loc></url>
+  <url><loc>https://allthebenches.com/models/microsoft_microsoft_decision_1/</loc></url>
+  <url><loc>https://allthebenches.com/models/microsoft_microsoft_decision_1_1/</loc></url>
   <url><loc>https://allthebenches.com/models/mimo_v26_flash/</loc></url>
+  <url><loc>https://allthebenches.com/models/mimo_v26_flash_mopd/</loc></url>
   <url><loc>https://allthebenches.com/models/mimo_v26_pro/</loc></url>
   <url><loc>https://allthebenches.com/models/minimax_m3/</loc></url>
   <url><loc>https://allthebenches.com/models/minimax_m31_flash/</loc></url>
@@ -1016,15 +1114,23 @@
   <url><loc>https://allthebenches.com/models/mistral_large4_1029/</loc></url>
   <url><loc>https://allthebenches.com/models/mixtral_8x7b/</loc></url>
   <url><loc>https://allthebenches.com/models/mixtral_8x7b_instruct/</loc></url>
+  <url><loc>https://allthebenches.com/models/morph_reflex/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_ember11/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_glimmer15/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_spark11/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_spark13/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_wonder/</loc></url>
   <url><loc>https://allthebenches.com/models/muse_wonder_full/</loc></url>
+  <url><loc>https://allthebenches.com/models/nace_ai_drex_max_v2/</loc></url>
   <url><loc>https://allthebenches.com/models/nemotron35_lightning/</loc></url>
   <url><loc>https://allthebenches.com/models/nemotron35_super_vl_bf16/</loc></url>
   <url><loc>https://allthebenches.com/models/nemotron35_super_vl_nvfp4/</loc></url>
+  <url><loc>https://allthebenches.com/models/nvidia_nemotron_3_5_decision_8b/</loc></url>
+  <url><loc>https://allthebenches.com/models/openai_gpt_6_luna_decisions/</loc></url>
+  <url><loc>https://allthebenches.com/models/perplexity_guardian_1_decider/</loc></url>
+  <url><loc>https://allthebenches.com/models/perplexity_pplx_decider_flash_v1_2/</loc></url>
+  <url><loc>https://allthebenches.com/models/perplexity_pplx_decider_flash_v1_3/</loc></url>
+  <url><loc>https://allthebenches.com/models/perplexity_pplx_decider_v1_2/</loc></url>
   <url><loc>https://allthebenches.com/models/qwen25_72b_instruct/</loc></url>
   <url><loc>https://allthebenches.com/models/qwen38_27b/</loc></url>
   <url><loc>https://allthebenches.com/models/qwen38_max/</loc></url>
@@ -1035,8 +1141,12 @@
   <url><loc>https://allthebenches.com/models/qwen4_35b_a3b/</loc></url>
   <url><loc>https://allthebenches.com/models/qwen4_max/</loc></url>
   <url><loc>https://allthebenches.com/models/qwen_agentworld_35b_a3b/</loc></url>
+  <url><loc>https://allthebenches.com/models/respan_span_02/</loc></url>
   <url><loc>https://allthebenches.com/models/solar_mini45/</loc></url>
   <url><loc>https://allthebenches.com/models/subq_savant15/</loc></url>
+  <url><loc>https://allthebenches.com/models/subquadratic_subq_snap_1_3/</loc></url>
   <url><loc>https://allthebenches.com/models/tencent_hy41_flash/</loc></url>
+  <url><loc>https://allthebenches.com/models/tencent_hy4_flash/</loc></url>
   <url><loc>https://allthebenches.com/models/tml_d24_varloop_research/</loc></url>
+  <url><loc>https://allthebenches.com/models/upstage_solar_decide_flash/</loc></url>
 </urlset>

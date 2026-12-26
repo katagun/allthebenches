@@ -459,7 +459,7 @@ export function rowsForView(data: AppData, view: ViewState, expandedIds: Set<str
     output.push(epochIndex && !displayed.observations.has(epochCapabilitiesIndexId)
       ? { ...displayed, observations: new Map(displayed.observations).set(epochCapabilitiesIndexId, epochIndex) }
       : displayed);
-    if (expandedIds.has(modelId)) output.push(...matchedOptions.filter(row => row.id !== primary.id));
+    if (expandedIds.has(modelId) || preset.id === 'tml_varloop') output.push(...matchedOptions.filter(row => row.id !== primary.id));
   }
   return output;
 }
@@ -521,7 +521,7 @@ export function comparableScoreSeries(data: AppData, row: DisplayRow, benchmarkI
 /** Compact configuration label shared by the desktop badge and portrait cards. */
 export function shortReasoning(row: DisplayRow): string {
   const label = row.configuration.reasoning_label;
-  return label && /^(none|off|on|low|medium|high|xhigh|max|minimal|default|auto)$/i.test(label) ? label : row.configuration.mode === 'not_applicable' ? 'n/a' : row.configuration.mode ?? 'unknown';
+  return label && /^(none|off|on|low|medium|high|xhigh|max|minimal|default|auto|[1-5] pass(?:es)?)$/i.test(label) ? label : row.configuration.mode === 'not_applicable' ? 'n/a' : row.configuration.mode ?? 'unknown';
 }
 export function numericScoreCount(row: DisplayRow, benchmarkIds?: readonly string[]): number {
   const ids = benchmarkIds ? new Set(benchmarkIds) : null;

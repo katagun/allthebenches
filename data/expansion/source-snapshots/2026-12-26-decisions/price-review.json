@@ -1,0 +1,154 @@
+{
+  "checks": [
+    {
+      "content_sha256": "7b5cbf95971c9a413a34acb6626c1048db702930142d190f2cf762a94df9579e",
+      "retrieved_at": "2026-12-26T22:26:52.448512+00:00",
+      "url": "https://aihubmix.com/api/v1/models?type=llm&sort_by=order"
+    },
+    {
+      "content_sha256": "0e42280ddfb696d792b5885ba292b19af523e3286e7a7afb57dc9c9b2693ae4c",
+      "retrieved_at": "2026-12-26T22:26:52.559033+00:00",
+      "url": "https://aihubmix.com/model/llama-3.1-405b-instruct/llms.txt"
+    },
+    {
+      "content_sha256": "016d16e5d68bb9f27ff8e50af6ffe992fa53706c4d236544bd98a3e7c8dc58e5",
+      "retrieved_at": "2026-12-26T22:26:52.492112+00:00",
+      "url": "https://aihubmix.com/model/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/llms.txt"
+    },
+    {
+      "content_sha256": "361c9e71c246c08fd63239ed701450d6a9c24996bf8cd45197e094b6d5b4708a",
+      "retrieved_at": "2026-12-26T22:27:16.751603+00:00",
+      "url": "https://aihubmix.com/model/dots-3-note-preview-free"
+    },
+    {
+      "content_sha256": "f1ccd5e05db8bd77dbff8abbbbed052e0d3c15253b200d727a0fe9c99aa845b3",
+      "retrieved_at": "2026-12-26T22:27:45.441544+00:00",
+      "url": "https://aihubmix.com/model/claude-3-sonnet-20240229"
+    },
+    {
+      "content_sha256": "7a2ca54fcb825006618a0ec1a2ba1c72c239c0640a8c442e41be1fd4a11a3c07",
+      "retrieved_at": "2026-12-26T22:27:16.734936+00:00",
+      "url": "https://aihubmix.com/model/claude-3-opus-20240229"
+    },
+    {
+      "content_sha256": "6048ef6e22686b3435690f085428aa35f30ddca3a8123fa34be26ae83b51c340",
+      "retrieved_at": "2026-12-26T22:25:07.821861+00:00",
+      "url": "https://openrouter.ai/api/v1/models?output_modalities=text,decisions"
+    },
+    {
+      "content_sha256": "396d190aa21034d5c368c53b59910c162510b93b9265092b42ccb86d0deef974",
+      "retrieved_at": "2026-12-26T22:25:08.421703+00:00",
+      "url": "https://models.dev/api.json"
+    },
+    {
+      "content_sha256": "ec0680fdd9bb50deb93ad4590678908862dbc7a3fa3245f35b7dc91252108654",
+      "retrieved_at": "2026-12-26T22:25:08.001463+00:00",
+      "url": "https://router.huggingface.co/v1/models"
+    },
+    {
+      "content_sha256": "97583d97acbccced0b7c3e26d4f2ef71f2d5f0c0b6f17b8db3895fc0729c3124",
+      "retrieved_at": "2026-12-26T22:25:08.204190+00:00",
+      "url": "https://ai-gateway.vercel.sh/v1/models"
+    },
+    {
+      "content_sha256": "93a7e690a705b46dea19fac67fe6af74698bd5ecbfb12079b6cbf1764a0d0c2d",
+      "retrieved_at": "2026-12-26T22:25:08.138098+00:00",
+      "url": "https://api.deepinfra.com/v1/models"
+    },
+    {
+      "content_sha256": "0fd78834cd00e23123d3597093bd2afe53b80b5621f86faca4c6bd200cb2ef48",
+      "retrieved_at": "2026-12-26T22:25:08.178018+00:00",
+      "url": "https://api.novita.ai/v3/openai/models"
+    },
+    {
+      "content_sha256": "88422b1aae232c0c60b479bd4d4390f0756b0968d42c3e75d7214e17ce900f69",
+      "retrieved_at": "2026-12-26T22:25:08.518986+00:00",
+      "url": "https://api.sambanova.ai/v1/models"
+    },
+    {
+      "content_sha256": "e8eb324eb546a440fa81494821a74c8da79b097068318db96a687d57293373b7",
+      "retrieved_at": "2026-12-26T22:25:56.325862+00:00",
+      "url": "https://router.requesty.ai/v1/models"
+    },
+    {
+      "content_sha256": "1c3f7ae85a15f0c98e863a4a65cfc04d03a5f82d5384faaf26f4899d0d3ad56d",
+      "retrieved_at": "2026-12-26T22:25:55.818189+00:00",
+      "url": "https://ai-gateway.helicone.ai/v1/models"
+    },
+    {
+      "content_sha256": "7cade6c40cf249356394c10cebe96980046c5856ceffbb9d183f52d45295fd0c",
+      "retrieved_at": "2026-12-26T22:27:17.375718+00:00",
+      "url": "https://www.requesty.ai/models/xai/grok-3"
+    },
+    {
+      "content_sha256": "4ab51f84260679fe6ce71587f2e8933a609278ccc21842035b2344b5a065625a",
+      "retrieved_at": "2026-12-26T22:27:45.297779+00:00",
+      "url": "https://docs.x.ai/developers/migration/may-15-retirement"
+    },
+    {
+      "content_sha256": "17a0ef6dba0715670f0bc867ac02fadb37ac31371e870b852b42549aa0f395cb",
+      "retrieved_at": "2026-12-26T22:25:08.694510+00:00",
+      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
+    },
+    {
+      "content_sha256": "adfc1ca726aca083dd84fb6fbcd9ec3ba2f3a5e0de3d206c99c12de7fd744af9",
+      "retrieved_at": "2026-12-26T22:25:08.649550+00:00",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4.html"
+    },
+    {
+      "content_sha256": "022264888be93497e67fd98929a7a9625a2393696c79b211cdea2c87ac461451",
+      "retrieved_at": "2026-12-26T22:25:09.100051+00:00",
+      "url": "https://docs.cloud.google.com/gemini/platform/models/model-versions"
+    },
+    {
+      "content_sha256": "b4ae9cb8bd54d14f5fce03507edbacfd9fc7b2b32d83847f86753dcd7fffdc49",
+      "retrieved_at": "2026-12-26T22:27:45.391597+00:00",
+      "url": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B?expand=inferenceProviderMapping"
+    },
+    {
+      "content_sha256": "0c25d3f4d9d215ca961706736c1fc0940164243e5d60af76b07bddde51aed549",
+      "retrieved_at": "2026-12-26T22:27:45.391555+00:00",
+      "url": "https://huggingface.co/api/models/meta-llama/Llama-3.1-405B-Instruct?expand=inferenceProviderMapping"
+    },
+    {
+      "content_sha256": "a4e95fc64325116b1fb9a5845f996016a20d61d5da57034c8b0a76e3ea4ce3a6",
+      "retrieved_at": "2026-12-26T22:25:08.481099+00:00",
+      "url": "https://www.siliconflow.com/pricing"
+    },
+    {
+      "content_sha256": "0a21b6238706e0c1d66abee2bdeba53e889fa66ab9ef6773424b588b2cc09084",
+      "retrieved_at": "2026-12-26T22:25:09.394061+00:00",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    {
+      "content_sha256": "fea93bfadfa52bd1c8742b90a060bba04da1a498a581bd5dd306fe48a84b02d3",
+      "retrieved_at": "2026-12-26T22:25:07.511694+00:00",
+      "url": "https://thinkingmachines.ai/model-card/tml-d24-varloop-research/"
+    }
+  ],
+  "decisions": {
+    "claude35_sonnet_june": "retired",
+    "claude3_opus": "retired",
+    "claude3_sonnet": "retired",
+    "claude_sonnet4": "retired",
+    "deepseek_r1_distill_qwen_7b": "listed_gateway",
+    "deepseek_v3_base": "no_base_listing",
+    "dots3_note_preview": "zero_uptime",
+    "gemini10_pro": "no_exact_checkpoint",
+    "gemini10_ultra": "no_exact_checkpoint",
+    "gemini15_flash_may": "no_exact_checkpoint",
+    "gemini15_pro_may": "no_exact_checkpoint",
+    "gemini25_pro_preview_0605": "no_exact_checkpoint",
+    "grok3": "redirect",
+    "llama31_405b_instruct": "listed_gateway",
+    "mistral_7b": "no_base_listing",
+    "mistral_large4": "reassigned_slug",
+    "mixtral_8x7b": "no_base_listing",
+    "muse_wonder_full": "no_hosted_quote",
+    "qwen3_14b_base": "no_base_listing",
+    "qwen3_30b_a3b_base": "no_base_listing",
+    "qwen3_8b_base": "no_base_listing",
+    "qwen_agentworld_35b_a3b": "no_hosted_quote",
+    "tml_d24_varloop_research": "no_hosted_quote"
+  }
+}

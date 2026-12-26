@@ -5,6 +5,7 @@ from pathlib import Path
 import httpx
 import pytest
 
+from pipeline.aihubmix_prices import CATALOG
 from pipeline.catalog_prices import MAPPINGS, URL, listing
 from pipeline.collectors import REVIEWED_CHANGES, validate_payload, FeedCollapse
 from pipeline.price_refresh import confirm_unlisted, ALIBABA_URL, alibaba_prices, refresh, retain_published_quotes, reviewed_ids
@@ -32,7 +33,9 @@ def test_every_reviewed_id_is_collected_without_discovery_catalogs(tmp_path):
     assert set(active.values()) <= set(ids)
     usage = json.loads((REVIEW.parent / '2026-12-26-usage/routes.json').read_text())
     assert len(usage) == 23 and set(usage) <= set(ids)
-    assert len(ids) == 25 + len(december) + len(new_ids) + 4 + len(usage)
+    expansion = json.loads((REVIEW.parent / '2026-12-26-decisions/routes.json').read_text())
+    assert len(expansion) == 35 and set(expansion) <= set(ids)
+    assert len(ids) == 25 + len(december) + len(new_ids) + 4 + len(usage) + len(expansion)
     for mid, record in followup.items():
         assert {r['model_id'] for r in dataset['routes'] if r.get('upstream_model_id') == record['id']} == {mid}
     assert set(ids) <= set(candidate_openrouter_ids(path, tmp_path))
@@ -67,6 +70,8 @@ def test_refresh_replays_last_good_without_redating_or_discovering_routes(tmp_pa
     seen = []
     def handler(request):
         seen.append(str(request.url))
+        if str(request.url) == CATALOG:
+            return httpx.Response(503)
         if str(request.url) == URL:
             return httpx.Response(200, json=json.loads((REVIEW / 'models-dev-prices.json').read_text())['data'])
         if str(request.url) == ALIBABA_URL:
@@ -84,8 +89,8 @@ def test_refresh_replays_last_good_without_redating_or_discovering_routes(tmp_pa
         report = refresh(path, staging, client)
     assert report['alibaba'] == 'ok'
     assert report['models_dev']['status'] == 'ok'
-    assert len(seen) == len(reviewed_ids(original)) + 2
-    assert set(seen) == {ALIBABA_URL, URL} | {
+    assert len(seen) == len(reviewed_ids(original)) + 3
+    assert set(seen) == {ALIBABA_URL, URL, CATALOG} | {
         f'https://openrouter.ai/api/v1/models/{mid}/endpoints' for mid in reviewed_ids(original)
     }
     fresh = json.loads(path.read_text())
@@ -104,6 +109,8 @@ def test_refresh_replays_last_good_without_redating_or_discovering_routes(tmp_pa
     assert all(f['status'] == 'stale' for f in feed_health(staging) if f['source_id'] in ('alibaba', 'openrouter-endpoints'))
     # Changed table or empty endpoints also cannot advance observation dates.
     def rejected(request):
+        if str(request.url) == CATALOG:
+            return httpx.Response(503)
         if str(request.url) == URL:
             return httpx.Response(200, json={'error': 'unavailable'})
         if str(request.url) == ALIBABA_URL:

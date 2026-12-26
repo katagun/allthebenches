@@ -10,7 +10,7 @@ from .collectors import SOURCES
 
 def feed_health(staging: Path) -> list[dict[str, Any]]:
     rows = []
-    extras = [s for s in ("alibaba", "models-dev-prices") if (staging / f"{s}.json").exists()]
+    extras = [s for s in ("alibaba", "models-dev-prices", "aihubmix") if (staging / f"{s}.json").exists()]
     for source in [*SOURCES, "openrouter-endpoints", *extras]:
         path = staging / f"{source}.json"
         if not path.exists():

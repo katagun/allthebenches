@@ -3,6 +3,10 @@
     "model_id": "amazon_ergo",
     "upstream": "amazon/ergo-1.0"
   },
+  "antdigital/lingdt-decision-fast-1.0-20261126:free": {
+    "model_id": "antdigital_lingdt_decision_fast_1_0",
+    "upstream": "antdigital/lingdt-decision-fast-1.0:free"
+  },
   "anthropic/claude-4.1-opus-20250805": {
     "model_id": "claude_opus41",
     "upstream": "anthropic/claude-opus-4.1"
@@ -46,6 +50,46 @@
   "anthropic/claude-sonnet-5.6-20261221": {
     "model_id": "claude_sonnet56",
     "upstream": "anthropic/claude-sonnet-5.6"
+  },
+  "baseten/bison-1-20261120": {
+    "model_id": "baseten_bison_1",
+    "upstream": "baseten/bison-1"
+  },
+  "baseten/elephant-1-20261021": {
+    "model_id": "baseten_elephant_1",
+    "upstream": "baseten/elephant-1"
+  },
+  "baseten/groundhog-1-20261120": {
+    "model_id": "baseten_groundhog_1",
+    "upstream": "baseten/groundhog-1"
+  },
+  "baseten/joey-1-20261029": {
+    "model_id": "baseten_joey_1",
+    "upstream": "baseten/joey-1"
+  },
+  "baseten/mammoth-1-20261021": {
+    "model_id": "baseten_mammoth_1",
+    "upstream": "baseten/mammoth-1"
+  },
+  "celeris/celeris-1.1-decision-20261203": {
+    "model_id": "celeris_celeris_1_1_decision",
+    "upstream": "celeris/celeris-1.1-decision"
+  },
+  "cloudflare/clef": {
+    "model_id": "cloudflare_clef",
+    "upstream": "cloudflare/clef"
+  },
+  "cloudflare/clef-2-20261211": {
+    "model_id": "cloudflare_clef_2",
+    "upstream": "cloudflare/clef-2"
+  },
+  "cloudflare/clef-flash": {
+    "model_id": "cloudflare_clef_flash",
+    "upstream": "cloudflare/clef-flash"
+  },
+  "cloudflare/clef-omni-20261009": {
+    "model_id": "cloudflare_clef_omni",
+    "upstream": "cloudflare/clef-omni"
   },
   "deepseek/deepseek-v4-flash-20260423": {
     "model_id": "deepseek_v4_flash_0423",
@@ -115,6 +159,42 @@
     "model_id": "gemma4_31b_it",
     "upstream": "google/gemma-4-31b-it"
   },
+  "heygen/heygen-decision-1-20261112": {
+    "model_id": "heygen_heygen_decision_1",
+    "upstream": "heygen/heygen-decision-1"
+  },
+  "heygen/heygen-decision-1-turbo-20261112": {
+    "model_id": "heygen_heygen_decision_1_turbo",
+    "upstream": "heygen/heygen-decision-1-turbo"
+  },
+  "jaredpalmer/kev-4b-20260924": {
+    "model_id": "jaredpalmer_kev_4b",
+    "upstream": "jaredpalmer/kev-4b"
+  },
+  "langchain/raven-1-20261208:free": {
+    "model_id": "langchain_raven_1",
+    "upstream": "langchain/raven-1:free"
+  },
+  "levanto/sage2-20261209": {
+    "model_id": "levanto_sage2",
+    "upstream": "levanto/sage2"
+  },
+  "liquid/d1-ultra-20261015": {
+    "model_id": "liquid_d1_ultra",
+    "upstream": "liquid/d1-ultra"
+  },
+  "liquid/d1.2-20261116": {
+    "model_id": "liquid_d1_2",
+    "upstream": "liquid/d1.2"
+  },
+  "liquid/d1.3-20261210": {
+    "model_id": "liquid_d1_3",
+    "upstream": "liquid/d1.3"
+  },
+  "liquid/d1.3-ultra-20261130": {
+    "model_id": "liquid_d1_3_ultra",
+    "upstream": "liquid/d1.3-ultra"
+  },
   "meta-llama/llama-3.1-70b-instruct": {
     "model_id": "llama31_70b_instruct",
     "upstream": "meta-llama/llama-3.1-70b-instruct"
@@ -142,6 +222,14 @@
   "meta/muse-wonder-20261012": {
     "model_id": "muse_wonder",
     "upstream": "meta/muse-wonder"
+  },
+  "microsoft/microsoft-decision-1-20261009": {
+    "model_id": "microsoft_microsoft_decision_1",
+    "upstream": "microsoft/microsoft-decision-1"
+  },
+  "microsoft/microsoft-decision-1.1-20261117": {
+    "model_id": "microsoft_microsoft_decision_1_1",
+    "upstream": "microsoft/microsoft-decision-1.1"
   },
   "minimax/minimax-m3-20260531": {
     "model_id": "minimax_m3",
@@ -178,6 +266,18 @@
   "moonshotai/kimi-k3.2-flash-20261221": {
     "model_id": "kimi_k32_flash",
     "upstream": "moonshotai/kimi-k3.2-flash"
+  },
+  "morph/reflex-20261103": {
+    "model_id": "morph_reflex",
+    "upstream": "morph/reflex"
+  },
+  "nace-ai/drex-max-v2-20261214": {
+    "model_id": "nace_ai_drex_max_v2",
+    "upstream": "nace-ai/drex-max-v2"
+  },
+  "nvidia/nemotron-3.5-decision-8b-20261208": {
+    "model_id": "nvidia_nemotron_3_5_decision_8b",
+    "upstream": "nvidia/nemotron-3.5-decision-8b"
   },
   "nvidia/nemotron-3.5-lightning-20260807": {
     "model_id": "nemotron35_lightning",
@@ -231,6 +331,10 @@
     "model_id": "gpt6_luna",
     "upstream": "openai/gpt-6-luna"
   },
+  "openai/gpt-6-luna-decisions-20261006": {
+    "model_id": "openai_gpt_6_luna_decisions",
+    "upstream": "openai/gpt-6-luna-decisions"
+  },
   "openai/gpt-6.1-sol-20260929": {
     "model_id": "gpt61_sol",
     "upstream": "openai/gpt-6.1-sol"
@@ -246,6 +350,22 @@
   "openai/gpt-6.3-astra-20261211": {
     "model_id": "gpt63_astra",
     "upstream": "openai/gpt-6.3-astra"
+  },
+  "perplexity/guardian-1-decider-20261216": {
+    "model_id": "perplexity_guardian_1_decider",
+    "upstream": "perplexity/guardian-1-decider"
+  },
+  "perplexity/pplx-decider-flash-v1.2-20261016": {
+    "model_id": "perplexity_pplx_decider_flash_v1_2",
+    "upstream": "perplexity/pplx-decider-flash-v1.2"
+  },
+  "perplexity/pplx-decider-flash-v1.3-20261112:free": {
+    "model_id": "perplexity_pplx_decider_flash_v1_3",
+    "upstream": "perplexity/pplx-decider-flash-v1.3:free"
+  },
+  "perplexity/pplx-decider-v1.2-20261016": {
+    "model_id": "perplexity_pplx_decider_v1_2",
+    "upstream": "perplexity/pplx-decider-v1.2"
   },
   "perplexity/pplx-decider-v1.3-20261112:free": {
     "model_id": "decider13",
@@ -287,9 +407,21 @@
     "model_id": "beam10",
     "upstream": "reflection/beam-1.0-501b-a23b"
   },
+  "respan/span-02-20261015": {
+    "model_id": "respan_span_02",
+    "upstream": "respan/span-02"
+  },
   "subquadratic/subq-savant-1.5-20261221": {
     "model_id": "subq_savant15",
     "upstream": "subquadratic/subq-savant-1.5"
+  },
+  "subquadratic/subq-snap-1.3-20261216": {
+    "model_id": "subquadratic_subq_snap_1_3",
+    "upstream": "subquadratic/subq-snap-1.3"
+  },
+  "tencent/hy4-flash-20261116": {
+    "model_id": "tencent_hy4_flash",
+    "upstream": "tencent/hy4-flash"
   },
   "tencent/hy4.1-flash-20261224": {
     "model_id": "tencent_hy41_flash",
@@ -315,6 +447,10 @@
     "model_id": "jev116",
     "upstream": "typesafe/jev-1.16"
   },
+  "upstage/solar-decide-flash-20261008": {
+    "model_id": "upstage_solar_decide_flash",
+    "upstream": "upstage/solar-decide-flash"
+  },
   "upstage/solar-mini-4-5-20261125": {
     "model_id": "solar_mini45",
     "upstream": "upstage/solar-mini-4-5"
@@ -330,6 +466,10 @@
   "xiaomi/mimo-v2.6-flash-20260921": {
     "model_id": "mimo_v26_flash",
     "upstream": "xiaomi/mimo-v2.6-flash"
+  },
+  "xiaomi/mimo-v2.6-flash-mopd-20260927": {
+    "model_id": "mimo_v26_flash_mopd",
+    "upstream": "xiaomi/mimo-v2.6-flash-mopd"
   },
   "xiaomi/mimo-v2.6-pro-20260921": {
     "model_id": "mimo_v26_pro",

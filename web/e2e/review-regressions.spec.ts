@@ -7,7 +7,8 @@ const url = (view: ViewState) => `./#/?v=${encodeURIComponent(JSON.stringify(vie
 
 test('real worker reselects the primary setup after choosing benchmarks, across reload and history', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  const view = { ...structuredClone(DEFAULT_VIEW), presetId: 'all_models_oct2026', orientation: 'models-rows' as const, visibleColumnIds: ['terminal_bench_4', 'arena_agent_bash_reliability_20261016', 'arena_agent_confirmed_success_20261016'] };
+  // Keep the target in the first 50 rows as the catalog grows.
+  const view = { ...structuredClone(DEFAULT_VIEW), filters: { ...DEFAULT_VIEW.filters, labIds: ['openai'] }, presetId: 'all_models_oct2026', orientation: 'models-rows' as const, visibleColumnIds: ['terminal_bench_4', 'arena_agent_bash_reliability_20261016', 'arena_agent_confirmed_success_20261016'] };
   await page.goto(url(view));
   await expect(page.getByRole('checkbox', { name: 'Select GPT-6 Astra, max', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Choose benchmarks', exact: true }).click();

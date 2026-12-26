@@ -12,6 +12,14 @@ const arenaLeaderboards = [
 ] as const;
 
 const leaderboards = [
+  {
+    id: 'decisionbench', name: 'DecisionBench', overallId: 'decisionbench_overall', prefix: /^DecisionBench · /,
+    memberFamily: /^decisionbench$/, overallFamily: undefined, newestSlicesFirst: false,
+  },
+  {
+    id: 'swe-decide', name: 'SWE-Decide', overallId: 'swe_decide_overall', prefix: /^SWE-Decide · /,
+    memberFamily: /^swe_decide$/, overallFamily: undefined, newestSlicesFirst: false,
+  },
   ...arenaLeaderboards.map(leaderboard => ({
     ...leaderboard,
     memberFamily: new RegExp(`^arena_hf_${leaderboard.id}_`),

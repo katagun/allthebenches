@@ -19,6 +19,10 @@ def write_runtime_snapshot(output: Path, payloads: dict, manifest: dict) -> None
     catalog = dict(payloads['catalog.json'])
     # Per-model saturation evidence is archival; the UI uses the assessment summary.
     catalog['saturation'] = [{**assessment, 'evidence': []} for assessment in catalog['saturation']]
+    # Adjacent series IDs share long prefixes. Assessments are looked up by
+    # benchmark and series, so grouping them saves space without changing order in the catalog file.
+    catalog['saturation'].sort(key=lambda row: row.get('series_id') or '')
+
     def positions(records):
         return {record['id']: index for index, record in enumerate(records)}
 

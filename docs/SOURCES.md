@@ -1,5 +1,7 @@
 # All the Benches source map
 
+The [December 26 coverage audit](DATA_AUDIT.md) records the DecisionBench, SWE-Decide and TML Varloop imports, configuration boundaries and pricing review. DecisionBench results are credited to [DecisionBench](https://www.decisionbench.lol/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The individual benchmark fractions were scaled to 100.
+
 Latest coverage research: [Benchleader comparison and source audit, 18 October 2026](research/BENCHLEADER_AUDIT.md), including a complete inventory of its 219 benchmark pages and 43 credited publishers, plus primary-source Mistral Large 4 candidates. This is an ingestion queue, not an assertion that these sources are already collected.
 
 Research checkpoint: 17 October 2026. These are source leads and verified documentation capabilities, not a completed extraction of benchmark observations. Recheck releases and source contracts immediately before launch. The authoritative launch roster is a reviewed preset, not this research list.

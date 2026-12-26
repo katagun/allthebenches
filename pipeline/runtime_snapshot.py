@@ -37,17 +37,26 @@ def write_runtime_snapshot(output: Path, payloads: dict, manifest: dict) -> None
     def unit_position(unit):
         return units.setdefault(unit, len(units)) if unit is not None else None
 
-    observations = []
+    # Column order matches IndexedObservation in web/src/data/snapshots.ts.
+    # Keeping similar values together makes the startup file compress well.
+    columns = [[] for _ in range(9)]
+    suffixes = {}
     for record in details['observations']:
         # Keep every key and unknown marker for completeness and evidence filtering.
         setup = compact({
             key: value if value is None or isinstance(value, str) and value in ('unknown', 'not reported', 'not stated')
             else True for key, value in record.get('setup', {}).items()
         })
-        observations.append([
-            record['id'], *references(record), record.get('review_state'), record['reporting_relationship'],
-            setups.setdefault(setup, len(setups)), record['value'], unit_position(record['unit']),
-        ])
+        # Many report IDs repeat the full benchmark and configuration keys.
+        # Encode only exact matches. Literal strings need no escaping.
+        prefix = f"o_{record['benchmark_id']}_{record['configuration_id']}"
+        report_id = record['id']
+        if report_id.startswith(prefix):
+            report_id = suffixes.setdefault(report_id[len(prefix):], len(suffixes))
+        row = (report_id, *references(record), record.get('review_state'), record['reporting_relationship'],
+               setups.setdefault(setup, len(setups)), record['value'], unit_position(record['unit']))
+        for column, value in zip(columns, row, strict=True):
+            column.append(value)
     cells = []
     for cell in payloads['results.json']['cells']:
         reports = [observation_positions[observation_id] for observation_id in cell['observation_ids']]
@@ -59,7 +68,7 @@ def write_runtime_snapshot(output: Path, payloads: dict, manifest: dict) -> None
             cells.append([*references(cell), cell['state'], cell['value'], unit_position(cell['unit']), reports])
 
     runtime = {
-        'format': 1, 'catalog': catalog, 'cells': cells, 'observations': observations,
+        'format': 2, 'catalog': catalog, 'cells': cells, 'columns': columns, 'id_suffixes': list(suffixes),
         'setups': [json.loads(setup) for setup in setups], 'units': list(units), 'series': details['series'],
         'market': {**payloads['market.json'], 'performance': []}, 'manifest': manifest, 'evidence_file': filename,
     }

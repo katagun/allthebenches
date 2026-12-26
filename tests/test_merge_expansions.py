@@ -64,4 +64,11 @@ def test_reviewed_snapshot_manifest_matches_production_and_presets():
             for field, values in change['fields'].items():
                 assert source[field] == values['after']
                 source[field] = values['before']
+    # Restore the original Arena identity only for replay of the historical fragments.
+    receipt = json.loads(Path('data/corrections/qwen3-arena-2026-12-26.json').read_text())
+    for change in receipt['corrections']:
+        record = next(r for r in historical[change['table']] if r['id'] == change['id'])
+        for field, values in change['fields'].items():
+            assert record[field] == values['after']
+            record[field] = values['before']
     assert merge_fragments(historical, fragments, reviewed=True) == historical

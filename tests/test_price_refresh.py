@@ -20,7 +20,12 @@ def test_every_reviewed_id_is_collected_without_discovery_catalogs(tmp_path):
     decisions = json.loads((ROOT / 'data/expansion/price-coverage-reviewed-mappings-2026-10-24.json').read_text())
     december = json.loads((ROOT / 'data/expansion/source-snapshots/2026-12-26/route-mappings.json').read_text())
     assert len(december) == 16 and set(december.values()) <= set(ids)
-    assert len(ids) == 25 + len(december)
+    followup = json.loads((ROOT / 'data/expansion/source-snapshots/2026-12-26-followup/routes.json').read_text())
+    new_ids = {route['id'] for route in followup.values()}
+    assert len(new_ids) == 23 and new_ids <= set(ids)
+    assert len(ids) == 25 + len(december) + len(new_ids)
+    for mid, record in followup.items():
+        assert {r['model_id'] for r in dataset['routes'] if r.get('upstream_model_id') == record['id']} == {mid}
     assert set(ids) <= set(candidate_openrouter_ids(path, tmp_path))
     # Specifically cover dated GPT-4o and all newly reviewed model identities.
     assert 'openai/gpt-4o-2024-05-13' in ids

@@ -19,7 +19,7 @@ def dataset_before_staged_import(dataset):
     """Remove integrated LiveBench records to make importer coverage deterministic."""
     base = deepcopy(dataset)
     for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json", DECEMBER / "candidate.json",
-                 REVISED / "candidate.json"):
+                 REVISED / "candidate.json", CAPTURE.parent / "2026-12-26-followup/livebench/candidate.json"):
         fragment = json.loads(path.read_text())
         for table, records in fragment.items():
             ids = {item["id"] for item in records}
@@ -241,3 +241,47 @@ def test_grok_capture_receipts_match_both_tables_and_published_series():
         assert 'organization:"xAI"' in receipt["model_metadata"]
         breakdown = json.loads(archived(receipt["breakdown_sha256"]))
         assert breakdown[score["setup"]["category"]]["models"]["grok-4.6"]["scores"] == receipt["breakdown"]
+
+
+def test_december_16_livebench_checkpoint_identity_and_suite_values():
+    import pytest
+
+    from pipeline.livebench_import import DECEMBER_URLS, december_identities, validate_december
+
+    directory = CAPTURE.parent / "2026-12-26-followup/livebench"
+    captures = json.loads((directory / "captures.json").read_text())
+
+    def read(url):
+        digest = captures[url]["sha256"]
+        data = gzip.decompress((directory / "raw" / f"{digest}.gz").read_bytes())
+        assert sha256(data).hexdigest() == digest
+        return data.decode()
+
+    bundle = read(next(url for url in captures if url.endswith(".js")))
+    identities = december_identities(bundle)
+    rows = list(csv.DictReader(read(DECEMBER_URLS[0]).splitlines()))
+    categories, breakdown = (json.loads(read(url)) for url in DECEMBER_URLS[1:])
+    validate_december(rows, categories, breakdown, identities)
+    assert len(identities) == len(rows) == 37
+    assert identities["nemotron-super-vl-3.5"]["model_id"] != identities["nemotron-super-vl-3.5-nvfp4"]["model_id"]
+    with pytest.raises(ValueError, match="checkpoint or effort"):
+        december_identities(bundle.replace("NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4", "wrong-precision"))
+    with pytest.raises(ValueError, match="Duplicate model"):
+        validate_december(rows + rows[:1], categories, breakdown, identities)
+    with pytest.raises(ValueError, match="category mapping"):
+        validate_december(rows, {**categories, "Coding": ["browser"]}, breakdown, identities)
+
+    dataset = json.loads((ROOT / "data/curated/dataset.json").read_text())
+    configs = {c["id"]: c for c in dataset["configurations"]}
+    expected = {(r["model"], col): float(score) for r in rows for col, score in r.items() if col != "model"}
+    for report in dataset["observations"]:
+        if report["source_id"] != "livebench_v2_20261216":
+            continue
+        key = report["setup"]["upstream_model_id"]
+        config = configs[report["configuration_id"]]
+        assert config["model_id"] == identities[key]["model_id"]
+        assert config["reasoning_label"].lower() == identities[key]["effort"]
+        assert report["unit"] == "%" and report["review_state"] == "reviewed"
+        assert report["reported_at"] is None
+        assert report["value"] == expected.pop((key, report["benchmark_id"].removeprefix("livebench_v2_20261216_")))
+    assert not expected

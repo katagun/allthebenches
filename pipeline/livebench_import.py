@@ -29,6 +29,9 @@ V2_BREAKDOWN_URL = f"https://livebench.ai/breakdown_{V2_FILE_KEY}.json"
 V2_ARCHIVE_URLS = (V2_URL, V2_CATEGORIES_URL, V2_BREAKDOWN_URL)
 V2_RELEASE_ROOT = "https://livebench.ai/data/20261014/"
 V2_RELEASE_URLS = tuple(V2_RELEASE_ROOT + name for name in ("table.csv", "categories.json", "breakdown.json"))
+DECEMBER_KEY = "2026-12-16"
+DECEMBER_URLS = tuple(url.replace("20261014", "20261216") for url in V2_RELEASE_URLS)
+DECEMBER_IDENTITIES = ROOT / "data/mappings/livebench_20261216.json"
 V2_RENAMED_COLUMNS = {"design": "design_layout", "long_agentic": "long_horizon"}
 V2_REVIEWED_COLUMNS = {"design", "long_agentic", "reasoning", "coding", "browser", "data_analysis", "research"}
 
@@ -68,6 +71,40 @@ def extract_frontend_models(js: str) -> dict[str, dict[str, str]]:
     for key, display, effort in pattern.findall(block):
         result[key] = {"display_name": display, "effort": effort}
     return result
+
+
+def december_identities(js: str) -> dict:
+    """Bind reviewed keys to display, publisher, effort and any weight checkpoint."""
+    reviewed = json.loads(DECEMBER_IDENTITIES.read_text())
+    metadata = extract_frontend_models(js)
+    for key, expected in reviewed.items():
+        blocks = re.findall(r'"' + re.escape(key) + r'":\{([^{}]*displayName:[^{}]*)\}', js)
+        blocks = [block for block in blocks if "effort:" in block]
+        if len(blocks) != 1:
+            raise ValueError(f"Missing or ambiguous LiveBench metadata for {key}")
+        fields = dict(re.findall(r'(\w+):"([^"]+)"', blocks[0]))
+        actual = {**metadata[key], "organization": fields.get("organization"),
+                  "huggingface": fields.get("huggingface")}
+        if actual != {k: v for k, v in expected.items() if k != "model_id"}:
+            raise ValueError(f"LiveBench checkpoint or effort changed for {key}")
+    return reviewed
+
+
+def validate_december(rows, categories, breakdown, identities):
+    expected = {column.replace("_", " ").title(): [column] for column in V2_REVIEWED_COLUMNS}
+    if {k: v for k, v in categories.items() if k != "_overall_weights"} != expected:
+        raise ValueError("Unexpected December LiveBench category mapping")
+    keys = {row["model"] for row in rows}
+    if len(keys) != len(rows) or set(breakdown) != set(expected):
+        raise ValueError("Duplicate model or unexpected December LiveBench breakdown")
+    if len({r["model_id"] for r in identities.values()}) != len(identities):
+        raise ValueError("Ambiguous December LiveBench checkpoint")
+    for row in rows:
+        if set(row) != {"model", *V2_REVIEWED_COLUMNS} or row["model"] not in identities:
+            raise ValueError(f"Unreviewed December LiveBench row: {row['model']}")
+    for section in breakdown.values():
+        if not section["parts"] or set(section["models"]) != keys:
+            raise ValueError("December LiveBench breakdown does not match table")
 
 
 def canonical_model_lookup(dataset: dict) -> dict[str, str]:
@@ -135,7 +172,7 @@ def table_source_id(sources: dict, release_id: str, digest: str) -> str:
 def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
           categories_v2_path: Path, breakdown_v2_path: Path, frontend_config_path: Path,
           retrieved_at: str = "2026-10-18T00:00:00Z", *,
-          v2_urls: tuple[str, str, str] = V2_ARCHIVE_URLS) -> tuple[dict, dict]:
+          v2_urls: tuple[str, str, str] = V2_ARCHIVE_URLS, december=None) -> tuple[dict, dict]:
     model_lookup = canonical_model_lookup(dataset)
     from pipeline.arena_import import source_configuration_index
 
@@ -174,12 +211,25 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
             "identity_basis": "Captured frontend key/display metadata identifies Muse Wonder 1.0; Meta's official release page names Muse Wonder and Muse Wonder Full as distinct models, so the key maps to Muse Wonder only.",
             "evidence_url": "https://dev.meta.ai/models/muse-wonder"}]}
 
-    for generation, path, table_url, cats, release_key, display_date in (
+    releases = [
         ("v1", v1_path, V1_URL, v1_categories, V1_DATE, V1_DATE),
         ("v2", v2_path, v2_table_url, v2_categories, V2_KEY, V2_DISPLAY_DATE),
-    ):
+    ]
+    if december:
+        csv_path, categories_path, _, identities = december
+        categories = json.loads(categories_path.read_text())
+        releases.append(("v2", csv_path, DECEMBER_URLS[0], categories, DECEMBER_KEY, DECEMBER_KEY))
+        coverage["snapshot"]["additional_release"] = DECEMBER_KEY
+    for generation, path, table_url, cats, release_key, display_date in releases:
         rows = read_csv(path)
-        relocated = generation == "v2" and v2_urls == V2_RELEASE_URLS
+        is_december = release_key == DECEMBER_KEY
+        if is_december:
+            _, categories_v2_path, breakdown_v2_path, identities = december
+            _, v2_categories_url, v2_breakdown_url = DECEMBER_URLS
+            breakdown = json.loads(breakdown_v2_path.read_text())
+            validate_december(rows, cats, breakdown, identities)
+            cats = {k: v for k, v in cats.items() if k != "_overall_weights"}
+        relocated = not is_december and generation == "v2" and v2_urls == V2_RELEASE_URLS
         if relocated and set(rows[0]) != {"model", *V2_REVIEWED_COLUMNS}:
             raise ValueError("Unexpected columns in the relocated LiveBench V2 release")
         cat_for_column = {column: category for category, columns in cats.items() for column in columns}
@@ -193,7 +243,7 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
         if source_id not in sources:
             fragment["sources"].append({"id": source_id, "url": table_url, "title": f"LiveBench {generation.upper()} dated score table ({display_date})",
                 "publisher": "LiveBench", "original_evaluator": "LiveBench", "retrieved_at": retrieved_at,
-                "published_at": None if capture_suffix else display_date + "T00:00:00Z", "version": f"{generation.upper()} release key {release_key}; display date {display_date}",
+                "published_at": None if capture_suffix or is_december else display_date + "T00:00:00Z", "version": f"{generation.upper()} release key {release_key}; display date {display_date}",
                 "content_sha256": digest, "license": "Apache-2.0", "attribution": "LiveBench; https://livebench.ai and https://github.com/LiveBench/LiveBench",
                 "method": "Deterministic import of the official dated CSV; source values remain on the 0–100 scale.",
                 "locator": f"CSV header and all model rows; categories from {V1_CATEGORIES_URL if generation == 'v1' else v2_categories_url}"})
@@ -207,7 +257,7 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
             "breakdown_url": None if generation == "v1" else v2_breakdown_url,
             "breakdown_sha256": None if generation == "v1" else sha256(breakdown_v2_path),
             "frontend_config_sha256": sha256(frontend_config_path)})
-        coverage["denominators"][generation] = {"source_rows": len(rows), "numeric_score_cells": available_cells}
+        coverage["denominators"][release_key if is_december else generation] = {"source_rows": len(rows), "numeric_score_cells": available_cells}
         for column in rows[0]:
             if column == "model":
                 continue
@@ -221,6 +271,9 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
             metric_label = "task mean score" if generation == "v1" else "suite score"
             modality = "code, tools" if category in {"Coding", "Agentic Coding"} else "text, tools" if category == "Browser" else "text"
             parts = breakdown.get(pretty, {}).get("parts", []) if generation == "v2" else []
+            if is_december:
+                parts = breakdown[category]["parts"]
+                pretty = category
             fragment["benchmarks"].append({"id": benchmark_id, "family_id": f"livebench_{generation}_{metric_column}",
                 "name": f"LiveBench {generation.upper()} · {pretty}", "version": version,
                 "subset": column if generation == "v1" else json.dumps(parts, ensure_ascii=False, separators=(",", ":")) if parts else None,
@@ -235,7 +288,8 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
             series_id = next(iter(existing_series), benchmark_id + "_series" + capture_suffix)
             if not existing_series:
                 fragment["series"].append({"id": series_id, "benchmark_id": benchmark_id, "evaluator": "LiveBench",
-                    "protocol": "LiveBench public dated table; task mean score on 0–100 scale.",
+                    "protocol": ("LiveBench public dated table; published suite score on 0–100 scale."
+                                 if is_december else "LiveBench public dated table; task mean score on 0–100 scale."),
                     "protocol_version": f"{version} · CSV {digest[:12]}" if capture_suffix else version,
                     "comparability_status": "comparable", "comparability": "Compare only within this LiveBench release and category/task; v1 and 2.0 are distinct suites."})
             for row in rows:
@@ -265,6 +319,10 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                     else:
                         base_name = re.sub(r"[-_]", " ", base_name)
                 model_id = model_lookup.get(norm(base_name))
+                if is_december:
+                    model_id = identities[external_name]["model_id"]
+                    if not any(m["id"] == model_id for m in dataset["models"]):
+                        raise ValueError(f"Missing reviewed release: {model_id}")
                 if model_id is None:
                     decision = {"source_row": external_name, "column": column, "release": release_key, "status": "unresolved_alias", "canonical_candidate": None}
                     coverage["decisions"].append(decision)
@@ -299,7 +357,7 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                 oid = f"o_{benchmark_id}_{config_id}{capture_suffix}"
                 obs = {"id": oid, "configuration_id": config_id, "benchmark_id": benchmark_id, "series_id": series_id,
                     "value": value, "unit": "%", "source_id": source_id, "locator": f"CSV row model={external_name}; column={column}; raw={raw}",
-                    "evaluator": "LiveBench", "reporting_relationship": "evaluator_measurement", "reported_at": None if capture_suffix else display_date + "T00:00:00Z",
+                    "evaluator": "LiveBench", "reporting_relationship": "evaluator_measurement", "reported_at": None if capture_suffix or is_december else display_date + "T00:00:00Z",
                     "setup": {"upstream_model_id": external_name, "reasoning_effort": effort,
                         "release_key": release_key, "display_date": display_date, "category": category,
                         "effort_metadata_source": frontend_url if generation == "v2" or external_name in frontend else None,
@@ -314,9 +372,17 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                     obs["supersedes"] = [same_source["id"]]
                     obs["setup"]["correction_previous_value"] = same_source["value"]
                 fragment["observations"].append(obs)
-                fragment["external_mappings"].append({"id": f"livebench_{generation}_{re.sub(r'[^a-z0-9]+','_',external_name.lower()).strip('_')}{capture_suffix}", "source_id": source_id,
+                mapping_prefix = "livebench_v2_20261216" if is_december else f"livebench_{generation}"
+                fragment["external_mappings"].append({"id": f"{mapping_prefix}_{re.sub(r'[^a-z0-9]+','_',external_name.lower()).strip('_')}{capture_suffix}", "source_id": source_id,
                     "external_id": external_name, "internal_model_id": model_id, "status": "reviewed",
                     "evidence": "LiveBench frontend key muse-wonder-1.0 and display name Muse Wonder 1.0 map to Meta's Muse Wonder API release; Meta identifies Muse Wonder and Muse Wonder Full as distinct models. Effort is taken from LiveBench metadata." if norm(base_name) == norm("Muse Wonder 1.0") else f"LiveBench {generation} row identity; exact model label/display metadata and effort {effort}."})
+                if is_december:
+                    identity = identities[external_name]
+                    obs["setup"].update({"organization": identity["organization"],
+                                         "checkpoint": identity["huggingface"], "display_name": base_name})
+                    fragment["external_mappings"][-1]["evidence"] = (
+                        f"Reviewed December table and frontend: {identity['organization']}, {base_name}, "
+                        f"effort {effort}. Checkpoint: {identity['huggingface'] or external_name}.")
                 coverage["decisions"].append({"source_row": external_name, "column": column, "release": release_key, "status": "candidate_import", "observation_id": oid})
     fragment["configurations"] = list(created_configs.values())
     coverage["unresolved_configurations"] = []

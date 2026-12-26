@@ -1,10 +1,10 @@
 {
   "coverage": {
-    "benchmarked_models": 79,
-    "benchmarks": 775,
-    "display_cells": 12071,
-    "models": 81,
-    "observations": 12101
+    "benchmarked_models": 92,
+    "benchmarks": 884,
+    "display_cells": 16888,
+    "models": 94,
+    "observations": 16918
   },
   "data_version": "0.3.0-dev",
   "feeds": [
@@ -416,23 +416,23 @@
   ],
   "files": {
     "catalog.json": {
-      "bytes": 6939456,
-      "sha256": "072d0e8626c1ee060e316d147ae847fa99510036842da5c6014c5a7b5ce6183a"
+      "bytes": 9050472,
+      "sha256": "bffa783217ec6f92f669cd0ca3f4ff59f6cdaad0eead5320184902e928afe827"
     },
     "details.json": {
-      "bytes": 21759685,
-      "sha256": "ee6a3ff7d27376fc844c92ec5bd5a051d51b1c7d2cd97828e09ad8bce76da082"
+      "bytes": 30177634,
+      "sha256": "4747ff451334f05beb86d9a8041a0702944fa643770fdbca304570630b2677b0"
     },
     "market.json": {
-      "bytes": 5570735,
-      "sha256": "683b5af8609d1d78cdbec64857e89013c27b9b1ef09c5d586f8b3d6c0750b081"
+      "bytes": 7076720,
+      "sha256": "3a0cddb46fc29a09dd98f14c8eb64cafc1d136a72e297e3fa51264bed7189e6f"
     },
     "results.json": {
-      "bytes": 24310888,
-      "sha256": "bf4ae27ba2e33de772bd7705c1d27152d3c35b3b586dd226a72cf211547f9a01"
+      "bytes": 34853534,
+      "sha256": "2993b5550963c7d513844a0b8da6778cacb110ec2d115a61c15c7ff565ea32ee"
     }
   },
-  "generated_at": "2026-12-26T16:53:52+00:00",
+  "generated_at": "2026-12-26T17:23:33+00:00",
   "schema_version": "1.0.0",
-  "snapshot_id": "922b88fd5a3672a4"
+  "snapshot_id": "141acfb8f9c0057c"
 }

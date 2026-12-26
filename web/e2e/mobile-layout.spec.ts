@@ -284,8 +284,8 @@ for (const width of [375, 1422]) {
     await page.goto('./#/models');
     const search = page.getByRole('searchbox', { name: 'Search catalog' });
     await search.fill('Mistral');
-    await expect(page.locator('.catalog-card')).toHaveCount(6);
-    for (const model of ['Mistral 5 Nano', 'Mistral 5 Flash']) {
+    await expect(page.locator('.catalog-card')).toHaveCount(7);
+    for (const model of ['Mistral 5 Nano', 'Mistral 5 Flash', 'Mistral Large 4 1029']) {
       await expect(page.locator('.catalog-card').getByRole('link', { name: model, exact: true })).toBeVisible();
     }
     await page.locator('.catalog-card h2 a').first().click();
@@ -813,21 +813,22 @@ test('All models shows the publisher LiveBench Overall and expands V2 categories
 
   await expand.click();
   const pages = table.getByRole('navigation', { name: 'LiveBench result pages' });
-  await expect(pages).toContainText('1–24 of 30');
-  await expect(slices.locator('.benchmark-variant-label').filter({ hasText: /^V2 · / })).toHaveCount(7);
-  await expect(slices.nth(6).locator('.benchmark-variant-label')).toHaveText('V2 · 2026-09-02');
-  await expect(slices.nth(7).locator('.benchmark-variant-label')).toHaveText('V1 · 2026-06-25');
+  await expect(pages).toContainText('1–24 of 37');
+  await expect(slices.locator('.benchmark-variant-label').filter({ hasText: /^V2 · / })).toHaveCount(14);
+  await expect(slices.nth(6).locator('.benchmark-variant-label')).toHaveText('V2 · 2026-12-16');
+  await expect(slices.nth(13).locator('.benchmark-variant-label')).toHaveText('V2 · 2026-09-02');
+  await expect(slices.nth(14).locator('.benchmark-variant-label')).toHaveText('V1 · 2026-06-25');
   await pages.getByRole('button', { name: 'Next LiveBench results' }).click();
-  await expect(pages).toContainText('25–30 of 30');
-  await expect(slices).toHaveCount(6);
+  await expect(pages).toContainText('25–37 of 37');
+  await expect(slices).toHaveCount(13);
   await collapse.click();
   await expect(slices).toHaveCount(0);
 
   await search.fill('LiveBench V2 · coding');
   await expect(collapse).toHaveAttribute('aria-expanded', 'true');
   await expect(overall).toHaveCount(0);
-  await expect(slices).toHaveCount(1);
-  await expect(slices.locator('.benchmark-detail-link')).toHaveText(/coding/i);
+  await expect(slices).toHaveCount(2);
+  await expect(slices.locator('.benchmark-detail-link')).toHaveText([/coding/i, /coding/i]);
 });
 
 test('All models keeps Vals Index v2.2 as the collapsed Vals row', async ({ page }) => {

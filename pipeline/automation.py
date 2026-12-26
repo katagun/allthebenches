@@ -234,6 +234,7 @@ def run(source: str, output: Path, dataset_path: Path, *, offline=False) -> dict
                            'mapping_contract_sha256': digest(b''.join(p.read_bytes() for p in [
                                ROOT / 'data/collection/sources.json',
                                ROOT / 'data/mappings/epoch_models.json',
+                               ROOT / 'data/mappings/livebench_20261216.json',
                                ROOT / 'data/expansion/vals-all-source-snapshot-2026-10-18.json'])),
                            'evidence_sha256': digest(json.dumps(archive.captures, sort_keys=True).encode()),
                            'latency_policy': REGISTRY['latency_policy']})

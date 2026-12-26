@@ -1,5 +1,5 @@
-import { urlState } from './state/stateRuntime';
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { urlState, viewUrl } from './state/stateRuntime';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/react';
 import { Profiler, StrictMode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -24,7 +24,7 @@ let activeFiles: typeof files = files;
 beforeEach(() => {
   clearSnapshotCache();
   activeFiles = files;
-  window.history.replaceState({}, '', `/?v=${encodeURIComponent(JSON.stringify(state))}`);
+  window.history.replaceState({}, '', viewUrl(state));
   window.localStorage.clear();
   vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => {
     const key = String(input).split('/').pop()?.replace('.json', '') as string;
@@ -50,24 +50,30 @@ describe('wide table rendering', () => {
     });
     let commits = 0;
     const { container } = render(<StrictMode><Profiler id="responsive" onRender={() => { commits++; }}><App/></Profiler></StrictMode>);
-    await waitFor(() => expect(container.querySelectorAll('thead th').length).toBe(13));
+    await waitFor(() => expect(container.querySelectorAll('thead th')).toHaveLength(13), { timeout: 5000 });
+    // The observer schedules measurement on the next frame. Flush that frame
+    // and React's update before checking the table, even under parallel load.
+    const resizeTo = async (next: number) => {
+      width = next;
+      await act(async () => {
+        resized();
+        await new Promise(requestAnimationFrame);
+      });
+    };
     expect(screen.queryByText('Compare the work.')).toBeNull();
     expect(screen.queryByText('MODEL EVALUATIONS')).toBeNull();
-    width = 4200;
-    resized();
-    await waitFor(() => expect(container.querySelectorAll('thead th').length).toBe(22));
-    width = 10000;
-    resized();
-    await waitFor(() => expect(container.querySelectorAll('thead th').length).toBe(25));
+    await resizeTo(4200);
+    expect(container.querySelectorAll('thead th')).toHaveLength(22);
+    await resizeTo(10000);
+    expect(container.querySelectorAll('thead th')).toHaveLength(25);
     expect(container.querySelectorAll('tbody td').length).toBeLessThanOrEqual(50 * 25);
     const settled = commits;
     for (let i = 0; i < 30; i++) resized();
     await new Promise(resolve => setTimeout(resolve, 80));
     expect(commits - settled).toBeLessThanOrEqual(2);
-    width = 1100;
-    resized();
-    await waitFor(() => expect(container.querySelectorAll('thead th').length).toBe(5));
-  });
+    await resizeTo(1100);
+    expect(container.querySelectorAll('thead th')).toHaveLength(5);
+  }, 30_000);
 
   it('bounds DOM columns while retaining navigable columns and full table metadata', async () => {
     const started = performance.now();
@@ -118,7 +124,7 @@ describe('wide table rendering', () => {
       preset.model_configuration_ids.push(configurationId);
     }
     activeFiles = expanded;
-    window.history.replaceState({}, '', `/?v=${encodeURIComponent(JSON.stringify({ ...state, includeUnbenchmarked: true }))}`);
+    window.history.replaceState({}, '', viewUrl({ ...state, includeUnbenchmarked: true }));
     const user = userEvent.setup();
     const { container } = render(<App/>);
     await waitFor(() => expect(screen.getByRole('navigation', { name: 'Table row pages' })).toBeTruthy(), { timeout: 20_000 });

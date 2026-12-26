@@ -1,0 +1,87 @@
+{
+  "corrections": [
+    {
+      "fields": {
+        "aliases": {
+          "after": [],
+          "before": [
+            "Qwen3-30B-A3B"
+          ]
+        }
+      },
+      "id": "qwen3_30b_a3b_base",
+      "table": "models"
+    },
+    {
+      "fields": {
+        "model_id": {
+          "after": "qwen3_30b_a3b",
+          "before": "qwen3_30b_a3b_base"
+        }
+      },
+      "id": "arena_hf_qwen3_30b_a3b_base_unknown",
+      "table": "configurations"
+    },
+    {
+      "fields": {
+        "evidence": {
+          "after": "Exact post-trained Qwen3-30B-A3B label. Qwen publishes Base separately.",
+          "before": "Exact canonical model name or recorded alias. Exact effort=unknown."
+        },
+        "internal_model_id": {
+          "after": "qwen3_30b_a3b",
+          "before": "qwen3_30b_a3b_base"
+        }
+      },
+      "id": "arena_text_qwen3_30b_a3b",
+      "table": "external_mappings"
+    },
+    {
+      "fields": {
+        "evidence": {
+          "after": "Exact post-trained Qwen3-30B-A3B label. Qwen publishes Base separately.",
+          "before": "Exact canonical model name or recorded alias. Exact effort=unknown."
+        },
+        "internal_model_id": {
+          "after": "qwen3_30b_a3b",
+          "before": "qwen3_30b_a3b_base"
+        }
+      },
+      "id": "arena_text_style_control_qwen3_30b_a3b",
+      "table": "external_mappings"
+    },
+    {
+      "fields": {
+        "evidence": {
+          "after": "Exact post-trained Qwen3-30B-A3B label. Qwen publishes Base separately.",
+          "before": "Exact canonical model name or recorded alias. Exact effort=unknown."
+        },
+        "internal_model_id": {
+          "after": "qwen3_30b_a3b",
+          "before": "qwen3_30b_a3b_base"
+        }
+      },
+      "id": "arena_text_qwen3_30b_a3b_c1520cf6165c",
+      "table": "external_mappings"
+    },
+    {
+      "fields": {
+        "evidence": {
+          "after": "Exact post-trained Qwen3-30B-A3B label. Qwen publishes Base separately.",
+          "before": "Exact canonical model name or recorded alias. Exact effort=unknown."
+        },
+        "internal_model_id": {
+          "after": "qwen3_30b_a3b",
+          "before": "qwen3_30b_a3b_base"
+        }
+      },
+      "id": "arena_text_style_control_qwen3_30b_a3b_c1520cf6165c",
+      "table": "external_mappings"
+    }
+  ],
+  "reason": "Qwen3-30B-A3B has post-training. Qwen3-30B-A3B-Base is published separately. The historical Arena configuration ID remains stable.",
+  "sources": [
+    "https://huggingface.co/Qwen/Qwen3-30B-A3B",
+    "https://huggingface.co/Qwen/Qwen3-30B-A3B-Base"
+  ]
+}

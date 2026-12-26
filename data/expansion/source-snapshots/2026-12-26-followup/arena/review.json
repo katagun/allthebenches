@@ -1,0 +1,355 @@
+{
+  "added": 653,
+  "files": {
+    "arena_hf_agent_05c3ac2c66f3": "18de5f60cb89febbaf1401ea1c95b65cbecfb990f2a9d7d6c6babc3da8630687",
+    "arena_hf_agent_bash_recovery_steps_20261018": "07fa4c2c648f685e4f8bf93a54b34fff4cbdacfc12c2d34f77abd9cde3c0191d",
+    "arena_hf_agent_bash_reliability_05c3ac2c66f3": "86af90f14f06ec95ab9cd5207e471c40a96ac4a7088dff9c07547d6baa221950",
+    "arena_hf_agent_praise_complaint_05c3ac2c66f3": "b24bbe882809d7d8c5cb27101270f83c19fbb14361d215fd3969c8c5ddb8a94d",
+    "arena_hf_agent_steerability_05c3ac2c66f3": "5286ea8f8689323ea5f351e24882827e005a5ed65007562cda90473cb4a74af4",
+    "arena_hf_agent_task_outcome_explicit_05c3ac2c66f3": "7e29311e4ac18fe275d71a546d7f8962313449197575e0be297b0c4d5de5863e",
+    "arena_hf_agent_tool_hallucination_c1520cf6165c": "340e94935b1d7fdbb62812fea04d120bb06683f4f7d4379b8042e7c8dbca6eb6",
+    "arena_hf_search_c1520cf6165c": "ac461ad8389aa7664fe191778238f30f0cc174bd25a8cdffbb77b410265964b9",
+    "arena_hf_search_factuality_c1520cf6165c": "236fb54f1208024e6ea8b5d2e8eeea38b8c973233fecfaf7c7904ba7905018a2",
+    "arena_hf_search_style_control_c1520cf6165c": "a87188d53538f20c5b70efc07a39e635f2837e7818ac43606253547ed8cf6bbd",
+    "arena_hf_text_05c3ac2c66f3": "29be7110df5e92ca708c6c092a8704a73f8bc7fe8f5b1e7c5782a71472cc56cf",
+    "arena_hf_text_factuality_05c3ac2c66f3": "7e2c7a2dbf7011456abf93e47a6254461f29d0d2f8f23e67b4f67ac32a6d25c2",
+    "arena_hf_text_style_control_05c3ac2c66f3": "d459a8b83899d6c432fadac2e78e4bc082940f43ee8bb1ab6904c0a9b7df7b8d",
+    "arena_hf_vision_05c3ac2c66f3": "fdd961e4ca57ed81cd90abe06e5fdc08d1a356f5f0fc69a8d3fd5992376945c0",
+    "arena_hf_vision_style_control_05c3ac2c66f3": "76ac92c13c3e00d58c52dc1b90c52b4df101886b982d0926d78c7baaf44e51bf",
+    "arena_hf_webdev_05c3ac2c66f3": "c180f70e367122fd203959cb310eebc18a9a59c19534e7da043c9a3be483f6bb"
+  },
+  "identities": {
+    "Claude 3 Haiku (20240307)": [
+      "claude3_haiku",
+      "unknown",
+      "anthropic"
+    ],
+    "Claude 3 Opus (20240229)": [
+      "claude3_opus",
+      "unknown",
+      "anthropic"
+    ],
+    "Claude 3 Sonnet (20240229)": [
+      "claude3_sonnet",
+      "unknown",
+      "anthropic"
+    ],
+    "Claude 3.5 Sonnet (20240620)": [
+      "claude35_sonnet_june",
+      "unknown",
+      "anthropic"
+    ],
+    "Claude Fable 5.1 (Max)": [
+      "claude_fable51",
+      "max",
+      "anthropic"
+    ],
+    "Claude Fable 5.2 (Max)": [
+      "claude_fable52",
+      "max",
+      "anthropic"
+    ],
+    "Claude Haiku 5.5 (High)": [
+      "claude_haiku55",
+      "high",
+      "anthropic"
+    ],
+    "Claude Opus 4.6": [
+      "claude_opus46",
+      "unknown",
+      "anthropic"
+    ],
+    "Claude Opus 4.6 (High)": [
+      "claude_opus46",
+      "high",
+      "anthropic"
+    ],
+    "Claude Opus 5 (High)": [
+      "claude_opus5",
+      "high",
+      "anthropic"
+    ],
+    "Claude Opus 5 (Max)": [
+      "claude_opus5",
+      "max",
+      "anthropic"
+    ],
+    "Claude Opus 5.5 (High)": [
+      "claude_opus55",
+      "high",
+      "anthropic"
+    ],
+    "Claude Opus 5.6 (Medium)": [
+      "claude_opus56",
+      "medium",
+      "anthropic"
+    ],
+    "Claude Sonnet 5.5 (High)": [
+      "claude_sonnet55",
+      "high",
+      "anthropic"
+    ],
+    "Claude Sonnet 5.5 (Max)": [
+      "claude_sonnet55",
+      "max",
+      "anthropic"
+    ],
+    "Claude Sonnet 5.5 (xHigh)": [
+      "claude_sonnet55",
+      "xhigh",
+      "anthropic"
+    ],
+    "Claude Sonnet 5.6 (Medium)": [
+      "claude_sonnet56",
+      "medium",
+      "anthropic"
+    ],
+    "DeepSeek-R1": [
+      "deepseek_r1",
+      "unknown",
+      "deepseek"
+    ],
+    "DeepSeek-V4-Pro (High, 20260813)": [
+      "deepseek_v4_pro_0813",
+      "high",
+      "deepseek"
+    ],
+    "DeepSeek-V4.1-Flash-20261214 (Max)": [
+      "deepseek_v41_flash_1214",
+      "max",
+      "deepseek"
+    ],
+    "GLM-5.3 (Max)": [
+      "glm53",
+      "max",
+      "zai"
+    ],
+    "GLM-5.3-Flash": [
+      "glm53_flash",
+      "unknown",
+      "zai"
+    ],
+    "GLM-5.4 (Max)": [
+      "glm54",
+      "max",
+      "zai"
+    ],
+    "GPT 6 Luna (Max)": [
+      "gpt6_luna",
+      "max",
+      "openai"
+    ],
+    "GPT-5.2": [
+      "gpt52",
+      "unknown",
+      "openai"
+    ],
+    "GPT-5.2 (High)": [
+      "gpt52",
+      "high",
+      "openai"
+    ],
+    "GPT-5.6 Sol (xHigh)": [
+      "gpt56_sol",
+      "xhigh",
+      "openai"
+    ],
+    "GPT-6 Astra (Max)": [
+      "gpt6_astra",
+      "max",
+      "openai"
+    ],
+    "GPT-6 Luna (Low)": [
+      "gpt6_luna",
+      "low",
+      "openai"
+    ],
+    "GPT-6 Luna (Max)": [
+      "gpt6_luna",
+      "max",
+      "openai"
+    ],
+    "GPT-6 Luna (Medium)": [
+      "gpt6_luna",
+      "medium",
+      "openai"
+    ],
+    "GPT-6.1 Sol (Max)": [
+      "gpt61_sol",
+      "max",
+      "openai"
+    ],
+    "GPT-6.1 Terra (Max)": [
+      "gpt61_terra",
+      "max",
+      "openai"
+    ],
+    "GPT-6.1 Terra (Medium)": [
+      "gpt61_terra",
+      "medium",
+      "openai"
+    ],
+    "GPT-6.2 Sol (Max)": [
+      "gpt62_sol",
+      "max",
+      "openai"
+    ],
+    "GPT-6.3 Astra (Max)": [
+      "gpt63_astra",
+      "max",
+      "openai"
+    ],
+    "Gemini 4 Argon (High)": [
+      "gemini4_argon",
+      "high",
+      "google"
+    ],
+    "Gemini 4 Carbon (High)": [
+      "gemini4_carbon",
+      "high",
+      "google"
+    ],
+    "Gemini 4 Hydrogen (xHigh)": [
+      "gemini4_hydrogen",
+      "xhigh",
+      "google"
+    ],
+    "Gemini 4 Neon (xHigh)": [
+      "gemini4_neon",
+      "xhigh",
+      "google"
+    ],
+    "Gemini Helium (xHigh)": [
+      "gemini_helium",
+      "xhigh",
+      "google"
+    ],
+    "Grok 4.6 (High)": [
+      "grok46",
+      "high",
+      "xai"
+    ],
+    "Grok 4.7 (xHigh)": [
+      "grok47",
+      "xhigh",
+      "xai"
+    ],
+    "Inkling 2 Mini": [
+      "inkling2_mini",
+      "unknown",
+      "thinky"
+    ],
+    "Inkling 2 Small": [
+      "inkling2_small",
+      "unknown",
+      "thinky"
+    ],
+    "Kimi K3 (Max)": [
+      "kimi_k3",
+      "max",
+      "moonshot"
+    ],
+    "Kimi K3.1 Pro (Max)": [
+      "kimi_k31_pro",
+      "max",
+      "moonshot"
+    ],
+    "Kimi K3.2 Flash (Max)": [
+      "kimi_k32_flash",
+      "max",
+      "moonshot"
+    ],
+    "Llama 3.1 70B Instruct": [
+      "llama31_70b_instruct",
+      "unknown",
+      "meta"
+    ],
+    "Llama 3.1 8B Instruct": [
+      "llama31_8b_instruct",
+      "unknown",
+      "meta"
+    ],
+    "MiMo V2.6 Pro": [
+      "mimo_v26_pro",
+      "unknown",
+      "xiaomi"
+    ],
+    "MiMo-V2.6-Pro": [
+      "mimo_v26_pro",
+      "unknown",
+      "xiaomi"
+    ],
+    "MiniMax-M4": [
+      "minimax_m4",
+      "unknown",
+      "minimax"
+    ],
+    "Mistral 5 Flash (max)": [
+      "mistral5_flash",
+      "max",
+      "mistral"
+    ],
+    "Mistral 5 Nano (max)": [
+      "mistral5_nano",
+      "max",
+      "mistral"
+    ],
+    "Mistral Large 4": [
+      "mistral_large4",
+      "unknown",
+      "mistral"
+    ],
+    "Muse Ember 1.1 (Max)": [
+      "muse_ember11",
+      "max",
+      "meta"
+    ],
+    "Muse Spark 1.1": [
+      "muse_spark11",
+      "unknown",
+      "meta"
+    ],
+    "Muse Spark 1.3 (Max)": [
+      "muse_spark13",
+      "max",
+      "meta"
+    ],
+    "Muse Spark 1.3 (xHigh)": [
+      "muse_spark13",
+      "xhigh",
+      "meta"
+    ],
+    "Muse Wonder (Max)": [
+      "muse_wonder",
+      "max",
+      "meta"
+    ],
+    "Qwen2.5-72B-Instruct": [
+      "qwen25_72b_instruct",
+      "unknown",
+      "alibaba"
+    ],
+    "Qwen3-30B-A3B": [
+      "qwen3_30b_a3b",
+      "unknown",
+      "alibaba"
+    ],
+    "Qwen3.8-27B": [
+      "qwen38_27b",
+      "unknown",
+      "alibaba"
+    ],
+    "Qwen3.8-Max": [
+      "qwen38_max",
+      "unknown",
+      "alibaba"
+    ],
+    "Qwen4-35B-A3B": [
+      "qwen4_35b_a3b",
+      "unknown",
+      "alibaba"
+    ]
+  },
+  "original": 3741,
+  "original_sha256": "03fc04c75b68ac37e6fc8f473a225f9ac03eb5a752b1b965bd461f9edda6a9c4"
+}

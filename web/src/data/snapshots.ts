@@ -21,12 +21,35 @@ type IndexedComparison = ComparisonMetadata & {
   format: 1; cells: IndexedCell[]; observations: IndexedObservation[];
   setups: NonNullable<ObservationIndex['setup']>[]; units: string[];
 };
-type ComparisonPayload = LegacyComparison | IndexedComparison;
+type ColumnarComparison = Omit<IndexedComparison, 'format' | 'observations'> & {
+  format: 2; id_suffixes: string[];
+  columns: [
+    (string | number)[], number[], number[], (number | null)[],
+    IndexedObservation[4][], IndexedObservation[5][], number[], number[], number[],
+  ];
+};
+type ComparisonPayload = LegacyComparison | IndexedComparison | ColumnarComparison;
+
+function decodeColumns({ columns, catalog, id_suffixes }: ColumnarComparison): IndexedObservation[] {
+  const [ids, configs, benchmarks, series, reviews, relationships, setups, values, units] = columns;
+  if (columns.length !== 9 || columns.some(column => column.length !== ids.length)) {
+    throw new Error('Inconsistent comparison columns.');
+  }
+  return ids.map((key, i) => {
+    const config = configs[i], benchmark = benchmarks[i];
+    if (typeof key === 'number' && typeof id_suffixes[key] !== 'string') {
+      throw new Error('Missing report ID suffix.');
+    }
+    const id = typeof key === 'string' ? key
+      : `o_${catalog.benchmarks[benchmark].id}_${catalog.configurations[config].id}${id_suffixes[key]}`;
+    return [id, config, benchmark, series[i], reviews[i], relationships[i], setups[i], values[i], units[i]];
+  });
+}
 
 function decodeComparison(payload: ComparisonPayload): LegacyComparison {
   // The previous object format can still be served by a browser or CDN cache.
   if (payload.format === undefined) return payload;
-  if (payload.format !== 1) throw new Error('Unsupported comparison snapshot. Reload the page.');
+  if (payload.format !== 1 && payload.format !== 2) throw new Error('Unsupported comparison snapshot. Reload the page.');
   const { catalog, series, setups, units } = payload;
   function references(configuration: number, benchmark: number, evaluation: number | null) {
     return {
@@ -35,7 +58,8 @@ function decodeComparison(payload: ComparisonPayload): LegacyComparison {
       series_id: evaluation === null ? null : series[evaluation].id,
     };
   }
-  const observations: ObservationIndex[] = payload.observations.map(
+  const records = payload.format === 2 ? decodeColumns(payload) : payload.observations;
+  const observations: ObservationIndex[] = records.map(
     ([id, configuration, benchmark, evaluation, reviewState, relationship, setup, value, unit]) => ({
       id, ...references(configuration, benchmark, evaluation), review_state: reviewState ?? undefined,
       reporting_relationship: relationship, setup: setups[setup], value, unit: units[unit],

@@ -263,14 +263,18 @@ def collect_and_parse(source: str, archive: Archive, retrieved_at: str, dataset:
         v2_table, v2_categories, v2_breakdown = v2_urls
         paths = [archive.fetch(url) for url in (lb.V1_URL, v2_table, lb.V1_CATEGORIES_URL, v2_categories, v2_breakdown)]
         js_path = archive.fetch(frontend_url)
-        metadata = lb.extract_frontend_models(js_path.read_text())
+        js = js_path.read_text()
+        metadata = lb.extract_frontend_models(js)
+        december = None
+        if '"20261216"' in js or lb.DECEMBER_URLS[0] in getattr(archive, "previous", {}):
+            december = (*[archive.fetch(url) for url in lb.DECEMBER_URLS], lb.december_identities(js))
         if not metadata:
             raise ValueError("LiveBench frontend model metadata was empty")
         archive.work.mkdir(parents=True, exist_ok=True)
         config = archive.work / "livebench-frontend-config.json"
         config.write_text(json.dumps({"v2_models": metadata, "source_url": frontend_url,
                                       "frontend_sha256": hashlib.sha256(js_path.read_bytes()).hexdigest()}, sort_keys=True))
-        fragment, coverage = lb.build(dataset, *paths, config, retrieved_at=retrieved_at, v2_urls=v2_urls)
+        fragment, coverage = lb.build(dataset, *paths, config, retrieved_at=retrieved_at, v2_urls=v2_urls, december=december)
         coverage["scope"] = "Reviewed v1/v2 releases and live frontend metadata; new releases require contract review."
         coverage["discovered_frontend_assets"] = discovered_assets
         coverage["release_discovery_required"] = frontend_url != lb.FRONTEND_URL

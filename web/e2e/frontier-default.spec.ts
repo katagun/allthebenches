@@ -73,7 +73,7 @@ test('mobile Frontier opens the LiveBench configuration for a category', async (
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
   await page.getByRole('button', { name: 'Choose benchmark', exact: true }).click();
-  await page.getByRole('option').filter({ hasText: 'LiveBench V2 · coding' }).click();
+  await page.getByRole('option', { name: /LiveBench V2 · coding .*2026-09-02/ }).click();
   const score = page.getByRole('button', { name: /Kimi K3\.1 Pro, LiveBench V2 · coding: 81\.8 %/ });
   await score.click();
   await expect(page.locator('[data-evaluation-series="livebench_v2_20260902_coding_series_20261205"]')).toContainText('kimi-k3.1-pro');

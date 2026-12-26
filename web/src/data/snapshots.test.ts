@@ -131,3 +131,20 @@ it('keeps the original report identities when Arena or AA has the most scores in
   expect(aa.id).toBe('aa_kimi_k31_pro_max');
   expect(aa.observations.get('aa_omniscience_index_v11')?.configuration_id).toBe(aa.id);
 });
+
+it('reads indexed rows cached before column packing', async () => {
+  const cached = { ...comparison, format: 1, cells: [0],
+    observations: [['old-report', 0, 0, null, 'reviewed', 'evaluator_measurement', 0, 12.25, 0]] };
+  vi.stubGlobal('fetch', vi.fn(async () => response(cached)));
+  const data = await loadSnapshots('/indexed/');
+  expect(data.results.cells[0]).toMatchObject({
+    observation_ids: ['old-report'], value: 12.25, benchmark_id: catalog.benchmarks[0].id,
+  });
+});
+
+it('rejects incomplete score columns instead of shifting evidence references', async () => {
+  const malformed = { ...comparison, columns: [...comparison.columns] };
+  malformed.columns[7] = malformed.columns[7].slice(1);
+  vi.stubGlobal('fetch', vi.fn(async () => response(malformed)));
+  await expect(loadSnapshots('/incomplete/')).rejects.toThrow('Inconsistent comparison columns');
+});

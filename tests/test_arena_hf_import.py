@@ -264,3 +264,27 @@ def test_arena_review_scope_replays_without_expanding_the_batch(tmp_path, monkey
     with pytest.raises(ValueError, match="unreproduced observation IDs: missing"):
         run("arena", output, catalog)
     assert candidate_path.read_bytes() == snapshot
+
+
+def test_december_arena_queue_and_release_identity():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    folder = Path("data/expansion/source-snapshots/2026-12-26-followup/arena")
+    proposal = (folder / "candidate.json").read_bytes()
+    assert hashlib.sha256(proposal).hexdigest() == json.loads((folder / "report.json").read_text())["candidate_sha256"]
+    receipt = json.loads((folder / "review.json").read_text())
+    data = json.loads(Path("data/curated/dataset.json").read_text())
+    configs = {c["id"]: c["model_id"] for c in data["configurations"]}
+    published = {o["id"]: o for o in data["observations"]}
+    rows = json.loads(proposal)["observations"]
+    assert len(rows) == receipt["original"] + receipt["added"] == 4394
+    for row in rows:
+        assert published[row["id"]] == dict(row, review_state="reviewed")
+        setup = row["setup"]
+        assert receipt["identities"][setup["upstream_model_id"]] == [
+            configs[row["configuration_id"]], setup["reasoning_effort"], setup["organization"]]
+    for row in published.values():
+        if row.get("evaluator") == "Arena" and row["setup"].get("upstream_model_id", "").lower() == "qwen3-30b-a3b":
+            assert configs[row["configuration_id"]] == "qwen3_30b_a3b"

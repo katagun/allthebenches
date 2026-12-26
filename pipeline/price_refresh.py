@@ -155,10 +155,11 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
             seeded.update(json.loads((ROOT / 'data/expansion' / name).read_text())['endpoints'])
         endpoint_path.write_text(json.dumps({'endpoints': seeded}))
     # Warm caches created before an expansion also need the new collapse baselines.
-    baseline = json.loads((ROOT / 'data/expansion/source-snapshots/2026-12-26/openrouter-endpoints.json').read_text())
     cached = json.loads(endpoint_path.read_text())
-    for model, record in baseline['endpoints'].items():
-        cached['endpoints'].setdefault(model, record)
+    for review in ('2026-12-26', '2026-12-26-followup'):
+        path = ROOT / 'data/expansion/source-snapshots' / review / 'openrouter-endpoints.json'
+        for model, record in json.loads(path.read_text())['endpoints'].items():
+            cached['endpoints'].setdefault(model, record)
     endpoint_path.write_text(json.dumps(cached))
     with tempfile.TemporaryDirectory() as temporary:
         working = Path(temporary) / 'dataset.json'

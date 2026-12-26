@@ -7,7 +7,7 @@ repository revision. It needs PyArrow only when reading/downloading the snapshot
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 import hashlib
 import json
 import re
@@ -353,6 +353,17 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
             "categories": sorted({r.get("category") for r in rows if r.get("category")})})
         coverage["denominators"]["source_records"] += len(rows)
         coverage["denominators"]["scored_records"] += sum(r.get(score_field) is not None for r in rows)
+        # An upstream label can appear twice for the same published metric
+        # with different counts and ratings. Neither row identifies the run.
+        # Count before comparing prior scores so input order cannot pick a winner.
+        def metric_identity(row, partition=partition, score_field=score_field):
+            _, effort, model_id, _ = resolve_source_model(row["model_name"], model_lookup)
+            date = row.get("leaderboard_publish_date")
+            if model_id and date and row.get(score_field) is not None:
+                return model_id, effort, category_name(partition, row.get("category") or "overall", date)
+            return None
+
+        identities = Counter(map(metric_identity, rows))
         for row in rows:
             raw_name = row["model_name"]
             model_label, effort, model_id, identity_evidence = resolve_source_model(raw_name, model_lookup)
@@ -371,6 +382,11 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
                 coverage["unresolved_aliases"].append({"source_model": raw_name, "normalized_base": norm(model_label),
                     "partition": partition, "category": row.get("category"),
                     "leaderboard_publish_date": row.get("leaderboard_publish_date"), "rows": 1})
+                continue
+            identity = metric_identity(row)
+            if identity and identities[identity] > 1:
+                coverage["decisions"].append({**record, "status": "ambiguous_source_rows",
+                    "reason": "Multiple scored rows for this release, effort and published metric."})
                 continue
             config_id = source_configs.get((raw_name, model_id, effort))
             source_config_id = f"arena_hf_{model_id}_{effort}"
@@ -493,7 +509,7 @@ def build(dataset: dict, files: dict[str, Path], file_manifest: list[dict], *, r
     coverage["status_counts_by_partition"] = status_counts
     # Full source rows are pinned and reproducible; retain detailed exclusions and value mismatches.
     coverage["decisions"] = [d for d in all_decisions if d["status"] in {
-        "duplicate_identical", "preserved_alternate_source_snapshot", "unresolved_configuration", "excluded_missing_publish_date", "no_score"}]
+        "duplicate_identical", "preserved_alternate_source_snapshot", "unresolved_configuration", "excluded_missing_publish_date", "ambiguous_source_rows", "no_score"}]
     counts = {status: sum(part.get(status, 0) for part in status_counts.values()) for status in
               {status for part in status_counts.values() for status in part}}
     used_configurations = {row["configuration_id"] for row in fragment["observations"]}

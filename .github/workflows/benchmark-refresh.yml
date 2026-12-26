@@ -71,6 +71,8 @@ jobs:
           git push --force-with-lease origin "$branch"
           if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" = 0 ]; then
             gh pr create --base main --head "$branch" --title "data: review $SOURCE benchmark updates" --body-file "data/automation/$SOURCE/REVIEW.md"
+          else
+            gh pr edit "$branch" --body-file "data/automation/$SOURCE/REVIEW.md"
           fi
           # GITHUB_TOKEN-created PRs do not trigger pull_request workflows.
           gh workflow run checks.yml --ref "$branch"

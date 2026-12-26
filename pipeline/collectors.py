@@ -176,6 +176,10 @@ def collect_openrouter_endpoints(model_ids: list[str], staging: Path, client: ht
                     endpoints[model_id] = {**old, "status": "stale", "refresh_error": error}
                 else:
                     endpoints[model_id] = {"status": "error", "url": url, "error": error}
+                if isinstance(exc, httpx.HTTPStatusError):
+                    endpoints[model_id]["http_status"] = exc.response.status_code
+                else:
+                    endpoints[model_id].pop("http_status", None)
                 status = endpoints[model_id]["status"]
                 if retain_partial and capture is not None and isinstance(exc, FeedCollapse):
                     # Verified rows are positive evidence for their exact identities only.

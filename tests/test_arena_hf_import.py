@@ -86,6 +86,16 @@ def test_arena_import_accounts_duplicate_and_new_exact_configuration(monkeypatch
     assert any(o["configuration_id"] == "arena_hf_claude_opus55_high" for o in fragment["observations"])
 
 
+    rows.append({**rows[1], "vote_count": 999, "rating": 1500.0})
+    for _ in range(2):
+        rows.reverse()
+        filtered, audit = arena_import.build(dataset, {"text": path}, manifest)
+        assert len(filtered["observations"]) == 2
+        assert not any(o["configuration_id"] == "arena_hf_gpt6_astra_high" for o in filtered["observations"])
+        held = [d for d in audit["decisions"] if d["status"] == "ambiguous_source_rows"]
+        assert {d["source_count"] for d in held} == {567, 999}
+
+
 def test_arena_snapshot_reuse_requires_exact_date_and_ips_metrics_keep_signed_direction():
     assert arena_import.category_name("text", "overall", "2026-10-14") == "arena_hf_text_overall_20261014"
     assert arena_import.category_name("text", "overall", "2026-10-15") == "arena_text_overall_bt_20261015"

@@ -179,3 +179,30 @@ def test_non_json_response_does_not_replace_valid_payload(tmp_path):
                               headers={'content-type': 'text/html'}, content=b'<html>unavailable</html>')
     with pytest.raises(ValueError, match='content type'):
         response_payload(response, str(response.url))
+
+
+def test_review_staging_distinguishes_historical_and_optional_gaps_from_outages(tmp_path):
+    from pipeline.cli import discovery_ok, endpoints_ok
+    from pipeline.collectors import SOURCES
+    catalog, usage = SOURCES["openrouter"]
+    feeds = [{"url": catalog, "status": "ok", "data": {"data": [{"id": "x/model"}]}},
+             {"url": usage, "status": "error"}]
+    payload = {"source": "openrouter", "status": "partial", "feeds": feeds}
+    assert discovery_ok(payload)
+    path = tmp_path / "openrouter.json"
+    path.write_text(json.dumps(payload))
+    model = "openai/gpt-4"
+    failed = {"model_id": model, "status": "error"}
+    result = {"status": "partial", "attempts": [{"model_id": "x/model", "status": "ok"}, failed],
+              "endpoints": {model: {"http_status": 404}}}
+    assert endpoints_ok(result, tmp_path)
+    result["endpoints"][model]["http_status"] = 503
+    assert not endpoints_ok(result, tmp_path)
+    result["endpoints"][model]["http_status"] = 404
+    feeds[0]["data"]["data"].append({"id": model})
+    path.write_text(json.dumps(payload))
+    assert not endpoints_ok(result, tmp_path)
+    feeds[0]["status"] = "stale"
+    assert not discovery_ok(payload)
+    path.write_text(json.dumps(payload))
+    assert not endpoints_ok(result, tmp_path)

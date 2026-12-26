@@ -2,7 +2,7 @@
 
 ## December 26 · Pricing review and first scores for seven releases
 
-**150 of 150 models scored, 665 configurations, 997 benchmark variants, 19,112 reports.** All 18,227 prior reports are unchanged. The [evidence archive](../data/expansion/source-snapshots/2026-12-26-decisions/) contains the reviewed reports and source captures. Each new comparison is available from **More model sets**.
+**150 of 150 models scored, 666 configurations, 997 benchmark variants, 19,121 reports.** All 18,227 prior reports are unchanged. The [evidence archive](../data/expansion/source-snapshots/2026-12-26-decisions/) contains the reviewed reports and source captures. Each new comparison is available from **More model sets**.
 
 ### Reviewing the 23 pricing gaps
 
@@ -25,6 +25,7 @@ The rehearsal found eligible quotes for 129 releases. [Review decisions and feed
 - **DecisionBench** added 310 results for 39 decision models, including both Gemini Decision models, Jev 1.13, 1.14 and 1.16, and Decider V1.3. [DecisionBench](https://www.decisionbench.lol/) publishes the [JSON](https://www.decisionbench.lol/leaderboard.json) and [CSV](https://www.decisionbench.lol/leaderboard.csv) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The December 22 composite is relative to that board. Seven component fractions were scaled to 100. LingDT lacks Sudoku, so both that test and its incomplete composite are omitted.
 - **SWE-Decide** added 290 measurements for 29 exact OpenRouter models. The [official API](https://swe-decide.dev/api/leaderboard) is headed v0.7.0. Each selected report identifies v0.5.0. Strict accuracy uses 702 decidable items, excluding 48 missing-context checks. The seven stages have distinct denominators. Pair consistency uses 320 pairs. Lower 10-bin calibration error is better. Reference LLMs and decision models remain in separate series. [Methodology](https://swe-decide.dev/methodology)
 - **TML Varloop** added 285 measurements across 57 [publisher charts](https://thinkingmachines.ai/model-card/tml-d24-varloop-research/). Each pass count from one to five has a separate configuration. The two fixed-pass baselines were excluded. PMPP-Hard retains its AUC unit and the five failure rates retain lower-is-better direction.
+- **Arena** added nine [Hy4 Flash observations](../data/expansion/source-snapshots/2026-12-26-decisions/arena.json) after the new Tencent release became eligible for matching. Five signed Agent Arena IPS scores and four WebDev ratings were checked against [six original partitions](../data/expansion/source-snapshots/2026-12-26-decisions/arena-captures.json), including dates, bounds, counts and units. Hy4.1 remains separate.
 
 The 35 new releases include 33 decision models plus Hy4 Flash and MiMo V2.6 Flash MOPD. Their first-seen dates come from listings. Launch dates remain unverified. The 44 new OpenRouter routes are restricted to matching, active endpoints. ScaleDown had no active endpoint, Solar Pro 4 Contributor had no usable endpoint payload and Parallel Decisions Fast charges by request. Those three were excluded from this token-priced expansion.
 

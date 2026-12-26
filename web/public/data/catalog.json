@@ -24264,6 +24264,14 @@
       "precision": null,
       "reasoning_budget_tokens": null,
       "reasoning_label": "5 passes"
+    },
+    {
+      "id": "arena_hf_tencent_hy4_flash_unknown",
+      "mode": "unknown",
+      "model_id": "tencent_hy4_flash",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": null
     }
   ],
   "coverage_gaps": [
@@ -24465,7 +24473,7 @@
     }
   ],
   "data_version": "0.3.0-dev",
-  "generated_at": "2026-12-26T22:32:20+00:00",
+  "generated_at": "2026-12-26T22:59:19+00:00",
   "labs": [
     {
       "aliases": [
@@ -30564,6 +30572,7 @@
         "arena_hf_qwen3_30b_a3b_base_unknown",
         "arena_hf_qwen4_35b_a3b_unknown",
         "arena_hf_qwen4_max_xhigh",
+        "arena_hf_tencent_hy4_flash_unknown",
         "bb_claude_fable51_low",
         "bb_claude_opus55_low",
         "bb_claude_opus5_low",
@@ -233422,8 +233431,8 @@
     },
     {
       "benchmark_id": "arena_hf_agent_overall_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 48,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 49,
       "eligible": false,
       "evidence": [
         {
@@ -234063,6 +234072,19 @@
           "observation_ids": [
             "o_arena_hf_agent_overall_20261223_arena_hf_qwen4_max_xhigh_arena_hf_agent_05c3ac2c66f3"
           ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": -0.04246735685317792,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_overall_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_agent_05c3ac2c66f3"
+          ]
         }
       ],
       "high_lab_count": 0,
@@ -234081,8 +234103,8 @@
     },
     {
       "benchmark_id": "arena_hf_agent_bash_reliability_overall_20261215",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 44,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 45,
       "eligible": false,
       "evidence": [
         {
@@ -234668,6 +234690,19 @@
           "observation_ids": [
             "o_arena_hf_agent_bash_reliability_overall_20261215_arena_hf_qwen4_max_xhigh_arena_hf_agent_bash_reliability_05c3ac2c66f3"
           ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": -0.02604803943998288,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_bash_reliability_overall_20261215_arena_hf_tencent_hy4_flash_unknown_arena_hf_agent_bash_reliability_05c3ac2c66f3"
+          ]
         }
       ],
       "high_lab_count": 0,
@@ -234686,8 +234721,8 @@
     },
     {
       "benchmark_id": "arena_hf_agent_praise_complaint_overall_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 50,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 51,
       "eligible": false,
       "evidence": [
         {
@@ -235353,6 +235388,19 @@
           "observation_ids": [
             "o_arena_hf_agent_praise_complaint_overall_20261223_arena_hf_qwen4_max_xhigh_arena_hf_agent_praise_complaint_05c3ac2c66f3"
           ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": -0.06669410685493332,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_praise_complaint_overall_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_agent_praise_complaint_05c3ac2c66f3"
+          ]
         }
       ],
       "high_lab_count": 0,
@@ -235371,8 +235419,8 @@
     },
     {
       "benchmark_id": "arena_hf_agent_steerability_overall_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 50,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 51,
       "eligible": false,
       "evidence": [
         {
@@ -236038,6 +236086,19 @@
           "observation_ids": [
             "o_arena_hf_agent_steerability_overall_20261223_arena_hf_qwen4_max_xhigh_arena_hf_agent_steerability_05c3ac2c66f3"
           ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": -0.06851893527376554,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_steerability_overall_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_agent_steerability_05c3ac2c66f3"
+          ]
         }
       ],
       "high_lab_count": 0,
@@ -236056,8 +236117,8 @@
     },
     {
       "benchmark_id": "arena_hf_agent_task_outcome_explicit_overall_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 50,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 51,
       "eligible": false,
       "evidence": [
         {
@@ -236722,6 +236783,19 @@
           "model_id": "qwen4_max",
           "observation_ids": [
             "o_arena_hf_agent_task_outcome_explicit_overall_20261223_arena_hf_qwen4_max_xhigh_arena_hf_agent_task_outcome_explicit_05c3ac2c66f3"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": 0.0012853591706762691,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_agent_task_outcome_explicit_overall_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_agent_task_outcome_explicit_05c3ac2c66f3"
           ]
         }
       ],
@@ -240527,8 +240601,8 @@
     },
     {
       "benchmark_id": "arena_hf_webdev_overall_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 53,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 54,
       "eligible": false,
       "evidence": [
         {
@@ -241227,6 +241301,19 @@
           "observation_ids": [
             "o_arena_hf_webdev_overall_20261223_arena_hf_qwen4_max_xhigh_arena_hf_webdev_05c3ac2c66f3"
           ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": 1577.8288325991748,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_overall_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_webdev_05c3ac2c66f3"
+          ]
         }
       ],
       "high_lab_count": 0,
@@ -241634,8 +241721,8 @@
     },
     {
       "benchmark_id": "arena_hf_webdev_webdev_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 53,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 54,
       "eligible": false,
       "evidence": [
         {
@@ -242334,6 +242421,19 @@
           "observation_ids": [
             "o_arena_hf_webdev_webdev_20261223_arena_hf_qwen4_max_xhigh_arena_hf_webdev_05c3ac2c66f3"
           ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": 1577.8288325991748,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_webdev_05c3ac2c66f3"
+          ]
         }
       ],
       "high_lab_count": 0,
@@ -242352,8 +242452,8 @@
     },
     {
       "benchmark_id": "arena_hf_webdev_webdev_html_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 53,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 54,
       "eligible": false,
       "evidence": [
         {
@@ -243052,6 +243152,19 @@
           "observation_ids": [
             "o_arena_hf_webdev_webdev_html_20261223_arena_hf_qwen4_max_xhigh_arena_hf_webdev_05c3ac2c66f3"
           ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": 1561.228199609322,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_html_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_webdev_05c3ac2c66f3"
+          ]
         }
       ],
       "high_lab_count": 0,
@@ -243070,8 +243183,8 @@
     },
     {
       "benchmark_id": "arena_hf_webdev_webdev_react_20261223",
-      "distinct_lab_count": 14,
-      "distinct_model_count": 52,
+      "distinct_lab_count": 15,
+      "distinct_model_count": 53,
       "eligible": false,
       "evidence": [
         {
@@ -243756,6 +243869,19 @@
           "model_id": "qwen4_max",
           "observation_ids": [
             "o_arena_hf_webdev_webdev_react_20261223_arena_hf_qwen4_max_xhigh_arena_hf_webdev_05c3ac2c66f3"
+          ]
+        },
+        {
+          "configuration_ids": [
+            "arena_hf_tencent_hy4_flash_unknown"
+          ],
+          "conservative_value": 1587.9319205658253,
+          "lab_ids": [
+            "tencent"
+          ],
+          "model_id": "tencent_hy4_flash",
+          "observation_ids": [
+            "o_arena_hf_webdev_webdev_react_20261223_arena_hf_tencent_hy4_flash_unknown_arena_hf_webdev_05c3ac2c66f3"
           ]
         }
       ],

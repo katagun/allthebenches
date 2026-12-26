@@ -117,6 +117,11 @@ def retain_published_quotes(dataset: dict, previous: dict) -> int:
         old = published.get(current['id'])
         if old is None or any(old[key] != current[key] for key in ('route_id', 'quote_scope', 'currency', 'price_unit')):
             continue
+        # Earlier builds applied promotions a second time. Only raw captures
+        # can recover those rates, so never restore a legacy discounted quote.
+        if (Decimal(str(old.get('discount_fraction') or 0)) > 0
+                and 'Displayed prices include the endpoint discount applied to listed charges.' in old.get('restrictions', [])):
+            continue
         observed = datetime.fromisoformat(old['observed_at'])
         if observed <= datetime.fromisoformat(current['observed_at']):
             continue
@@ -182,7 +187,7 @@ def refresh(dataset_path: Path, staging: Path, client: httpx.Client | None = Non
         endpoint_path.write_text(json.dumps({'endpoints': seeded}))
     # Warm caches created before an expansion also need the new collapse baselines.
     cached = json.loads(endpoint_path.read_text())
-    for review in ('2026-12-26', '2026-12-26-followup', '2026-12-26-discovery'):
+    for review in ('2026-12-26', '2026-12-26-followup', '2026-12-26-discovery', '2026-12-26-usage'):
         path = ROOT / 'data/expansion/source-snapshots' / review / 'openrouter-endpoints.json'
         for model, record in json.loads(path.read_text())['endpoints'].items():
             cached['endpoints'].setdefault(model, record)

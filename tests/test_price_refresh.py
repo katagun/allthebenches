@@ -30,7 +30,9 @@ def test_every_reviewed_id_is_collected_without_discovery_catalogs(tmp_path):
     assert len(new_ids) == 23 and new_ids <= set(ids)
     active = json.loads((REVIEW.parent / '2026-12-26-discovery/route-decisions.json').read_text())['active']
     assert set(active.values()) <= set(ids)
-    assert len(ids) == 25 + len(december) + len(new_ids) + 4
+    usage = json.loads((REVIEW.parent / '2026-12-26-usage/routes.json').read_text())
+    assert len(usage) == 23 and set(usage) <= set(ids)
+    assert len(ids) == 25 + len(december) + len(new_ids) + 4 + len(usage)
     for mid, record in followup.items():
         assert {r['model_id'] for r in dataset['routes'] if r.get('upstream_model_id') == record['id']} == {mid}
     assert set(ids) <= set(candidate_openrouter_ids(path, tmp_path))
@@ -198,6 +200,9 @@ def test_recover_previous_published_quotes_only_for_exact_identity_without_false
     current = {'prices': [price, separate_route], 'sources': [base_source]}
     restored = {'prices': [stale], 'last_known_prices': [newer, newer | {'id': 'other', 'route_id': 'unreviewed'}],
                 'sources': [feed]}
+    legacy = newer | {'discount_fraction': '0.7',
+                      'restrictions': ['Displayed prices include the endpoint discount applied to listed charges.']}
+    assert retain_published_quotes(current, {'prices': [legacy], 'last_known_prices': [], 'sources': [feed]}) == 0
     assert retain_published_quotes(current, restored) == 1
     kept, untouched = current['prices']
     assert untouched == separate_route

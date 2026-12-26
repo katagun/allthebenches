@@ -22,7 +22,7 @@ type IndexedComparison = ComparisonMetadata & {
   setups: NonNullable<ObservationIndex['setup']>[]; units: string[];
 };
 type ColumnarComparison = Omit<IndexedComparison, 'format' | 'observations'> & {
-  format: 2; id_suffixes: string[];
+  format: 2 | 3; id_suffixes: string[];
   columns: [
     (string | number)[], number[], number[], (number | null)[],
     IndexedObservation[4][], IndexedObservation[5][], number[], number[], number[],
@@ -49,7 +49,7 @@ function decodeColumns({ columns, catalog, id_suffixes }: ColumnarComparison): I
 function decodeComparison(payload: ComparisonPayload): LegacyComparison {
   // The previous object format can still be served by a browser or CDN cache.
   if (payload.format === undefined) return payload;
-  if (payload.format !== 1 && payload.format !== 2) throw new Error('Unsupported comparison snapshot. Reload the page.');
+  if (payload.format !== 1 && payload.format !== 2 && payload.format !== 3) throw new Error('Unsupported comparison snapshot. Reload the page.');
   const { catalog, series, setups, units } = payload;
   function references(configuration: number, benchmark: number, evaluation: number | null) {
     return {
@@ -58,14 +58,29 @@ function decodeComparison(payload: ComparisonPayload): LegacyComparison {
       series_id: evaluation === null ? null : series[evaluation].id,
     };
   }
-  const records = payload.format === 2 ? decodeColumns(payload) : payload.observations;
+  const records = payload.format === 1 ? payload.observations : decodeColumns(payload);
   const observations: ObservationIndex[] = records.map(
     ([id, configuration, benchmark, evaluation, reviewState, relationship, setup, value, unit]) => ({
       id, ...references(configuration, benchmark, evaluation), review_state: reviewState ?? undefined,
       reporting_relationship: relationship, setup: setups[setup], value, unit: units[unit],
     }),
   );
-  const cells: DisplayCell[] = payload.cells.map(cell => {
+  let indices = payload.cells;
+  if (payload.format === 3) {
+    const grouped = new Set<number>();
+    for (const group of payload.cells) {
+      if (typeof group === 'number' || group[6].length < 2) throw new Error('Invalid comparison group.');
+      for (const index of group[6]) {
+        if (grouped.has(index) || observations[index]?.review_state !== 'reviewed') throw new Error('Invalid grouped report.');
+        grouped.add(index);
+      }
+    }
+    indices = [...payload.cells];
+    observations.forEach((report, index) => {
+      if (report.review_state === 'reviewed' && !grouped.has(index)) indices.push(index);
+    });
+  }
+  const cells: DisplayCell[] = indices.map(cell => {
     if (typeof cell === 'number') {
       const { id, configuration_id, benchmark_id, series_id, value, unit } = observations[cell];
       return {
@@ -79,6 +94,12 @@ function decodeComparison(payload: ComparisonPayload): LegacyComparison {
       observation_ids: reports.map(report => observations[report].id),
     };
   });
+  if (payload.format === 3) {
+    // Match select_observations' stable ID order, independent of browser locale.
+    const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0;
+    cells.sort((a, b) => compare(a.configuration_id, b.configuration_id)
+      || compare(a.benchmark_id, b.benchmark_id) || compare(a.series_id ?? '', b.series_id ?? ''));
+  }
   return { catalog, series, cells, observations, market: payload.market, manifest: payload.manifest, evidence_file: payload.evidence_file };
 }
 

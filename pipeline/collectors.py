@@ -19,7 +19,7 @@ SOURCES = {
         "https://peacefulcoexistance.com/license-evidence.json",
     ],
     "models.dev": ["https://models.dev/models.json?type=all", "https://models.dev/api.json?type=all"],
-    "openrouter": ["https://openrouter.ai/api/v1/models", "https://openrouter.ai/api/v1/datasets/rankings-daily"],
+    "openrouter": ["https://openrouter.ai/api/v1/models?output_modalities=text,decisions", "https://openrouter.ai/api/v1/datasets/rankings-daily"],
 }
 
 
@@ -115,6 +115,9 @@ def collect(source: str, staging: Path, client: httpx.Client | None = None) -> d
     try:
         for url in SOURCES[source]:
             old = old_feeds.get(url, {})
+            # Preserve text-only cache provenance during the catalogue transition.
+            if not old and url == SOURCES["openrouter"][0]:
+                old = old_feeds.get(url.partition("?")[0], {})
             try:
                 # Never attach the rankings key to the shared client or discovery catalogues.
                 if token and url == SOURCES["openrouter"][1]:
@@ -128,7 +131,7 @@ def collect(source: str, staging: Path, client: httpx.Client | None = None) -> d
                 # Publish only fixed error categories; response bodies/credentials
                 # from exception messages never belong in the public manifest.
                 error = str(exc) if isinstance(exc, ValueError) else type(exc).__name__
-                result = {**old, "url": url, "status": "stale" if old.get("data") else "error", "refresh_error": error}
+                result = {**old, "url": old.get("url", url), "status": "stale" if old.get("data") else "error", "refresh_error": error}
                 if old.get("data") and not result.get("retrieved_at"):
                     result["retrieved_at"] = (previous or {}).get("retrieved_at")
             result["attempted_at"] = now

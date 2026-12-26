@@ -22,7 +22,7 @@ Use peacefulcoexistance's lab channels to discover official release pages, its r
 
 ## OpenRouter prices and popularity
 
-Use `/api/v1/models` for discovery and catalog quotes, and documented per-model endpoint details for route-specific quotes. Catalog metadata may supply a `created` time, which is a catalog timestamp rather than evidence of a public release date. Store raw price strings and units before normalization. [Model API](https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties).
+Use `/api/v1/models?output_modalities=text,decisions` for [text and decision model discovery](https://openrouter.ai/docs/guides/overview/models) and catalog quotes, and documented per-model endpoint details for route-specific quotes. Catalog metadata may supply a `created` time, which is a catalog timestamp rather than evidence of a public release date. Store raw price strings and units before normalization. [Model API](https://openrouter.ai/docs/api/api-reference/models/list-all-models-and-their-properties).
 
 The [daily rankings API](https://openrouter.ai/docs/api/api-reference/datasets/daily-token-totals-for-top-50-models) documents `/api/v1/datasets/rankings-daily`, an API-key requirement, daily top-50 variant token totals, an Other bucket, and source-window metadata. Cache collection in CI; keep the key out of the static application. Use the source's required citation, including its as-of value. Both metadata collection and Pages refresh use the encrypted OPENROUTER_API_KEY Actions secret. The rankings snapshot is validated before publication.
 

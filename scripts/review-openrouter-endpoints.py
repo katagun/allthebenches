@@ -106,9 +106,12 @@ def _map_models(dataset: dict[str, Any], snapshot: dict[str, Any], catalog_rows:
             if previous != route["model_id"]:
                 raise ValueError(f"Ambiguous existing route mapping for {upstream}")
             evidence[upstream] = "Exact upstream_model_id already used by curated routes."
-    # Existing external model mappings are also an exact ID bridge.
+    # Benchmark aliases are scoped to their own release (LiveBench V1 and
+    # V2 can reuse the same key). Only catalog IDs identify OpenRouter models.
+    catalogs = {s["id"] for s in dataset["sources"]
+                if s["url"].partition("?")[0] == "https://openrouter.ai/api/v1/models"}
     for row in dataset.get("external_mappings", []):
-        if row.get("status") != "reviewed" or row.get("route_id") is not None:
+        if row.get("source_id") not in catalogs or row.get("status") != "reviewed" or row.get("route_id") is not None:
             continue
         extid, mid = row.get("external_id"), row.get("internal_model_id")
         if extid == MISTRAL_LARGE_4:  # Historical external aliases predate GA.

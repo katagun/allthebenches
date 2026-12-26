@@ -106,6 +106,11 @@ test('OpenRouter daily totals stay scoped to reviewed variants', async ({ page }
   expect(usage.find(u => u.is_other_bucket)?.upstream_route_id).toBeFalsy();
   await expect(page.locator('.market-cell').filter({ hasText: 'all settings' }).first()).toBeVisible();
   await page.locator('.feed-health summary').click();
+  const named = usage.filter(u => !u.is_other_bucket);
+  await expect(page.locator('.feed-health')).toContainText(`${named.filter(u => u.upstream_route_id).length} of ${named.length} named variants matched`);
+  for (const record of named.filter(u => u.upstream_route_id)) {
+    expect(record.upstream_route_id!.endsWith(':free')).toBe(record.platform_variant_id!.endsWith(':free'));
+  }
   await expect(page.locator('.feed-health')).toContainText(usage[0].period_start);
   await expect(page.locator('.feed-health')).toContainText(usage[0].source_as_of!);
 });

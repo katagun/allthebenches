@@ -20,7 +20,8 @@ def dataset_before_staged_import(dataset):
     base = deepcopy(dataset)
     for path in (ROOT / "data/expansion/livebench.json", OVERALL / "candidate.json", DECEMBER / "candidate.json",
                  REVISED / "candidate.json", CAPTURE.parent / "2026-12-26-followup/livebench/candidate.json",
-                 CAPTURE.parent / "2026-12-26-discovery/livebench.json"):
+                 CAPTURE.parent / "2026-12-26-discovery/livebench.json",
+                 CAPTURE.parent / "2026-12-26-usage/livebench.json"):
         fragment = json.loads(path.read_text())
         for table, records in fragment.items():
             ids = {item["id"] for item in records}

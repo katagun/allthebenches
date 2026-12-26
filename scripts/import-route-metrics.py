@@ -75,15 +75,14 @@ def _price_record(route: dict[str, Any], endpoint: dict[str, Any], observed_at: 
         return None
     if discount is not None and discount > 1:
         return None
-    multiplier = Decimal(1) - discount if discount is not None else Decimal(1)
+    # The endpoint returns user prices with the promotion already included.
     fields = {name: str(parsed * Decimal(1_000_000)) for key, name in TOKEN_PRICE_KEYS.items()
               if (parsed := _decimal(pricing.get(key))) is not None}
-    fields = {name: str(Decimal(value) * multiplier) for name, value in fields.items()}
     charges = []
     for key, unit in AUXILIARY_UNITS.items():
         amount = _decimal(pricing.get(key))
         if amount is not None:
-            charges.append({"name": key, "amount": str(amount * multiplier), "unit": unit})
+            charges.append({"name": key, "amount": str(amount), "unit": unit})
     if not fields and not charges:
         return None
     base = dict(existing or {})
@@ -93,8 +92,8 @@ def _price_record(route: dict[str, Any], endpoint: dict[str, Any], observed_at: 
         base[field] = fields.get(field)
     base.update(fields)
     restrictions = ["USD per-token rates, including 1-hour cache writes, are multiplied by 1,000,000. Other charges retain their documented USD billing unit."]
-    if discount is not None:
-        restrictions.append("Displayed prices include the endpoint discount applied to listed charges.")
+    if discount:
+        restrictions.append("OpenRouter endpoint rates already include the reported discount.")
     if pricing.get("overrides"):
         restrictions.append("Conditional pricing overrides are not modeled; values reflect default endpoint conditions.")
     base.update({

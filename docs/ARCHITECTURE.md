@@ -2,6 +2,8 @@
 
 All the Benches is a static application. Python turns reviewed evidence into versioned JSON snapshots; GitHub Pages serves those files and the built React app. Browsing requires neither an application server nor upstream API credentials.
 
+The format 3 comparison snapshot stores observations in columns. Only cells with multiple reports need explicit references. The browser restores each remaining reviewed report as one selected cell and sorts by configuration, benchmark and evaluation series to match the full results file. Cached older snapshots retain their explicit cell order.
+
 ## System and data flow
 
 ```mermaid

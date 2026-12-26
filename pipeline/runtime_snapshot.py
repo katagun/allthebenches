@@ -57,18 +57,16 @@ def write_runtime_snapshot(output: Path, payloads: dict, manifest: dict) -> None
                setups.setdefault(setup, len(setups)), record['value'], unit_position(record['unit']))
         for column, value in zip(columns, row, strict=True):
             column.append(value)
+    # A reviewed report is its own display cell unless it belongs to a group.
+    # Transmit only exceptions. Preserve explicit agreed and disputed decisions.
     cells = []
     for cell in payloads['results.json']['cells']:
-        reports = [observation_positions[observation_id] for observation_id in cell['observation_ids']]
-        if cell['state'] == 'selected':
-            # A single report determines every field of a selected cell.
-            report, = reports
-            cells.append(report)
-        else:
+        if cell['state'] != 'selected':
+            reports = [observation_positions[oid] for oid in cell['observation_ids']]
             cells.append([*references(cell), cell['state'], cell['value'], unit_position(cell['unit']), reports])
 
     runtime = {
-        'format': 2, 'catalog': catalog, 'cells': cells, 'columns': columns, 'id_suffixes': list(suffixes),
+        'format': 3, 'catalog': catalog, 'cells': cells, 'columns': columns, 'id_suffixes': list(suffixes),
         'setups': [json.loads(setup) for setup in setups], 'units': list(units), 'series': details['series'],
         'market': {**payloads['market.json'], 'performance': []}, 'manifest': manifest, 'evidence_file': filename,
     }

@@ -1,5 +1,40 @@
 # Dataset audit
 
+## December 26 · LiveBench identities, SciCode review and OpenRouter coverage
+
+**115 releases, 599 configurations, 922 benchmark variants and 18,227 reviewed reports.** The [review archive](../data/expansion/source-snapshots/2026-12-26-usage/) adds 909 reports. No earlier observation was replaced.
+
+### LiveBench
+
+The [April V1 configuration](https://github.com/LiveBench/LiveBench/blob/fbe3d2c85e8ff2c8771f3a9e21ce787c277beca3/livebench/model/model_configs/deepseek.yml) and [July 28 configuration](https://github.com/LiveBench/LiveBench/blob/010fa61e99f2751032a27434d13ffc01c7995432/livebench/model/model_configs/deepseek.yml) used the undated Flash key before [DeepSeek changed the API on July 31](https://api-docs.deepseek.com/updates/). [LiveBench recorded a separate 0731 board entry](https://github.com/LiveBench/LiveBench/commit/4ef47e30fe4ee4abb723e63bfeec32330e7cd1cc) in August. Both entries appear in the [V1 table](https://livebench.ai/v1/table_2026_06_25.csv).
+
+The 23 undated scores are attributed to the original preview based on that history. The mapping applies solely to the reviewed V1 CSV hash. It is an inference from distinct board identities. Run timestamps and effort remain unknown. The 23 explicit 0731 results remain unchanged. V2 uses the short key for 0731 Max. MiniMax M3 similarly keeps unknown V1 effort separate from V2 Max.
+
+### SciCode
+
+[Artificial Analysis](https://artificialanalysis.ai/evaluations/scicode) marks the dataset under review following an independent audit. Both [Epoch archive](https://epoch.ai/data/benchmark_data.zip) rows retain their original fractions. The [review record](../data/expansion/source-snapshots/2026-12-26-usage/scicode.json) pins the corresponding evaluator UUIDs and values.
+
+| Model | Epoch | Evaluator | Decision |
+| --- | ---: | ---: | --- |
+| [Beam 1.0](https://artificialanalysis.ai/models/reflection-beam) | 48.4954% | 48.4954% | Confirmed to rounding precision. No duplicate score. Epoch doesn't specify effort. |
+| [DeepSeek V4 Flash 0731 Max](https://artificialanalysis.ai/models/deepseek-v4-flash) | 49.8843% | 50.3472% | Separate series and source links. The captures do not establish the reason for the change. |
+
+These scores remain reference-only. Fourteen additional SciCode archive rows carry the same review restriction.
+
+### New reports
+
+- Arena added 518 ratings and 22 signed IPS observations. Each was checked against its Parquet partition, organization, category, date, interval and counts.
+- LiveBench added 92 V1 task results including the 23 above, and 21 V2 suite results. Epoch added 221 measurements, including DeepResearch Bench, SWE-bench Verified and Terminal Bench. Rows with missing scores or conflicting effort labels were excluded.
+- Artificial Analysis added six Solar Mini 4.5 results and the direct SciCode measurement above. Publisher evaluations added 28 reports from [Upstage](https://www.upstage.ai/blog/en/solar-mini-4-5), [Subquadratic](https://subq.ai/), [Recursive](https://huggingface.co/RecursiveSI/flint-v1.1), [NVIDIA](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16) and [Xiaomi](https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL). Each publisher series remains outside cross-model rankings.
+
+### Usage and prices
+
+The [expanded catalog](https://openrouter.ai/docs/guides/overview/models) includes decision outputs. Its exact identifiers support 23 additional variant mappings and 103 endpoint records. The December 25 UTC rankings matched all 50 named variants across 49 releases. The Other bucket remained unassigned. Source: [OpenRouter](https://openrouter.ai/rankings), as of 2026-12-26T19:57:47.836Z, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Coverage changes with each release of the rankings.
+
+All 17 new models had an eligible listing during verification. [Gemini Decision 1](https://openrouter.ai/google/gemini-decision-1) closed an existing gap. This brought coverage to 92 of 115 models. The five new decision releases have listing timestamps but unconfirmed public launch dates.
+
+Earlier imports applied some OpenRouter promotions twice. All 87 affected curated quotes were [recomputed from the captured endpoints](../data/expansion/source-snapshots/2026-12-26-usage/discounted-quotes.json), including historical observations and auxiliary charges. Observation dates and source hashes were preserved. See [route pricing](ROUTE_METRICS.md).
+
 ## December 26 · OpenRouter daily usage and model discovery
 
 **98 releases, 548 configurations, 897 benchmark variants and 17,318 reviewed reports.** [Archived tables and decisions](../data/expansion/source-snapshots/2026-12-26-discovery/) cover 250 additions. All earlier observations were preserved.

@@ -1,0 +1,290 @@
+{
+  "benchmarks": [],
+  "configurations": [
+    {
+      "id": "aa_solar_mini45_max",
+      "mode": "enabled",
+      "model_id": "solar_mini45",
+      "precision": null,
+      "reasoning_budget_tokens": null,
+      "reasoning_label": "max"
+    }
+  ],
+  "observations": [
+    {
+      "benchmark_id": "aa_omniscience_index_v11",
+      "configuration_id": "aa_solar_mini45_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_index_v11_475863d9ec37d291",
+      "locator": "initialModels[solar-mini-4-5].omniscience",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_index_v11",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+        "aa_model_name": "Solar Mini 4.5",
+        "aa_model_slug": "solar-mini-4-5",
+        "aa_release_date": "2026-12-08",
+        "aa_release_slug": "solar-mini-4-5",
+        "aa_suffix": null,
+        "source_field_unit": "points",
+        "source_field_value": 4.966666666666667
+      },
+      "source_id": "aa_chart_475863d9ec37d291",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "points",
+      "value": 4.966666666666667
+    },
+    {
+      "benchmark_id": "aa_omniscience_accuracy_v11",
+      "configuration_id": "aa_solar_mini45_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "locator": "initialModels[solar-mini-4-5].omniscienceAccuracy",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_accuracy_v11",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+        "aa_model_name": "Solar Mini 4.5",
+        "aa_model_slug": "solar-mini-4-5",
+        "aa_release_date": "2026-12-08",
+        "aa_release_slug": "solar-mini-4-5",
+        "aa_suffix": null,
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.20866666666666667
+      },
+      "source_id": "aa_chart_475863d9ec37d291",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 20.866666666666667
+    },
+    {
+      "benchmark_id": "aa_omniscience_hallucination_v11",
+      "configuration_id": "aa_solar_mini45_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "locator": "initialModels[solar-mini-4-5].omniscienceHallucinationRate",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_hallucination_v11",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+        "aa_model_name": "Solar Mini 4.5",
+        "aa_model_slug": "solar-mini-4-5",
+        "aa_release_date": "2026-12-08",
+        "aa_release_slug": "solar-mini-4-5",
+        "aa_suffix": null,
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.2009267059814659
+      },
+      "source_id": "aa_chart_475863d9ec37d291",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 20.09267059814659
+    },
+    {
+      "benchmark_id": "aa_gdp_pdf",
+      "configuration_id": "aa_solar_mini45_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_gdp_pdf_475863d9ec37d291",
+      "locator": "initialModels[solar-mini-4-5].gdpPdfAllPass",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_gdp_pdf",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+        "aa_model_name": "Solar Mini 4.5",
+        "aa_model_slug": "solar-mini-4-5",
+        "aa_release_date": "2026-12-08",
+        "aa_release_slug": "solar-mini-4-5",
+        "aa_suffix": null,
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.244
+      },
+      "source_id": "aa_chart_475863d9ec37d291",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 24.4
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "configuration_id": "aa_solar_mini45_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_terminal_science_01_475863d9ec37d291",
+      "locator": "initialModels[solar-mini-4-5].terminalBenchScience",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_terminal_science_01",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+        "aa_model_name": "Solar Mini 4.5",
+        "aa_model_slug": "solar-mini-4-5",
+        "aa_release_date": "2026-12-08",
+        "aa_release_slug": "solar-mini-4-5",
+        "aa_suffix": null,
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.0333333333333333
+      },
+      "source_id": "aa_chart_475863d9ec37d291",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 3.33333333333333
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "configuration_id": "aa_solar_mini45_max",
+      "evaluated_at": null,
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_mlcr_hard_475863d9ec37d291",
+      "locator": "initialModels[solar-mini-4-5].mlcrOverall",
+      "reported_at": null,
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_mlcr_hard",
+      "setup": {
+        "aa_effort_slug": "max",
+        "aa_model_id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
+        "aa_model_name": "Solar Mini 4.5",
+        "aa_model_slug": "solar-mini-4-5",
+        "aa_release_date": "2026-12-08",
+        "aa_release_slug": "solar-mini-4-5",
+        "aa_suffix": null,
+        "normalization": {
+          "formula": "source fraction × 100",
+          "reason": "AA serializes this percentage metric as a 0–1 fraction."
+        },
+        "source_field_unit": "fraction",
+        "source_field_value": 0.183333333333333
+      },
+      "source_id": "aa_chart_475863d9ec37d291",
+      "supersedes": [],
+      "uncertainty": null,
+      "unit": "%",
+      "value": 18.3333333333333
+    }
+  ],
+  "series": [
+    {
+      "benchmark_id": "aa_omniscience_index_v11",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_index_v11",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "v1.1",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_omniscience_accuracy_v11",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_accuracy_v11",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "v1.1",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_omniscience_hallucination_v11",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_hallucination_v11",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "v1.1",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_gdp_pdf",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_gdp_pdf",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "terminal_science_01",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_terminal_science_01",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "0.1",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    },
+    {
+      "benchmark_id": "aa_mlcr_hard",
+      "budget": null,
+      "comparability": "AA identifies the benchmark and headline metric; detailed prompt, tool, sampling and serving settings are not all exposed in the captured model record.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "series_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_mlcr_hard",
+      "judge": null,
+      "protocol": "Artificial Analysis public model-page result",
+      "protocol_version": "unversioned-as-reported",
+      "sampling": null,
+      "setup_fingerprint": null,
+      "tools": null
+    }
+  ],
+  "sources": []
+}

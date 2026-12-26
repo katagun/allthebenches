@@ -40,16 +40,16 @@ def test_repeated_partial_failures_keep_stale_feed_and_original_as_of(tmp_path):
     class PartialClient:
         headers = {}
         def get(self, url, **kwargs):
-            if url.endswith("/models"):
+            if url.endswith("/models?output_modalities=text,decisions"):
                 return httpx.Response(503, request=httpx.Request("GET", url))
             return httpx.Response(200, request=httpx.Request("GET", url), json={"data":[]})
     path = tmp_path / "openrouter.json"
     path.write_text(json.dumps({"source":"openrouter", "retrieved_at":"2026-01-01T00:00:00Z", "status":"ok",
-        "feeds":[{"url":"https://openrouter.ai/api/v1/models", "status":"ok", "retrieved_at":"2025-12-01T00:00:00Z", "data":{"data":[{"id":"x/model"}]}},
+        "feeds":[{"url":"https://openrouter.ai/api/v1/models?output_modalities=text,decisions", "status":"ok", "retrieved_at":"2025-12-01T00:00:00Z", "data":{"data":[{"id":"x/model"}]}},
                   {"url":"https://openrouter.ai/api/v1/datasets/rankings-daily", "status":"ok", "data":{"data":[]}}]}))
     collect("openrouter", tmp_path, PartialClient())
     second = collect("openrouter", tmp_path, PartialClient())
-    stale_feed = next(f for f in second["feeds"] if f["url"].endswith("/models"))
+    stale_feed = next(f for f in second["feeds"] if f["url"].endswith("/models?output_modalities=text,decisions"))
     assert stale_feed["status"] == "stale"
     assert stale_feed["data"]["data"][0]["id"] == "x/model"
     assert stale_feed["retrieved_at"] == "2025-12-01T00:00:00Z"

@@ -1,0 +1,22 @@
+{
+  "beamaa": {
+    "aa_fraction": 0.484953703703704,
+    "aa_source": "usage26_beamaa",
+    "archive_fraction": 0.48495370370370405,
+    "effort": "max",
+    "epoch_observation": "epoch_scicode_external_f743c809cf2e61a0a233_48c4dcadb106d131",
+    "model": "Beam 1.0",
+    "model_uuid": "69468cce-7b5c-414a-b498-41df4c34df85",
+    "slug": "reflection-beam"
+  },
+  "dsaa": {
+    "aa_fraction": 0.503472222222222,
+    "aa_source": "usage26_dsaa",
+    "archive_fraction": 0.49884259259259306,
+    "effort": "max",
+    "epoch_observation": "epoch_scicode_external_b62e72014528e2c7de1b_48c4dcadb106d131",
+    "model": "DeepSeek V4 Flash 0731 (Max)",
+    "model_uuid": "fe4c0848-e284-4e52-a79d-cdc28392f1a9",
+    "slug": "deepseek-v4-flash"
+  }
+}

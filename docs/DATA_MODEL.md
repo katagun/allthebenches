@@ -67,7 +67,7 @@ The daily dataset publishes a top 50 and an aggregate Other bucket. Therefore an
 
 A sum across seven daily snapshots is exact only for a variant observed on every included day (or days known to precede availability). Otherwise it is a lower bound. Do not rank such sums as exact weekly totals. Prefer a source-supplied aggregate with documented coverage, or keep daily volume for the MVP. A source-provided weekly ordering can be shown as an ordinal ranking without inventing volumes.
 
-Keep free and paid variants separately at launch. Collapsing them requires reviewed alias mapping, mutually exclusive traffic, complete coverage, and a published aggregation rule. Never double-count aliases or distribute a missing model's share of Other. A model absent from OpenRouter can still be included in the frontier view.
+Display standard and free variants separately. Sorting and the CSV usage_total field sum only the reported, reviewed variants of a release for the same UTC day and metric, once per variant across all endpoints. This is the reported volume only. CSV usage_observations preserves individual counts and identifiers. Never double-count aliases or distribute a missing model's share of Other. A model absent from OpenRouter can still be included in the frontier view.
 
 Usage does not represent global market share, unique users, spend, preference, or intelligence. Tokenization and output length affect volume. Sampled task/language breakdowns must remain labeled estimates and are deferred beyond the weekend.
 

@@ -140,3 +140,15 @@ def test_reused_mistral_slug_keeps_archived_and_active_routes_separate():
     capture["endpoints"][slug]["retrieved_at"] = "2026-10-29T14:00:00Z"
     with pytest.raises(ValueError, match="transition"):
         reviewer.review(dataset, capture, catalog, "catalog", refresh_existing=True)
+
+
+def test_only_openrouter_catalog_mappings_can_identify_endpoints():
+    dataset, snapshot, catalog = load_inputs()
+    mapping = {"id": "test", "external_id": "deepseek/deepseek-r1", "internal_model_id": "deepseek_v4_flash_0423",
+               "source_id": "livebench_v1_20260625", "status": "reviewed"}
+    dataset["external_mappings"].append(mapping)
+    models, _ = reviewer._map_models(dataset, snapshot, catalog)
+    assert models["deepseek/deepseek-r1"] == "deepseek_r1"
+    mapping["source_id"] = "usage26_all"
+    with pytest.raises(ValueError, match="Ambiguous reviewed external mapping"):
+        reviewer._map_models(dataset, snapshot, catalog)

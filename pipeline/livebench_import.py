@@ -15,6 +15,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+# The April V1 config predates the July 31 replacement of the API alias.
+# Bind only the reviewed CSV with both rows. V2 reuses this key for 0731 Max.
+V1_FLASH_CAPTURE = "09d810986777c92b75b40a58a1829e0318e34cb5693ecae970b3145852271ba7"
 V1_DATE = "2026-06-25"
 V2_KEY = "2026-09-02"
 V2_DISPLAY_DATE = "2026-10-14"
@@ -311,18 +314,20 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                         base_name = meta["display_name"]
                 else:
                     base_name, effort = effort_from_v1(external_name)
-                    # Prefer frontend's explicit metadata if the exact raw key is listed there.
-                    meta = frontend.get(external_name)
+                    # V1 MiniMax M3 has no effort label. Only V2 specifies Max.
+                    meta = None if external_name == "minimax-m3" else frontend.get(external_name)
                     if meta:
                         base_name = meta["display_name"]
                         effort = meta.get("effort", effort).casefold()
                     else:
                         base_name = re.sub(r"[-_]", " ", base_name)
                 model_id = model_lookup.get(norm(base_name))
-                # V1 contains two distinct rows. The V2 frontend reuses the
-                # undated key for 0731, so it cannot identify V1's older row.
-                if generation == "v1" and external_name == "deepseek-v4-flash" and model_id == "deepseek_v4_flash_0731":
-                    model_id = None
+                v1_flash = generation == "v1" and external_name == "deepseek-v4-flash"
+                if v1_flash:
+                    model_id = "deepseek_v4_flash_0423" if digest == V1_FLASH_CAPTURE and any(
+                        m["id"] == "deepseek_v4_flash_0423" for m in dataset["models"]) else None
+                    effort = "unknown"
+                    base_name = external_name
                 if is_december:
                     model_id = identities[external_name]["model_id"]
                     if not any(m["id"] == model_id for m in dataset["models"]):
@@ -380,6 +385,15 @@ def build(dataset: dict, v1_path: Path, v2_path: Path, categories_v1_path: Path,
                 fragment["external_mappings"].append({"id": f"{mapping_prefix}_{re.sub(r'[^a-z0-9]+','_',external_name.lower()).strip('_')}{capture_suffix}", "source_id": source_id,
                     "external_id": external_name, "internal_model_id": model_id, "status": "reviewed",
                     "evidence": "LiveBench frontend key muse-wonder-1.0 and display name Muse Wonder 1.0 map to Meta's Muse Wonder API release; Meta identifies Muse Wonder and Muse Wonder Full as distinct models. Effort is taken from LiveBench metadata." if norm(base_name) == norm("Muse Wonder 1.0") else f"LiveBench {generation} row identity; exact model label/display metadata and effort {effort}."})
+                if generation == "v1" and external_name == "minimax-m3":
+                    obs["setup"].update(effort_metadata_source=None, effort_metadata_sha256=None)
+                if v1_flash:
+                    obs["reported_at"] = None
+                    obs["setup"].update(effort_metadata_source=None, effort_metadata_sha256=None,
+                        review_note="Original V1 Flash configuration, distinct from the 0731 row. Run date and effort were not reported.")
+                    fragment["external_mappings"][-1]["evidence"] = (
+                        "LiveBench April config fbe3d2c and July config 010fa61 use this key. "
+                        "Commit 4ef47e3 documents the separate 0731 board row. Only this V1 capture is reviewed.")
                 if is_december:
                     identity = identities[external_name]
                     obs["setup"].update({"organization": identity["organization"],

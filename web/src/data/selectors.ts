@@ -8,6 +8,17 @@ export type ComparisonCell = DisplayCell | (Omit<DisplayCell, 'state'> & {
   seriesCells: DisplayCell[];
 });
 export type DisplayRow = { liveBenchSetup?: Configuration; valsSetup?: Configuration; id: string; configuration: Configuration; model: ModelRelease; lab: Lab; labs: Lab[]; expanded: boolean; observations: Map<string, ComparisonCell>; prices: PriceObservation[]; routes: ServingRoute[]; usage: UsageObservation[]; reviewedCount: number };
+// One entry per platform variant, after deduplication across endpoint providers.
+// Only combine known counts from the same daily OpenRouter window.
+export function usageTotal(records: UsageObservation[]): number | undefined {
+  const first = records[0];
+  if (!first || records.some(record => record.is_other_bucket || record.total == null
+    || record.platform !== first.platform || record.period_start !== first.period_start
+    || record.period_end !== first.period_end || record.metric !== first.metric)) return undefined;
+  const total = records.reduce((sum, record) => sum + (record.total ?? 0), 0);
+  return Number.isSafeInteger(total) ? total : undefined;
+}
+
 const list = <T,>(v: T[] | undefined): T[] => v ?? [];
 const epochIndexConfigurationId = (modelId: string) => `epoch_eci_aggregate_${modelId}`;
 const pairedSeriesId = (id: string) => id === 'vals_index_v22' ? 'series_vals_index_v22_overall'

@@ -148,3 +148,14 @@ it('rejects incomplete score columns instead of shifting evidence references', a
   vi.stubGlobal('fetch', vi.fn(async () => response(malformed)));
   await expect(loadSnapshots('/incomplete/')).rejects.toThrow('Inconsistent comparison columns');
 });
+
+it('reads cached v2 explicit cells and rejects overlapping v3 groups', async () => {
+  const cached = { ...comparison, format: 2, cells: [0] };
+  vi.stubGlobal('fetch', vi.fn(async () => response(cached)));
+  const data = await loadSnapshots('/cached-columns/');
+  expect(data.results.cells).toHaveLength(1);
+  expect(data.results.cells[0].observation_ids).toEqual([data.details.observations[0].id]);
+  const invalid = { ...comparison, format: 3, cells: [[0, 0, null, 'agreed', 1, 0, [0, 0]]] };
+  vi.stubGlobal('fetch', vi.fn(async () => response(invalid)));
+  await expect(loadSnapshots('/overlap/')).rejects.toThrow('Invalid grouped report');
+});

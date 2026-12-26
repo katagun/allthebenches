@@ -947,8 +947,9 @@ test('All models starts with the Epoch Capabilities Index and expands its archiv
   await expect(overall.getByRole('link', { name: /Epoch Capabilities Index.*Model-level score/ })).toBeVisible();
   await expect(slices).toHaveCount(0);
 
-  await page.getByRole('button', { name: 'Next models', exact: true }).click();
+  const next = page.getByRole('button', { name: 'Next models', exact: true });
   const fableScore = overall.getByRole('button', { name: /Claude Fable 5.2, Epoch Capabilities Index: 172.87 index points/ });
+  while (!await fableScore.count() && await next.isEnabled()) await next.click();
   await expect(fableScore).toHaveAttribute('data-heat', 'true');
   await fableScore.click();
   const evidence = page.getByRole('dialog');
@@ -1028,19 +1029,20 @@ for (const width of [390, 2314]) {
     await expect(slices).toHaveCount(0);
     await open.click();
     await expect(close).toHaveAttribute('aria-expanded', 'true');
-    await expect(slices).toHaveCount(6);
+    await expect(slices).toHaveCount(8);
     const paths = await slices.evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
-    expect(paths[0]).toBe('terminal_bench_41_adjusted');
-    expect(paths.slice(1, 3).sort()).toEqual(['spark_terminalbench_21', 'terminal_bench_21']);
-    expect(paths.slice(3).sort()).toEqual(['aa_terminal_hard', 'terminal_science_01', 'vals_terminal_bench_science_unversioned_as_reported']);
+    expect(paths.slice(0, 2).sort()).toEqual(['terminal_bench_41_adjusted', 'terminal_bench_41_savant']);
+    expect(paths.slice(2, 4).sort()).toEqual(['spark_terminalbench_21', 'terminal_bench_21']);
+    expect(paths.slice(4).sort()).toEqual(['aa_terminal_hard', 'terminal_science_01', 'terminal_science_savant', 'vals_terminal_bench_science_unversioned_as_reported']);
     await expect(table.getByRole('link', { name: /Terminal-Bench 2\.1.*Meta evaluation/ })).toBeVisible();
-    await expect(table.getByRole('link', { name: /Terminal-Bench 2\.1.*Z\.ai report/ })).toBeVisible();
+    await expect(table.getByRole('link', { name: /Terminal-Bench 2\.1.*Publisher reports/ })).toBeVisible();
 
     await close.click();
     await expect(slices).toHaveCount(0);
     await search.fill('Terminal-Bench 4.1');
     await expect(overall).toHaveCount(0);
-    await expect(slices).toHaveText(['Terminal-Bench 4.1']);
+    await expect(slices).toHaveCount(2);
+    await expect(slices.filter({ hasText: 'Subquadratic' })).toHaveCount(1);
   });
 }
 
@@ -1062,8 +1064,9 @@ for (const width of [390, 2314]) {
     await expect(slices).toHaveCount(0);
 
     if (width === 2314) {
-      await page.getByRole('button', { name: 'Next models', exact: true }).click();
+      const next = page.getByRole('button', { name: 'Next models', exact: true });
       const inkling = overall.getByRole('button', { name: /Inkling 2 Small, SWE-bench Pro V2: 97\.66 %/ });
+      while (!await inkling.count() && await next.isEnabled()) await next.click();
       await inkling.click();
       const evidence = page.getByRole('dialog');
       await expect(evidence.getByRole('link', { name: /SWE-bench Pro V2 leaderboard/ })).toHaveAttribute('href', 'https://labs.scale.com/leaderboard/swe_bench_pro_public_v2');
@@ -1072,12 +1075,13 @@ for (const width of [390, 2314]) {
 
     await open.click();
     await expect(close).toHaveAttribute('aria-expanded', 'true');
-    await expect(slices).toHaveCount(9);
+    await expect(slices).toHaveCount(12);
     const ids = await slices.evaluateAll(links => links.map(link => link.getAttribute('href')?.split('?')[0].split('/').at(-1)));
     expect(ids.sort()).toEqual([
       'swe_bench_full_official', 'swe_bench_lite_official', 'swe_bench_multilingual_official',
       'swe_bench_multimodal_qwen_dev', 'swe_bench_pro_v1_private', 'swe_bench_pro_v1_public',
       'swe_bench_pro_v2_hard', 'swe_bench_verified_official',
+      'swe_pro_v2_flint', 'swe_pro_v2_hard_solar', 'swe_verified_flint',
       'vals_swe_bench_verified_unversioned_as_reported',
     ]);
     await close.click();
@@ -1085,7 +1089,7 @@ for (const width of [390, 2314]) {
 
     await search.fill('SWE-bench Verified');
     await expect(overall).toHaveCount(0);
-    await expect(slices.filter({ hasText: 'SWE-bench Verified' })).toHaveCount(2);
+    await expect(slices.filter({ hasText: 'SWE-bench Verified' })).toHaveCount(3);
   });
 }
 

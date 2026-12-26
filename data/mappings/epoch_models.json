@@ -625,5 +625,135 @@
     "model_id": "deepseek_v4_flash_0731",
     "source_group": "DeepSeek V4 Flash 0731",
     "source_display_name": "DeepSeek V4 Flash 0731 (unknown)"
+  },
+  "MiniMax-M3": {
+    "model_id": "minimax_m3",
+    "source_display_name": "",
+    "source_group": "MiniMax-M3"
+  },
+  "MiniMax-M3_none": {
+    "model_id": "minimax_m3",
+    "source_display_name": "",
+    "source_group": "MiniMax-M3"
+  },
+  "deepseek-v4-flash_high": {
+    "model_id": "deepseek_v4_flash_0423",
+    "source_display_name": "DeepSeek v4 Flash (high)",
+    "source_group": "DeepSeek-V4-Flash"
+  },
+  "deepseek-v4-flash_max": {
+    "model_id": "deepseek_v4_flash_0423",
+    "source_display_name": "DeepSeek v4 Flash (max)",
+    "source_group": "DeepSeek-V4-Flash"
+  },
+  "deepseek-v4-flash_none": {
+    "model_id": "deepseek_v4_flash_0423",
+    "source_display_name": "DeepSeek v4 Flash (high)",
+    "source_group": "DeepSeek-V4-Flash"
+  },
+  "deepseek-v4-flash_unknown": {
+    "model_id": "deepseek_v4_flash_0423",
+    "source_display_name": "DeepSeek v4 (unknown)",
+    "source_group": "DeepSeek-V4-Flash"
+  },
+  "gemini-3-flash-preview": {
+    "model_id": "gemini3_flash_preview",
+    "source_display_name": "Gemini 3 Flash Preview",
+    "source_group": "Gemini 3 Flash"
+  },
+  "gemini-3-flash-preview_high": {
+    "model_id": "gemini3_flash_preview",
+    "source_display_name": "Gemini 3 Flash Preview",
+    "source_group": "Gemini 3 Flash"
+  },
+  "gemini-3-flash-preview_low": {
+    "model_id": "gemini3_flash_preview",
+    "source_display_name": "Gemini 3 Flash Preview",
+    "source_group": "Gemini 3 Flash"
+  },
+  "gemini-3-flash-preview_medium": {
+    "model_id": "gemini3_flash_preview",
+    "source_display_name": "Gemini 3 Flash Preview",
+    "source_group": "Gemini 3 Flash"
+  },
+  "gemini-3-flash-preview_minimal": {
+    "model_id": "gemini3_flash_preview",
+    "source_display_name": "Gemini 3 Flash Preview",
+    "source_group": "Gemini 3 Flash"
+  },
+  "gemini-3.8-flash_high": {
+    "model_id": "gemini38_flash",
+    "source_display_name": "Gemini 3.8 Flash (high)",
+    "source_group": "Gemini 3.8 Flash"
+  },
+  "gemini-3.8-flash_low": {
+    "model_id": "gemini38_flash",
+    "source_display_name": "Gemini 3.8 Flash (low)",
+    "source_group": "Gemini 3.8 Flash"
+  },
+  "gemini-3.8-flash_medium": {
+    "model_id": "gemini38_flash",
+    "source_display_name": "Gemini 3.8 Flash (medium)",
+    "source_group": "Gemini 3.8 Flash"
+  },
+  "gemini-3.8-flash_unknown": {
+    "model_id": "gemini38_flash",
+    "source_display_name": "Gemini 3.8 Flash (unknown)",
+    "source_group": "Gemini 3.8 Flash"
+  },
+  "gemma-4-26b-a4b-it_minimal": {
+    "model_id": "gemma4_26b_a4b_it",
+    "source_display_name": "Gemma 4 26B A4B",
+    "source_group": "Gemma 4 26B A4B"
+  },
+  "gemma-4-31b-it": {
+    "model_id": "gemma4_31b_it",
+    "source_display_name": "Gemma 4 31B IT",
+    "source_group": "Gemma 4 31B IT"
+  },
+  "gemma-4-31b-it_minimal": {
+    "model_id": "gemma4_31b_it",
+    "source_display_name": "Gemma 4 31B IT",
+    "source_group": "Gemma 4 31B IT"
+  },
+  "gpt-5.6-luna_high": {
+    "model_id": "gpt56_luna",
+    "source_display_name": "GPT-5.6 Luna (high)",
+    "source_group": "GPT-5.6 Luna"
+  },
+  "gpt-5.6-luna_low": {
+    "model_id": "gpt56_luna",
+    "source_display_name": "GPT-5.6 Luna (low)",
+    "source_group": "GPT-5.6 Luna"
+  },
+  "gpt-5.6-luna_max": {
+    "model_id": "gpt56_luna",
+    "source_display_name": "GPT-5.6 Luna (max)",
+    "source_group": "GPT-5.6 Luna"
+  },
+  "gpt-5.6-luna_medium": {
+    "model_id": "gpt56_luna",
+    "source_display_name": "GPT-5.6 Luna (medium)",
+    "source_group": "GPT-5.6 Luna"
+  },
+  "gpt-5.6-luna_none": {
+    "model_id": "gpt56_luna",
+    "source_display_name": "GPT-5.6 Luna (none)",
+    "source_group": "GPT-5.6 Luna"
+  },
+  "gpt-5.6-luna_unknown": {
+    "model_id": "gpt56_luna",
+    "source_display_name": "GPT-5.6 Luna (unknown thinking)",
+    "source_group": "GPT-5.6 Luna"
+  },
+  "gpt-5.6-luna_xhigh": {
+    "model_id": "gpt56_luna",
+    "source_display_name": "GPT-5.6 Luna (xhigh)",
+    "source_group": "GPT-5.6 Luna"
+  },
+  "mimo-v2.6-flash": {
+    "model_id": "mimo_v26_flash",
+    "source_display_name": "MiMo-V2.6 Flash",
+    "source_group": "MiMo-V2.6 Flash"
   }
 }

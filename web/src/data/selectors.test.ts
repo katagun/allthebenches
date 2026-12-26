@@ -1,7 +1,7 @@
 import { queryRows } from './rowQuery';
 import { benchmarkScoreSummary } from './heatmap';
 import { describe, expect, it } from 'vitest';
-import { benchmarkMatchesOutsideView, benchmarkSearchForView, alternateSetupReports, comparisonCell, evaluationSeriesCells, exactScore, reportedCellScores, hasResultOnBenchmarks, numericScoreCount, orderColumnsByModelCoverage, rowsForView } from './selectors';
+import { usageTotal, benchmarkMatchesOutsideView, benchmarkSearchForView, alternateSetupReports, comparisonCell, evaluationSeriesCells, exactScore, reportedCellScores, hasResultOnBenchmarks, numericScoreCount, orderColumnsByModelCoverage, rowsForView } from './selectors';
 import type { AppData } from './snapshots';
 import { DEFAULT_VIEW } from '../state/viewState';
 
@@ -240,6 +240,19 @@ describe('table row selectors', () => {
     const usage = { id: 'day', platform: 'OpenRouter', upstream_route_id: 'vendor/model', total: 15 };
     data.market.usage.push(usage as never, { ...usage, id: 'other', is_other_bucket: true } as never);
     expect(rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0].usage).toEqual([usage]);
+  });
+
+  it('adds separate free and standard usage once for sorting and export on the same day', () => {
+    const routes = ['vendor/model', 'vendor/model', 'vendor/model:free'].map((upstream_model_id, i) =>
+      ({ id: 'openrouter:' + i, model_id: 'model', upstream_model_id }));
+    const data = dataset({ c1: { b1: 90 } }, routes);
+    const base = { id: 'standard', platform: 'OpenRouter', period_start: '2026-12-25', upstream_route_id: 'vendor/model', total: 15 };
+    data.market.usage.push(base as never, { ...base, id: 'free', upstream_route_id: 'vendor/model:free', total: 3 } as never);
+    const { usage } = rowsForView(data, structuredClone(DEFAULT_VIEW), new Set())[0];
+    expect(usageTotal(usage)).toBe(18);
+    expect(usageTotal([usage[0], { ...usage[1], period_start: '2026-12-24' }])).toBeUndefined();
+    expect(usageTotal([])).toBeUndefined();
+    expect(usageTotal([{ ...usage[0], total: 0 }])).toBe(0);
   });
 
   it('never assigns platform traffic through missing upstream IDs', () => {

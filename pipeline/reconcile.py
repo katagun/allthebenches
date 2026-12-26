@@ -33,14 +33,14 @@ def _catalogs(staging: Path):
     return {
         "atlas_models": feed(atlas, "/models.json"), "atlas_models_dev": feed(atlas, "/models-dev.json"),
         "atlas_labs": feed(atlas, "/labs.json"), "models_dev": feed(models_dev, "models.json?type=all"),
-        "openrouter": feed(openrouter, "/api/v1/models"), "openrouter_rankings": feed(openrouter, "rankings-daily"), "endpoints": endpoints,
+        "openrouter": feed(openrouter, "/api/v1/models?output_modalities=text,decisions") or feed(openrouter, "/api/v1/models"), "openrouter_rankings": feed(openrouter, "rankings-daily"), "endpoints": endpoints,
     }
 
 
-def _per_million(raw: Any, multiplier: Decimal = Decimal(1)) -> str | None:
+def _per_million(raw: Any) -> str | None:
     if raw is None: return None
     try:
-        return format(Decimal(str(raw)) * Decimal(1_000_000) * multiplier, "f")
+        return format(Decimal(str(raw)) * Decimal(1_000_000), "f")
     except (InvalidOperation, ValueError):
         return None
 
@@ -60,7 +60,6 @@ def _quote(price: dict[str, Any] | None) -> dict[str, Any] | None:
     discount = _decimal(price.get("discount")) if price.get("discount") is not None else Decimal(0)
     if ("discount" in price and discount is None) or (discount is not None and discount > 1): return None
     assert discount is not None
-    multiplier = Decimal(1) - discount
     fields = {"prompt":"input", "completion":"output", "input_cache_read":"cache_read", "input_cache_write":"cache_write", "input_cache_write_1h":"cache_write_1h"}
     values = {label:price.get(key) for key,label in fields.items() if _decimal(price.get(key)) is not None}
     auxiliary = []
@@ -73,13 +72,13 @@ def _quote(price: dict[str, Any] | None) -> dict[str, Any] | None:
         amount = _decimal(price.get(key))
         if amount is not None:
             auxiliary.append({"name":key, "listed_raw":str(price[key]),
-                              "effective_raw":format(amount * multiplier, "f"), "unit":unit})
+                              "effective_raw":format(amount, "f"), "unit":unit})
     if not values and not auxiliary: return None
     return {"source_unit":"USD per token", "listed_raw":values,
-            "effective_usd_per_million_tokens":{label:_per_million(value,multiplier) for label,value in values.items()},
+            "effective_usd_per_million_tokens":{label:_per_million(value) for label,value in values.items()},
             "discount_fraction":str(discount) if price.get("discount") is not None else None,
             "auxiliary_charges":auxiliary,
-            "conversion":"USD/token × (1 − discount) × 1,000,000; the OpenRouter endpoint schema defines separate billing units for per-request, per-search, image, audio, and image-token charges",
+            "conversion":"USD/token × 1,000,000. OpenRouter rates include discounts. Other charges retain their billing units.",
             "pricing_overrides":"Conditional overrides are not included; values reflect default endpoint conditions." if price.get("overrides") else None,
             "overrides":price.get("overrides", [])}
 

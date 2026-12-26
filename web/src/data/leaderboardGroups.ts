@@ -27,7 +27,9 @@ const leaderboards = [
     memberFamily: /^(?:terminal|terminal_bench|terminal_bench_\d+|terminal_bench_hard|vals_terminal_bench_science)$/,
     overallFamily: undefined, newestSlicesFirst: true, newestFirst: newestTerminalBenchVersionFirst,
     variantSources: {
-      terminal_bench_21: 'Z.ai report',
+      terminal_bench_21: 'Publisher reports',
+      terminal_bench_41_savant: 'Subquadratic',
+      terminal_science_savant: 'Subquadratic',
       spark_terminalbench_21: 'Meta evaluation',
       aa_terminal_hard: 'Artificial Analysis',
       vals_terminal_bench_science_unversioned_as_reported: 'Vals AI',
@@ -37,7 +39,12 @@ const leaderboards = [
     id: 'swe-bench', name: 'SWE-bench', overallId: 'swe_bench_pro_v2_full', prefix: undefined,
     memberFamily: /^(?:swe_bench|vals_swe_bench_verified)$/,
     overallFamily: undefined, newestSlicesFirst: false,
-    variantSources: { vals_swe_bench_verified_unversioned_as_reported: 'Vals AI' } as Readonly<Record<string, string>>,
+    variantSources: {
+      vals_swe_bench_verified_unversioned_as_reported: 'Vals AI',
+      swe_pro_v2_flint: 'Recursive',
+      swe_verified_flint: 'Recursive',
+      swe_pro_v2_hard_solar: 'Upstage',
+    } as Readonly<Record<string, string>>,
   },
   {
     id: 'vals', name: 'Vals', overallId: 'vals_index_v22', prefix: undefined,

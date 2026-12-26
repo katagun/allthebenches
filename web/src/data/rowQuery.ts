@@ -1,4 +1,4 @@
-import { exactScore, numeric, presetIncludesAllModels, rowsForView, type DisplayRow } from './selectors';
+import { usageTotal, exactScore, numeric, presetIncludesAllModels, rowsForView, type DisplayRow } from './selectors';
 import type { AppData } from './snapshots';
 import { CURRENT_FRONTIER_PRESET_ID, type ViewState } from '../state/viewState';
 
@@ -26,7 +26,7 @@ export function queryRows(data: AppData, view: ViewState, expandedIds: Set<strin
   const valueFor = (row: DisplayRow): string | number | null => {
     if (sort.id === 'model') return `${row.lab.name} ${row.model.name}`;
     if (sort.id === 'price') return row.prices.length === 1 ? numeric(row.prices[0].input_price) : null;
-    if (sort.id === 'usage') return row.usage[0]?.total ?? null;
+    if (sort.id === 'usage') return usageTotal(row.usage) ?? null;
     return exactScore(data, row, sort.id, view.filters.saturationStates);
   };
   const direction = sort.direction === 'desc' ? -1 : 1;

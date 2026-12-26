@@ -64,13 +64,13 @@ def test_import_uses_only_exact_curated_routes_and_is_idempotent(tmp_path):
     assert len(imported["routes"]) == 1
     quote = next(item for item in imported["prices"] if item["id"] == "existing")
     assert next(item for item in imported["prices"] if item["id"] == "catalog")["input_price"] == "9"
-    assert quote["input_price"] == "2.4000000"
-    assert quote["cache_write_1h_price"] == "4.0000000"
+    assert quote["input_price"] == "3.000000"
+    assert quote["cache_write_1h_price"] == "5.000000"
     assert quote["discount_fraction"] == "0.2"
     assert any("default endpoint conditions" in restriction for restriction in quote["restrictions"])
     assert {item["name"]: (item["amount"], item["unit"]) for item in quote["additional_charges"]} == {
-        "web_search": ("0.008", "USD per web search"),
-        "request": ("0.016", "USD per request"),
+        "web_search": ("0.01", "USD per web search"),
+        "request": ("0.02", "USD per request"),
     }
     assert any(row["metric"] == "latency" and row["unit"] == "seconds" and row["value"] == 0.6545 for row in imported["performance"])
     latency = next(row for row in imported["performance"] if row["metric"] == "latency" and row["percentile"] == "p50" and row["workload"] is None)
@@ -96,3 +96,12 @@ def test_missing_status_is_not_reported_available_and_bad_reconcile_prices_are_s
     quote = PRICE_RECORD(route, {"pricing": {"prompt": "0.000001"}}, "2026-01-01T00:00:00Z", "s", None)
     assert quote is not None and quote["available"] is False
     assert RECONCILE_QUOTE({"prompt": "NaN", "web_search": "-1", "discount": "Infinity"}) is None
+
+
+def test_promotional_endpoint_already_contains_user_prices():
+    pricing = {"prompt": "0.00000003", "completion": "0.00000012",
+               "input_cache_read": "0.000000003", "discount": 0.7}
+    quote = RECONCILE_QUOTE(pricing)
+    assert quote["effective_usd_per_million_tokens"] == {
+        "input": "0.03000000", "output": "0.12000000", "cache_read": "0.003000000"}
+    assert quote["discount_fraction"] == "0.7"

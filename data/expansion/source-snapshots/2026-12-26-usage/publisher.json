@@ -1,0 +1,1143 @@
+{
+  "benchmarks": [
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "officeqa_pro_solar",
+      "id": "officeqa_pro_solar",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "OfficeQA Pro",
+      "owner": "Upstage",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Upstage"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "jobbench_solar",
+      "id": "jobbench_solar",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "JobBench",
+      "owner": "Upstage",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Upstage"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "spreadsheetbench_v2_solar",
+      "id": "spreadsheetbench_v2_solar",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "SpreadsheetBench v2",
+      "owner": "Upstage",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Upstage"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "swe_atlas_qna_savant",
+      "id": "swe_atlas_qna_savant",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "SWE Atlas QnA",
+      "owner": "Subquadratic",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Subquadratic"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "terminal_bench",
+      "id": "terminal_bench_41_savant",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "Terminal-Bench 4.1",
+      "owner": "Subquadratic",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "4.1"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "frontier_code_savant",
+      "id": "frontier_code_savant",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "Frontier Code",
+      "owner": "Subquadratic",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Subquadratic"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "automation_aa_savant",
+      "id": "automation_aa_savant",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "Automation Bench-AA",
+      "owner": "Subquadratic",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Subquadratic"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "terminal_bench",
+      "id": "terminal_science_savant",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "Terminal-Bench Science",
+      "owner": "Subquadratic",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Subquadratic"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "swe_bench",
+      "id": "swe_pro_v2_flint",
+      "lower_bound": 0,
+      "metric_name": "mean pass@1 over five attempts",
+      "modality": "text",
+      "name": "SWE-bench Pro v2",
+      "owner": "Recursive",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Recursive"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "swe_bench",
+      "id": "swe_verified_flint",
+      "lower_bound": 0,
+      "metric_name": "mean pass@1 over five attempts",
+      "modality": "text",
+      "name": "SWE-bench Verified",
+      "owner": "Recursive",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Recursive"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "mcp_atlas_filtered_407",
+      "id": "mcp_atlas_filtered_407",
+      "lower_bound": 0,
+      "metric_name": "pass@0.75",
+      "modality": "text",
+      "name": "MCP-Atlas (filtered)",
+      "owner": "Recursive",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Recursive"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "widesearch_flint",
+      "id": "widesearch_flint",
+      "lower_bound": 0,
+      "metric_name": "Item F1",
+      "modality": "text",
+      "name": "WideSearch",
+      "owner": "Recursive",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Recursive"
+    },
+    {
+      "category": "text",
+      "direction": "higher",
+      "family_id": "ifeval_flint",
+      "id": "ifeval_flint",
+      "lower_bound": 0,
+      "metric_name": "mean pass@1 over five attempts",
+      "modality": "text",
+      "name": "IFEval",
+      "owner": "Recursive",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Recursive"
+    },
+    {
+      "category": "text",
+      "direction": "higher",
+      "family_id": "mmlu_pro_lightning",
+      "id": "mmlu_pro_lightning",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "MMLU Pro",
+      "owner": "NVIDIA",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by NVIDIA"
+    },
+    {
+      "category": "reasoning",
+      "direction": "higher",
+      "family_id": "gpqa_diamond_no_tools_lightning",
+      "id": "gpqa_diamond_no_tools_lightning",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "GPQA Diamond (no tools)",
+      "owner": "NVIDIA",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by NVIDIA"
+    },
+    {
+      "category": "reasoning",
+      "direction": "higher",
+      "family_id": "hle_text_lightning",
+      "id": "hle_text_lightning",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "HLE (text-only, no tools)",
+      "owner": "NVIDIA",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by NVIDIA"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "pinchbench_lightning",
+      "id": "pinchbench_lightning",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "PinchBench",
+      "owner": "NVIDIA",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by NVIDIA"
+    },
+    {
+      "category": "text",
+      "direction": "higher",
+      "family_id": "ifbench_loose_lightning",
+      "id": "ifbench_loose_lightning",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "IFBench (loose)",
+      "owner": "NVIDIA",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by NVIDIA"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "mimo_code_bench",
+      "id": "mimo_code_bench",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "MiMo Code Bench",
+      "owner": "Xiaomi",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Xiaomi"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "mimo_visualcoding",
+      "id": "mimo_visualcoding",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "multimodal",
+      "name": "MiMo VisualCoding",
+      "owner": "Xiaomi",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Xiaomi"
+    },
+    {
+      "category": "agent",
+      "direction": "higher",
+      "family_id": "jobbench_mimo",
+      "id": "jobbench_mimo",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "JobBench",
+      "owner": "Xiaomi",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "as reported by Xiaomi"
+    },
+    {
+      "category": "coding",
+      "direction": "higher",
+      "family_id": "swe_bench",
+      "id": "swe_pro_v2_hard_solar",
+      "lower_bound": 0,
+      "metric_name": "reported score",
+      "modality": "text",
+      "name": "SWE-bench Pro v2 Hard",
+      "owner": "Upstage",
+      "unit": "%",
+      "upper_bound": 100,
+      "version": "2"
+    }
+  ],
+  "configurations": [
+    {
+      "id": "card_solar_mini45",
+      "mode": "unknown",
+      "model_id": "solar_mini45",
+      "reasoning_label": "not stated"
+    },
+    {
+      "id": "card_subq_savant15",
+      "mode": "unknown",
+      "model_id": "subq_savant15",
+      "reasoning_label": "not stated"
+    },
+    {
+      "id": "card_flint11",
+      "mode": "unknown",
+      "model_id": "flint11",
+      "reasoning_label": "not stated"
+    },
+    {
+      "id": "card_nemotron35_lightning",
+      "mode": "unknown",
+      "model_id": "nemotron35_lightning",
+      "reasoning_label": "not stated"
+    },
+    {
+      "id": "card_mimo_v26_flash",
+      "mode": "unknown",
+      "model_id": "mimo_v26_flash",
+      "reasoning_label": "not stated"
+    },
+    {
+      "id": "aa_deepseek_v4_flash_0731_max",
+      "mode": "enabled",
+      "model_id": "deepseek_v4_flash_0731",
+      "reasoning_label": "max"
+    }
+  ],
+  "observations": [
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "card_solar_mini45",
+      "evaluator": "Upstage",
+      "id": "o_terminal_bench_21_card_solar_mini45",
+      "locator": "Agentic coding and knowledge work, Solar Mini 4.5, Terminal-Bench 2.1",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_terminal_bench_21_solar_mini45",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete.",
+        "raw_score": "82.4"
+      },
+      "source_id": "usage26_solar",
+      "unit": "%",
+      "value": 82.4
+    },
+    {
+      "benchmark_id": "swe_pro_v2_hard_solar",
+      "configuration_id": "card_solar_mini45",
+      "evaluator": "Upstage",
+      "id": "o_swe_pro_v2_hard_solar_card_solar_mini45",
+      "locator": "Agentic coding and knowledge work, Solar Mini 4.5, SWE-bench Pro v2 Hard",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_swe_pro_v2_hard_solar_solar_mini45",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete.",
+        "raw_score": "80.4"
+      },
+      "source_id": "usage26_solar",
+      "unit": "%",
+      "value": 80.4
+    },
+    {
+      "benchmark_id": "officeqa_pro_solar",
+      "configuration_id": "card_solar_mini45",
+      "evaluator": "Upstage",
+      "id": "o_officeqa_pro_solar_card_solar_mini45",
+      "locator": "Agentic coding and knowledge work, Solar Mini 4.5, OfficeQA Pro",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_officeqa_pro_solar_solar_mini45",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete.",
+        "raw_score": "69.9"
+      },
+      "source_id": "usage26_solar",
+      "unit": "%",
+      "value": 69.9
+    },
+    {
+      "benchmark_id": "jobbench_solar",
+      "configuration_id": "card_solar_mini45",
+      "evaluator": "Upstage",
+      "id": "o_jobbench_solar_card_solar_mini45",
+      "locator": "Agentic coding and knowledge work, Solar Mini 4.5, JobBench",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_jobbench_solar_solar_mini45",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete.",
+        "raw_score": "54.4"
+      },
+      "source_id": "usage26_solar",
+      "unit": "%",
+      "value": 54.4
+    },
+    {
+      "benchmark_id": "spreadsheetbench_v2_solar",
+      "configuration_id": "card_solar_mini45",
+      "evaluator": "Upstage",
+      "id": "o_spreadsheetbench_v2_solar_card_solar_mini45",
+      "locator": "Agentic coding and knowledge work, Solar Mini 4.5, SpreadsheetBench v2",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_spreadsheetbench_v2_solar_solar_mini45",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete.",
+        "raw_score": "22.1"
+      },
+      "source_id": "usage26_solar",
+      "unit": "%",
+      "value": 22.1
+    },
+    {
+      "benchmark_id": "swe_atlas_qna_savant",
+      "configuration_id": "card_subq_savant15",
+      "evaluator": "Subquadratic",
+      "id": "o_swe_atlas_qna_savant_card_subq_savant15",
+      "locator": "Performance table, Savant 1.5 column, SWE Atlas QnA",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_swe_atlas_qna_savant_subq_savant15",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "SubQ Savant 1.5 published comparison. No effort inferred.",
+        "raw_score": "73.7"
+      },
+      "source_id": "usage26_subq",
+      "unit": "%",
+      "value": 73.7
+    },
+    {
+      "benchmark_id": "terminal_bench_41_savant",
+      "configuration_id": "card_subq_savant15",
+      "evaluator": "Subquadratic",
+      "id": "o_terminal_bench_41_savant_card_subq_savant15",
+      "locator": "Performance table, Savant 1.5 column, Terminal-Bench 4.1",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_terminal_bench_41_savant_subq_savant15",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "SubQ Savant 1.5 published comparison. No effort inferred.",
+        "raw_score": "49.0"
+      },
+      "source_id": "usage26_subq",
+      "unit": "%",
+      "value": 49.0
+    },
+    {
+      "benchmark_id": "frontier_code_savant",
+      "configuration_id": "card_subq_savant15",
+      "evaluator": "Subquadratic",
+      "id": "o_frontier_code_savant_card_subq_savant15",
+      "locator": "Performance table, Savant 1.5 column, Frontier Code",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_frontier_code_savant_subq_savant15",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "SubQ Savant 1.5 published comparison. No effort inferred.",
+        "raw_score": "31.1"
+      },
+      "source_id": "usage26_subq",
+      "unit": "%",
+      "value": 31.1
+    },
+    {
+      "benchmark_id": "automation_aa_savant",
+      "configuration_id": "card_subq_savant15",
+      "evaluator": "Subquadratic",
+      "id": "o_automation_aa_savant_card_subq_savant15",
+      "locator": "Performance table, Savant 1.5 column, Automation Bench-AA",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_automation_aa_savant_subq_savant15",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "SubQ Savant 1.5 published comparison. No effort inferred.",
+        "raw_score": "76.1"
+      },
+      "source_id": "usage26_subq",
+      "unit": "%",
+      "value": 76.1
+    },
+    {
+      "benchmark_id": "terminal_science_savant",
+      "configuration_id": "card_subq_savant15",
+      "evaluator": "Subquadratic",
+      "id": "o_terminal_science_savant_card_subq_savant15",
+      "locator": "Performance table, Savant 1.5 column, Terminal-Bench Science",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_terminal_science_savant_subq_savant15",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "SubQ Savant 1.5 published comparison. No effort inferred.",
+        "raw_score": "32.9"
+      },
+      "source_id": "usage26_subq",
+      "unit": "%",
+      "value": 32.9
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "card_flint11",
+      "evaluator": "Recursive",
+      "id": "o_terminal_bench_21_card_flint11",
+      "locator": "Flint 1.1 introduction and Evaluation, Terminal-Bench 2.1",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_terminal_bench_21_flint11",
+      "setup": {
+        "effort": "not stated",
+        "metric": "mean pass@1 over five attempts",
+        "protocol": "Temperature 1.0, top-p 0.95, top-k 20. Terminus 2, web retrieval unsuccessful, mean pass@1 over five attempts",
+        "raw_score": "64.5"
+      },
+      "source_id": "usage26_flint11",
+      "unit": "%",
+      "value": 64.5
+    },
+    {
+      "benchmark_id": "swe_pro_v2_flint",
+      "configuration_id": "card_flint11",
+      "evaluator": "Recursive",
+      "id": "o_swe_pro_v2_flint_card_flint11",
+      "locator": "Flint 1.1 introduction and Evaluation, SWE-bench Pro v2",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_swe_pro_v2_flint_flint11",
+      "setup": {
+        "effort": "not stated",
+        "metric": "mean pass@1 over five attempts",
+        "protocol": "Temperature 1.0, top-p 0.95, top-k 20. mini-swe-agent, subset unspecified, mean pass@1 over five attempts",
+        "raw_score": "91.5"
+      },
+      "source_id": "usage26_flint11",
+      "unit": "%",
+      "value": 91.5
+    },
+    {
+      "benchmark_id": "swe_verified_flint",
+      "configuration_id": "card_flint11",
+      "evaluator": "Recursive",
+      "id": "o_swe_verified_flint_card_flint11",
+      "locator": "Flint 1.1 introduction and Evaluation, SWE-bench Verified",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_swe_verified_flint_flint11",
+      "setup": {
+        "effort": "not stated",
+        "metric": "mean pass@1 over five attempts",
+        "protocol": "Temperature 1.0, top-p 0.95, top-k 20. mini-swe-agent, mean pass@1 over five attempts",
+        "raw_score": "76.6"
+      },
+      "source_id": "usage26_flint11",
+      "unit": "%",
+      "value": 76.6
+    },
+    {
+      "benchmark_id": "mcp_atlas_filtered_407",
+      "configuration_id": "card_flint11",
+      "evaluator": "Recursive",
+      "id": "o_mcp_atlas_filtered_407_card_flint11",
+      "locator": "Flint 1.1 introduction and Evaluation, MCP-Atlas (filtered)",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_mcp_atlas_filtered_407_flint11",
+      "setup": {
+        "effort": "not stated",
+        "metric": "pass@0.75",
+        "protocol": "Temperature 1.0, top-p 0.95, top-k 20. 407 of 500 tasks, pass@0.75",
+        "raw_score": "66.8"
+      },
+      "source_id": "usage26_flint11",
+      "unit": "%",
+      "value": 66.8
+    },
+    {
+      "benchmark_id": "widesearch_flint",
+      "configuration_id": "card_flint11",
+      "evaluator": "Recursive",
+      "id": "o_widesearch_flint_card_flint11",
+      "locator": "Flint 1.1 introduction and Evaluation, WideSearch",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_widesearch_flint_flint11",
+      "setup": {
+        "effort": "not stated",
+        "metric": "Item F1",
+        "protocol": "Temperature 1.0, top-p 0.95, top-k 20. Flint evaluation, Item F1",
+        "raw_score": "66.6"
+      },
+      "source_id": "usage26_flint11",
+      "unit": "%",
+      "value": 66.6
+    },
+    {
+      "benchmark_id": "ifeval_flint",
+      "configuration_id": "card_flint11",
+      "evaluator": "Recursive",
+      "id": "o_ifeval_flint_card_flint11",
+      "locator": "Flint 1.1 introduction and Evaluation, IFEval",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_ifeval_flint_flint11",
+      "setup": {
+        "effort": "not stated",
+        "metric": "mean pass@1 over five attempts",
+        "protocol": "Temperature 1.0, top-p 0.95, top-k 20. Flint evaluation, mean pass@1 over five attempts",
+        "raw_score": "96.2"
+      },
+      "source_id": "usage26_flint11",
+      "unit": "%",
+      "value": 96.2
+    },
+    {
+      "benchmark_id": "mmlu_pro_lightning",
+      "configuration_id": "card_nemotron35_lightning",
+      "evaluator": "NVIDIA",
+      "id": "o_mmlu_pro_lightning_card_nemotron35_lightning",
+      "locator": "Reasoning Benchmark Evaluations, Nemotron-3.5-Lightning-30B-A3B-BF16 column, MMLU Pro",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_mmlu_pro_lightning_nemotron35_lightning",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions.",
+        "raw_score": "81.94"
+      },
+      "source_id": "usage26_nemotron35_lightning",
+      "unit": "%",
+      "value": 81.94
+    },
+    {
+      "benchmark_id": "gpqa_diamond_no_tools_lightning",
+      "configuration_id": "card_nemotron35_lightning",
+      "evaluator": "NVIDIA",
+      "id": "o_gpqa_diamond_no_tools_lightning_card_nemotron35_lightning",
+      "locator": "Reasoning Benchmark Evaluations, Nemotron-3.5-Lightning-30B-A3B-BF16 column, GPQA Diamond (no tools)",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_gpqa_diamond_no_tools_lightning_nemotron35_lightning",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions.",
+        "raw_score": "75.44"
+      },
+      "source_id": "usage26_nemotron35_lightning",
+      "unit": "%",
+      "value": 75.44
+    },
+    {
+      "benchmark_id": "hle_text_lightning",
+      "configuration_id": "card_nemotron35_lightning",
+      "evaluator": "NVIDIA",
+      "id": "o_hle_text_lightning_card_nemotron35_lightning",
+      "locator": "Reasoning Benchmark Evaluations, Nemotron-3.5-Lightning-30B-A3B-BF16 column, HLE (text-only, no tools)",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_hle_text_lightning_nemotron35_lightning",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions.",
+        "raw_score": "11.72"
+      },
+      "source_id": "usage26_nemotron35_lightning",
+      "unit": "%",
+      "value": 11.72
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "card_nemotron35_lightning",
+      "evaluator": "NVIDIA",
+      "id": "o_terminal_bench_21_card_nemotron35_lightning",
+      "locator": "Reasoning Benchmark Evaluations, Nemotron-3.5-Lightning-30B-A3B-BF16 column, Terminal-Bench 2.1",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_terminal_bench_21_nemotron35_lightning",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions.",
+        "raw_score": "24.58"
+      },
+      "source_id": "usage26_nemotron35_lightning",
+      "unit": "%",
+      "value": 24.58
+    },
+    {
+      "benchmark_id": "pinchbench_lightning",
+      "configuration_id": "card_nemotron35_lightning",
+      "evaluator": "NVIDIA",
+      "id": "o_pinchbench_lightning_card_nemotron35_lightning",
+      "locator": "Reasoning Benchmark Evaluations, Nemotron-3.5-Lightning-30B-A3B-BF16 column, PinchBench",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_pinchbench_lightning_nemotron35_lightning",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions.",
+        "raw_score": "85.37"
+      },
+      "source_id": "usage26_nemotron35_lightning",
+      "unit": "%",
+      "value": 85.37
+    },
+    {
+      "benchmark_id": "ifbench_loose_lightning",
+      "configuration_id": "card_nemotron35_lightning",
+      "evaluator": "NVIDIA",
+      "id": "o_ifbench_loose_lightning_card_nemotron35_lightning",
+      "locator": "Reasoning Benchmark Evaluations, Nemotron-3.5-Lightning-30B-A3B-BF16 column, IFBench (loose)",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_ifbench_loose_lightning_nemotron35_lightning",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions.",
+        "raw_score": "71.88"
+      },
+      "source_id": "usage26_nemotron35_lightning",
+      "unit": "%",
+      "value": 71.88
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "configuration_id": "card_mimo_v26_flash",
+      "evaluator": "Xiaomi",
+      "id": "o_terminal_bench_21_card_mimo_v26_flash",
+      "locator": "Evaluation Results, MiMo-V2.6 Flash column, Terminal Bench 2.1",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_terminal_bench_21_mimo_v26_flash",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD.",
+        "raw_score": "87.6"
+      },
+      "source_id": "usage26_mimo_v26_flash",
+      "unit": "%",
+      "value": 87.6
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "configuration_id": "card_mimo_v26_flash",
+      "evaluator": "Xiaomi",
+      "id": "o_deepswe_v11_card_mimo_v26_flash",
+      "locator": "Evaluation Results, MiMo-V2.6 Flash column, DeepSWE v1.1",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_deepswe_v11_mimo_v26_flash",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD.",
+        "raw_score": "67.9"
+      },
+      "source_id": "usage26_mimo_v26_flash",
+      "unit": "%",
+      "value": 67.9
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "configuration_id": "card_mimo_v26_flash",
+      "evaluator": "Xiaomi",
+      "id": "o_automationbench_v106_card_mimo_v26_flash",
+      "locator": "Evaluation Results, MiMo-V2.6 Flash column, AutomationBench v1.0.6",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_automationbench_v106_mimo_v26_flash",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD.",
+        "raw_score": "52.3"
+      },
+      "source_id": "usage26_mimo_v26_flash",
+      "unit": "%",
+      "value": 52.3
+    },
+    {
+      "benchmark_id": "mimo_code_bench",
+      "configuration_id": "card_mimo_v26_flash",
+      "evaluator": "Xiaomi",
+      "id": "o_mimo_code_bench_card_mimo_v26_flash",
+      "locator": "Evaluation Results, MiMo-V2.6 Flash column, MiMo Code Bench",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_mimo_code_bench_mimo_v26_flash",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD.",
+        "raw_score": "61.2"
+      },
+      "source_id": "usage26_mimo_v26_flash",
+      "unit": "%",
+      "value": 61.2
+    },
+    {
+      "benchmark_id": "mimo_visualcoding",
+      "configuration_id": "card_mimo_v26_flash",
+      "evaluator": "Xiaomi",
+      "id": "o_mimo_visualcoding_card_mimo_v26_flash",
+      "locator": "Evaluation Results, MiMo-V2.6 Flash column, MiMo VisualCoding",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_mimo_visualcoding_mimo_v26_flash",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD.",
+        "raw_score": "71.5"
+      },
+      "source_id": "usage26_mimo_v26_flash",
+      "unit": "%",
+      "value": 71.5
+    },
+    {
+      "benchmark_id": "jobbench_mimo",
+      "configuration_id": "card_mimo_v26_flash",
+      "evaluator": "Xiaomi",
+      "id": "o_jobbench_mimo_card_mimo_v26_flash",
+      "locator": "Evaluation Results, MiMo-V2.6 Flash column, JobBench",
+      "reporting_relationship": "self_report",
+      "review_state": "candidate",
+      "series_id": "pub_jobbench_mimo_mimo_v26_flash",
+      "setup": {
+        "effort": "not stated",
+        "metric": "reported score",
+        "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD.",
+        "raw_score": "61.2"
+      },
+      "source_id": "usage26_mimo_v26_flash",
+      "unit": "%",
+      "value": 61.2
+    },
+    {
+      "benchmark_id": "aa_scicode",
+      "configuration_id": "aa_deepseek_v4_flash_0731_max",
+      "evaluator": "Artificial Analysis",
+      "id": "o_aa_scicode_aa_deepseek_v4_flash_0731_max",
+      "locator": "DeepSeek V4 Flash 0731 (Max), scicode",
+      "reporting_relationship": "evaluator_measurement",
+      "review_state": "candidate",
+      "series_id": "aa_scicode_deepseek_v4_flash_0731_max",
+      "setup": {
+        "aa_fraction": 0.503472222222222,
+        "aa_source": "usage26_dsaa",
+        "archive_fraction": 0.49884259259259306,
+        "conversion": "fraction × 100",
+        "effort": "max",
+        "epoch_observation": "epoch_scicode_external_b62e72014528e2c7de1b_48c4dcadb106d131",
+        "model": "DeepSeek V4 Flash 0731 (Max)",
+        "model_uuid": "fe4c0848-e284-4e52-a79d-cdc28392f1a9",
+        "review_note": "SciCode remains under review after an independent audit. Beam 1.0 agrees with Artificial Analysis at 48.4954%. DeepSeek V4 Flash 0731 Max differs. Epoch records 49.8843% and Artificial Analysis reports 50.3472%. Reference only.",
+        "slug": "deepseek-v4-flash"
+      },
+      "source_id": "usage26_dsaa",
+      "unit": "%",
+      "value": 50.3472222222222
+    }
+  ],
+  "series": [
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Upstage",
+      "id": "pub_terminal_bench_21_solar_mini45",
+      "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete."
+    },
+    {
+      "benchmark_id": "swe_pro_v2_hard_solar",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Upstage",
+      "id": "pub_swe_pro_v2_hard_solar_solar_mini45",
+      "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete."
+    },
+    {
+      "benchmark_id": "officeqa_pro_solar",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Upstage",
+      "id": "pub_officeqa_pro_solar_solar_mini45",
+      "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete."
+    },
+    {
+      "benchmark_id": "jobbench_solar",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Upstage",
+      "id": "pub_jobbench_solar_solar_mini45",
+      "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete."
+    },
+    {
+      "benchmark_id": "spreadsheetbench_v2_solar",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Upstage",
+      "id": "pub_spreadsheetbench_v2_solar_solar_mini45",
+      "protocol": "Solar Mini 4.5 launch comparison. Individual run settings incomplete."
+    },
+    {
+      "benchmark_id": "swe_atlas_qna_savant",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Subquadratic",
+      "id": "pub_swe_atlas_qna_savant_subq_savant15",
+      "protocol": "SubQ Savant 1.5 published comparison. No effort inferred."
+    },
+    {
+      "benchmark_id": "terminal_bench_41_savant",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Subquadratic",
+      "id": "pub_terminal_bench_41_savant_subq_savant15",
+      "protocol": "SubQ Savant 1.5 published comparison. No effort inferred."
+    },
+    {
+      "benchmark_id": "frontier_code_savant",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Subquadratic",
+      "id": "pub_frontier_code_savant_subq_savant15",
+      "protocol": "SubQ Savant 1.5 published comparison. No effort inferred."
+    },
+    {
+      "benchmark_id": "automation_aa_savant",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Subquadratic",
+      "id": "pub_automation_aa_savant_subq_savant15",
+      "protocol": "SubQ Savant 1.5 published comparison. No effort inferred."
+    },
+    {
+      "benchmark_id": "terminal_science_savant",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Subquadratic",
+      "id": "pub_terminal_science_savant_subq_savant15",
+      "protocol": "SubQ Savant 1.5 published comparison. No effort inferred."
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Recursive",
+      "id": "pub_terminal_bench_21_flint11",
+      "protocol": "Temperature 1.0, top-p 0.95, top-k 20. Terminus 2, web retrieval unsuccessful, mean pass@1 over five attempts"
+    },
+    {
+      "benchmark_id": "swe_pro_v2_flint",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Recursive",
+      "id": "pub_swe_pro_v2_flint_flint11",
+      "protocol": "Temperature 1.0, top-p 0.95, top-k 20. mini-swe-agent, subset unspecified, mean pass@1 over five attempts"
+    },
+    {
+      "benchmark_id": "swe_verified_flint",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Recursive",
+      "id": "pub_swe_verified_flint_flint11",
+      "protocol": "Temperature 1.0, top-p 0.95, top-k 20. mini-swe-agent, mean pass@1 over five attempts"
+    },
+    {
+      "benchmark_id": "mcp_atlas_filtered_407",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Recursive",
+      "id": "pub_mcp_atlas_filtered_407_flint11",
+      "protocol": "Temperature 1.0, top-p 0.95, top-k 20. 407 of 500 tasks, pass@0.75"
+    },
+    {
+      "benchmark_id": "widesearch_flint",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Recursive",
+      "id": "pub_widesearch_flint_flint11",
+      "protocol": "Temperature 1.0, top-p 0.95, top-k 20. Flint evaluation, Item F1"
+    },
+    {
+      "benchmark_id": "ifeval_flint",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Recursive",
+      "id": "pub_ifeval_flint_flint11",
+      "protocol": "Temperature 1.0, top-p 0.95, top-k 20. Flint evaluation, mean pass@1 over five attempts"
+    },
+    {
+      "benchmark_id": "mmlu_pro_lightning",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "NVIDIA",
+      "id": "pub_mmlu_pro_lightning_nemotron35_lightning",
+      "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions."
+    },
+    {
+      "benchmark_id": "gpqa_diamond_no_tools_lightning",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "NVIDIA",
+      "id": "pub_gpqa_diamond_no_tools_lightning_nemotron35_lightning",
+      "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions."
+    },
+    {
+      "benchmark_id": "hle_text_lightning",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "NVIDIA",
+      "id": "pub_hle_text_lightning_nemotron35_lightning",
+      "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions."
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "NVIDIA",
+      "id": "pub_terminal_bench_21_nemotron35_lightning",
+      "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions."
+    },
+    {
+      "benchmark_id": "pinchbench_lightning",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "NVIDIA",
+      "id": "pub_pinchbench_lightning_nemotron35_lightning",
+      "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions."
+    },
+    {
+      "benchmark_id": "ifbench_loose_lightning",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "NVIDIA",
+      "id": "pub_ifbench_loose_lightning_nemotron35_lightning",
+      "protocol": "NVIDIA reasoning table, BF16 weights. See individual task labels for tool restrictions."
+    },
+    {
+      "benchmark_id": "terminal_bench_21",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Xiaomi",
+      "id": "pub_terminal_bench_21_mimo_v26_flash",
+      "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD."
+    },
+    {
+      "benchmark_id": "deepswe_v11",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Xiaomi",
+      "id": "pub_deepswe_v11_mimo_v26_flash",
+      "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD."
+    },
+    {
+      "benchmark_id": "automationbench_v106",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Xiaomi",
+      "id": "pub_automationbench_v106_mimo_v26_flash",
+      "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD."
+    },
+    {
+      "benchmark_id": "mimo_code_bench",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Xiaomi",
+      "id": "pub_mimo_code_bench_mimo_v26_flash",
+      "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD."
+    },
+    {
+      "benchmark_id": "mimo_visualcoding",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Xiaomi",
+      "id": "pub_mimo_visualcoding_mimo_v26_flash",
+      "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD."
+    },
+    {
+      "benchmark_id": "jobbench_mimo",
+      "comparability": "Source-specific run. Settings differ or are incomplete.",
+      "comparability_status": "unknown",
+      "evaluator": "Xiaomi",
+      "id": "pub_jobbench_mimo_mimo_v26_flash",
+      "protocol": "Xiaomi evaluation of the original Flash RL release. Separate from MOPD."
+    },
+    {
+      "benchmark_id": "aa_scicode",
+      "comparability": "SciCode remains under review after an independent audit. Beam 1.0 agrees with Artificial Analysis at 48.4954%. DeepSeek V4 Flash 0731 Max differs. Epoch records 49.8843% and Artificial Analysis reports 50.3472%. Reference only.",
+      "comparability_status": "unknown",
+      "evaluator": "Artificial Analysis",
+      "id": "aa_scicode_deepseek_v4_flash_0731_max",
+      "protocol": "Artificial Analysis public model page, subproblem pass@1"
+    }
+  ]
+}

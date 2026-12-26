@@ -38,8 +38,8 @@ def test_rebuild_preserves_feeds_unless_explicitly_replaced(tmp_path):
     comparison = json.loads((tmp_path / "comparison.json").read_text())
     assert manifest["feeds"] == feeds
     assert comparison["manifest"] == manifest
-    assert comparison["format"] == 2
-    assert comparison["cells"] == [0]
+    assert comparison["format"] == 3
+    assert comparison["cells"] == []  # A lone reviewed report is implicit.
     report_id, configuration, benchmark, _, _, _, setup, value, unit = [column[0] for column in comparison["columns"]]
     assert report_id == json.loads((tmp_path / "results.json").read_text())["observations"][0]["id"]
     assert comparison["catalog"]["configurations"][configuration]["id"] == "c"

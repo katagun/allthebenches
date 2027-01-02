@@ -1,7 +1,7 @@
 {
-  "adapter_sha256": "5ed169bb088bb419fe5493d6a8f91451710c9e7ef1af36e1bac18b846c9f6cfd",
-  "candidate_observations": 40,
-  "candidate_sha256": "017ee87b3c6d3659b47a3a7701c64abafc613dbae70b8239413eb5e4dd0d380d",
+  "adapter_sha256": "da5fc1f0a921afd526f535d8ff143fd43ca7d9488e162603aa52f60a99c5fbf0",
+  "candidate_observations": 3,
+  "candidate_sha256": "3a82e68037fa36b0bb09cb7277cc99ae3f72b5ad3fd0738096d2f021b801f514",
   "conflicts": [],
   "contract": {
     "adapter": "aa",
@@ -9,19 +9,286 @@
     "scope": "Public model-page serialization; reviewed metric fields; estimates excluded"
   },
   "coverage": {
-    "alternate_capture_candidates": [],
+    "already_reviewed_ids": [
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_aa_critpt_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_terminal_bench_4_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_terminal_science_01_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-high_mistral-large-4_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-medium_mistral-large-4-medium_aa_critpt_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-medium_mistral-large-4-medium_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-medium_mistral-large-4-medium_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-medium_mistral-large-4-medium_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-medium_mistral-large-4-medium_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-medium_mistral-large-4-medium_terminal_bench_4_475863d9ec37d291",
+      "o_aa_mistral_large4_1029_aa-mistral-large4-1029-medium_mistral-large-4-medium_terminal_science_01_475863d9ec37d291",
+      "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_index_v11_baeb6964c8150b67",
+      "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_accuracy_v11_baeb6964c8150b67",
+      "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_omniscience_hallucination_v11_baeb6964c8150b67",
+      "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mmmu_pro_baeb6964c8150b67",
+      "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_terminal_science_01_475863d9ec37d291",
+      "o_aa_minimax_m4_aa-minimax-m4-max_minimax-m4_aa_mlcr_hard_baeb6964c8150b67",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_aa_mmmu_pro_475863d9ec37d291",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_terminal_science_01_475863d9ec37d291",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_harvey_lab_aa_v11_475863d9ec37d291",
+      "o_aa_gpt63_astra_aa-gpt63-astra-max_gpt-6-3-astra_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_terminal_science_01_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_harvey_lab_aa_v11_475863d9ec37d291",
+      "o_aa_claude_sonnet56_aa-claude-sonnet56-max_claude-sonnet-5-6_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_hle_text_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_critpt_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_omniscience_index_v11_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_omniscience_accuracy_v11_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_omniscience_hallucination_v11_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_lcr_v11_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_scicode_475863d9ec37d291",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_terminal_bench_4_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_terminal_science_01_475863d9ec37d291",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_harvey_lab_aa_v11_13161775ac973ab7",
+      "o_aa_claude_fable52_aa-claude-fable52-max_claude-fable-5-2_aa_mlcr_hard_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_hle_text_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_critpt_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_omniscience_index_v11_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_omniscience_accuracy_v11_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_omniscience_hallucination_v11_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_lcr_v11_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_mmmu_pro_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_scicode_475863d9ec37d291",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_terminal_bench_4_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_terminal_science_01_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_analyst_agent_13161775ac973ab7",
+      "o_aa_kimi_k31_pro_aa-kimi-k31-pro-max_kimi-k3-1-pro_aa_mlcr_hard_13161775ac973ab7",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_hle_text_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_critpt_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_lcr_v11_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_mmmu_pro_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_scicode_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_terminal_bench_4_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_terminal_science_01_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_analyst_agent_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_harvey_lab_aa_v11_475863d9ec37d291",
+      "o_aa_gpt6_luna_aa-gpt6-luna-max_gpt-6-luna_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_muse_ember11_aa-muse-ember11-max_muse-ember-1-1_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_muse_ember11_aa-muse-ember11-max_muse-ember-1-1_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_muse_ember11_aa-muse-ember11-max_muse-ember-1-1_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_muse_ember11_aa-muse-ember11-max_muse-ember-1-1_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_muse_ember11_aa-muse-ember11-max_muse-ember-1-1_terminal_science_01_475863d9ec37d291",
+      "o_aa_muse_ember11_aa-muse-ember11-max_muse-ember-1-1_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_muse_glimmer15_aa-muse-glimmer15-xhigh_muse-glimmer-1-5_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_muse_glimmer15_aa-muse-glimmer15-xhigh_muse-glimmer-1-5_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_muse_glimmer15_aa-muse-glimmer15-xhigh_muse-glimmer-1-5_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_muse_glimmer15_aa-muse-glimmer15-xhigh_muse-glimmer-1-5_aa_mmmu_pro_475863d9ec37d291",
+      "o_aa_muse_glimmer15_aa-muse-glimmer15-xhigh_muse-glimmer-1-5_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_muse_glimmer15_aa-muse-glimmer15-xhigh_muse-glimmer-1-5_terminal_science_01_475863d9ec37d291",
+      "o_aa_muse_glimmer15_aa-muse-glimmer15-xhigh_muse-glimmer-1-5_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_aa_omniscience_index_v11_13161775ac973ab7",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_aa_omniscience_accuracy_v11_13161775ac973ab7",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_aa_omniscience_hallucination_v11_13161775ac973ab7",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_terminal_bench_4_13161775ac973ab7",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_terminal_science_01_475863d9ec37d291",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_harvey_lab_aa_v11_13161775ac973ab7",
+      "o_aa_gemini4_neon_aa-gemini4-neon-xhigh_gemini-4-neon_aa_mlcr_hard_13161775ac973ab7",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_hle_text_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_critpt_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_lcr_v11_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_scicode_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_terminal_bench_4_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_terminal_science_01_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_analyst_agent_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_harvey_lab_aa_v11_475863d9ec37d291",
+      "o_aa_claude_haiku55_aa-claude-haiku55-max_claude-haiku-5-5_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_deepseek_v41_flash_1214_aa-deepseek-v41-flash-1214-max_deepseek-v4-1-flash_aa_omniscience_index_v11_6be6f7793eb85f27",
+      "o_aa_deepseek_v41_flash_1214_aa-deepseek-v41-flash-1214-max_deepseek-v4-1-flash_aa_omniscience_accuracy_v11_6be6f7793eb85f27",
+      "o_aa_deepseek_v41_flash_1214_aa-deepseek-v41-flash-1214-max_deepseek-v4-1-flash_aa_omniscience_hallucination_v11_6be6f7793eb85f27",
+      "o_aa_deepseek_v41_flash_1214_aa-deepseek-v41-flash-1214-max_deepseek-v4-1-flash_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_deepseek_v41_flash_1214_aa-deepseek-v41-flash-1214-max_deepseek-v4-1-flash_terminal_science_01_475863d9ec37d291",
+      "o_aa_deepseek_v41_flash_1214_aa-deepseek-v41-flash-1214-max_deepseek-v4-1-flash_aa_mlcr_hard_6be6f7793eb85f27",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_terminal_bench_4_475863d9ec37d291",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_terminal_science_01_475863d9ec37d291",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_harvey_lab_aa_v11_475863d9ec37d291",
+      "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_terminal_bench_4_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_terminal_science_01_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_enterprise_ops_657_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_analyst_agent_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_harvey_lab_aa_v11_475863d9ec37d291",
+      "o_aa_gpt62_sol_aa-gpt62-sol-max_gpt-6-2-sol_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_terminal_science_01_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_harvey_lab_aa_v11_475863d9ec37d291",
+      "o_aa_claude_opus56_aa-claude-opus56-max_claude-opus-5-6_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_hle_text_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_critpt_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_lcr_v11_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_mmmu_pro_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_scicode_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_terminal_bench_4_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_terminal_science_01_475863d9ec37d291",
+      "o_aa_gpt61_terra_aa-gpt61-terra-max_gpt-6-1-terra_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_terminal_science_01_475863d9ec37d291",
+      "o_aa_solar_mini45_aa-solar-mini45-max_solar-mini-4-5_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_amazon_ergo_aa-amazon-ergo-unknown_amazon-ergo_aa_omniscience_index_v11_13161775ac973ab7",
+      "o_aa_amazon_ergo_aa-amazon-ergo-unknown_amazon-ergo_aa_omniscience_accuracy_v11_13161775ac973ab7",
+      "o_aa_amazon_ergo_aa-amazon-ergo-unknown_amazon-ergo_aa_omniscience_hallucination_v11_13161775ac973ab7",
+      "o_aa_amazon_ergo_aa-amazon-ergo-unknown_amazon-ergo_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_amazon_ergo_aa-amazon-ergo-unknown_amazon-ergo_terminal_science_01_475863d9ec37d291",
+      "o_aa_amazon_ergo_aa-amazon-ergo-unknown_amazon-ergo_aa_mlcr_hard_13161775ac973ab7",
+      "o_aa_qwen4_35b_a3b_aa-qwen4-35b-a3b-xhigh_qwen4-35b-a3b_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_qwen4_35b_a3b_aa-qwen4-35b-a3b-xhigh_qwen4-35b-a3b_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_qwen4_35b_a3b_aa-qwen4-35b-a3b-xhigh_qwen4-35b-a3b_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_qwen4_35b_a3b_aa-qwen4-35b-a3b-xhigh_qwen4-35b-a3b_aa_mmmu_pro_475863d9ec37d291",
+      "o_aa_qwen4_35b_a3b_aa-qwen4-35b-a3b-xhigh_qwen4-35b-a3b_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_qwen4_35b_a3b_aa-qwen4-35b-a3b-xhigh_qwen4-35b-a3b_terminal_science_01_475863d9ec37d291",
+      "o_aa_qwen4_35b_a3b_aa-qwen4-35b-a3b-xhigh_qwen4-35b-a3b_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_hle_text_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_lcr_v11_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_mmmu_pro_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_scicode_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_terminal_bench_4_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_terminal_science_01_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_terminal_bench_21_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_enterprise_ops_657_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_analyst_agent_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_tau3_banking_475863d9ec37d291",
+      "o_aa_inkling2_small_aa-inkling2-small-xhigh_inkling-2-small_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_hle_text_20261018",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_critpt_20261018",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_omniscience_index_v11_13161775ac973ab7",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_omniscience_accuracy_v11_13161775ac973ab7",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_omniscience_hallucination_v11_13161775ac973ab7",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_lcr_v11_20261018",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_scicode_20261018",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_terminal_bench_4_20261018",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_terminal_science_01_13161775ac973ab7",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_harvey_lab_aa_v11_20261018",
+      "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_mlcr_hard_13161775ac973ab7",
+      "o_aa_gemini_helium_aa-gemini-helium-xhigh_gemini-helium_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_gemini_helium_aa-gemini-helium-xhigh_gemini-helium_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_gemini_helium_aa-gemini-helium-xhigh_gemini-helium_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_gemini_helium_aa-gemini-helium-xhigh_gemini-helium_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_gemini_helium_aa-gemini-helium-xhigh_gemini-helium_terminal_science_01_475863d9ec37d291",
+      "o_aa_gemini_helium_aa-gemini-helium-xhigh_gemini-helium_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_glm54_aa-glm54-max_glm-5-4_aa_omniscience_index_v11_475863d9ec37d291",
+      "o_aa_glm54_aa-glm54-max_glm-5-4_aa_omniscience_accuracy_v11_475863d9ec37d291",
+      "o_aa_glm54_aa-glm54-max_glm-5-4_aa_omniscience_hallucination_v11_475863d9ec37d291",
+      "o_aa_glm54_aa-glm54-max_glm-5-4_aa_mmmu_pro_475863d9ec37d291",
+      "o_aa_glm54_aa-glm54-max_glm-5-4_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_glm54_aa-glm54-max_glm-5-4_terminal_science_01_475863d9ec37d291",
+      "o_aa_glm54_aa-glm54-max_glm-5-4_aa_mlcr_hard_475863d9ec37d291",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_omniscience_index_v11_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_omniscience_accuracy_v11_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_omniscience_hallucination_v11_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_gdpval_v21_475863d9ec37d291",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_terminal_bench_4_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_terminal_science_01_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_enterprise_ops_657_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_analyst_agent_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_apex_agents_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_harvey_lab_aa_v11_13161775ac973ab7",
+      "o_aa_qwen4_max_aa-qwen4-max-xhigh_qwen4-max_aa_mlcr_hard_13161775ac973ab7",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_hle_text_20261018",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_critpt_20261018",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_omniscience_index_v11_13161775ac973ab7",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_omniscience_accuracy_v11_13161775ac973ab7",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_omniscience_hallucination_v11_13161775ac973ab7",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_lcr_v11_20261018",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_scicode_20261018",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_gdp_pdf_475863d9ec37d291",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_terminal_bench_4_20261018",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_terminal_science_01_475863d9ec37d291",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_harvey_lab_aa_v11_20261018",
+      "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_mlcr_hard_13161775ac973ab7"
+    ],
+    "alternate_capture_candidates": [
+      {
+        "observation_id": "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_aa_gdpval_v21_9155e2334eda4823",
+        "prior_observation_ids": [
+          "o_aa_gemini4_carbon_aa-gemini4-carbon-high_gemini-4-carbon_aa_gdpval_v21_475863d9ec37d291"
+        ]
+      },
+      {
+        "observation_id": "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_gdpval_v21_9155e2334eda4823",
+        "prior_observation_ids": [
+          "o_aa_muse_wonder_full_aa-muse-wonder-full-max_muse-wonder-full_aa_gdpval_v21_20261018"
+        ]
+      },
+      {
+        "observation_id": "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_gdpval_v21_9155e2334eda4823",
+        "prior_observation_ids": [
+          "o_aa_muse_wonder_aa-muse-wonder-max_muse-wonder_aa_gdpval_v21_20261018"
+        ]
+      }
+    ],
     "counts": {
-      "candidate_observations": 40,
-      "source_models": 31
+      "already_reviewed": 245,
+      "candidate_observations": 3,
+      "source_models": 32
     },
     "decisions": [
       {
-        "model_id": "mistral_large4",
+        "model_id": "mistral_large4_1029",
         "source_model": "mistral-large-4",
         "status": "mapped"
       },
       {
-        "model_id": "mistral_large4",
+        "model_id": "mistral_large4_1029",
         "source_model": "mistral-large-4-medium",
         "status": "mapped"
       },
@@ -31,23 +298,23 @@
         "status": "mapped"
       },
       {
-        "model_id": null,
+        "model_id": "gpt63_astra",
         "source_model": "gpt-6-3-astra",
-        "status": "unresolved_identity_or_configuration"
+        "status": "mapped"
       },
       {
-        "model_id": "claude_opus55",
-        "source_model": "claude-opus-5-5",
+        "model_id": "claude_sonnet56",
+        "source_model": "claude-sonnet-5-6",
         "status": "mapped"
+      },
+      {
+        "model_id": null,
+        "source_model": "mistral-5-0-flash",
+        "status": "unresolved_identity_or_configuration"
       },
       {
         "model_id": "claude_fable52",
         "source_model": "claude-fable-5-2",
-        "status": "mapped"
-      },
-      {
-        "model_id": "grok47",
-        "source_model": "grok-4-7",
         "status": "mapped"
       },
       {
@@ -61,19 +328,19 @@
         "status": "unresolved_identity_or_configuration"
       },
       {
-        "model_id": null,
+        "model_id": "gpt6_luna",
         "source_model": "gpt-6-luna",
-        "status": "unresolved_identity_or_configuration"
+        "status": "mapped"
       },
       {
-        "model_id": null,
-        "source_model": "ling-3-2-flash",
-        "status": "unresolved_identity_or_configuration"
-      },
-      {
-        "model_id": null,
+        "model_id": "muse_ember11",
         "source_model": "muse-ember-1-1",
-        "status": "unresolved_identity_or_configuration"
+        "status": "mapped"
+      },
+      {
+        "model_id": "muse_glimmer15",
+        "source_model": "muse-glimmer-1-5",
+        "status": "mapped"
       },
       {
         "model_id": "gemini4_neon",
@@ -81,8 +348,18 @@
         "status": "mapped"
       },
       {
-        "model_id": null,
+        "model_id": "claude_haiku55",
         "source_model": "claude-haiku-5-5",
+        "status": "mapped"
+      },
+      {
+        "model_id": "deepseek_v41_flash_1214",
+        "source_model": "deepseek-v4-1-flash",
+        "status": "mapped"
+      },
+      {
+        "model_id": null,
+        "source_model": "ling-3-3-flash",
         "status": "unresolved_identity_or_configuration"
       },
       {
@@ -91,19 +368,19 @@
         "status": "mapped"
       },
       {
-        "model_id": null,
+        "model_id": "gpt62_sol",
         "source_model": "gpt-6-2-sol",
-        "status": "unresolved_identity_or_configuration"
+        "status": "mapped"
       },
       {
-        "model_id": null,
+        "model_id": "claude_opus56",
+        "source_model": "claude-opus-5-6",
+        "status": "mapped"
+      },
+      {
+        "model_id": "gpt61_terra",
         "source_model": "gpt-6-1-terra",
-        "status": "unresolved_identity_or_configuration"
-      },
-      {
-        "model_id": null,
-        "source_model": "claude-sonnet-5-5",
-        "status": "unresolved_identity_or_configuration"
+        "status": "mapped"
       },
       {
         "model_id": null,
@@ -112,8 +389,13 @@
       },
       {
         "model_id": null,
-        "source_model": "solar-mini-4-5",
+        "source_model": "grok-5",
         "status": "unresolved_identity_or_configuration"
+      },
+      {
+        "model_id": "solar_mini45",
+        "source_model": "solar-mini-4-5",
+        "status": "mapped"
       },
       {
         "model_id": "amazon_ergo",
@@ -121,19 +403,9 @@
         "status": "mapped"
       },
       {
-        "model_id": null,
-        "source_model": "tencent-hy4",
-        "status": "unresolved_identity_or_configuration"
-      },
-      {
-        "model_id": "gemini4_hydrogen",
-        "source_model": "gemini-4-hydrogen",
-        "status": "mapped"
-      },
-      {
-        "model_id": null,
+        "model_id": "qwen4_35b_a3b",
         "source_model": "qwen4-35b-a3b",
-        "status": "unresolved_identity_or_configuration"
+        "status": "mapped"
       },
       {
         "model_id": null,
@@ -151,8 +423,8 @@
         "status": "mapped"
       },
       {
-        "model_id": "deepseek_v41_flash_1017",
-        "source_model": "deepseek-v4-1-flash-1017",
+        "model_id": "gemini_helium",
+        "source_model": "gemini-helium",
         "status": "mapped"
       },
       {
@@ -175,16 +447,16 @@
     "source": "Artificial Analysis",
     "source_array": "initialModels"
   },
-  "dataset_sha256": "23b8f648869b5edac19f55c61e96e51bb366d5de387224cc9ce380006aeaf56d",
+  "dataset_sha256": "e8f0074e3b579bf45cf1ed966160ccb572a6b04fe1575a96f2b5fd5643a10610",
   "dependency_lock_sha256": "550da0955a3970e06d43dc496cf79a12957b0e67c70cfbd80c4bb83b849a21ea",
   "entities": {
     "conflict": 0,
-    "new": 84,
+    "new": 7,
     "unchanged": 0
   },
-  "evidence_sha256": "3e4a9b01c3cdbc26bb0b023efe0ee4f651e249c4d80ab7bd3f0f2bfeda1347bd",
+  "evidence_sha256": "d9a3cda0944edaed62b5fdeb52a163e8b740c9fd32e02fed277eb66781cd8d04",
   "latency_policy": "source_reported_only",
-  "mapping_contract_sha256": "96170c95a488663db1eb5213bd17a76489b081979593e0d7fbaa17f41ddd1304",
+  "mapping_contract_sha256": "9ac5bf9b76e3d269f7a0b2579d62bbfc1e33415f790a75d3cec5f2c5e5413d40",
   "publication": "review_required",
   "source": "aa"
 }
